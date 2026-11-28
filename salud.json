@@ -1,32 +1,32 @@
 {
- "ts": 1795886929.272323,
+ "ts": 1795897470.9953165,
  "problemas": [
-  "Betfair: sin actualizarse desde hace 97 h."
+  "Betfair: sin actualizarse desde hace 100 h."
  ],
  "estado": {
   "sportium": {
    "ceros": 0,
-   "max": 18
+   "max": 16
   },
   "marca": {
    "ceros": 0,
-   "max": 16
+   "max": 14
   },
   "betsson": {
    "ceros": 0,
-   "max": 40
+   "max": 39
   },
   "betway": {
    "ceros": 0,
-   "max": 144
+   "max": 129
   },
   "eldorado": {
    "ceros": 0,
-   "max": 140
+   "max": 126
   },
   "betinia": {
    "ceros": 0,
-   "max": 45
+   "max": 44
   },
   "betfair": {
    "ceros": 0,
