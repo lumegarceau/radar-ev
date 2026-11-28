@@ -1,16 +1,17 @@
 {
- "ts": 1795903974.9818418,
+ "ts": 1795910260.3068805,
  "problemas": [
-  "Betfair: sin actualizarse desde hace 102 h."
+  "Betfair: sin actualizarse desde hace 104 h.",
+  "Marca Apuestas: solo 1 partidos (lo normal ronda 12)."
  ],
  "estado": {
   "sportium": {
    "ceros": 0,
-   "max": 14
+   "max": 12
   },
   "marca": {
    "ceros": 0,
-   "max": 14
+   "max": 12
   },
   "betsson": {
    "ceros": 0,
@@ -34,6 +35,7 @@
   }
  },
  "avisados": {
-  "betfair": 1795886929.272323
+  "betfair": 1795886929.272323,
+  "marca": 1795910260.3068805
  }
 }
