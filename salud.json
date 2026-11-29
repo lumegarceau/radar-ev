@@ -1,41 +1,37 @@
 {
- "ts": 1795910260.3068805,
- "problemas": [
-  "Betfair: sin actualizarse desde hace 104 h.",
-  "Marca Apuestas: solo 1 partidos (lo normal ronda 12)."
- ],
+ "ts": 1795936940.4804823,
+ "problemas": [],
  "estado": {
   "sportium": {
    "ceros": 0,
-   "max": 12
+   "max": 10,
+   "bajos": 1
   },
   "marca": {
    "ceros": 0,
-   "max": 12
+   "max": 10,
+   "bajos": 1
   },
   "betsson": {
    "ceros": 0,
-   "max": 39
+   "max": 39,
+   "bajos": 0
   },
   "betway": {
    "ceros": 0,
-   "max": 116
+   "max": 116,
+   "bajos": 0
   },
   "eldorado": {
    "ceros": 0,
-   "max": 114
+   "max": 114,
+   "bajos": 0
   },
   "betinia": {
    "ceros": 0,
-   "max": 44
-  },
-  "betfair": {
-   "ceros": 0,
-   "max": 2
+   "max": 44,
+   "bajos": 0
   }
  },
- "avisados": {
-  "betfair": 1795886929.272323,
-  "marca": 1795910260.3068805
- }
+ "avisados": {}
 }
