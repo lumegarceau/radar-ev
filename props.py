@@ -1,5 +1,6 @@
 import difflib
 import json
+import statistics
 import time
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -76,6 +77,44 @@ EXCLUIR_CASA_JUGADOR = set([
     ("Codere", "pedro guilherme"),
     ("Codere", "pedro"),
 ])
+
+
+# Mercados que ValueStats da para una casa y que no existen en su web: (casa, mercado).
+# Daznbet "faltas recibidas" SI existe (se llama "Faltas ganadas por el jugador"), asi que esta vacia.
+EXCLUIR_CASA_STAT = set([
+])
+
+
+# Casas cuyos precios siguen de cerca a las demas: si una de ellas se dispara en varios mercados de un
+# mismo jugador, casi seguro es que ValueStats le ha asignado las cuotas de OTRO jugador (nombres
+# del tipo "Gonzalez Lopez, Pedro" = Pedri). Bet365, Betsson, Kirolbet, Winamax, Bwin... suelen ir altas
+# en las colas largas, asi que no se vigilan.
+CASAS_VIGILADAS = set(["Daznbet", "Codere", "Eldorado", "Gran Casino Madrid", "Betinia",
+                       "Sportium", "Marcaapuestas", "Betway"])
+
+
+def casas_sospechosas(cu):
+    """(casa, pid) con >= 4 mercados del jugador a >= 1,6 veces la mediana de las demas casas
+    (y al menos el 65 % de los comparados)."""
+    por = {}
+    for key, d in cu.items():
+        if key[1] < 0:
+            continue
+        for casa, c in d.items():
+            if casa not in CASAS_VIGILADAS:
+                continue
+            otros = [v for b, v in d.items() if b != casa]
+            if len(otros) < 3:
+                continue
+            m = statistics.median(otros)
+            if m > 0:
+                por.setdefault((casa, key[1]), []).append(c / m)
+    malos = set()
+    for k, L in por.items():
+        altos = sum(1 for r in L if r >= 1.6)
+        if altos >= 4 and altos >= 0.65 * len(L):
+            malos.add(k)
+    return malos
 
 
 def excluida(casa, *nombres):
@@ -253,7 +292,7 @@ for lid, (pais, liga) in LIGAS.items():
             d = cu.setdefault((stat, pid, n, lado), {})
             nom_api = (jl if lado == "home" else jv).get(pid, {}).get("n", "")
             for casa, c in q.items():
-                if excluida(casa, nom, nom_api):
+                if (casa, stat) in EXCLUIR_CASA_STAT or excluida(casa, nom, nom_api):
                     cuenta("excluidas_casa_jugador")
                     continue
                 if c > d.get(casa, 0):
@@ -309,6 +348,13 @@ for lid, (pais, liga) in LIGAS.items():
                 d = cu.setdefault((stat, pid, n, lado), {})
                 if c > d.get(casa_es, 0):
                     d[casa_es] = c
+        for casa_m, pid_m in casas_sospechosas(cu):
+            cuenta("casa_jugador_sospechoso")
+            print("   patron sospechoso, se ignora:", casa_m, "|",
+                  disp.get(pid_m) or pid_m, "|", loc["name"], "-", vis["name"])
+            for key_m, d_m in cu.items():
+                if key_m[1] == pid_m:
+                    d_m.pop(casa_m, None)
         notas = {}
         for key in list(cu):
             if key[0] != "saves" or key[1] >= 0:
