@@ -67,6 +67,24 @@ NOM = {
     "tk": "entradas",
     "goals": "goles",
 }
+# Cuotas que una casa asigna al jugador equivocado en ValueStats: (casa, nombre normalizado).
+# Se compara con el nombre que da ValueStats y con el de API-Football. Para anadir uno, solo hay que
+# poner otra pareja en esta lista.
+EXCLUIR_CASA_JUGADOR = set([
+    ("Daznbet", "gavi"),
+    ("Codere", "pedro guilherme abreu"),
+    ("Codere", "pedro guilherme"),
+    ("Codere", "pedro"),
+])
+
+
+def excluida(casa, *nombres):
+    for n in nombres:
+        if (casa, rjug.norm(n)) in EXCLUIR_CASA_JUGADOR:
+            return True
+    return False
+
+
 memo = {}
 sqm = {}
 conv_memo = {}
@@ -233,7 +251,11 @@ for lid, (pais, liga) in LIGAS.items():
             n_vo += 1
             disp.setdefault(pid, nom)
             d = cu.setdefault((stat, pid, n, lado), {})
+            nom_api = (jl if lado == "home" else jv).get(pid, {}).get("n", "")
             for casa, c in q.items():
+                if excluida(casa, nom, nom_api):
+                    cuenta("excluidas_casa_jugador")
+                    continue
                 if c > d.get(casa, 0):
                     d[casa] = c
         if bwp:
