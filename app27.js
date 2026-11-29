@@ -1,5 +1,5 @@
 // Radar EV · diseño nuevo: barra inferior, Top 5, tarjeta, favoritos y ajustes
-TABS=[["radar","Radar"],["errores","Errores de cuota"],["bookies","Bonos"]];
+TABS=[["radar","Radar"],["rachas","Racha"],["errores","Errores"]];
 (function(){
   var SV={
     bars:'<svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>',
@@ -9,6 +9,7 @@ TABS=[["radar","Radar"],["errores","Errores de cuota"],["bookies","Bonos"]];
     star:'<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
     gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>',
     dn:'<svg viewBox="0 0 24 24"><path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/></svg>',
+    gift:'<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 13h18M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/></svg>',
     chev:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>'
   };
   window.SV=SV;
@@ -129,9 +130,32 @@ TABS=[["radar","Radar"],["errores","Errores de cuota"],["bookies","Bonos"]];
     return h;
   };
   fichaHtml=k2html;
+  // ---------- iconos de cabecera: Favoritos y Ajustes ----------
+  function nFav(){return Object.keys(FAV).filter(function(k){var c=(S.data||[]).filter(function(y){return y.k===k})[0];return c&&c.estado!=="ganada"&&c.estado!=="perdida"&&c.estado!=="nula"}).length}
+  function cabIcons(){
+    var top=document.querySelector('header .top');
+    if(!top)return;
+    var w=document.getElementById('hico');
+    if(!w){
+      w=document.createElement('div');w.id='hico';
+      var st=document.createElement('style');
+      st.textContent='#hico{display:flex;gap:4px;margin-left:auto;align-items:center}#hico button{position:relative;border:0;background:none;padding:6px;color:#cfe3ee;cursor:pointer;line-height:0}#hico button.on{color:#39e75f}#hico svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#hico em{position:absolute;top:0;right:0;font-style:normal;background:var(--ac);color:#fff;border-radius:9px;font-size:10px;font-weight:800;padding:0 5px;min-width:16px;line-height:15px;text-align:center}';
+      document.head.appendChild(st);
+      var ap=document.getElementById('appbtn');
+      if(ap)ap.style.marginLeft='0';
+      top.insertBefore(w,document.getElementById('appbtn')||top.querySelector('.canal'));
+      w.onclick=function(e){
+        var x=e.target.closest&&e.target.closest('button[data-h]');
+        if(!x)return;
+        S.tab=x.getAttribute('data-h');draw();window.scrollTo(0,0);
+      };
+    }
+    var n=nFav();
+    w.innerHTML='<button type="button" data-h="favoritos" aria-label="Favoritos" class="'+(S.tab==='favoritos'?'on':'')+'">'+SV.star+(n?'<em>'+n+'</em>':'')+'</button><button type="button" data-h="ajustes" aria-label="Ajustes" class="'+(S.tab==='ajustes'?'on':'')+'">'+SV.gear+'</button>';
+  }
   // ---------- barra inferior ----------
-  var BN=[["radar","Inicio","home"],["resultados","Estadísticas","bars"],["favoritos","Favoritos","star"],["ajustes","Ajustes","gear"]];
-  function grupo(t){return (t==="radar"||t==="errores"||t==="bookies")?"radar":t}
+  var BN=[["radar","Inicio","home"],["bookies","Bonos","gift"],["resultados","Estadística","bars"]];
+  function grupo(t){return (t==="radar"||t==="errores"||t==="rachas")?"radar":t}
   function bnav(){
     var b=document.getElementById('bnav');
     if(!b){b=document.createElement('div');b.id='bnav';document.body.appendChild(b);
@@ -144,6 +168,7 @@ TABS=[["radar","Radar"],["errores","Errores de cuota"],["bookies","Bonos"]];
       };
     }
     var g=grupo(S.tab);
+    cabIcons();
     b.innerHTML=BN.map(function(x){
       var n=x[0]==='favoritos'?Object.keys(FAV).filter(function(k){var c=(S.data||[]).filter(function(y){return y.k===k})[0];return c&&c.estado!=="ganada"&&c.estado!=="perdida"&&c.estado!=="nula"}).length:0;
       return '<button type="button" data-b="'+x[0]+'" class="'+(g===x[0]?'on':'')+'">'+SV[x[2]]+'<span>'+x[1]+'</span>'+(n?'<em>'+n+'</em>':'')+'</button>';
@@ -241,9 +266,9 @@ TABS=[["radar","Radar"],["errores","Errores de cuota"],["bookies","Bonos"]];
   var d0=draw;
   draw=function(){
     var n=document.getElementById('nav'),esR=grupo(S.tab)==='radar';
-    if(S.tab==='favoritos'||S.tab==='ajustes'){
+    if(S.tab==='favoritos'||S.tab==='ajustes'||S.tab==='rachas'){
       nav();
-      document.getElementById('app').innerHTML=(S.tab==='favoritos'?favoritos():ajustes());
+      document.getElementById('app').innerHTML=(S.tab==='favoritos'?favoritos():S.tab==='rachas'?(window.rachasHtml?window.rachasHtml():''):ajustes());
     }else d0();
     if(n)n.style.display=esR?'':'none';
     document.body.classList.toggle('sinnav',!esR);
