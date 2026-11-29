@@ -22,7 +22,7 @@ FUENTES = [
     # juegging.json: en pausa desde 24/11 (Akamai bloquea con 403), no se vigila
     ("eldorado", "Eldorado", 30, 3),
     ("betinia", "Betinia", 20, 3),
-    ("betfair", "Betfair", 20, 3),
+    # betfair.json: en pausa (Cloudflare bloquea), no se vigila
 ]
 RADAR_MAX_H = 10
 REPETIR_H = 24
@@ -82,7 +82,12 @@ def main():
         elif st["ceros"] >= max_ceros:
             problemas[f] = "%s: 0 partidos en las ultimas %d pasadas." % (nom, st["ceros"])
         elif st["max"] >= 8 and n < st["max"] * 0.25:
-            problemas[f] = "%s: solo %d partidos (lo normal ronda %d)." % (nom, n, st["max"])
+            # de madrugada las casas listan pocos partidos: solo se avisa si se repite 2 pasadas seguidas
+            st["bajos"] = st.get("bajos", 0) + 1
+            if st["bajos"] >= 2:
+                problemas[f] = "%s: solo %d partidos (lo normal ronda %d)." % (nom, n, st["max"])
+        else:
+            st["bajos"] = 0
 
     r = leer("radar-data.json") or {}
     h = edad_iso(r.get("updated_at", "")) if r.get("updated_at") else None
