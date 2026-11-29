@@ -1,23 +1,20 @@
 {
- "ts": 1795947310.619753,
- "problemas": [
-  "Marca Apuestas: solo 1 partidos (lo normal ronda 9).",
-  "Sportium: solo 1 partidos (lo normal ronda 9)."
- ],
+ "ts": 1795962210.8016286,
+ "problemas": [],
  "estado": {
   "sportium": {
    "ceros": 0,
-   "max": 9,
-   "bajos": 2
+   "max": 28,
+   "bajos": 0
   },
   "marca": {
    "ceros": 0,
-   "max": 9,
-   "bajos": 2
+   "max": 28,
+   "bajos": 0
   },
   "betsson": {
    "ceros": 0,
-   "max": 37,
+   "max": 33,
    "bajos": 0
   },
   "betway": {
@@ -27,17 +24,14 @@
   },
   "eldorado": {
    "ceros": 0,
-   "max": 114,
+   "max": 118,
    "bajos": 0
   },
   "betinia": {
    "ceros": 0,
-   "max": 41,
+   "max": 36,
    "bajos": 0
   }
  },
- "avisados": {
-  "sportium": 1795947310.619753,
-  "marca": 1795947310.619753
- }
+ "avisados": {}
 }
