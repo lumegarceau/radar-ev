@@ -1,6 +1,6 @@
 // Pestaña Racha: rachas vivas de jugadores y equipos (rachas.json, lo genera rachas.py).
 // No necesita cuotas; si el radar ya tiene cuotas para esa línea, se muestran con su EV.
-var RA={data:null,cargando:false,dia:"todos",tipo:"todos",mk:"todos",niv:{dificil:1,medio:1,facil:0},ord:"prob",cuota:0,max:60};
+var RA={sub:"ligas",data:null,cargando:false,dia:"todos",tipo:"todos",mk:"todos",niv:{dificil:1,medio:1,facil:0},ord:"prob",cuota:0,max:60};
 (function(){
   var st=document.createElement("style");
   st.textContent=[
@@ -24,6 +24,8 @@ var RA={data:null,cargando:false,dia:"todos",tipo:"todos",mk:"todos",niv:{difici
     ".ra-ev.p{background:#18a957;color:#fff}.ra-ev.n{background:#eef0f3;color:#6b7683}",
     ".ra-fr{margin-top:6px;font-size:12px;color:#a05a00;background:#fff4e0;border-radius:7px;padding:4px 8px}",
     ".ra-nt{font-size:12px;color:var(--mu);margin:8px 0}",
+    ".ra-pt{font-size:13px;font-weight:700;margin:10px 2px 2px;color:var(--tx)}.ra-pt small{font-weight:600;color:var(--mu)}",
+    ".lgb .ra-m{display:none}",
     ".ra-mas{display:block;margin:12px auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer}"
   ].join("");
   document.head.appendChild(st);
@@ -74,6 +76,33 @@ var RA={data:null,cargando:false,dia:"todos",tipo:"todos",mk:"todos",niv:{difici
     if(x.frio)h+='<div class="ra-fr">Ojo: los 12 partidos anteriores a la racha estaban por debajo del 40 %. Puede ser una racha de suerte.</div>';
     return h+'</div>';
   }
+  function porLigas(F){
+    var P={};
+    F.forEach(function(x){var a=(P[x.pais]=P[x.pais]||{});var b=(a[x.liga]=a[x.liga]||{});(b[x.fixture]=b[x.fixture]||[]).push(x)});
+    var ps=Object.keys(P).sort(function(a,b){var i=ORDER.indexOf(a),j=ORDER.indexOf(b);return (i<0?99:i)-(j<0?99:j)||a.localeCompare(b)});
+    S.keys=[];
+    var h='<div class="chips"><button onclick="abre(1)">Abrir todo</button><button onclick="abre(0)">Cerrar todo</button></div>';
+    ps.forEach(function(p){
+      var ls=Object.keys(P[p]).sort(function(a,b){var i=LIGAS.indexOf(a),j=LIGAS.indexOf(b);return (i<0?99:i)-(j<0?99:j)});
+      var n=0;
+      ls.forEach(function(lg){Object.keys(P[p][lg]).forEach(function(f){n+=P[p][lg][f].length})});
+      var kp="rp|"+p;S.keys.push(kp);
+      h+='<details class="pa" data-k="'+E(kp)+'"'+(S.open[kp]?" open":"")+'><summary><span>'+((typeof FLAG!=="undefined"&&FLAG[p])||"🌍")+' '+E(p)+'</span><span class="ct">'+n+'</span></summary>';
+      ls.forEach(function(lg){
+        var kl="rl|"+p+"|"+lg;S.keys.push(kl);
+        var fx=Object.keys(P[p][lg]).sort(function(a,b){return P[p][lg][a][0].ts-P[p][lg][b][0].ts||(a<b?-1:1)});
+        var m=0;fx.forEach(function(f){m+=P[p][lg][f].length});
+        h+='<details class="lg" data-k="'+E(kl)+'"'+(S.open[kl]?" open":"")+'><summary><span>'+E(lg)+'</span><span class="ct">'+m+'</span></summary><div class="lgb">';
+        fx.forEach(function(f){
+          var g=P[p][lg][f].slice().sort(function(a,b){return b.prob-a.prob});
+          h+='<div class="ra-pt">'+E(g[0].local)+' - '+E(g[0].visitante)+' <small>· '+E(g[0].hora)+'</small></div>'+g.map(fila).join("");
+        });
+        h+='</div></details>';
+      });
+      h+='</details>';
+    });
+    return h+'<p class="ra-nt">La probabilidad es una estimación del modelo con el historial de los últimos partidos; no es una garantía.</p>';
+  }
   window.rachasHtml=function(){
     carga();
     var h='<h2>Rachas</h2>';
@@ -85,11 +114,14 @@ var RA={data:null,cargando:false,dia:"todos",tipo:"todos",mk:"todos",niv:{difici
     dias.sort();
     var MKT=Object.assign({},MKE,MKJ);
     h+='<p class="ra-nt">Racha viva = veces seguidas que se ha cumplido la línea hasta el último partido. También salen patrones tipo 5/6 o 6/7. Actualizado '+E(RA.data.updated_at||"")+'.</p>';
+    h+=chips([["ligas","Por ligas"],["buscar","Buscador"]],RA.sub,"raSet.bind(null,'sub')");
     h+='<div class="ra-l">Día</div>'+chips([["todos","Todos"]].concat(dias.map(function(d){return [d,diaL(d)]})),RA.dia,"raSet.bind(null,'dia')");
-    h+='<div class="ra-l">Quién</div>'+chips([["todos","Todos"],["jugador","Jugadores"],["equipo","Equipos"]],RA.tipo,"raSet.bind(null,'tipo')");
-    h+='<div class="ra-l">Mercado</div>'+chips([["todos","Todos"]].concat(Object.keys(mks).sort().map(function(k){return [k,MKT[k]||k]})),RA.mk,"raSet.bind(null,'mk')");
+    if(RA.sub==="buscar"){
+      h+='<div class="ra-l">Quién</div>'+chips([["todos","Todos"],["jugador","Jugadores"],["equipo","Equipos"]],RA.tipo,"raSet.bind(null,'tipo')");
+      h+='<div class="ra-l">Mercado</div>'+chips([["todos","Todos"]].concat(Object.keys(mks).sort().map(function(k){return [k,MKT[k]||k]})),RA.mk,"raSet.bind(null,'mk')");
+    }
     h+='<div class="ra-l">Dificultad</div><div class="ra-f">'+NIV.map(function(n){return '<button type="button" class="'+(RA.niv[n[0]]?'on':'')+'" onclick="raNiv(\''+n[0]+'\')">'+n[1]+'</button>'}).join("")+'<button type="button" class="'+(RA.cuota?'on':'')+'" onclick="raSet(\'cuota\','+(RA.cuota?0:1)+')">Solo con cuota</button></div>';
-    h+='<div class="ra-l">Ordenar por</div>'+chips([["prob","Probabilidad"],["ev","EV"],["racha","Racha"]],RA.ord,"raSet.bind(null,'ord')");
+    if(RA.sub==="buscar")h+='<div class="ra-l">Ordenar por</div>'+chips([["prob","Probabilidad"],["ev","EV"],["racha","Racha"]],RA.ord,"raSet.bind(null,'ord')");
     var F=L.filter(function(x){
       if(RA.dia!=="todos"&&x.dia!==RA.dia)return false;
       if(RA.tipo!=="todos"&&x.tipo!==RA.tipo)return false;
@@ -105,6 +137,7 @@ var RA={data:null,cargando:false,dia:"todos",tipo:"todos",mk:"todos",niv:{difici
     });
     h+='<div class="ra-l">'+F.length+' rachas</div>';
     if(!F.length)return h+'<div class="empty">Ninguna con estos filtros.</div>';
+    if(RA.sub==="ligas")return h+porLigas(F);
     h+=F.slice(0,RA.max).map(fila).join("");
     if(F.length>RA.max)h+='<button type="button" class="ra-mas" onclick="raMas()">Ver más ('+(F.length-RA.max)+')</button>';
     h+='<p class="ra-nt">La probabilidad es una estimación del modelo con el historial de los últimos partidos; no es una garantía. Las faltas cometidas de jugadores no se incluyen porque sus rachas no aportan información.</p>';
