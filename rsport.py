@@ -1,6 +1,6 @@
 import re
 import unicodedata
-from datetime import datetime
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 MAD = ZoneInfo("Europe/Madrid")
@@ -22,21 +22,32 @@ def medio(ln):
 
 
 def inicio_de(texto, ahora=None):
-    """Marca de tiempo de un texto tipo '12 nov, 20:45'."""
-    m = re.search(r"(\d{1,2}) ([a-z]{3})\w*,? (\d{2}):(\d{2})", texto.lower())
-    if not m or m.group(2) not in MESES:
-        return None
+    """Marca de tiempo de un texto tipo '12 nov, 20:45', 'Hoy, 20:45' o 'Mañana, 14:00'."""
     ahora = ahora or datetime.now(MAD)
-    mes = MESES[m.group(2)]
-    anyo = ahora.year
-    if mes < ahora.month - 6:
-        anyo += 1
-    try:
-        t = datetime(anyo, mes, int(m.group(1)), int(m.group(3)),
-                     int(m.group(4)), tzinfo=MAD)
-    except ValueError:
-        return None
-    return t.timestamp()
+    t = texto.lower()
+    m = re.search(r"(\d{1,2}) ([a-z]{3})\w*,? (\d{2}):(\d{2})", t)
+    if m and m.group(2) in MESES:
+        mes = MESES[m.group(2)]
+        anyo = ahora.year
+        if mes < ahora.month - 6:
+            anyo += 1
+        try:
+            return datetime(anyo, mes, int(m.group(1)), int(m.group(3)),
+                            int(m.group(4)), tzinfo=MAD).timestamp()
+        except ValueError:
+            return None
+    # las casas escriben "Hoy" y "Mañana" en vez de la fecha para los partidos de los proximos 2 dias
+    m = re.search(r"\b(hoy|ma[ñn]ana)\b,? *(\d{2}):(\d{2})", t)
+    if m:
+        dia = ahora.date()
+        if m.group(1) != "hoy":
+            dia = dia + timedelta(days=1)
+        try:
+            return datetime(dia.year, dia.month, dia.day, int(m.group(2)),
+                            int(m.group(3)), tzinfo=MAD).timestamp()
+        except ValueError:
+            return None
+    return None
 
 
 def equipos_de_fila(texto):
@@ -45,7 +56,7 @@ def equipos_de_fila(texto):
     lns = [x.strip() for x in texto.split("\n") if x.strip()]
     out = []
     for x in lns:
-        if re.search(r"\d{1,2} [a-z]{3}\w*,? \d{2}:\d{2}", x.lower()):
+        if re.search(r"(\d{1,2} [a-z]{3}\w*|\bhoy|\bma[ñn]ana),? *\d{2}:\d{2}", x.lower()):
             continue
         if RE_ODD.match(x) or x in ("-", "+", "1", "X", "2"):
             continue

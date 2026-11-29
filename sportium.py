@@ -42,7 +42,7 @@ JS_FILAS = """()=>{
     let p=a;
     for(let i=0;i<6&&p;i++){
       const t=(p.innerText||'');
-      if(/\\d{1,2} [a-zA-Z]{3}\\w*,? \\d{2}:\\d{2}/.test(t)&&t.length<400){vistos.add(h);out.push({h:h,t:t});return;}
+      if(/(\\d{1,2} [a-zA-Z]{3}\\w*|hoy|ma[ñn]ana),? *\\d{2}:\\d{2}/i.test(t)&&t.length<400){vistos.add(h);out.push({h:h,t:t});return;}
       p=p.parentElement;
     }
   });
@@ -230,10 +230,18 @@ def main():
                     })
             pg.close()
             ctx.close()
-            json.dump({"ts": time.time(), "partidos": partidos},
-                      open(casa["archivo"], "w", encoding="utf-8"),
-                      ensure_ascii=False)
-            print("   guardado", casa["archivo"], len(partidos), "partidos")
+            try:
+                prev = json.load(open(casa["archivo"], encoding="utf-8")).get("partidos", [])
+            except Exception:
+                prev = []
+            if len(prev) >= 8 and len(partidos) < len(prev) * 0.4:
+                print("   lectura mala (", len(partidos), "frente a", len(prev),
+                      "): se conserva el archivo anterior", casa["archivo"])
+            else:
+                json.dump({"ts": time.time(), "partidos": partidos},
+                          open(casa["archivo"], "w", encoding="utf-8"),
+                          ensure_ascii=False)
+                print("   guardado", casa["archivo"], len(partidos), "partidos")
         br.close()
 
 
