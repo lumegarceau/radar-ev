@@ -195,6 +195,7 @@ print("sportium:", len(ESP[0][1]), "partidos | marca:", len(ESP[1][1]),
 con_es = 0
 res = []
 sin_par = []
+ALLE = {}  # cuotas de equipo para la pestaña Racha
 con_bw = 0
 con_vo = 0
 con_wi = 0
@@ -244,6 +245,12 @@ for lid, (pais, liga) in LIGAS.items():
             hv0 = hist(vis["id"])
         except Exception:
             hl0 = hv0 = []
+        try:
+            ALLE[str(x["fixture"]["id"])] = {
+                "%s|%d|%d" % (k[1], loc["id"] if k[2] == "home" else vis["id"], int(k[3] + 0.5)): dict(q_)
+                for k, q_ in cu.items() if k[0] == "eq" and k[4] == "over"}
+        except Exception as e_all:
+            print("cuotas_e fallo:", repr(e_all)[:80])
         try:
             for (kind, stat, lado, ln, sent), q in cu.items():
                 if kind == "eq":
@@ -385,3 +392,8 @@ print("Tarjetas omitidas (formato distinto):", rv.omitidas["tarjetas"])
 sa = sorted(rv.saltadas.items(), key=lambda kv: -kv[1])
 print("Casas sin afiliado:", sa[:20])
 # fin
+try:
+    if ALLE:
+        json.dump(ALLE, open("cuotas_e.json", "w"), separators=(",", ":"))
+except Exception as e_all:
+    print("cuotas_e no se guarda:", repr(e_all)[:80])

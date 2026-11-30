@@ -1,6 +1,7 @@
 import difflib
 import json
 import statistics
+ALLJ = {}  # todas las cuotas de jugador (para la pestaña Racha)
 import time
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -398,6 +399,12 @@ for lid, (pais, liga) in LIGAS.items():
                     q_d)
         except Exception as e_det:
             print("detector (jugador) fallo:", repr(e_det)[:100])
+        try:
+            ALLJ[str(x["fixture"]["id"])] = {
+                "%s|%d|%d" % (k[0], k[1], k[2]): {c_: v_ for c_, v_ in q_.items()}
+                for k, q_ in cu.items() if k[1] >= 0}
+        except Exception as e_all:
+            print("cuotas_j fallo:", repr(e_all)[:80])
         for key in sorted(cu, key=str):
             stat, pid, n, lado = key
             q = cu[key]
@@ -485,6 +492,11 @@ for lid, (pais, liga) in LIGAS.items():
                 "cuotas": [{"b": b, "c": c} for b, c in q.items()],
             })
 
+try:
+    if ALLJ:
+        json.dump(ALLJ, open("cuotas_j.json", "w"), separators=(",", ":"))
+except Exception as e_all:
+    print("cuotas_j no se guarda:", repr(e_all)[:80])
 fn = "radar-data.json"
 try:
     data = json.load(open(fn))
