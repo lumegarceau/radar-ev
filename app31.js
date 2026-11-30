@@ -25,7 +25,6 @@ var RA={sub:"ligas",data:null,cargando:false,dia:"todos",tipo:"todos",mk:"todos"
     ".ra-fr{margin-top:6px;font-size:12px;color:#a05a00;background:#fff4e0;border-radius:7px;padding:4px 8px}",
     ".ra-nt{font-size:12px;color:var(--mu);margin:8px 0}",
     ".ra-pt{font-size:13px;font-weight:700;margin:10px 2px 2px;color:var(--tx)}.ra-pt small{font-weight:600;color:var(--mu)}",
-    ".lgb .ra-m{display:none}",
     ".ra-mas{display:block;margin:12px auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer}"
   ].join("");
   document.head.appendChild(st);
@@ -59,23 +58,39 @@ var RA={sub:"ligas",data:null,cargando:false,dia:"todos",tipo:"todos",mk:"todos"
   window.raSet=function(k,v){RA[k]=v;RA.max=60;draw()};
   window.raNiv=function(k){RA.niv[k]=RA.niv[k]?0:1;RA.max=60;draw()};
   window.raMas=function(){RA.max+=60;draw()};
-  function fila(x){
-    var fl=(typeof FLAG!=="undefined"&&FLAG[x.pais])||"";
-    var h='<div class="ra-r"><div class="ra-h"><div>';
-    h+='<div class="ra-n">'+E(x.nombre)+(x.tipo==="jugador"?' <small>· '+E(x.equipo)+'</small>':' <small>· equipo</small>')+(x.duda?' <small>· en duda</small>':'')+'</div>';
-    h+='<div class="ra-s">'+E(mkt(x))+'</div>';
-    h+='<div class="ra-m">'+fl+' '+E(x.local)+' - '+E(x.visitante)+' · '+E(x.hora)+'</div></div>';
-    var rt=x.patron&&x.viva<(x.nivel==="dificil"?5:x.nivel==="medio"?6:8)?x.patron:x.viva+' <span>seguidos</span>';
-    h+='<div class="ra-b">'+rt+(x.patron&&x.viva>=(x.nivel==="dificil"?5:x.nivel==="medio"?6:8)?'<span>'+x.patron+'</span>':'')+'</div></div>';
+  function crs(id){try{return id&&typeof cr==="function"?cr(id):""}catch(e){return ""}}
+  function ficha(x){
+    var J=x.tipo==="jugador";
+    var lg=x.lid?'<img class="cr" src="'+(typeof IMG!=="undefined"?IMG:"")+'leagues/'+x.lid+'.png" alt="" onerror="this.style.visibility=\'hidden\'">':'';
+    var h='<div class="k2 n27"><div class="n-h"><div class="n-t">'+crs(x.hid)+'<b>'+E(x.local)+'</b><i>v</i>'+crs(x.aid)+'<b>'+E(x.visitante)+'</b></div><span class="n-hr">'+E(x.hora)+'</span></div>';
+    if(J){
+      var cam="";
+      try{cam=camisaSvg(x,BASE_COL,x.nombre)}catch(e){}
+      h+='<div class="n-p"><span class="n-av">'+cam+'</span><div><b>'+E(x.nombre)+'</b><small>'+lg+E(x.liga)+' · '+E(x.equipo||"")+(x.duda?' · en duda':'')+'</small></div></div>';
+    }else{
+      h+='<div class="n-s">'+lg+E(x.liga)+' · '+E(x.equipo)+'</div>';
+    }
+    var evc=x.ev!=null&&x.ev>=0?"pos":"neg";
+    h+='<div class="n-big"><div class="n-a"><b>'+E(mkt(x))+'</b><i>'+Math.round(x.prob*100)+'%</i><span>Probabilidad estimada</span></div>';
+    if(x.mejor!=null)h+='<div class="n-e"><u>EV</u><i class="'+evc+'">'+(x.ev>=0?'+':'')+Math.round(x.ev*100)+'%</i><span>Cuota estimada '+f2(x.justa)+'</span></div></div>';
+    else h+='<div class="n-e"><u>Cuota</u><i>'+f2(x.justa)+'</i><span>Justa · sin cuota aún</span></div></div>';
+    h+='<div class="bar"><u style="width:'+Math.round(x.prob*100)+'%"></u></div>';
+    var big=x.nivel==="dificil"?5:x.nivel==="medio"?6:8;
+    var rt=(x.viva>=big?x.viva+' seguidos':'')+(x.patron?(x.viva>=big?' · ':'')+x.patron:'');
+    var T=[["Racha",rt||(x.viva+" seguidos")]];
+    if(x.mejor!=null)T.push(["Mejor cuota",f2(x.mejor)+" · "+(x.casa||"")]);
+    T.push(["Dificultad",x.nivel==="dificil"?"Difícil":x.nivel==="medio"?"Media":"Fácil"]);
+    h+='<div class="k2t">'+T.map(function(p){return '<div><span>'+E(p[0])+'</span><b>'+E(p[1])+'</b></div>'}).join("")+'</div>';
     h+='<div class="ra-d">'+x.hist.map(function(v){return v?'<i>●</i>':'<u>○</u>'}).join("")+'</div>';
     h+='<div class="ra-v">Últimos '+x.vals.length+': '+x.vals.join(' · ')+' (más reciente a la derecha)</div>';
-    h+='<div class="ra-q"><span>Prob. estimada <b>'+Math.round(x.prob*100)+'%</b></span><span>Cuota justa <b>'+f2(x.justa)+'</b></span>';
-    if(x.mejor)h+='<span>Mejor cuota <b>'+f2(x.mejor)+'</b> '+E(x.casa)+'</span><span class="ra-ev '+(x.ev>=0?'p':'n')+'">EV '+(x.ev>=0?'+':'')+Math.round(x.ev*100)+'%</span>';
-    else h+='<span style="color:var(--mu)">Sin cuota en el radar</span>';
-    h+='</div>';
+    if(x.cuotas&&x.cuotas.length>1){
+      var cs=x.cuotas.slice().sort(function(a,b){return b.c-a.c});
+      h+='<details class="n-d"><summary><span>Cuotas por casa</span><em>Ver detalle</em></summary><div class="ra-q">'+cs.map(function(q){return '<span>'+E(q.b)+' <b>'+f2(q.c)+'</b></span>'}).join("")+'</div></details>';
+    }
     if(x.frio)h+='<div class="ra-fr">Ojo: los 12 partidos anteriores a la racha estaban por debajo del 40 %. Puede ser una racha de suerte.</div>';
-    return h+'</div>';
+    return h+'<div class="n-f">Las cuotas pueden cambiar.</div></div>';
   }
+  var fila=ficha;
   function porLigas(F){
     var P={};
     F.forEach(function(x){var a=(P[x.pais]=P[x.pais]||{});var b=(a[x.liga]=a[x.liga]||{});(b[x.fixture]=b[x.fixture]||[]).push(x)});
@@ -94,8 +109,9 @@ var RA={sub:"ligas",data:null,cargando:false,dia:"todos",tipo:"todos",mk:"todos"
         var m=0;fx.forEach(function(f){m+=P[p][lg][f].length});
         h+='<details class="lg" data-k="'+E(kl)+'"'+(S.open[kl]?" open":"")+'><summary><span>'+E(lg)+'</span><span class="ct">'+m+'</span></summary><div class="lgb">';
         fx.forEach(function(f){
-          var g=P[p][lg][f].slice().sort(function(a,b){return b.prob-a.prob});
-          h+='<div class="ra-pt">'+E(g[0].local)+' - '+E(g[0].visitante)+' <small>· '+E(g[0].hora)+'</small></div>'+g.map(fila).join("");
+          var g=P[p][lg][f].slice().sort(function(a,b){return b.prob-a.prob}),c0=g[0],km="rm|"+f;
+          S.keys.push(km);
+          h+='<details class="pm" data-k="'+E(km)+'"'+(S.open[km]?" open":"")+'><summary><div class="pt"><b>'+crs(c0.hid)+E(c0.local)+' v '+crs(c0.aid)+E(c0.visitante)+'</b><small>'+E(c0.hora)+'</small></div><span class="ct">'+g.length+'</span></summary><div class="pb">'+g.map(ficha).join("")+'</div></details>';
         });
         h+='</div></details>';
       });

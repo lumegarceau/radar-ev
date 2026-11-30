@@ -120,6 +120,18 @@ try:
 except Exception as e:
     print("sin cuotas del radar:", e)
 
+# todas las cuotas de las casas (las guardan props.py y radar.py), no solo las del radar
+for fn_, tp_ in (("cuotas_j.json", "j"), ("cuotas_e.json", "e")):
+    try:
+        for fid_, d_ in json.load(open(fn_)).items():
+            for k_, q_ in d_.items():
+                st_, idx_, n_ = k_.split("|")
+                cs_ = [{"b": b_, "c": c_} for b_, c_ in q_.items() if c_ and c_ > 1]
+                if cs_:
+                    cuo[(tp_, int(fid_), int(idx_), st_, int(n_))] = cs_
+    except Exception as e_:
+        print("sin", fn_, repr(e_)[:60])
+
 MJ = MOD["jug"]
 ME = MOD["eq"]
 STATS_J = ["sot", "shots", "drawn", "tk", "goals"]
@@ -153,7 +165,7 @@ for f in fixtures:
         print("presupuesto de API agotado, se corta")
         break
     base_f = {
-        "fixture": f["fid"], "lid": f["lid"], "pais": f["pais"], "liga": f["liga"],
+        "fixture": f["fid"], "hid": f["h"]["id"], "aid": f["a"]["id"], "lid": f["lid"], "pais": f["pais"], "liga": f["liga"],
         "dia": f["dt"].strftime("%Y-%m-%d"), "hora": f["dt"].strftime("%d/%m %H:%M"),
         "ts": int(f["dt"].timestamp()),
         "local": f["h"]["name"], "visitante": f["a"]["name"]}
