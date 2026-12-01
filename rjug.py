@@ -268,7 +268,8 @@ def buscar(nombre, jug):
         if len(t) == 1 or len(u) == 1:
             if len(ape) >= 4:
                 return p
-        elif len(ape) >= 6 or compat(t[0], u[0]):
+        elif compat(t[0], u[0]) or (len(ape) >= 6 and min(len(t[0]), len(u[0])) < 4):
+            # mismo apellido pero nombres de pila distintos (Matheus Silva Duarte vs Bruno Duarte) = otro jugador
             return p
     elif len(cs) > 1 and len(t) > 1:
         c = [p for p, u in cs if len(u) > 1 and compat(t[0], u[0])]
