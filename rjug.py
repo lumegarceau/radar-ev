@@ -258,7 +258,7 @@ def buscar(nombre, jug):
         if c:
             return unico(c)
         unos = [p for p, u in items
-                if len(u) == 1 and len(u[0]) >= 4 and u[0] in t]
+                if len(u) == 1 and len(u[0]) >= 4 and u[0] == t[-1]]
         if len(unos) == 1:
             return unos[0]
     ape = t[-1]
