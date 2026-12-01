@@ -139,6 +139,7 @@ STATS_E = ["corners", "cards", "shots", "sot", "fouls"]
 memo_j = {}
 memo_e = {}
 items = []
+procesados = []
 
 
 def mejor(cs):
@@ -164,6 +165,7 @@ for f in fixtures:
     if agotado():
         print("presupuesto de API agotado, se corta")
         break
+    procesados.append(f["fid"])
     base_f = {
         "fixture": f["fid"], "hid": f["h"]["id"], "aid": f["a"]["id"], "lid": f["lid"], "pais": f["pais"], "liga": f["liga"],
         "dia": f["dt"].strftime("%Y-%m-%d"), "hora": f["dt"].strftime("%d/%m %H:%M"),
@@ -271,6 +273,71 @@ for f in fixtures:
                     "ev": round(p * cm - 1, 3) if cm else None,
                     "frio": frio(h, s, patron), "local_eq": es_local})
                 items.append(it)
+
+# ---------------- archivo y correccion de las rachas ya jugadas
+ARCH = {}
+try:
+    ARCH = json.load(open("rachas_archivo.json"))
+except Exception:
+    pass
+completos = set(procesados[:-1] if agotado() and procesados else procesados)
+ARCH = {k: v for k, v in ARCH.items() if v["fixture"] not in completos}
+for it in items:
+    k = "%s|%s|%s|%s|%s" % (it["fixture"], it["tipo"], it.get("pid") or it["tid"], it["mercado"], it["n"])
+    ARCH[k] = it
+ahora_ts = datetime.now(MAD).timestamp()
+ARCH = {k: v for k, v in ARCH.items() if ahora_ts - v["ts"] < 10 * 86400}
+# fixtures ya empezados hace mas de 3 horas y sin corregir
+pend = sorted({v["fixture"] for v in ARCH.values()
+               if "res" not in v and ahora_ts - v["ts"] > 3 * 3600})
+estado = {}
+for i in range(0, len(pend), 20):
+    if agotado():
+        break
+    try:
+        r = api("/fixtures", ids="-".join(str(x) for x in pend[i:i + 20])) or []
+    except Exception:
+        r = []
+    for x in r:
+        estado[x["fixture"]["id"]] = x["fixture"]["status"]["short"]
+for fid_ in pend:
+    est = estado.get(fid_)
+    claves = [k for k, v in ARCH.items() if v["fixture"] == fid_ and "res" not in v]
+    if est in ("FT", "AET", "PEN"):
+        try:
+            pj = rjug.jugadores_fixture(fid_, True)
+            ps = rmodelo.stats(fid_, True)
+        except Exception as e_:
+            print("no se pudo corregir", fid_, repr(e_)[:60])
+            continue
+        for k in claves:
+            v = ARCH[k]
+            if v["tipo"] == "jugador":
+                p_ = next((q for q in pj.get(str(v["tid"]), []) if q["id"] == v["pid"]), None)
+                if not p_ or not (p_.get("min") or 0):
+                    v["res"] = {"estado": "no jugó"}
+                    continue
+                val = p_.get(v["mercado"]) or 0
+            else:
+                val = (ps.get(str(v["tid"])) or {}).get(v["mercado"])
+                if val is None:
+                    continue
+            v["res"] = {"estado": "acierto" if val >= v["n"] else "fallo", "valor": val}
+    elif est in ("PST", "CANC", "ABD", "AWD", "WO"):
+        for k in claves:
+            ARCH[k]["res"] = {"estado": "aplazado"}
+json.dump(ARCH, open("rachas_archivo.json", "w"), ensure_ascii=False, separators=(",", ":"))
+ayer = (datetime.now(MAD) - timedelta(days=1)).strftime("%Y-%m-%d")
+lista_ayer = []
+for v in ARCH.values():
+    if v["dia"] != ayer:
+        continue
+    w = dict(v)
+    w.setdefault("res", {"estado": "pendiente"})
+    lista_ayer.append(w)
+json.dump({"updated_at": datetime.now(MAD).strftime("%Y-%m-%d %H:%M"), "dia": ayer, "items": lista_ayer},
+          open("rachas_ayer.json", "w"), ensure_ascii=False, separators=(",", ":"))
+print("archivo:", len(ARCH), "| de ayer:", len(lista_ayer))
 
 out = {"updated_at": datetime.now(MAD).strftime("%Y-%m-%d %H:%M"),
        "n_partidos": len(fixtures), "items": items}

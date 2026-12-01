@@ -1,6 +1,6 @@
 // Pestaña Racha: rachas vivas de jugadores y equipos (rachas.json, lo genera rachas.py).
 // No necesita cuotas; si el radar ya tiene cuotas para esa línea, se muestran con su EV.
-var RA={sub:"ligas",data:null,cargando:false,dia:"todos",tipo:"todos",mk:"todos",niv:{dificil:1,medio:1,facil:0},ord:"prob",cuota:0,max:60};
+var RA={sub:"ligas",ayer:null,carg2:false,rs:"todos",data:null,cargando:false,dia:"todos",tipo:"todos",mk:"todos",niv:{dificil:1,medio:1,facil:0},ord:"prob",cuota:0,max:60};
 (function(){
   var st=document.createElement("style");
   st.textContent=[
@@ -25,6 +25,8 @@ var RA={sub:"ligas",data:null,cargando:false,dia:"todos",tipo:"todos",mk:"todos"
     ".ra-fr{margin-top:6px;font-size:12px;color:#a05a00;background:#fff4e0;border-radius:7px;padding:4px 8px}",
     ".ra-nt{font-size:12px;color:var(--mu);margin:8px 0}",
     ".ra-pt{font-size:13px;font-weight:700;margin:10px 2px 2px;color:var(--tx)}.ra-pt small{font-weight:600;color:var(--mu)}",
+    ".ra-res{margin:8px 0 2px;border-radius:9px;padding:7px 10px;font-weight:800;font-size:13px}",
+    ".ra-res.ok{background:#e3f6ea;color:#0b7a3b}.ra-res.ko{background:#fde8e8;color:#b42318}.ra-res.no{background:#eef0f3;color:#6b7683}",
     ".ra-mas{display:block;margin:12px auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer}"
   ].join("");
   document.head.appendChild(st);
@@ -69,6 +71,10 @@ var RA={sub:"ligas",data:null,cargando:false,dia:"todos",tipo:"todos",mk:"todos"
       h+='<div class="n-p"><span class="n-av">'+cam+'</span><div><b>'+E(x.nombre)+'</b><small>'+lg+E(x.liga)+' · '+E(x.equipo||"")+(x.duda?' · en duda':'')+'</small></div></div>';
     }else{
       h+='<div class="n-s">'+lg+E(x.liga)+' · '+E(x.equipo)+'</div>';
+    }
+    if(x.res){
+      var e=x.res.estado,v=x.res.valor;
+      h+=e==="acierto"?'<div class="ra-res ok">✅ Acertada · salió '+v+'</div>':e==="fallo"?'<div class="ra-res ko">❌ Fallada · salió '+v+'</div>':'<div class="ra-res no">'+(e==="no jugó"?"No jugó":e==="aplazado"?"Partido aplazado":"Pendiente de resultado")+'</div>';
     }
     var evc=x.ev!=null&&x.ev>=0?"pos":"neg";
     h+='<div class="n-big"><div class="n-a"><b>'+E(mkt(x))+'</b><i>'+Math.round(x.prob*100)+'%</i><span>Probabilidad estimada</span></div>';
@@ -119,10 +125,36 @@ var RA={sub:"ligas",data:null,cargando:false,dia:"todos",tipo:"todos",mk:"todos"
     });
     return h+'<p class="ra-nt">La probabilidad es una estimación del modelo con el historial de los últimos partidos; no es una garantía.</p>';
   }
+  function cargaAyer(){
+    if(RA.ayer||RA.carg2)return;
+    RA.carg2=true;
+    fetch("rachas_ayer.json?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return {items:[],vacio:true}})
+      .then(function(j){RA.ayer=j;RA.carg2=false;if(S.tab==="rachas")draw()});
+  }
+  function ayerHtml(h0){
+    cargaAyer();
+    var h=h0;
+    if(!RA.ayer)return h+'<div class="empty">Cargando…</div>';
+    var L=RA.ayer.items||[];
+    if(!L.length)return h+'<div class="empty">'+(RA.ayer.vacio?'Todavía no hay rachas de ayer guardadas. Se empiezan a guardar desde hoy y mañana ya podrás verlas corregidas.':'No había rachas guardadas de ayer.')+'</div>';
+    h+='<p class="ra-nt">Rachas que se publicaron para el '+E(RA.ayer.dia)+', con lo que pasó de verdad. Actualizado '+E(RA.ayer.updated_at||"")+'.</p>';
+    h+=chips([["ligas","Por ligas"],["buscar","Buscador"],["ayer","Ayer"]],RA.sub,"raSet.bind(null,'sub')");
+    h+='<div class="ra-l">Resultado</div>'+chips([["todos","Todas"],["acierto","Acertadas"],["fallo","Falladas"]],RA.rs,"raSet.bind(null,'rs')");
+    h+='<div class="ra-l">Dificultad</div><div class="ra-f">'+NIV.map(function(n){return '<button type="button" class="'+(RA.niv[n[0]]?'on':'')+'" onclick="raNiv(\''+n[0]+'\')">'+n[1]+'</button>'}).join("")+'</div>';
+    var F=L.filter(function(x){
+      if(!RA.niv[x.nivel])return false;
+      if(RA.rs!=="todos"&&(x.res||{}).estado!==RA.rs)return false;
+      return true;
+    });
+    h+='<div class="ra-l">'+F.length+' rachas</div>';
+    if(!F.length)return h+'<div class="empty">Ninguna con estos filtros.</div>';
+    return h+porLigas(F);
+  }
   window.rachasHtml=function(){
     carga();
     var h='<h2>Rachas</h2>';
     if(!RA.data)return h+'<div class="empty">Cargando…</div>';
+    if(RA.sub==="ayer")return ayerHtml(h);
     var L=RA.data.items||[];
     if(!L.length)return h+'<div class="empty">'+(RA.data.vacio?'Todavía no hay datos de rachas. Aparecerán tras la próxima ejecución del radar.':'Ahora mismo no hay rachas que cumplan las reglas.')+'</div>';
     var dias=[],mks={};
@@ -130,7 +162,7 @@ var RA={sub:"ligas",data:null,cargando:false,dia:"todos",tipo:"todos",mk:"todos"
     dias.sort();
     var MKT=Object.assign({},MKE,MKJ);
     h+='<p class="ra-nt">Racha viva = veces seguidas que se ha cumplido la línea hasta el último partido. También salen patrones tipo 5/6 o 6/7. Actualizado '+E(RA.data.updated_at||"")+'.</p>';
-    h+=chips([["ligas","Por ligas"],["buscar","Buscador"]],RA.sub,"raSet.bind(null,'sub')");
+    h+=chips([["ligas","Por ligas"],["buscar","Buscador"],["ayer","Ayer"]],RA.sub,"raSet.bind(null,'sub')");
     h+='<div class="ra-l">Día</div>'+chips([["todos","Todos"]].concat(dias.map(function(d){return [d,diaL(d)]})),RA.dia,"raSet.bind(null,'dia')");
     if(RA.sub==="buscar"){
       h+='<div class="ra-l">Quién</div>'+chips([["todos","Todos"],["jugador","Jugadores"],["equipo","Equipos"]],RA.tipo,"raSet.bind(null,'tipo')");
