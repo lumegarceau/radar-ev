@@ -106,6 +106,7 @@ var ER={sub:"sel",data:null,cargando:false,f:{mk:"",casa:"",solo:"act",ord:"gap"
       if(f.pct){var t=tasaR(r,f.vent);if(t==null||t*100<Number(f.pct)-0.001)return false}
       return true;
     }).sort(function(a,b){
+      if(f.ord==="ev"){var ea=a.auto&&a.auto.ev!=null?a.auto.ev:-1e9,eb=b.auto&&b.auto.ev!=null?b.auto.ev:-1e9;return eb-ea}
       if(f.ord==="rec"||f.ord==="ant"){var d=(T(b.primera.t)||0)-(T(a.primera.t)||0);return f.ord==="rec"?d:-d}
       var ga=a.ultima.c>3?1:0,gb=b.ultima.c>3?1:0;return ga!==gb?ga-gb:b.ultima.gap-a.ultima.gap});
   }
@@ -151,7 +152,7 @@ var ER={sub:"sel",data:null,cargando:false,f:{mk:"",casa:"",solo:"act",ord:"gap"
     Object.keys(all).forEach(function(k){var r=all[k];mks[r.mercado]=1;(r.ultima.casas||[]).forEach(function(b){casas[b]=1})});
     var omk=[["","Todos"]].concat(Object.keys(mks).sort().map(function(m){return [m,MK[m]||m]}));
     var oca=[["","Todas"]].concat(Object.keys(casas).sort().map(function(b){return [b,b]}));
-    h+='<div class="erf">'+sel("solo","Mostrar",[["act","Apostables ahora"],["todo","Todos (también pasados)"]],ER.f.solo)+sel("rev","Revisión",[["pend","Pendientes de revisar"],["todo","Todos (también ya revisados)"]],ER.f.rev)+sel("mk","Mercado",omk,ER.f.mk)+sel("casa","Casa con la mejor cuota",oca,ER.f.casa)+sel("ord","Ordenar por",[["gap","Mayor diferencia"],["rec","Más recientes publicados"],["ant","Más antiguos publicados"]],ER.f.ord)+sel("pct","Acierto mínimo",[["","Sin filtro"],["30","30 % o más"],["40","40 % o más"],["50","50 % o más"],["60","60 % o más"],["70","70 % o más"],["80","80 % o más"]],ER.f.pct)+(ER.f.pct?sel("vent","Acierto en los últimos",[["10","10 partidos"],["20","20 partidos"]],ER.f.vent):'')+'</div>'+(ER.f.pct?'<p class="upd">Acierto = veces que se cumplió el suceso en esos partidos. En los totales del partido deben cumplirlo los dos equipos. Los errores sin datos de referencia (los registrados antes de esta actualización o con menos de 5 partidos) no salen con este filtro.</p>':'');
+    h+='<div class="erf">'+sel("solo","Mostrar",[["act","Apostables ahora"],["todo","Todos (también pasados)"]],ER.f.solo)+sel("rev","Revisión",[["pend","Pendientes de revisar"],["todo","Todos (también ya revisados)"]],ER.f.rev)+sel("mk","Mercado",omk,ER.f.mk)+sel("casa","Casa con la mejor cuota",oca,ER.f.casa)+sel("ord","Ordenar por",[["gap","Mayor diferencia"],["ev","Mayor EV"],["rec","Más recientes publicados"],["ant","Más antiguos publicados"]],ER.f.ord)+sel("pct","Acierto mínimo",[["","Sin filtro"],["30","30 % o más"],["40","40 % o más"],["50","50 % o más"],["60","60 % o más"],["70","70 % o más"],["80","80 % o más"]],ER.f.pct)+(ER.f.pct?sel("vent","Acierto en los últimos",[["10","10 partidos"],["20","20 partidos"]],ER.f.vent):'')+'</div>'+(ER.f.pct?'<p class="upd">Acierto = veces que se cumplió el suceso en esos partidos. En los totales del partido deben cumplirlo los dos equipos. Los errores sin datos de referencia (los registrados antes de esta actualización o con menos de 5 partidos) no salen con este filtro.</p>':'');
     var l=listar();
     h+='<div class="upd">'+l.length+' resultado'+(l.length===1?'':'s')+'</div>';
     return h+(l.length?l.slice(0,80).map(function(r){return card(r,"todos")}).join(""):'<div class="empty">Ahora mismo no hay ninguno con estos filtros.</div>');
@@ -176,7 +177,7 @@ var ER={sub:"sel",data:null,cargando:false,f:{mk:"",casa:"",solo:"act",ord:"gap"
     return l;
   }
   var ORD_S=[["gap","Mayor diferencia de cuota"],["ev","EV (mayor)"],["cu","Cuota (mayor)"],["cd","Cuota (menor)"],["hi","Hora de inicio (más próxima)"],["hl","Hora de inicio (más lejana)"]];
-  var ORD_P=[["pub","Más recientes publicados"],["gap","Mayor diferencia de cuota"],["cu","Cuota (mayor)"],["cd","Cuota (menor)"],["hi","Hora de inicio (más próxima)"],["hl","Hora de inicio (más lejana)"]];
+  var ORD_P=[["pub","Más recientes publicados"],["gap","Mayor diferencia de cuota"],["ev","EV (mayor)"],["cu","Cuota (mayor)"],["cd","Cuota (menor)"],["hi","Hora de inicio (más próxima)"],["hl","Hora de inicio (más lejana)"]];
   function formG(g,f,casas,ords,conEv){
     var oc=[["","Todas"]].concat(casas.sort().map(function(b){return [b,b]}));
     return '<div class="erf">'+selG(g,"casa","Casa con la mejor cuota",oc,f.casa)+selG(g,"ord","Ordenar por",ords,f.ord)+numG(g,"cmin","Cuota mínima",f.cmin)+numG(g,"cmax","Cuota máxima",f.cmax)+numG(g,"dmin","Diferencia mínima (%)",f.dmin)+(conEv?numG(g,"emin","EV mínimo (%)",f.emin):'')+'</div>';
@@ -225,7 +226,7 @@ var ER={sub:"sel",data:null,cargando:false,f:{mk:"",casa:"",solo:"act",ord:"gap"
       return (ER.fp==="todo"||(ER.fp==="fut"?T(r.inicio)>now:(r.activo&&T(r.inicio)>now)))&&pasa(ER.p,r.ultima.casas||[],r.ultima.c,null,r.ultima.gap);
     });
     if(ER.p.ord==="pub")l.sort(function(a,b){return pubTs(b)-pubTs(a)});
-    else ordenar(l,ER.p.ord,function(r){return r.ultima.c},null,function(r){return T(r.inicio)},function(r){return r.ultima.gap});
+    else ordenar(l,ER.p.ord,function(r){return r.ultima.c},function(r){return r.auto&&r.auto.ev!=null?r.auto.ev:null},function(r){return T(r.inicio)},function(r){return r.ultima.gap});
     h+='<div class="upd">'+l.length+' resultado'+(l.length===1?'':'s')+'</div>';
     return h+(l.length?l.slice(0,80).map(function(r){return card(r,"pub")}).join(""):'<div class="empty">Ahora mismo no hay ninguno publicado.</div>');
   }
