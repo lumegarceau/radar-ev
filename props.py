@@ -74,6 +74,9 @@ NOM = {
 # poner otra pareja en esta lista.
 EXCLUIR_CASA_JUGADOR = set([
     ("Daznbet", "gavi"),
+    ("Daznbet", "pedri"),
+    ("Daznbet", "pedro gonzalez lopez"),
+    ("Daznbet", "gonzalez lopez pedro"),
     ("Codere", "pedro guilherme abreu"),
     ("Codere", "pedro guilherme"),
     ("Codere", "pedro"),
