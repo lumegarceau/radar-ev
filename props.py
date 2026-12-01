@@ -359,6 +359,14 @@ for lid, (pais, liga) in LIGAS.items():
             for key_m, d_m in cu.items():
                 if key_m[1] == pid_m:
                     d_m.pop(casa_m, None)
+        # Daznbet en faltas recibidas: cuando se dispara mas de un 35 % sobre la mejor de las demas casas
+        # suele ser la cuota de "faltas cometidas" mal etiquetada (Pedri, Gavi, Vitinho). Se ignora solo esa cuota.
+        for key_d, d_d in cu.items():
+            if key_d[0] == "drawn" and key_d[1] > 0 and "Daznbet" in d_d:
+                otros_d = [v for b_, v in d_d.items() if b_ != "Daznbet"]
+                if len(otros_d) >= 3 and d_d["Daznbet"] > 1.35 * max(otros_d):
+                    cuenta("daznbet_drawn_descartada")
+                    d_d.pop("Daznbet", None)
         notas = {}
         for key in list(cu):
             if key[0] != "saves" or key[1] >= 0:
