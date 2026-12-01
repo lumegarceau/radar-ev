@@ -27,6 +27,7 @@ var RA={sub:"ligas",ayer:null,carg2:false,rs:"todos",data:null,cargando:false,di
     ".ra-pt{font-size:13px;font-weight:700;margin:10px 2px 2px;color:var(--tx)}.ra-pt small{font-weight:600;color:var(--mu)}",
     ".ra-res{margin:8px 0 2px;border-radius:9px;padding:7px 10px;font-weight:800;font-size:13px}",
     ".ra-res.ok{background:#e3f6ea;color:#0b7a3b}.ra-res.ko{background:#fde8e8;color:#b42318}.ra-res.no{background:#eef0f3;color:#6b7683}",
+    ".ra-a{color:inherit;text-decoration:underline;text-decoration-color:#18a957;text-underline-offset:3px}",
     ".ra-mas{display:block;margin:12px auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer}"
   ].join("");
   document.head.appendChild(st);
@@ -60,6 +61,8 @@ var RA={sub:"ligas",ayer:null,carg2:false,rs:"todos",data:null,cargando:false,di
   window.raSet=function(k,v){RA[k]=v;RA.max=60;draw()};
   window.raNiv=function(k){RA.niv[k]=RA.niv[k]?0:1;RA.max=60;draw()};
   window.raMas=function(){RA.max+=60;draw()};
+  function aff(b){try{return (typeof AFF!=="undefined"&&AFF[b])||(typeof AFFN!=="undefined"&&typeof nk==="function"&&AFFN[nk(b)])||""}catch(e){return ""}}
+  function lk(b,t,cl){var u=aff(b);return u?'<a'+(cl?' class="'+cl+'"':'')+' href="'+E(u)+'" target="_blank" rel="sponsored noopener">'+t+'</a>':t}
   function crs(id){try{return id&&typeof cr==="function"?cr(id):""}catch(e){return ""}}
   function ficha(x){
     var J=x.tipo==="jugador";
@@ -84,14 +87,14 @@ var RA={sub:"ligas",ayer:null,carg2:false,rs:"todos",data:null,cargando:false,di
     var big=x.nivel==="dificil"?5:x.nivel==="medio"?6:8;
     var rt=(x.viva>=big?x.viva+' seguidos':'')+(x.patron?(x.viva>=big?' · ':'')+x.patron:'');
     var T=[["Racha",rt||(x.viva+" seguidos")]];
-    if(x.mejor!=null)T.push(["Mejor cuota",f2(x.mejor)+" · "+(x.casa||"")]);
+    if(x.mejor!=null)T.push(["Mejor cuota",lk(x.casa,E(f2(x.mejor)+" · "+(x.casa||"")),"ra-a"),1]);
     T.push(["Dificultad",x.nivel==="dificil"?"Difícil":x.nivel==="medio"?"Media":"Fácil"]);
-    h+='<div class="k2t">'+T.map(function(p){return '<div><span>'+E(p[0])+'</span><b>'+E(p[1])+'</b></div>'}).join("")+'</div>';
+    h+='<div class="k2t">'+T.map(function(p){return '<div><span>'+E(p[0])+'</span><b>'+(p[2]?p[1]:E(p[1]))+'</b></div>'}).join("")+'</div>';
     h+='<div class="ra-d">'+x.hist.map(function(v){return v?'<i>●</i>':'<u>○</u>'}).join("")+'</div>';
     h+='<div class="ra-v">Últimos '+x.vals.length+': '+x.vals.join(' · ')+' (más reciente a la derecha)</div>';
     if(x.cuotas&&x.cuotas.length>1){
       var cs=x.cuotas.slice().sort(function(a,b){return b.c-a.c});
-      h+='<details class="n-d"><summary><span>Cuotas por casa</span><em>Ver detalle</em></summary><div class="ra-q">'+cs.map(function(q){return '<span>'+E(q.b)+' <b>'+f2(q.c)+'</b></span>'}).join("")+'</div></details>';
+      h+='<details class="n-d"><summary><span>Cuotas por casa</span><em>Ver detalle</em></summary><div class="ra-q">'+cs.map(function(q){return '<span>'+lk(q.b,E(q.b)+' <b>'+f2(q.c)+'</b>',"ra-a")+'</span>'}).join("")+'</div></details>';
     }
     if(x.frio)h+='<div class="ra-fr">Ojo: los 12 partidos anteriores a la racha estaban por debajo del 40 %. Puede ser una racha de suerte.</div>';
     return h+'<div class="n-f">Las cuotas pueden cambiar.</div></div>';
