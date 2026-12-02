@@ -1,0 +1,49 @@
+name: Vigilante del radar
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_run:
+    workflows: ["Radar diario"]
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Comprobar radar
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT: ${{ secrets.TELEGRAM_CHAT }}
+          EVENTO: ${{ github.event_name }}
+          RESULTADO: ${{ github.event.workflow_run.conclusion }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.parse, urllib.request
+          from datetime import datetime, timezone
+          msg = None
+          if os.environ.get("EVENTO") == "workflow_run":
+              if os.environ.get("RESULTADO") == "failure":
+                  msg = "🔴 El radar ha FALLADO en su última pasada.\n" + os.environ.get("RUN_URL", "")
+          else:
+              try:
+                  t = json.load(open("radar-data.json"))["updated_at"]
+                  h = (datetime.now(timezone.utc) - datetime.fromisoformat(t)).total_seconds() / 3600
+                  print("edad radar-data.json: %.1f h" % h)
+                  if h > 9:
+                      msg = "🟠 El radar lleva %.0f h sin actualizarse (última: %s).\nRevisa: https://github.com/lumegarceau/radar-ev/actions/workflows/radar.yml" % (h, t)
+              except Exception as e:
+                  msg = "🟠 El vigilante no pudo leer radar-data.json: %s" % e
+          if msg:
+              print(msg)
+              tok, chat = os.environ.get("TELEGRAM_TOKEN"), os.environ.get("TELEGRAM_CHAT")
+              if tok and chat:
+                  d = urllib.parse.urlencode({"chat_id": chat, "text": msg}).encode()
+                  urllib.request.urlopen("https://api.telegram.org/bot%s/sendMessage" % tok, d, timeout=20)
+          PY
