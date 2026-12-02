@@ -8,6 +8,7 @@ on:
     types: [completed]
 permissions:
   contents: read
+  actions: write
 jobs:
   vigilar:
     runs-on: ubuntu-latest
@@ -23,6 +24,8 @@ jobs:
           EVENTO: ${{ github.event_name }}
           RESULTADO: ${{ github.event.workflow_run.conclusion }}
           RUN_URL: ${{ github.event.workflow_run.html_url }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           python3 - <<'PY'
           import json, os, urllib.parse, urllib.request
@@ -37,7 +40,10 @@ jobs:
                   h = (datetime.now(timezone.utc) - datetime.fromisoformat(t)).total_seconds() / 3600
                   print("edad radar-data.json: %.1f h" % h)
                   if h > 9:
-                      msg = "🟠 El radar lleva %.0f h sin actualizarse (última: %s).\nRevisa: https://github.com/lumegarceau/radar-ev/actions/workflows/radar.yml" % (h, t)
+                      import subprocess
+                      r = subprocess.run(["gh", "workflow", "run", "radar.yml", "--ref", "main"], capture_output=True, text=True)
+                      lanz = "Lo he relanzado solo." if r.returncode == 0 else "No he podido relanzarlo: " + r.stderr[:120]
+                      msg = "🟠 El radar llevaba %.0f h sin actualizarse (última: %s). %s\nRevisa: https://github.com/lumegarceau/radar-ev/actions/workflows/radar.yml" % (h, t, lanz)
               except Exception as e:
                   msg = "🟠 El vigilante no pudo leer radar-data.json: %s" % e
           if msg:

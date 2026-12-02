@@ -5,13 +5,13 @@ on:
     paths: ["go.txt"]
   schedule:
     # 00, 07, 10, 14, 17, 20 y 22 h (Madrid en invierno = UTC+1)
-    - cron: "0 23 * * *"
-    - cron: "0 6 * * *"
-    - cron: "0 9 * * *"
-    - cron: "0 13 * * *"
-    - cron: "0 16 * * *"
-    - cron: "0 19 * * *"
-    - cron: "0 21 * * *"
+    - cron: "12 23 * * *"
+    - cron: "12 6 * * *"
+    - cron: "12 9 * * *"
+    - cron: "12 13 * * *"
+    - cron: "12 16 * * *"
+    - cron: "12 19 * * *"
+    - cron: "12 21 * * *"
 permissions:
   contents: write
 concurrency:
