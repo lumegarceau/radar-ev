@@ -421,7 +421,7 @@ for lid, (pais, liga) in LIGAS.items():
             q = cu[key]
             if pid < 0:
                 cuenta("eq_claves")
-            if max(q.values()) < 1.40:
+            if not q or max(q.values()) < 1.40:
                 if pid < 0:
                     cuenta("eq_cuota_baja")
                 continue
