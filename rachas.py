@@ -327,6 +327,29 @@ for fid_ in pend:
         for k in claves:
             ARCH[k]["res"] = {"estado": "aplazado"}
 json.dump(ARCH, open("rachas_archivo.json", "w"), ensure_ascii=False, separators=(",", ":"))
+# ---------------- historial de rachas con EV positivo ya corregidas (no caduca)
+try:
+    RES = {r["k"]: r for r in json.load(open("rachas_resultados.json"))["items"]}
+except Exception:
+    RES = {}
+nuevos = 0
+for k, v in ARCH.items():
+    if k in RES or "res" not in v:
+        continue
+    if v["res"]["estado"] not in ("acierto", "fallo", "no jugó", "aplazado"):
+        continue
+    if not v.get("mejor") or (v.get("ev") or 0) <= 0:
+        continue
+    RES[k] = {c: v.get(c) for c in ("fixture", "pais", "liga", "dia", "hora", "ts", "local", "visitante", "tipo",
+                                     "equipo", "nombre", "mercado", "n", "viva", "patron", "nivel", "prob", "justa",
+                                     "mejor", "casa", "ev")}
+    RES[k]["res"] = v["res"]
+    RES[k]["k"] = k
+    nuevos += 1
+json.dump({"updated_at": datetime.now(MAD).strftime("%Y-%m-%d %H:%M"), "items": list(RES.values())},
+          open("rachas_resultados.json.tmp", "w"), ensure_ascii=False, separators=(",", ":"))
+os.replace("rachas_resultados.json.tmp", "rachas_resultados.json")
+print("resultados EV+: %d (nuevos %d)" % (len(RES), nuevos))
 ayer = (datetime.now(MAD) - timedelta(days=1)).strftime("%Y-%m-%d")
 lista_ayer = []
 for v in ARCH.values():
