@@ -86,6 +86,8 @@ EXCLUIR_CASA_JUGADOR = set([
 # Mercados que ValueStats da para una casa y que no existen en su web: (casa, mercado).
 # Daznbet "faltas recibidas" SI existe (se llama "Faltas ganadas por el jugador"), asi que esta vacia.
 EXCLUIR_CASA_STAT = set([
+    # William Hill da "entradas ganadas", que no es lo mismo que "entradas" (siempre salen mas altas).
+    ("William Hill", "tk"),
 ])
 
 
