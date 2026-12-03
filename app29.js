@@ -76,7 +76,8 @@ var ES={sec:"sel",casa:""};
   window.esC=function(c){ES.casa=c;draw()};
   var r1=resultados;
   resultados=function(){
-    var sw='<div class="chips"><button class="'+(ES.sec==="sel"?"on":"")+'" onclick="esS(\'sel\')">Selecciones</button><button class="'+(ES.sec==="err"?"on":"")+'" onclick="esS(\'err\')">Errores de cuota</button></div>';
+    var sw='<div class="chips"><button class="'+(ES.sec==="sel"?"on":"")+'" onclick="esS(\'sel\')">Selecciones</button><button class="'+(ES.sec==="err"?"on":"")+'" onclick="esS(\'err\')">Errores de cuota</button><button class="'+(ES.sec==="rem"?"on":"")+'" onclick="esS(\'rem\')">Remates</button></div>';
+    if(ES.sec==="rem"&&window.remStats)return sw+remStats();
     if(ES.sec==="err")return sw+errStats();
     var h=r1();
     var rk="";
