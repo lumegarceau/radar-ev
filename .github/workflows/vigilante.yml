@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: "17 */3 * * *"
   workflow_run:
-    workflows: ["Radar diario"]
+    workflows: ["Radar diario", "Cuotas Sportium y Marca", "Cuotas Betway", "Cuotas Betsson", "Cuotas Eldorado", "Cuotas Betinia"]
     types: [completed]
 permissions:
   contents: read
@@ -24,28 +24,38 @@ jobs:
           EVENTO: ${{ github.event_name }}
           RESULTADO: ${{ github.event.workflow_run.conclusion }}
           RUN_URL: ${{ github.event.workflow_run.html_url }}
+          WF: ${{ github.event.workflow_run.name }}
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           python3 - <<'PY'
           import json, os, urllib.parse, urllib.request
           from datetime import datetime, timezone
+          import subprocess
           msg = None
-          if os.environ.get("EVENTO") == "workflow_run":
+          ev, wf = os.environ.get("EVENTO"), os.environ.get("WF", "")
+          if ev == "workflow_run" and wf == "Radar diario":
               if os.environ.get("RESULTADO") == "failure":
                   msg = "🔴 El radar ha FALLADO en su última pasada.\n" + os.environ.get("RUN_URL", "")
           else:
               try:
                   t = json.load(open("radar-data.json"))["updated_at"]
                   h = (datetime.now(timezone.utc) - datetime.fromisoformat(t)).total_seconds() / 3600
-                  print("edad radar-data.json: %.1f h" % h)
-                  if h > 9:
-                      import subprocess
-                      r = subprocess.run(["gh", "workflow", "run", "radar.yml", "--ref", "main"], capture_output=True, text=True)
-                      lanz = "Lo he relanzado solo." if r.returncode == 0 else "No he podido relanzarlo: " + r.stderr[:120]
-                      msg = "🟠 El radar llevaba %.0f h sin actualizarse (última: %s). %s\nRevisa: https://github.com/lumegarceau/radar-ev/actions/workflows/radar.yml" % (h, t, lanz)
+                  limite = 4 if ev == "workflow_run" else 9
+                  print("edad radar-data.json: %.1f h (limite %d)" % (h, limite))
+                  if h > limite:
+                      ocupado = 0
+                      for st in ("in_progress", "queued"):
+                          q = subprocess.run(["gh", "run", "list", "--workflow", "radar.yml", "--status", st, "--json", "databaseId"], capture_output=True, text=True)
+                          ocupado += len(json.loads(q.stdout or "[]"))
+                      if ocupado:
+                          print("el radar ya esta en marcha")
+                      else:
+                          r = subprocess.run(["gh", "workflow", "run", "radar.yml", "--ref", "main"], capture_output=True, text=True)
+                          lanz = "Lo he relanzado solo." if r.returncode == 0 else "No he podido relanzarlo: " + r.stderr[:120]
+                          msg = "🟠 El radar llevaba %.0f h sin actualizarse (última: %s). %s\nRevisa: https://github.com/lumegarceau/radar-ev/actions/workflows/radar.yml" % (h, t, lanz)
               except Exception as e:
-                  msg = "🟠 El vigilante no pudo leer radar-data.json: %s" % e
+                  msg = "🟠 El vigilante no pudo comprobar el radar: %s" % e
           if msg:
               print(msg)
               tok, chat = os.environ.get("TELEGRAM_TOKEN"), os.environ.get("TELEGRAM_CHAT")
