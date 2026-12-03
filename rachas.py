@@ -275,6 +275,29 @@ for f in fixtures:
                     "frio": frio(h, s, patron), "local_eq": es_local})
                 items.append(it)
 
+
+
+def alineacion(fid):
+    f = "cache/L" + str(fid) + ".json"
+    if os.path.exists(f):
+        return json.load(open(f))
+    r = api("/fixtures/lineups", fixture=fid)
+    if not r:
+        return None
+    d = {"xi": {}, "sub": {}, "n": {}}
+    for t in r:
+        tid = str(t["team"]["id"])
+        xi = t.get("startXI") or []
+        sb = t.get("substitutes") or []
+        d["xi"][tid] = [p["player"]["id"] for p in xi]
+        d["sub"][tid] = [p["player"]["id"] for p in sb]
+        for p in xi + sb:
+            d["n"][str(p["player"]["id"])] = p["player"]["name"]
+    if not (len(d["xi"]) == 2 and all(d["xi"].values())):
+        return None
+    json.dump(d, open(f, "w"))
+    return d
+
 # ---------------- archivo y correccion de las rachas ya jugadas
 ARCH = {}
 try:
@@ -293,6 +316,12 @@ ARCH = {k: v for k, v in ARCH.items() if ahora_ts - v["ts"] < 10 * 86400}
 import rcommon
 rcommon.LIMITE = gasto[0] + 300
 rcommon.t0 = time.time()
+# Una sola vez: las de jugadores corregidas con la logica antigua (sin mirar el once inicial) se
+# vuelven a corregir.
+for v in ARCH.values():
+    if v["tipo"] == "jugador" and "res" in v and v["res"].get("v") != 2 \
+            and v["res"].get("estado") in ("acierto", "fallo", "no jugó"):
+        del v["res"]
 # fixtures ya empezados hace mas de 3 horas y sin corregir
 pend = sorted({v["fixture"] for v in ARCH.values()
                if "res" not in v and ahora_ts - v["ts"] > 3 * 3600})
@@ -321,16 +350,32 @@ for fid_ in pend:
             if v["tipo"] == "jugador":
                 if not pj.get(str(v["tid"])):
                     continue   # sin datos de jugadores (limite de API): no se corrige, se reintenta
-                p_ = next((q for q in pj.get(str(v["tid"]), []) if q["id"] == v["pid"]), None)
+                lista = pj.get(str(v["tid"]), [])
+                p_ = next((q for q in lista if q["id"] == v["pid"]), None)
+                if p_ is None:
+                    # el mismo jugador a veces tiene otro id en la API: se busca por nombre
+                    pid2 = rjug.buscar(v["nombre"], {q["id"]: {"n": q["n"]} for q in lista})
+                    p_ = next((q for q in lista if q["id"] == pid2), None) if pid2 is not None else None
                 if not p_ or not (p_.get("min") or 0):
-                    v["res"] = {"estado": "no jugó"}
+                    v["res"] = {"estado": "no jugó", "motivo": "no convocado", "v": 2}
                     continue
+                al = alineacion(fid_)
+                if al is not None:
+                    xi = al["xi"].get(str(v["tid"])) or []
+                    if p_["id"] not in xi and v["pid"] not in xi:
+                        v["res"] = {"estado": "no jugó", "motivo": "suplente", "v": 2}
+                        continue
+                elif p_.get("sub"):
+                    v["res"] = {"estado": "no jugó", "motivo": "suplente", "v": 2}
+                    continue
+                elif p_.get("sub") is None and al is None:
+                    continue   # sin once inicial todavia: se reintenta
                 val = p_.get(v["mercado"]) or 0
             else:
                 val = (ps.get(str(v["tid"])) or {}).get(v["mercado"])
                 if val is None:
                     continue
-            v["res"] = {"estado": "acierto" if val >= v["n"] else "fallo", "valor": val}
+            v["res"] = {"estado": "acierto" if val >= v["n"] else "fallo", "valor": val, "v": 2}
     elif est in ("PST", "CANC", "ABD", "AWD", "WO"):
         for k in claves:
             ARCH[k]["res"] = {"estado": "aplazado"}
@@ -342,7 +387,7 @@ except Exception:
     RES = {}
 nuevos = 0
 for k, v in ARCH.items():
-    if k in RES or "res" not in v:
+    if "res" not in v or (k in RES and (RES[k].get("res") or {}).get("v") == 2):
         continue
     if v["res"]["estado"] not in ("acierto", "fallo", "no jugó", "aplazado"):
         continue

@@ -91,7 +91,7 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
     }
     if(x.res){
       var e=x.res.estado,v=x.res.valor;
-      h+=e==="acierto"?'<div class="ra-res ok">✅ Acertada · salió '+v+'</div>':e==="fallo"?'<div class="ra-res ko">❌ Fallada · salió '+v+'</div>':'<div class="ra-res no">'+(e==="no jugó"?"No jugó":e==="aplazado"?"Partido aplazado":"Pendiente de resultado")+'</div>';
+      h+=e==="acierto"?'<div class="ra-res ok">✅ Acertada · salió '+v+'</div>':e==="fallo"?'<div class="ra-res ko">❌ Fallada · salió '+v+'</div>':'<div class="ra-res no">'+(e==="no jugó"?(((x.res||{}).motivo==="suplente")?"Salió de suplente · nula":"No jugó · nula"):e==="aplazado"?"Partido aplazado":"Pendiente de resultado")+'</div>';
     }
     var evc=x.ev!=null&&x.ev>=0?"pos":"neg";
     h+='<div class="n-big"><div class="n-a"><b>'+E(mkt(x))+'</b><i>'+Math.round(x.prob*100)+'%</i><span>Probabilidad estimada</span></div>';
@@ -241,7 +241,7 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
     var Z=F.slice().sort(function(a,b){return b.ts-a.ts});
     h+='<div class="ra-l">Últimas ('+Math.min(Z.length,RA.max)+' de '+Z.length+')</div>';
     h+=Z.slice(0,RA.max).map(function(x){
-      var e=(x.res||{}).estado,t=e==="acierto"?'<em class="ok">✅ '+sg(x.mejor-1,2)+'</em>':e==="fallo"?'<em class="ko">❌ −1</em>':'<em class="no">'+(e==="no jugó"?"No jugó":"Aplazado")+'</em>';
+      var e=(x.res||{}).estado,t=e==="acierto"?'<em class="ok">✅ '+sg(x.mejor-1,2)+'</em>':e==="fallo"?'<em class="ko">❌ −1</em>':'<em class="no">'+(e==="no jugó"?(x.res.motivo==="suplente"?"Suplente":"No jugó"):"Aplazado")+'</em>';
       return '<div class="rs-r"><div><b>'+E(x.nombre||x.equipo)+'</b> · '+E(mkt(x))+'<small>'+E(x.local)+' – '+E(x.visitante)+' · '+E(x.hora)+' · cuota '+f2(x.mejor)+' ('+E(x.casa||"")+') · EV +'+Math.round(x.ev*100)+'%'+(x.res&&x.res.valor!=null?' · salió '+x.res.valor:'')+'</small></div>'+t+'</div>';
     }).join("");
     if(Z.length>RA.max)h+='<button type="button" class="ra-mas" onclick="raMas()">Ver más ('+(Z.length-RA.max)+')</button>';
