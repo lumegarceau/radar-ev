@@ -56,6 +56,34 @@ jobs:
                           msg = "🟠 El radar llevaba %.0f h sin actualizarse (última: %s). %s\nRevisa: https://github.com/lumegarceau/radar-ev/actions/workflows/radar.yml" % (h, t, lanz)
               except Exception as e:
                   msg = "🟠 El vigilante no pudo comprobar el radar: %s" % e
+          # casas: si llevan mas de lo normal sin actualizarse, se relanzan solas
+          CASAS = [("sportium.json", "sportium.yml", "Sportium y Marca", 9),
+                   ("betway.json", "betway.yml", "Betway", 14),
+                   ("betsson.json", "betsson.yml", "Betsson", 16),
+                   ("betinia.json", "betinia.yml", "Betinia", 16),
+                   ("eldorado.json", "eldorado.yml", "Eldorado", 16)]
+          relanzadas = []
+          if not (ev == "workflow_run" and wf == "Radar diario"):
+              import time
+              for arch, wfile, nom, maxh in CASAS:
+                  try:
+                      edad = (time.time() - json.load(open(arch))["ts"]) / 3600
+                      if edad <= maxh:
+                          continue
+                      ocupado = 0
+                      for st in ("in_progress", "queued"):
+                          q = subprocess.run(["gh", "run", "list", "--workflow", wfile, "--status", st, "--json", "databaseId"], capture_output=True, text=True)
+                          ocupado += len(json.loads(q.stdout or "[]"))
+                      if ocupado:
+                          continue
+                      r = subprocess.run(["gh", "workflow", "run", wfile, "--ref", "main"], capture_output=True, text=True)
+                      print(nom, "%.0f h" % edad, "relanzada" if r.returncode == 0 else r.stderr[:80])
+                      if r.returncode == 0:
+                          relanzadas.append("%s (%.0f h)" % (nom, edad))
+                  except Exception as e:
+                      print("casa", arch, repr(e)[:80])
+          if relanzadas:
+              msg = ((msg + "\n") if msg else "") + "🔄 He relanzado solo: " + ", ".join(relanzadas)
           if msg:
               print(msg)
               tok, chat = os.environ.get("TELEGRAM_TOKEN"), os.environ.get("TELEGRAM_CHAT")
