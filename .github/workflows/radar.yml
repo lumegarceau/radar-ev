@@ -75,6 +75,13 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT: ${{ secrets.TELEGRAM_CHAT }}
+      - name: Avisar de errores de remates (EV 10% o mas)
+        run: python avisos_remates.py
+        continue-on-error: true
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT: ${{ secrets.TELEGRAM_CHAT }}
+          TELEGRAM_CANAL: ${{ secrets.TELEGRAM_CANAL }}
       - name: Guardar datos
         if: always()
         run: |
