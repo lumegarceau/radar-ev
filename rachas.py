@@ -5,6 +5,7 @@ import json
 import math
 import os
 import re
+import time
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -287,6 +288,11 @@ for it in items:
     ARCH[k] = it
 ahora_ts = datetime.now(MAD).timestamp()
 ARCH = {k: v for k, v in ARCH.items() if ahora_ts - v["ts"] < 10 * 86400}
+# La correccion tiene su propio presupuesto de peticiones y de tiempo: antes se gastaba todo
+# generando las rachas y nunca se llegaba a corregir.
+import rcommon
+rcommon.LIMITE = gasto[0] + 300
+rcommon.t0 = time.time()
 # fixtures ya empezados hace mas de 3 horas y sin corregir
 pend = sorted({v["fixture"] for v in ARCH.values()
                if "res" not in v and ahora_ts - v["ts"] > 3 * 3600})
@@ -313,6 +319,8 @@ for fid_ in pend:
         for k in claves:
             v = ARCH[k]
             if v["tipo"] == "jugador":
+                if not pj.get(str(v["tid"])):
+                    continue   # sin datos de jugadores (limite de API): no se corrige, se reintenta
                 p_ = next((q for q in pj.get(str(v["tid"]), []) if q["id"] == v["pid"]), None)
                 if not p_ or not (p_.get("min") or 0):
                     v["res"] = {"estado": "no jugó"}
@@ -360,7 +368,8 @@ for v in ARCH.values():
     lista_ayer.append(w)
 json.dump({"updated_at": datetime.now(MAD).strftime("%Y-%m-%d %H:%M"), "dia": ayer, "items": lista_ayer},
           open("rachas_ayer.json", "w"), ensure_ascii=False, separators=(",", ":"))
-print("archivo:", len(ARCH), "| de ayer:", len(lista_ayer))
+print("archivo:", len(ARCH), "| de ayer:", len(lista_ayer), "| partidos por corregir:", len(pend),
+      "| corregidos ahora:", sum(1 for v in ARCH.values() if "res" in v), "| peticiones:", gasto[0])
 
 out = {"updated_at": datetime.now(MAD).strftime("%Y-%m-%d %H:%M"),
        "n_partidos": len(fixtures), "items": items}
