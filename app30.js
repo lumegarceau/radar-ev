@@ -1,3 +1,17 @@
+(function(){
+  // Banda legal obligatoria (aviso A/B/C alternando + mayores de 18 + juegoseguro.es)
+  var AV=["La ludopatía es un riesgo del juego",
+    "La probabilidad de ser un jugador que pierde dinero es del 75 %",
+    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias"];
+  window.AVISOS_LEGALES=AV;
+  var sb=document.createElement("style");
+  sb.textContent=".bl{box-sizing:border-box;width:100%;background:#fff;color:#000;border:2px solid #000;text-align:center;padding:6px 8px;font:700 11px/1.3 Arial,Helvetica,sans-serif}"+
+    ".bl span{display:block;font-weight:400;font-size:10px;margin-top:2px}";
+  document.head.appendChild(sb);
+  window.bandaLegal=function(i){
+    return '<div class="bl">'+AV[(i||0)%3]+'<span>Solo para mayores de 18 años | www.juegoseguro.es</span></div>';
+  };
+})();
 // Banners de bookies bajo la cabecera: 4 a la vez, rotan solos. Las casas "prioritarias"
 // salen 3 veces mas que el resto. Solo se muestran en la pantalla Radar.
 (function(){
@@ -39,7 +53,7 @@
     ".bn-t{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--mu);margin:0 0 8px 2px}"+
     ".bn-tr{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0;padding:0}"+
     ".bn-tr::-webkit-scrollbar{display:none}"+
-    ".bn{position:relative;flex:0 0 90%;scroll-snap-align:start;border-radius:20px;padding:16px 14px 14px;display:flex;align-items:center;gap:12px;min-height:112px;overflow:hidden;text-decoration:none}"+
+    ".bw{flex:0 0 90%;scroll-snap-align:start;display:flex;flex-direction:column}.bn{position:relative;flex:1 1 auto;border-radius:20px 20px 0 0;padding:16px 14px 14px;display:flex;align-items:center;gap:12px;min-height:112px;overflow:hidden;text-decoration:none}"+
     ".bn::after{content:'';position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}"+
     ".bn-lg{flex:none;width:96px;height:48px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.22)}"+
     ".bn-lg img{width:100%;height:100%;object-fit:contain;display:block}"+
@@ -66,20 +80,19 @@
     return out;
   }
   var prev=[],cur=[],idx=0,timer=null,pausa=0;
-  function slide(k){
+  function slide(k,i){
     var c=C[k],u=link(k);
-    return '<a class="bn" href="'+esc(u)+'" target="_blank" rel="sponsored noopener" style="background:linear-gradient(135deg,'+c[0]+','+c[1]+');color:'+c[4]+'">'+
+    return '<div class="bw"><a class="bn" href="'+esc(u)+'" target="_blank" rel="sponsored noopener" style="background:linear-gradient(135deg,'+c[0]+','+c[1]+');color:'+c[4]+'">'+
       '<span class="bn-p">Publicidad</span>'+
       '<span class="bn-lg"><img src="logos/'+nk(k)+'.png" alt="" onerror="this.style.display=\'none\'"></span>'+
       '<span class="bn-x"><span class="bn-n">'+esc(NOMBRE[k]||k)+'</span><span class="bn-h" style="display:block">Oferta de bienvenida</span>'+
-      '<span class="bn-b" style="background:'+c[2]+';color:'+c[3]+'">Ver bono <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></span></a>';
+      '<span class="bn-b" style="background:'+c[2]+';color:'+c[3]+'">Ver bono <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span></span></a>'+bandaLegal(i)+'</div>';
   }
   function pinta(){
     var el=document.getElementById("bnr");if(!el)return;
     cur=pesada(prev);if(cur.length<N)cur=pesada([]);
     el.innerHTML='<div class="bn-t">Ofertas destacadas</div><div class="bn-tr" id="bntr">'+cur.map(slide).join("")+'</div>'+
-      '<div class="bn-d" id="bnd">'+cur.map(function(_,i){return '<i'+(i===0?' class="on"':'')+'></i>'}).join("")+'</div>'+
-      '<div class="bn-f">+18 · Publicidad. Condiciones en la web de cada casa. Juega con responsabilidad.</div>';
+      '<div class="bn-d" id="bnd">'+cur.map(function(_,i){return '<i'+(i===0?' class="on"':'')+'></i>'}).join("")+'</div>';
     idx=0;
     var tr=document.getElementById("bntr");
     tr.addEventListener("scroll",function(){

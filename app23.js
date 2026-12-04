@@ -42,7 +42,7 @@
       var sin=t&&t.indexOf("Sin bono")===0;
       h+='<div class="row bk"><div class="g">'+logo(n)+'<small>'+esc(t||"Consulta el bono de bienvenida actual en su web.")+'</small></div><a href="'+esc(AFF[n])+'" target="_blank" rel="sponsored noopener">'+(sin?"Ir a la web":"Ver bono")+'</a></div>';
     });
-    return h+'</div>';
+    return h+'</div>'+bandaLegal(0);
   };
 })();
 // fin
