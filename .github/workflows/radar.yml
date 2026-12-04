@@ -14,6 +14,7 @@ on:
     - cron: "12 21 * * *"
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: radar
 env:
@@ -26,6 +27,23 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Guardia contra pasadas seguidas (cupo de la API)
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, time
+          from datetime import datetime, timezone
+          t = json.load(open("radar-data.json"))["updated_at"]
+          h = (datetime.now(timezone.utc) - datetime.fromisoformat(t)).total_seconds() / 3600
+          print("ultima pasada hace %.1f h" % h)
+          if h < 1.5:
+              print("Pasada anterior muy reciente: se cancela esta para no gastar cupo de la API")
+              subprocess.run(["gh", "run", "cancel", os.environ["GITHUB_RUN_ID"]])
+              time.sleep(120)
+          PY
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
