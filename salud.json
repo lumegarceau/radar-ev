@@ -1,6 +1,8 @@
 {
- "ts": 1796374379.9180071,
- "problemas": [],
+ "ts": 1796376917.9205012,
+ "problemas": [
+  "Betsson: sin actualizarse desde hace 14 h."
+ ],
  "estado": {
   "sportium": {
    "ceros": 0,
@@ -29,9 +31,11 @@
   },
   "betinia": {
    "ceros": 0,
-   "max": 12,
+   "max": 10,
    "bajos": 0
   }
  },
- "avisados": {}
+ "avisados": {
+  "betsson": 1796376917.9205012
+ }
 }
