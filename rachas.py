@@ -413,6 +413,17 @@ for v in ARCH.values():
     lista_ayer.append(w)
 json.dump({"updated_at": datetime.now(MAD).strftime("%Y-%m-%d %H:%M"), "dia": ayer, "items": lista_ayer},
           open("rachas_ayer.json", "w"), ensure_ascii=False, separators=(",", ":"))
+# Rachas de hoy que ya han empezado, con su resultado cuando ya esta corregido (pestana Hoy)
+hoy_s = datetime.now(MAD).strftime("%Y-%m-%d")
+lista_hoy = []
+for v in ARCH.values():
+    if v["dia"] != hoy_s or v["ts"] > ahora_ts:
+        continue
+    w = dict(v)
+    w.setdefault("res", {"estado": "pendiente"})
+    lista_hoy.append(w)
+json.dump({"updated_at": datetime.now(MAD).strftime("%Y-%m-%d %H:%M"), "dia": hoy_s, "items": lista_hoy},
+          open("rachas_hoy.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print("archivo:", len(ARCH), "| de ayer:", len(lista_ayer), "| partidos por corregir:", len(pend),
       "| corregidos ahora:", sum(1 for v in ARCH.values() if "res" in v), "| peticiones:", gasto[0])
 

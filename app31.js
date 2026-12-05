@@ -114,6 +114,15 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
     return h+'<div class="n-f">Las cuotas pueden cambiar.</div></div>';
   }
   var fila=ficha;
+  function resP(a){
+    var g=0,p=0,n=0;
+    a.forEach(function(x){var e=(x.res||{}).estado;if(e==="acierto")g++;else if(e==="fallo")p++;else if(e==="no jugó")n++});
+    var t=[];
+    if(g)t.push(g+" ✔");
+    if(p)t.push(p+" ✘");
+    if(n)t.push(n+" nula"+(n>1?"s":""));
+    return t.join(" · ");
+  }
   function porLigas(F){
     var P={};
     F.forEach(function(x){var a=(P[x.pais]=P[x.pais]||{});var b=(a[x.liga]=a[x.liga]||{});(b[x.fixture]=b[x.fixture]||[]).push(x)});
@@ -134,7 +143,7 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
         fx.forEach(function(f){
           var g=P[p][lg][f].slice().sort(function(a,b){return b.prob-a.prob}),c0=g[0],km="rm|"+f;
           S.keys.push(km);
-          h+='<details class="pm" data-k="'+E(km)+'"'+(S.open[km]?" open":"")+'><summary><div class="pt"><b>'+crs(c0.hid)+E(c0.local)+' v '+crs(c0.aid)+E(c0.visitante)+'</b><small>'+E(c0.hora)+'</small></div><span class="ct">'+g.length+'</span></summary><div class="pb">'+g.map(ficha).join("")+'</div></details>';
+          h+='<details class="pm" data-k="'+E(km)+'"'+(S.open[km]?" open":"")+'><summary><div class="pt"><b>'+crs(c0.hid)+E(c0.local)+' v '+crs(c0.aid)+E(c0.visitante)+'</b><small>'+E(c0.hora)+'</small></div>'+(resP(g)?'<span class="res">'+resP(g)+'</span>':'')+'<span class="ct">'+g.length+'</span></summary><div class="pb">'+g.map(ficha).join("")+'</div></details>';
         });
         h+='</div></details>';
       });
@@ -155,7 +164,32 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
     var L=RA.ayer.items||[];
     if(!L.length)return h+'<div class="empty">'+(RA.ayer.vacio?'Todavía no hay rachas de ayer guardadas. Se empiezan a guardar desde hoy y mañana ya podrás verlas corregidas.':'No había rachas guardadas de ayer.')+'</div>';
     h+='<p class="ra-nt">Rachas que se publicaron para el '+E(RA.ayer.dia)+', con lo que pasó de verdad. Actualizado '+E(RA.ayer.updated_at||"")+'.</p>';
-    h+=chips([["ligas","Por ligas"],["buscar","Buscador"],["ayer","Ayer"],["res","Resultados"]],RA.sub,"raSet.bind(null,'sub')");
+    h+=chips([["ligas","Por ligas"],["buscar","Buscador"],["hoy","Hoy"],["ayer","Ayer"],["res","Resultados"]],RA.sub,"raSet.bind(null,'sub')");
+    h+='<div class="ra-l">Resultado</div>'+chips([["todos","Todas"],["acierto","Acertadas"],["fallo","Falladas"]],RA.rs,"raSet.bind(null,'rs')");
+    h+='<div class="ra-l">Dificultad</div><div class="ra-f">'+NIV.map(function(n){return '<button type="button" class="'+(RA.niv[n[0]]?'on':'')+'" onclick="raNiv(\''+n[0]+'\')">'+n[1]+'</button>'}).join("")+'</div>';
+    var F=L.filter(function(x){
+      if(!RA.niv[x.nivel])return false;
+      if(RA.rs!=="todos"&&(x.res||{}).estado!==RA.rs)return false;
+      return true;
+    });
+    h+='<div class="ra-l">'+F.length+' rachas</div>';
+    if(!F.length)return h+'<div class="empty">Ninguna con estos filtros.</div>';
+    return h+porLigas(F);
+  }
+  function cargaHoy(){
+    if(RA.hoy||RA.carg4)return;
+    RA.carg4=true;
+    fetch("rachas_hoy.json?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return {items:[],vacio:true}})
+      .then(function(j){RA.hoy=j;RA.carg4=false;if(S.tab==="rachas")draw()});
+  }
+  function hoyHtml(h0){
+    cargaHoy();
+    var h=h0;
+    if(!RA.hoy)return h+'<div class="empty">Cargando…</div>';
+    var L=RA.hoy.items||[];
+    if(!L.length)return h+'<div class="empty">Todavía no ha empezado ningún partido con rachas hoy.</div>';
+    h+='<p class="ra-nt">Rachas de los partidos de hoy que ya han empezado. Se corrigen unas 3 horas después del inicio. Actualizado '+E(RA.hoy.updated_at||"")+'.</p>';
+    h+=chips([["ligas","Por ligas"],["buscar","Buscador"],["hoy","Hoy"],["ayer","Ayer"],["res","Resultados"]],RA.sub,"raSet.bind(null,'sub')");
     h+='<div class="ra-l">Resultado</div>'+chips([["todos","Todas"],["acierto","Acertadas"],["fallo","Falladas"]],RA.rs,"raSet.bind(null,'rs')");
     h+='<div class="ra-l">Dificultad</div><div class="ra-f">'+NIV.map(function(n){return '<button type="button" class="'+(RA.niv[n[0]]?'on':'')+'" onclick="raNiv(\''+n[0]+'\')">'+n[1]+'</button>'}).join("")+'</div>';
     var F=L.filter(function(x){
@@ -214,7 +248,7 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
     var h=h0;
     if(!RA.res)return h+'<div class="empty">Cargando…</div>';
     var L=RA.res.items||[];
-    h+=chips([["ligas","Por ligas"],["buscar","Buscador"],["ayer","Ayer"],["res","Resultados"]],RA.sub,"raSet.bind(null,'sub')");
+    h+=chips([["ligas","Por ligas"],["buscar","Buscador"],["hoy","Hoy"],["ayer","Ayer"],["res","Resultados"]],RA.sub,"raSet.bind(null,'sub')");
     h+='<p class="ra-nt">Solo se guardan las rachas con EV positivo en el momento de publicarse y se cuentan con la mejor cuota que había antes del partido. Beneficio en unidades: 1 unidad apostada a cada una (acertada = cuota − 1, fallada = −1; si el jugador no juega o se aplaza, se anula). Actualizado '+E(RA.res.updated_at||"—")+'.</p>';
     if(!L.length)return h+'<div class="empty">'+(RA.res.vacio?'Todavía no hay resultados guardados. Se empiezan a guardar con las rachas que ya han jugado y tienen EV positivo; empezarán a salir tras las próximas ejecuciones del radar.':'Todavía no hay rachas corregidas con EV positivo.')+'</div>';
     h+='<div class="rs-i">'+numI("cmin","Cuota mín.")+numI("cmax","Cuota máx.")+numI("emin","EV mín. (%)")+numI("emax","EV máx. (%)")+'</div>';
@@ -251,6 +285,7 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
     carga();
     var h='<h2>Rachas</h2>';
     if(!RA.data)return h+'<div class="empty">Cargando…</div>';
+    if(RA.sub==="hoy")return hoyHtml(h);
     if(RA.sub==="ayer")return ayerHtml(h);
     if(RA.sub==="res")return resHtml(h);
     var L=RA.data.items||[];
@@ -260,7 +295,7 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
     dias.sort();
     var MKT=Object.assign({},MKE,MKJ);
     h+='<p class="ra-nt">Racha viva = veces seguidas que se ha cumplido la línea hasta el último partido. También salen patrones tipo 5/6 o 6/7. Actualizado '+E(RA.data.updated_at||"")+'.</p>';
-    h+=chips([["ligas","Por ligas"],["buscar","Buscador"],["ayer","Ayer"],["res","Resultados"]],RA.sub,"raSet.bind(null,'sub')");
+    h+=chips([["ligas","Por ligas"],["buscar","Buscador"],["hoy","Hoy"],["ayer","Ayer"],["res","Resultados"]],RA.sub,"raSet.bind(null,'sub')");
     h+='<div class="ra-l">Día</div>'+chips([["todos","Todos"]].concat(dias.map(function(d){return [d,diaL(d)]})),RA.dia,"raSet.bind(null,'dia')");
     if(RA.sub==="buscar"){
       h+='<div class="ra-l">Quién</div>'+chips([["todos","Todos"],["jugador","Jugadores"],["equipo","Equipos"]],RA.tipo,"raSet.bind(null,'tipo')");
