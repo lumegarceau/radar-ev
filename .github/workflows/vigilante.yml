@@ -31,6 +31,7 @@ jobs:
           python3 - <<'PY'
           import json, os, urllib.parse, urllib.request
           from datetime import datetime, timezone
+          from zoneinfo import ZoneInfo
           import subprocess
           msg = None
           ev, wf = os.environ.get("EVENTO"), os.environ.get("WF", "")
@@ -41,9 +42,14 @@ jobs:
               try:
                   t = json.load(open("radar-data.json"))["updated_at"]
                   h = (datetime.now(timezone.utc) - datetime.fromisoformat(t)).total_seconds() / 3600
-                  limite = 4 if ev == "workflow_run" else 9
-                  print("edad radar-data.json: %.1f h (limite %d)" % (h, limite))
-                  if h > limite:
+                  limite = 3.5
+                  print("edad radar-data.json: %.1f h (limite %.1f)" % (h, limite))
+                  ahora = datetime.now(ZoneInfo("Europe/Madrid"))
+                  minutos = ahora.hour * 60 + ahora.minute
+                  noche = 30 <= minutos < 450  # 00:30-07:30 hora de Espana: no se relanza
+                  if h > limite and noche:
+                      print("es de noche: no se relanza el radar")
+                  elif h > limite:
                       ocupado = 0
                       for st in ("in_progress", "queued"):
                           q = subprocess.run(["gh", "run", "list", "--workflow", "radar.yml", "--status", st, "--json", "databaseId"], capture_output=True, text=True)
