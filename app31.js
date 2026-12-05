@@ -167,9 +167,11 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
     h+=chips([["ligas","Por ligas"],["buscar","Buscador"],["hoy","Hoy"],["ayer","Ayer"],["res","Resultados"]],RA.sub,"raSet.bind(null,'sub')");
     h+='<div class="ra-l">Resultado</div>'+chips([["todos","Todas"],["acierto","Acertadas"],["fallo","Falladas"]],RA.rs,"raSet.bind(null,'rs')");
     h+='<div class="ra-l">Dificultad</div><div class="ra-f">'+NIV.map(function(n){return '<button type="button" class="'+(RA.niv[n[0]]?'on':'')+'" onclick="raNiv(\''+n[0]+'\')">'+n[1]+'</button>'}).join("")+'</div>';
+    h+='<div class="rs-i">'+numI("qmin","Cuota mínima")+'</div>';
     var F=L.filter(function(x){
       if(!RA.niv[x.nivel])return false;
       if(RA.rs!=="todos"&&(x.res||{}).estado!==RA.rs)return false;
+      if(!qOk(x))return false;
       return true;
     });
     h+='<div class="ra-l">'+F.length+' rachas</div>';
@@ -192,9 +194,11 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
     h+=chips([["ligas","Por ligas"],["buscar","Buscador"],["hoy","Hoy"],["ayer","Ayer"],["res","Resultados"]],RA.sub,"raSet.bind(null,'sub')");
     h+='<div class="ra-l">Resultado</div>'+chips([["todos","Todas"],["acierto","Acertadas"],["fallo","Falladas"]],RA.rs,"raSet.bind(null,'rs')");
     h+='<div class="ra-l">Dificultad</div><div class="ra-f">'+NIV.map(function(n){return '<button type="button" class="'+(RA.niv[n[0]]?'on':'')+'" onclick="raNiv(\''+n[0]+'\')">'+n[1]+'</button>'}).join("")+'</div>';
+    h+='<div class="rs-i">'+numI("qmin","Cuota mínima")+'</div>';
     var F=L.filter(function(x){
       if(!RA.niv[x.nivel])return false;
       if(RA.rs!=="todos"&&(x.res||{}).estado!==RA.rs)return false;
+      if(!qOk(x))return false;
       return true;
     });
     h+='<div class="ra-l">'+F.length+' rachas</div>';
@@ -203,6 +207,7 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
   }
   function num(v){v=String(v==null?"":v).replace(",",".").trim();if(v==="")return null;var n=parseFloat(v);return isNaN(n)?null:n}
   window.raNum=function(k,v){RA[k]=v;RA.max=60;draw()};
+  function qOk(x){var q=num(RA.qmin);return q==null||(x.mejor!=null&&x.mejor>=q)}
   function numI(k,tit){return '<label>'+tit+'<input type="text" inputmode="decimal" placeholder="—" value="'+E(RA[k])+'" onchange="raNum(\''+k+'\',this.value)"></label>'}
   function cargaRes(){
     if(RA.res||RA.carg3)return;
@@ -302,6 +307,7 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
       h+='<div class="ra-l">Mercado</div>'+chips([["todos","Todos"]].concat(Object.keys(mks).sort().map(function(k){return [k,MKT[k]||k]})),RA.mk,"raSet.bind(null,'mk')");
     }
     h+='<div class="ra-l">Dificultad</div><div class="ra-f">'+NIV.map(function(n){return '<button type="button" class="'+(RA.niv[n[0]]?'on':'')+'" onclick="raNiv(\''+n[0]+'\')">'+n[1]+'</button>'}).join("")+'<button type="button" class="'+(RA.cuota?'on':'')+'" onclick="raSet(\'cuota\','+(RA.cuota?0:1)+')">Solo con cuota</button></div>';
+    h+='<div class="rs-i">'+numI("qmin","Cuota mínima")+'</div>';
     if(RA.sub==="buscar")h+='<div class="ra-l">Ordenar por</div>'+chips([["prob","Probabilidad"],["ev","EV"],["racha","Racha"]],RA.ord,"raSet.bind(null,'ord')");
     var F=L.filter(function(x){
       if(RA.dia!=="todos"&&x.dia!==RA.dia)return false;
@@ -309,6 +315,7 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
       if(RA.mk!=="todos"&&x.mercado!==RA.mk)return false;
       if(!RA.niv[x.nivel])return false;
       if(RA.cuota&&!x.mejor)return false;
+      if(!qOk(x))return false;
       return true;
     });
     F.sort(function(a,b){
