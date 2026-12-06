@@ -223,6 +223,9 @@ for f in fixtures:
                 p = prob(h, b, MJ)
                 cs = cuo.get(("j", f["fid"], pid, st, n)) or []
                 m, cm = mejor(cs)
+                # Una sola casa con cuota muy superior a la justa: casi seguro es otro jugador (mismo nombre)
+                if cm and len(cs) == 1 and cm * p > 2.5:
+                    cs, m, cm = [], None, None
                 it = dict(base_f)
                 it.update({
                     "tipo": "jugador", "tid": tid, "equipo": eq["name"], "pid": pid,

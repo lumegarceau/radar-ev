@@ -52,6 +52,7 @@ BORRAR = (
     "1550194|Edoardo Corvi 2+ paradas",
     "1550187|Arijanet Muric 3+ paradas",
     "1575217|Harry Kane 3+ remates",
+    "1653456|Roberto Carlos de la Rosa González 1+ entradas",
 )
 quitadas = 0
 sin_regla = 0
