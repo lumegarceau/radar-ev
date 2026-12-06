@@ -247,7 +247,7 @@ var ER={sub:"sel",data:null,cargando:false,f:{mk:"",casa:"",solo:"act",ord:"gap"
   };
   window.curCambio=function(){if(S.tab==="errores"||S.tab==="resultados")draw()};
   window.erS=function(s){ER.sub=s;if(s==="todos"||s==="fuera")ER.data=null;if(s==="fuera"&&window.CUENTA)CUENTA.curCargar(true);draw()};
-  window.erF=function(k,v){ER.f[k]=v;draw()};
+  window.erF=function(k,v){if(k==="fp")ER.fp=v;else ER.f[k]=v;draw()};
   window.erG=function(g,k,v){
     if(g!=="d"){ER[g][k]=v;draw();return}
     if(!v||!adm())return;
