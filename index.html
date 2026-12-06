@@ -9,12 +9,29 @@
 <meta name="apple-mobile-web-app-title" content="Radar EV">
 <title>Radar EV · Apuestas de valor en fútbol</title>
 <link rel="manifest" href="manifest.json">
+<link rel="preload" as="image" href="splash.webp">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="style.css?v=22">
 <link rel="stylesheet" href="ficha.css?v=22">
 <link rel="stylesheet" href="tema.css?v=9">
 </head>
 <body>
+<div id="splash" style="position:fixed;left:0;top:0;right:0;bottom:0;z-index:100000;background:#03100a url(splash.webp) center/cover no-repeat;transition:opacity .5s"></div>
+<script>
+(function(){
+  // Intro mientras carga: minimo 1,8 s y hasta que haya datos (maximo 6 s)
+  var t0=Date.now(),ocu=false;
+  function quita(){
+    if(ocu)return;ocu=true;
+    var e=document.getElementById("splash");if(!e)return;
+    e.style.opacity="0";setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e)},550);
+  }
+  function listo(){var ms=Date.now()-t0;if(ms<1800)return false;if(ms>=6000)return true;try{return !!(window.S&&S.data&&S.data.length)}catch(e){return true}}
+  function mira(){if(listo())quita();else setTimeout(mira,150)}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mira);else mira();
+  setTimeout(quita,8000);
+})();
+</script>
 <div id="err"></div>
 <header><div class="wrap">
 <div class="top"><div class="logo"><img src="logo-radar.png" alt="">EV <i>RADAR</i></div><button id="appbtn" onclick="abrirApp()">Descargar app</button><a class="canal" href="https://superaumentos.es" target="_blank" rel="noopener" aria-label="Canal de SuperAumentos" title="SuperAumentos"><img src="canal.png" alt="SuperAumentos" width="38" height="38"></a></div>
