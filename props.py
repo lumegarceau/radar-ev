@@ -461,6 +461,12 @@ for lid, (pais, liga) in LIGAS.items():
                 if pid < 0:
                     cuenta("eq_sin_prob" if r is None else "eq_hist_bajo")
                 continue
+            # Una sola casa con una cuota mucho mas alta que la justa del modelo: casi seguro es un
+            # jugador distinto con nombre parecido (ej. dos "De la Rosa", uno en cada equipo).
+            if pid >= 0 and len(q) == 1 and max(q.values()) * r["prob"] > 2.5:
+                cuenta("cuota_sospechosa")
+                print("cuota sospechosa descartada:", e["n"], stat, n, q, round(r["prob"], 2))
+                continue
             if pid < 0:
                 cuenta("eq_publicada")
             ex = rjug.extras(e["g"], stat)
