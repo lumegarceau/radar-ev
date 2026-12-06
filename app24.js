@@ -5,7 +5,10 @@ var RV={f:{ev:"",evmin:"",evmax:"",p:"",c:"",liga:"",mk:"",tipo:"",ver:""},t5:5,
   ".rf label{font-size:12px;color:var(--mu)}"+
   ".rf input{display:block;width:100%;margin-top:3px;padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;color:var(--tx);background:#fff;box-sizing:border-box}"+
   ".rf select{display:block;width:100%;margin-top:3px;padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;color:var(--tx);background:#fff}"+
-  ".h3r{margin:14px 0 6px;font-size:14px}";
+  ".h3r{margin:14px 0 6px;font-size:14px}"+
+  ".rl{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0}"+
+  ".rl1{display:flex;justify-content:space-between;gap:8px;font-weight:700}"+
+  ".rl2{font-size:12px;color:var(--mu);margin-top:2px}";
   document.head.appendChild(s);
   var MK={corners:"córners",cards:"tarjetas",fouls:"faltas",shots:"remates",sot:"remates a puerta",goals:"goles",offsides:"fueras de juego",drawn:"faltas recibidas",saves:"paradas",tk:"entradas"};
   var TN={eq_over:"Equipo +",eq_under:"Equipo -",total_over:"Total +",total_under:"Total -",jugador:"Jugador"};
@@ -113,6 +116,25 @@ var RV={f:{ev:"",evmin:"",evmax:"",p:"",c:"",liga:"",mk:"",tipo:"",ver:""},t5:5,
     if(fl.length>5)h+=mas(RV.t5,"r24t",[5,10,20,999]);
     return h;
   }
+  function sgp(x){return (x>=0?"+":"")+Math.round(x)+" %"}
+  function listaRes(L){
+    var ls=L.slice().sort(function(x,y){return (Date.parse(y.inicio)-Date.parse(x.inicio))||(y.prob-x.prob)});
+    var h='<div class="upd">Estas son las selecciones que se cuentan arriba, con los filtros, el periodo y la cuota elegidos. Si la cuota usada es la máxima, se indica también la última que se vio.</div>';
+    ls.slice(0,300).forEach(function(r){
+      var c=cuo(r),b=(r[R.base]||r.max||{}),u=r.ultima||{};
+      var e=(r.prob*c-1)*100;
+      var st=r.estado==="ganada"?'<b class="pos">Ganada</b>':r.estado==="perdida"?'<b class="neg">Perdida</b>':r.estado==="nula"?'<b>Nula</b>':'<b>Pendiente</b>';
+      var hr=new Date(r.inicio).toLocaleTimeString("es-ES",{timeZone:"Europe/Madrid",hour:"2-digit",minute:"2-digit"});
+      var f=fmd(r);
+      h+='<div class="rl"><div class="rl1"><span>'+esc(r.suceso)+'</span>'+st+'</div>'+
+        '<div class="rl2">'+esc(r.local)+' - '+esc(r.visitante)+' · '+f.slice(8)+'/'+f.slice(5,7)+' '+hr+'</div>'+
+        '<div class="rl2">Cuota '+f2(c)+(b.b?' en '+esc(b.b):'')+' · EV '+sgp(e)+' · prob. '+Math.round(r.prob*100)+' %'+
+        (u.c&&Math.abs(u.c-c)>0.004?' · última cuota '+f2(u.c)+' (EV '+sgp((r.prob*u.c-1)*100)+')':'')+'</div></div>';
+    });
+    if(ls.length>300)h+='<div class="upd">Se muestran las 300 más recientes.</div>';
+    return h;
+  }
+  window.r24l=function(){RV.lst=!RV.lst;draw()};
   window.r24f=function(k,v){RV.f[k]=v;draw()};
   window.r24t=function(v){RV.t5=+v;draw()};
   window.r24d=function(v){RV.dn=+v;draw()};
@@ -155,6 +177,8 @@ var RV={f:{ev:"",evmin:"",evmax:"",p:"",c:"",liga:"",mk:"",tipo:"",ver:""},t5:5,
     var res=A.g+A.p;
     h+='<div class="sum"><div><span>Acierto</span><b>'+pct(A.g,res)+'</b></div><div><span>Beneficio</span>'+bn(A.b)+'</div><div><span>ROI</span><b>'+(res?Math.round(A.b*100/res)+"%":"-")+'</b></div></div>';
     h+='<div class="upd">'+A.g+" ganadas · "+A.p+" perdidas · "+A.n+" nulas · "+A.pen+" pendientes"+(A.rev?" · "+A.rev+" a revisar":"")+'</div>';
+    h+='<div class="chips"><button class="'+(RV.lst?"on":"")+'" onclick="r24l()">'+(RV.lst?"Ocultar lista":"Ver lista ("+L.length+")")+'</button></div>';
+    if(RV.lst)h+=listaRes(L);
     h+=top5Html(allV);
     h+="<h2>Calibración (todas las resueltas)</h2>";
     R.data=allV;
