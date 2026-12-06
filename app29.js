@@ -25,6 +25,8 @@ var ES={sec:"sel",casa:""};
     ER.cargando=true;
     fetch("errores.json?t="+Date.now()).then(function(r){return r.json()}).catch(function(){return {sel:{}}}).then(function(j){ER.data=j;ER.cargando=false;if(S.tab==="resultados")draw()});
   }
+  function esNum(v){v=String(v==null?"":v).replace(",",".").trim();if(v==="")return null;var n=parseFloat(v);return isNaN(n)?null:n}
+  window.esN=function(k,v){ES[k]=v;draw()};
   function errStats(){
     var h='<h2>Errores de cuota</h2><p class="upd">Estadísticas de los errores publicados en la pestaña Errores de cuota › Errores fuera radar (selección automática; se cuentan solo desde el 21/11, cuando empezó la revisión actual). Aparte de las estadísticas de selecciones y de los Top 5. Se cuenta 1 unidad por error a la cuota elegida abajo.</p>';
     h+=chips(PERS,R.per,"rP");
@@ -39,6 +41,12 @@ var ES={sec:"sel",casa:""};
     if(ES.casa&&!casas[ES.casa])ES.casa="";
     h+='<div class="upd">Casa</div>'+chips(lc,ES.casa,"esC");
     var L=ES.casa?base.filter(function(r){return casaDe(r)===ES.casa}):base;
+    var emin=esNum(ES.emin),emax=esNum(ES.emax);
+    h+='<div class="rs-i"><label>EV mín. (%)<input type="text" inputmode="decimal" placeholder="—" value="'+esc(ES.emin||"")+'" onchange="esN(\'emin\',this.value)"></label><label>EV máx. (%)<input type="text" inputmode="decimal" placeholder="—" value="'+esc(ES.emax||"")+'" onchange="esN(\'emax\',this.value)"></label></div>';
+    if(emin!=null||emax!=null){
+      L=L.filter(function(r){var e=(r.auto||{}).ev;if(e==null)return false;e=e*100;return (emin==null||e>=emin)&&(emax==null||e<=emax)});
+      h+='<div class="upd">Filtrado por EV'+(emin!=null?' desde '+String(emin).replace(".",",")+' %':'')+(emax!=null?' hasta '+String(emax).replace(".",",")+' %':'')+'. El EV es el que calculó el radar al detectar el error.</div>';
+    }
     var A=acc();L.forEach(function(r){suma(A,r)});
     var res=A.g+A.p;
     h+='<div class="sum"><div><span>Acierto</span><b>'+pct(A.g,res)+'</b></div><div><span>Beneficio</span>'+bn(A.b)+'</div><div><span>ROI</span><b>'+(res?Math.round(A.b*100/res)+"%":"-")+'</b></div></div>';
@@ -56,8 +64,8 @@ var ES={sec:"sel",casa:""};
     if(D.length){
       var ic={ganada:"✓ ganada",perdida:"✗ perdida",nula:"nula",pendiente:"pendiente",revisar:"a revisar"};
       h+='<h3 class="h3r">Últimos errores'+(ES.casa?' de '+esc(ES.casa):'')+'</h3>';
-      h+=tabla(["Día","Suceso","Cuota","Casa","Resultado"],D.map(function(r){
-        return [String(r.inicio).slice(8,10)+"/"+String(r.inicio).slice(5,7),esc(r.suceso),String(cuo(r).toFixed(2)).replace(".",","),esc(casaDe(r)),ic[r.estado]||r.estado];
+      h+=tabla(["Día","Suceso","Cuota","EV","Casa","Resultado"],D.map(function(r){
+        var ev=(r.auto||{}).ev;return [String(r.inicio).slice(8,10)+"/"+String(r.inicio).slice(5,7),esc(r.suceso),String(cuo(r).toFixed(2)).replace(".",","),ev==null?"-":Math.round(ev*100)+"%",esc(casaDe(r)),ic[r.estado]||r.estado];
       }));
     }
     h+='<p class="upd">Ojo: con pocos datos no se puede sacar conclusiones. Un error de cuota no garantiza ganar dinero: las casas pueden limitar la apuesta, anularla o corregir la cuota.</p>';
