@@ -99,7 +99,8 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
     else h+='<div class="n-e"><u>Cuota</u><i>'+f2(x.justa)+'</i><span>Justa · sin cuota aún</span></div></div>';
     h+='<div class="bar"><u style="width:'+Math.round(x.prob*100)+'%"></u></div>';
     var big=x.nivel==="dificil"?5:x.nivel==="medio"?6:8;
-    var rt=(x.viva>=big?x.viva+' seguidos':'')+(x.patron?(x.viva>=big?' · ':'')+x.patron:'');
+    var pt=x.patron;
+    var rt=(x.viva>=big?x.viva+' seguidos':'')+(pt?(x.viva>=big?' · ':'')+pt:'');
     var T=[["Racha",rt||(x.viva+" seguidos")]];
     if(x.mejor!=null)T.push(["Mejor cuota",lk(x.casa,E(f2(x.mejor)+" · "+(x.casa||"")),"ra-a"),1]);
     T.push(["Dificultad",x.nivel==="dificil"?"Difícil":x.nivel==="medio"?"Media":"Fácil"]);

@@ -76,6 +76,21 @@ def evaluar(h, base):
     return None
 
 
+def tramo(h, base, patron):
+    """Mejor tramo reciente: el mas largo que termina en el ultimo partido
+    y mantiene el porcentaje exigido del nivel (p.ej. 14/15 mejor que 9/10)."""
+    if not patron:
+        return patron
+    lvl, minviva, k, w = nivel(base)
+    thr = min(k / w, 0.85)
+    mejor_ = None
+    for L in range(w, len(h) + 1):
+        a = sum(h[-L:])
+        if a < L and a / L >= thr - 1e-9:
+            mejor_ = "%d/%d" % (a, L)
+    return mejor_ or patron
+
+
 def frio(h, s, patron):
     w = max(s, int(patron.split("/")[1]) if patron else 0)
     ant = h[-(w + 12):-w] if len(h) > w else []
@@ -230,8 +245,8 @@ for f in fixtures:
                 it.update({
                     "tipo": "jugador", "tid": tid, "equipo": eq["name"], "pid": pid,
                     "nombre": e["n"], "pos": e.get("pos"), "num": (sq.get(str(pid)) or {}).get("num"),
-                    "mercado": st, "n": n, "viva": s, "patron": patron, "nivel": lvl,
-                    "hist": h[-12:], "vals": vals[-12:], "base": round(b, 3),
+                    "mercado": st, "n": n, "viva": s, "patron": tramo(h, b, patron), "nivel": lvl,
+                    "hist": h[-20:], "vals": vals[-20:], "base": round(b, 3),
                     "prob": round(p, 3), "justa": round(1 / p, 2),
                     "cuotas": cs, "mejor": cm, "casa": m["b"] if m else None,
                     "ev": round(p * cm - 1, 3) if cm else None,
@@ -270,8 +285,8 @@ for f in fixtures:
                 it.update({
                     "tipo": "equipo", "tid": tid, "equipo": eq["name"],
                     "nombre": eq["name"], "mercado": st, "n": n, "viva": s,
-                    "patron": patron, "nivel": lvl, "hist": h[-12:],
-                    "vals": vals[-12:], "base": round(b, 3), "prob": round(p, 3),
+                    "patron": tramo(h, b, patron), "nivel": lvl, "hist": h[-20:],
+                    "vals": vals[-20:], "base": round(b, 3), "prob": round(p, 3),
                     "justa": round(1 / p, 2), "cuotas": cs, "mejor": cm,
                     "casa": m["b"] if m else None,
                     "ev": round(p * cm - 1, 3) if cm else None,
