@@ -57,7 +57,8 @@ def post(ruta, cuerpo):
     req = urllib.request.Request(
         URL + ruta,
         data=json.dumps(cuerpo).encode(),
-        headers={"Content-Type": "application/json", "Authorization": "Bearer " + SECRETO},
+        headers={"Content-Type": "application/json", "Authorization": "Bearer " + SECRETO,
+                 "User-Agent": "Mozilla/5.0 (compatible; RadarEV-avisos/1.0)", "Accept": "application/json"},
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=60) as r:
