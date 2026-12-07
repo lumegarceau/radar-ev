@@ -1,6 +1,6 @@
 // Ajustes › Alertas: avisos en el móvil cuando una selección alcanza el EV que elijas.
 (function(){
-  var API="";   // dirección del servidor de avisos (se rellena al desplegarlo)
+  var API="https://radar-push.lumegarceau.workers.dev";   // dirección del servidor de avisos (se rellena al desplegarlo)
   var INFO="Recibe un aviso en este dispositivo cuando aparezca una selección con el EV, la cuota y la probabilidad que elijas.\nSolo avisa cuando una selección alcanza o supera tu EV por primera vez.\nSe comprueba al terminar cada pasada del radar, es decir, varias veces al día, no al instante. Las cuotas pueden cambiar.\nEs información, no una recomendación de apuesta. Solo para mayores de 18 años.";
   var abierto=false;
   function bd(){
