@@ -103,12 +103,6 @@ jobs:
       - name: Descartar pasada incompleta (se conserva la anterior)
         run: python proteger.py
         continue-on-error: true
-      - name: Avisos push (selecciones que alcanzan el EV de cada usuario)
-        run: python alertas.py
-        continue-on-error: true
-        env:
-          PUSH_URL: ${{ secrets.PUSH_URL }}
-          PUSH_SECRETO: ${{ secrets.PUSH_SECRETO }}
       - name: Guardar datos
         if: always()
         run: |
@@ -117,6 +111,26 @@ jobs:
           git rm -r -q --cached __pycache__ || true
           git add -A
           git commit -m "radar" || echo "sin cambios"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort || true
+            sleep 5
+          done
+          exit 1
+      - name: Avisos push (esperan a que la web muestre los datos nuevos)
+        if: always()
+        run: python alertas.py
+        continue-on-error: true
+        env:
+          PUSH_URL: ${{ secrets.PUSH_URL }}
+          PUSH_SECRETO: ${{ secrets.PUSH_SECRETO }}
+      - name: Guardar estado de avisos
+        if: always()
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add alertas_estado.json || true
+          git commit -m "avisos" || { echo "sin cambios"; exit 0; }
           for i in 1 2 3; do
             git pull --rebase -X theirs && git push && exit 0
             git rebase --abort || true
