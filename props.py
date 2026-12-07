@@ -80,6 +80,10 @@ EXCLUIR_CASA_JUGADOR = set([
     ("Codere", "pedro guilherme abreu"),
     ("Codere", "pedro guilherme"),
     ("Codere", "pedro"),
+    # Gran Casino Madrid no ofrece los remates a puerta de Mbappe en su web (confirmado a mano el 07/12/2026)
+    ("Gran Casino Madrid", "kylian mbappe"),
+    ("Gran Casino Madrid", "k mbappe"),
+    ("Gran Casino Madrid", "mbappe"),
 ])
 
 
@@ -495,6 +499,7 @@ for lid, (pais, liga) in LIGAS.items():
                 "hora": dt.strftime("%d/%m %H:%M"),
                 "suceso": suc,
                 "l20": str(r["hits"]) + "/" + str(r["N"]),
+                "corta": True if r.get("corta") else None,
                 "l10": str(r["h10"]) + "/10",
                 "cond": str(r["hc"]) + "/" + str(r["nc"]),
                 "condTxt": "local" if es_local else "visitante",

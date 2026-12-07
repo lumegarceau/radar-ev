@@ -65,9 +65,45 @@
     return null;
   }
 
+  var CARGA=0;
+  function aviso38(t){
+    var d=document.createElement("div");d.className="toast38";d.textContent=t;
+    document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},6000);
+  }
+  // abre la ficha de la seleccion en el Radar: quita filtros, despliega pais > liga > partido y se desplaza hasta ella
+  function irFicha(r){
+    S.tab="radar";S.dia=r.dia;S.minEv="";S.minP="";S.minC="";
+    S.open["p|"+r.pais]=1;S.open["l|"+r.pais+"|"+r.liga]=1;S.open["m|"+r.fixture]=1;
+    draw();
+    setTimeout(function(){
+      var el=null,bs=document.querySelectorAll("button[data-k]");
+      for(var i=0;i<bs.length;i++){
+        if(bs[i].getAttribute("data-k")===r.k){el=bs[i].closest(".k2wrap")||bs[i];break}
+      }
+      if(!el){
+        var pm=document.querySelector('details.pm[data-k="m|'+r.fixture+'"]');
+        if(pm){el=pm;aviso38("En el Radar solo se muestra, en cada partido, la línea con la cuota más cercana a 1,83. Esta selección no es esa línea: puede salir en los Top 5.")}
+        else aviso38("Esta selección no aparece ahora en el Radar.");
+      }
+      if(el){
+        el.scrollIntoView({block:"center"});
+        el.classList.add("flash38");
+        setTimeout(function(){el.classList.remove("flash38")},3000);
+      }
+    },200);
+  }
+  function faltan(){
+    for(var i=0;i<B.length;i++){
+      var ini=inicioDe(B[i]);
+      if((!ini||Date.now()<ini)&&!enRadar(B[i]))return true;
+    }
+    return false;
+  }
+
   var st=document.createElement("style");
   st.textContent=".al8f{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}.al8f button{border:1px solid var(--line,#dde3ea);background:var(--card,#fff);color:var(--tx,#111);border-radius:999px;padding:7px 14px;font:600 13px/1 inherit;cursor:pointer}.al8f button.on{background:var(--ac,#16a34a);border-color:var(--ac,#16a34a);color:#fff}.al8f .mt{margin-left:auto}"+
     ".al8{background:var(--card,#fff);border:1px solid var(--line,#dde3ea);border-radius:14px;padding:12px 14px;margin:0 0 10px;cursor:pointer}.al8.no{border-color:var(--ac,#16a34a);box-shadow:0 0 0 1px var(--ac,#16a34a) inset}.al8 .t{display:flex;align-items:center;gap:8px}.al8 .t b{flex:1;font-size:15px;line-height:1.3}.al8 .t em{font-style:normal;font-size:12px;color:var(--mu,#6b7280);white-space:nowrap}.al8 .pt{width:9px;height:9px;border-radius:50%;background:var(--ac,#16a34a);flex:none}.al8:not(.no) .pt{background:transparent;border:1.5px solid var(--line,#cbd5e1)}.al8 small{display:block;margin-top:4px;color:var(--mu,#6b7280);font-size:13px;line-height:1.4}.al8 .cad{display:inline-block;margin-top:6px;font-size:12px;color:var(--mu,#6b7280);background:var(--bg2,#eef1f4);border-radius:6px;padding:2px 8px}.al8.cd{opacity:.65}.al8 .ac{display:flex;gap:8px;margin-top:10px}.al8 .ac button{border:1px solid var(--line,#dde3ea);background:transparent;color:var(--tx,#111);border-radius:9px;padding:7px 12px;font:600 13px/1 inherit;cursor:pointer}.al8 .ac button.p{background:var(--ac,#16a34a);border-color:var(--ac,#16a34a);color:#fff}"+
+    ".flash38{outline:3px solid var(--ac,#16a34a);outline-offset:3px;border-radius:14px;transition:outline-color .4s}.toast38{position:fixed;left:16px;right:16px;bottom:96px;z-index:60;background:#111827;color:#fff;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.4;box-shadow:0 6px 20px rgba(0,0,0,.3)}"+
     ".al8e{text-align:center;color:var(--mu,#6b7280);padding:28px 12px;line-height:1.5}.al8e button{margin-top:12px;border:0;background:var(--ac,#16a34a);color:#fff;border-radius:10px;padding:10px 16px;font:600 14px/1 inherit;cursor:pointer}";
   document.head.appendChild(st);
 
@@ -78,6 +114,7 @@
     h+='<small>'+esc(a.partido)+(a.hora?' · '+esc(a.hora):'')+'</small>';
     h+='<small>Cuota '+coma(a.cuota,2)+(a.casa?' en '+esc(a.casa):'')+' · Prob. '+Math.round(a.prob)+' %'+(a.prev!=null?' · Antes +'+coma(a.prev,1)+' %':'')+'</small>';
     if(cad)h+='<span class="cad">Partido empezado</span>';
+    if(!cad&&!r)h+='<span class="cad">No aparece ahora en el Radar</span>';
     h+='<div class="ac">'+(r&&!cad?'<button type="button" class="p" data-a="ver">Ver en el Radar</button>':'')+'<button type="button" data-a="t">'+(a.leida?'Marcar como no leída':'Marcar como leída')+'</button></div></div>';
     return h;
   }
@@ -122,6 +159,8 @@
       if(a)a.innerHTML=vista();
     }else d8();
     campana();
+    // si hay avisos que la app aun no conoce (datos antiguos), se recargan los datos una vez
+    if(S.tab==="alertas"&&Date.now()-CARGA>30000&&faltan()){CARGA=Date.now();try{load()}catch(e){}}
   };
 
   document.addEventListener("click",function(e){
@@ -146,7 +185,7 @@
       var m3={};m3[k]=true;
       var r=enRadar(a);
       marca(m3).then(function(){
-        if(r){S.tab="radar";S.dia=r.dia;draw();window.scrollTo(0,0)}else draw();
+        if(r)irFicha(r);else draw();
       });
       return;
     }

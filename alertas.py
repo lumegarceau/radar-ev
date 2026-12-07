@@ -4,6 +4,7 @@ Necesita los secretos PUSH_URL y PUSH_SECRETO. Sin ellos no hace nada."""
 import json
 import os
 import sys
+import time
 import urllib.request
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -18,6 +19,9 @@ CUOTA_MIN = 1.40   # igual que en la pestana Radar
 OBJETIVO = 1.83    # igual que en la pestana Radar: una linea por partido
 MAX_ALERTAS = 30
 DIAS_ESTADO = 3
+WEB = os.environ.get("WEB_URL", "https://lumegarceau.github.io/radar-ev").rstrip("/")
+ESPERA_MAX = int(os.environ.get("ESPERA_MAX", "480"))   # segundos como maximo esperando a la web
+ESPERA_PASO = int(os.environ.get("ESPERA_PASO", "20"))
 
 if not URL or not SECRETO:
     print("avisos push sin configurar (faltan PUSH_URL / PUSH_SECRETO)")
@@ -103,6 +107,8 @@ for k, (d, c, cu, casa, ini) in lineas.items():
         continue
     clave = "%s|%s" % (c["fixture"], c["suceso"])
     previo = (evs.get(clave) or {}).get("ev")
+    qs = sorted((o["c"] for o in (c.get("cuotas") or []) if o.get("c")), reverse=True)
+    sospechosa = len(qs) > 1 and qs[0] > 1.25 * qs[1]   # misma regla que "error de cuota" en la app
     if previo is None or ev > previo + 1e-6:
         alertas.append({
             "id": clave,
@@ -110,7 +116,7 @@ for k, (d, c, cu, casa, ini) in lineas.items():
             "prev": None if previo is None else round(previo * 100, 1),
             "cuota": cu,
             "casa": casa,
-            "suceso": c["suceso"],
+            "suceso": c["suceso"] + (" · posible error de cuota" if sospechosa else ""),
             "partido": "%s v %s" % (c.get("local", ""), c.get("visitante", "")),
             "hora": c.get("hora", ""),
             "prob": round(c["prob"] * 100),
@@ -142,6 +148,35 @@ if not alertas:
     print("sin cambios que avisar")
     sys.exit(0)
 
+def esperar_web():
+    """Los avisos salen despues de que la web ya muestre los datos de esta pasada, para que
+    al abrir un aviso la ficha ya este actualizada. Si no se publica a tiempo, se envian igual."""
+    try:
+        objetivo = json.load(open(FR)).get("updated_at")
+    except Exception:
+        return
+    if not objetivo:
+        return
+    t0 = time.time()
+    while True:
+        try:
+            req = urllib.request.Request(
+                "%s/%s?t=%d" % (WEB, FR, int(time.time())),
+                headers={"User-Agent": "Mozilla/5.0 (compatible; RadarEV-avisos/1.0)", "Cache-Control": "no-cache"},
+            )
+            with urllib.request.urlopen(req, timeout=20) as r:
+                if json.loads(r.read().decode("utf-8")).get("updated_at") == objetivo:
+                    print("la web ya muestra los datos nuevos (esperados %d s)" % (time.time() - t0))
+                    return
+        except Exception as e:
+            print("esperando a la web:", repr(e)[:80])
+        if time.time() - t0 + ESPERA_PASO > ESPERA_MAX:
+            print("la web no se actualizo en %d s: se envian los avisos igualmente" % ESPERA_MAX)
+            return
+        time.sleep(ESPERA_PASO)
+
+
+esperar_web()
 try:
     cursor = None
     total = 0
