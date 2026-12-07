@@ -40,6 +40,15 @@
   function instalada(){return window.navigator.standalone===true||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)}
   function soporte(){return "serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window}
   function msg(t){var e=document.getElementById("al-msg");if(e)e.textContent=t||""}
+  // aviso visible en la parte baja de la pantalla (se quita solo)
+  function toast(t,mal){
+    var d=document.createElement("div");
+    d.setAttribute("role","status");
+    d.style.cssText="position:fixed;left:16px;right:16px;bottom:96px;z-index:70;text-align:center;font:600 14px/1.4 inherit;color:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 6px 20px rgba(0,0,0,.3);background:"+(mal?"#b91c1c":"#15803d");
+    d.textContent=t;
+    document.body.appendChild(d);
+    setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d)},3500);
+  }
   function campos(c){
     c=c||{ev:15,c:1.4,p:0};
     function v(x){return String(x).replace(".",",")}
@@ -108,7 +117,7 @@
         cfg=cfg||{api:API};
         cfg.ev=ev;cfg.c=c;cfg.p=p;
         return guardar("cfg",cfg);
-      }).then(function(){msg("Cambios guardados.")}).catch(function(){msg("No se han podido guardar los cambios.")});
+      }).then(function(){msg("Cambios guardados.");toast("✓ Cambios guardados correctamente")}).catch(function(){msg("No se han podido guardar los cambios.");toast("No se han podido guardar los cambios",1)});
     },
     quitar:function(){
       navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription()}).then(function(sub){
