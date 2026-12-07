@@ -1,0 +1,157 @@
+"""Avisos push de Radar EV: tras cada pasada, manda al servidor de avisos las selecciones
+cuyo EV ha subido (el servidor decide a quién avisar segun el umbral de cada usuario).
+Necesita los secretos PUSH_URL y PUSH_SECRETO. Sin ellos no hace nada."""
+import json
+import os
+import sys
+import urllib.request
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+
+MAD = ZoneInfo("Europe/Madrid")
+URL = os.environ.get("PUSH_URL", "").rstrip("/")
+SECRETO = os.environ.get("PUSH_SECRETO", "")
+FR = "radar-data.json"
+FE = "alertas_estado.json"
+MIN_EV = 0.05      # por debajo no se avisa nunca (el usuario puede pedir 5 % como minimo)
+CUOTA_MIN = 1.40   # igual que en la pestana Radar
+OBJETIVO = 1.83    # igual que en la pestana Radar: una linea por partido
+MAX_ALERTAS = 30
+DIAS_ESTADO = 3
+
+if not URL or not SECRETO:
+    print("avisos push sin configurar (faltan PUSH_URL / PUSH_SECRETO)")
+    sys.exit(0)
+
+
+def inicio_de(hora, ahora):
+    try:
+        d, h = hora.split(" ")
+        dd, mm = d.split("/")
+        hh, mi = h.split(":")
+        t = datetime(ahora.year, int(mm), int(dd), int(hh), int(mi), tzinfo=MAD)
+        if (ahora - t).days > 200:
+            t = t.replace(year=ahora.year + 1)
+        return t
+    except Exception:
+        return None
+
+
+def grupo(c):
+    t = c.get("tipo") or "equipo"
+    if t == "jugador":
+        q = "p%s" % c.get("pid")
+    elif t == "total":
+        q = "tot"
+    else:
+        q = "e%s" % (c.get("tid") or c.get("equipo"))
+    return "|".join(map(str, [c["fixture"], t, q, c["mercado"], c.get("sentido") or "over"]))
+
+
+def mejor(c):
+    q = max((o for o in c.get("cuotas") or [] if o.get("c")), key=lambda o: o["c"], default=None)
+    return (q["c"], q["b"]) if q else (0, "")
+
+
+def post(ruta, cuerpo):
+    req = urllib.request.Request(
+        URL + ruta,
+        data=json.dumps(cuerpo).encode(),
+        headers={"Content-Type": "application/json", "Authorization": "Bearer " + SECRETO},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read().decode())
+
+
+ahora = datetime.now(MAD)
+try:
+    radar = json.load(open(FR))
+    cands = radar["days"][-1]["candidatos"]
+except Exception as e:
+    print("sin datos del radar:", e)
+    sys.exit(0)
+
+# una linea por jugador/equipo y mercado (la de cuota mas cercana a 1,83), solo partidos sin empezar
+lineas = {}
+for c in cands:
+    ini = inicio_de(c.get("hora", ""), ahora)
+    if ini is None or ahora >= ini:
+        continue
+    cu, casa = mejor(c)
+    if cu < CUOTA_MIN or not c.get("prob"):
+        continue
+    k = grupo(c)
+    d = abs(cu - OBJETIVO)
+    if k not in lineas or d < lineas[k][0] - 1e-9 or (abs(d - lineas[k][0]) < 1e-9 and c["prob"] > lineas[k][1]["prob"]):
+        lineas[k] = (d, c, cu, casa, ini)
+
+try:
+    estado = json.load(open(FE))
+    primera_vez = False
+except Exception:
+    estado = {"evs": {}}
+    primera_vez = True
+evs = estado.setdefault("evs", {})
+
+hoy = ahora.isoformat(timespec="minutes")
+alertas = []
+for k, (d, c, cu, casa, ini) in lineas.items():
+    ev = c["prob"] * cu - 1
+    if ev < MIN_EV:
+        continue
+    clave = "%s|%s" % (c["fixture"], c["suceso"])
+    previo = (evs.get(clave) or {}).get("ev")
+    if previo is None or ev > previo + 1e-6:
+        alertas.append({
+            "id": clave,
+            "ev": round(ev * 100, 1),
+            "prev": None if previo is None else round(previo * 100, 1),
+            "cuota": cu,
+            "casa": casa,
+            "suceso": c["suceso"],
+            "partido": "%s v %s" % (c.get("local", ""), c.get("visitante", "")),
+            "hora": c.get("hora", "")[-5:],
+            "prob": round(c["prob"] * 100),
+            "liga": c.get("liga", ""),
+        })
+        alertas[-1]["_ev"] = max(ev, previo or 0)
+    elif clave in evs:
+        evs[clave]["t"] = hoy
+
+todas = list(alertas)
+alertas.sort(key=lambda a: -a["ev"])
+alertas = alertas[:MAX_ALERTAS]
+for a in alertas:
+    estado["evs"][a["id"]] = {"ev": a.pop("_ev"), "t": hoy}
+corte = (ahora - timedelta(days=DIAS_ESTADO)).isoformat(timespec="minutes")
+estado["evs"] = {k: v for k, v in estado["evs"].items() if str(v.get("t", "")) >= corte}
+
+if primera_vez:
+    # primera pasada: se guarda lo que ya hay para no avisar de todo de golpe
+    for a in todas:
+        if "_ev" in a:
+            estado["evs"][a["id"]] = {"ev": a.pop("_ev"), "t": hoy}
+    json.dump(estado, open(FE, "w"), ensure_ascii=False)
+    print("primera pasada: estado guardado sin enviar avisos (%d lineas)" % len(estado["evs"]))
+    sys.exit(0)
+
+if not alertas:
+    json.dump(estado, open(FE, "w"), ensure_ascii=False)
+    print("sin cambios que avisar")
+    sys.exit(0)
+
+try:
+    cursor = None
+    total = 0
+    for i in range(300):
+        r = post("/enviar", {"alertas": alertas, "cursor": cursor, "nuevo": i == 0})
+        total += r.get("enviados", 0)
+        cursor = r.get("cursor")
+        if not cursor:
+            break
+    json.dump(estado, open(FE, "w"), ensure_ascii=False)
+    print("avisos: %d selecciones nuevas, %d notificaciones enviadas" % (len(alertas), total))
+except Exception as e:
+    # no se guarda el estado: en la proxima pasada se vuelve a intentar
+    print("no se pudieron enviar los avisos:", e)

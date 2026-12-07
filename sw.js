@@ -1,3 +1,77 @@
 self.addEventListener("install",function(e){self.skipWaiting()});
 self.addEventListener("activate",function(e){e.waitUntil(self.clients.claim())});
 self.addEventListener("fetch",function(e){});
+
+// ---------- Avisos (push) ----------
+// El aviso llega vacío: aquí se pregunta al servidor qué selecciones son nuevas y se filtran con los ajustes del usuario.
+function bd(){
+  return new Promise(function(ok,ko){
+    var r=indexedDB.open("radar-avisos",1);
+    r.onupgradeneeded=function(){r.result.createObjectStore("kv")};
+    r.onsuccess=function(){ok(r.result)};
+    r.onerror=function(){ko(r.error)};
+  });
+}
+function leer(k){
+  return bd().then(function(db){return new Promise(function(ok){
+    var q=db.transaction("kv").objectStore("kv").get(k);
+    q.onsuccess=function(){ok(q.result)};
+    q.onerror=function(){ok(null)};
+  })}).catch(function(){return null});
+}
+function guardar(k,v){
+  return bd().then(function(db){return new Promise(function(ok){
+    var t=db.transaction("kv","readwrite");t.objectStore("kv").put(v,k);
+    t.oncomplete=function(){ok()};t.onerror=function(){ok()};
+  })}).catch(function(){});
+}
+function coincide(a,c){
+  return a.ev>=c.ev&&a.cuota>=c.c&&a.prob>=c.p&&(a.prev===null||a.prev===undefined||a.prev<c.ev);
+}
+function esperar(ms){return new Promise(function(ok){setTimeout(ok,ms)})}
+function coma(x,d){return Number(x).toFixed(d).replace(".",",")}
+var LEGAL="Solo +18. Juega con responsabilidad.";
+function mensaje(m){
+  if(m.length===1){
+    var a=m[0];
+    return {title:"EV +"+coma(a.ev,1)+" % · "+a.suceso,
+      body:a.partido+" · "+a.hora+"\nCuota "+coma(a.cuota,2)+(a.casa?" en "+a.casa:"")+" · prob. "+a.prob+" %\n"+LEGAL};
+  }
+  var top=m.slice().sort(function(x,y){return y.ev-x.ev}).slice(0,3);
+  return {title:m.length+" selecciones nuevas con tu EV",
+    body:top.map(function(a){return "+"+coma(a.ev,0)+" % "+a.suceso}).join("\n")+(m.length>3?"\n y "+(m.length-3)+" más":"")+"\n"+LEGAL};
+}
+function aviso(ev){
+  return leer("cfg").then(function(cfg){
+    var intentos=[0,3000,8000];
+    function probar(i){
+      if(!cfg||!cfg.api)return Promise.resolve([]);
+      return esperar(intentos[i]).then(function(){
+        return fetch(cfg.api+"/api/alertas",{cache:"no-store"}).then(function(r){return r.json()}).catch(function(){return {alertas:[]}});
+      }).then(function(d){
+        var nuevas=(d.alertas||[]).filter(function(a){return a.ts>(cfg.visto||0)});
+        var m=nuevas.filter(function(a){return coincide(a,cfg)});
+        if(m.length||i>=intentos.length-1){
+          var maxTs=nuevas.reduce(function(x,a){return Math.max(x,a.ts)},cfg.visto||0);
+          cfg.visto=maxTs;
+          return guardar("cfg",cfg).then(function(){return m});
+        }
+        return probar(i+1);
+      });
+    }
+    return probar(0).then(function(m){
+      var t=m.length?mensaje(m):{title:"Radar EV",body:"Hay novedades en el radar. Ábrela para verlas.\n"+LEGAL};
+      return self.registration.showNotification(t.title,{
+        body:t.body,icon:"icon-192.png",badge:"icon-192.png",tag:"radar-ev-avisos",renotify:true,data:{url:"./"}
+      });
+    });
+  });
+}
+self.addEventListener("push",function(e){e.waitUntil(aviso(e))});
+self.addEventListener("notificationclick",function(e){
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(function(l){
+    for(var i=0;i<l.length;i++){if("focus" in l[i])return l[i].focus()}
+    return self.clients.openWindow("./");
+  }));
+});
