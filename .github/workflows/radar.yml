@@ -103,6 +103,12 @@ jobs:
       - name: Descartar pasada incompleta (se conserva la anterior)
         run: python proteger.py
         continue-on-error: true
+      - name: Avisos push (selecciones que alcanzan el EV de cada usuario)
+        run: python alertas.py
+        continue-on-error: true
+        env:
+          PUSH_URL: ${{ secrets.PUSH_URL }}
+          PUSH_SECRETO: ${{ secrets.PUSH_SECRETO }}
       - name: Guardar datos
         if: always()
         run: |
