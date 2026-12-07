@@ -41,6 +41,25 @@ function mensaje(m){
   return {title:m.length+" selecciones nuevas con tu EV",
     body:top.map(function(a){return "+"+coma(a.ev,0)+" % "+a.suceso}).join("\n")+(m.length>3?"\n y "+(m.length-3)+" más":"")+"\n"+LEGAL};
 }
+function aBandeja(m){
+  // guarda cada aviso recibido en la bandeja del dispositivo (7 dias) para verlos luego en la app
+  return leer("bandeja").then(function(b){
+    b=b||[];
+    var ids={};b.forEach(function(x){ids[x.k]=1});
+    var ahora=Date.now();
+    m.forEach(function(a){
+      var k=a.id+"|"+a.ts;
+      if(!ids[k])b.push({k:k,id:a.id,ts:a.ts,rec:ahora,ev:a.ev,prev:a.prev,cuota:a.cuota,casa:a.casa,suceso:a.suceso,partido:a.partido,hora:a.hora,prob:a.prob,liga:a.liga,leida:false});
+    });
+    var corte=ahora-7*864e5;
+    b=b.filter(function(x){return x.rec>=corte}).slice(-300);
+    return guardar("bandeja",b);
+  }).then(function(){
+    return self.clients.matchAll({type:"window",includeUncontrolled:true}).then(function(l){
+      l.forEach(function(c){try{c.postMessage({t:"bandeja"})}catch(e){}});
+    });
+  }).catch(function(){});
+}
 function aviso(ev){
   return leer("cfg").then(function(cfg){
     var intentos=[0,3000,8000];
@@ -61,8 +80,10 @@ function aviso(ev){
     }
     return probar(0).then(function(m){
       var t=m.length?mensaje(m):{title:"Radar EV",body:"Hay novedades en el radar. Ábrela para verlas.\n"+LEGAL};
-      return self.registration.showNotification(t.title,{
-        body:t.body,icon:"icon-192.png",badge:"icon-192.png",tag:"radar-ev-avisos",renotify:true,data:{url:"./"}
+      return (m.length?aBandeja(m):Promise.resolve()).then(function(){
+        return self.registration.showNotification(t.title,{
+          body:t.body,icon:"icon-192.png",badge:"icon-192.png",tag:"radar-ev-avisos",renotify:true,data:{url:m.length?"./?alertas=1":"./"}
+        });
       });
     });
   });
@@ -70,8 +91,15 @@ function aviso(ev){
 self.addEventListener("push",function(e){e.waitUntil(aviso(e))});
 self.addEventListener("notificationclick",function(e){
   e.notification.close();
+  var url=(e.notification.data&&e.notification.data.url)||"./";
+  var alertas=url.indexOf("alertas=1")>=0;
   e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(function(l){
-    for(var i=0;i<l.length;i++){if("focus" in l[i])return l[i].focus()}
-    return self.clients.openWindow("./");
+    for(var i=0;i<l.length;i++){
+      if("focus" in l[i]){
+        var c=l[i];
+        return c.focus().then(function(){if(alertas)try{c.postMessage({t:"abrirAlertas"})}catch(x){}},function(){});
+      }
+    }
+    return self.clients.openWindow(url);
   }));
 });

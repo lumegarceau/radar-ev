@@ -112,7 +112,7 @@ for k, (d, c, cu, casa, ini) in lineas.items():
             "casa": casa,
             "suceso": c["suceso"],
             "partido": "%s v %s" % (c.get("local", ""), c.get("visitante", "")),
-            "hora": c.get("hora", "")[-5:],
+            "hora": c.get("hora", ""),
             "prob": round(c["prob"] * 100),
             "liga": c.get("liga", ""),
         })

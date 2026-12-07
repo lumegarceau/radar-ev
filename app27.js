@@ -21,6 +21,78 @@ TABS=[["radar","Radar"],["rachas","Racha"],["errores","Errores"]];
     if(sync!==false&&window.CUENTA&&CUENTA.user&&CUENTA.guardar)CUENTA.guardar(FAV);
   }
   window.FAVS=function(){return FAV};
+  // guarda dentro de cada favorito su resultado en cuanto se resuelve, para que la estadistica no dependa del historial
+  var SNAPD=null;
+  function snapFav(){
+    if(!S.data||!S.data.length||SNAPD===S.data)return;
+    SNAPD=S.data;
+    var idx={},ch=false;
+    S.data.forEach(function(c){idx[c.k]=c});
+    Object.keys(FAV).forEach(function(k){
+      var c=idx[k],f=FAV[k];
+      if(!c||!f)return;
+      var fin=c.estado==="ganada"||c.estado==="perdida"||c.estado==="nula";
+      if(fin&&!(f.r&&f.r.e===c.estado)){f.r={e:c.estado,s:c.suceso,l:c.local,v:c.visitante,dia:c.dia,hm:c.hm};ch=true}
+    });
+    if(ch)guardaFav();
+  }
+  function snapC(k,f){
+    var r=f.r;
+    return {k:k,snap:1,suceso:r.s,local:r.l,visitante:r.v,dia:r.dia,hm:r.hm,estado:r.e,best:{c:f.c||1,b:f.b||""},q:[]};
+  }
+  function stat(L){
+    var g=0,pd=0,nl=0,pe=0,pr=0;
+    L.forEach(function(x){
+      var c=x.c,cu=x.f.c||c.best.c;
+      if(c.estado==="ganada"){g++;pr+=cu-1}
+      else if(c.estado==="perdida"){pd++;pr-=1}
+      else if(c.estado==="nula")nl++;
+      else pe++;
+    });
+    var res=g+pd;
+    return {n:L.length,g:g,p:pd,nl:nl,pe:pe,ac:res?Math.round(g/res*100):null,roi:res?pr/res*100:null};
+  }
+  var FRES=false,ET=[];
+  try{ET=JSON.parse(localStorage.getItem("rev_etapas")||"[]")||[]}catch(e){ET=[]}
+  function listaFav(){
+    var L=[];
+    Object.keys(FAV).forEach(function(k){
+      var f=FAV[k],c=S.data.filter(function(x){return x.k===k})[0];
+      if(c)L.push({c:c,f:f});
+      else if(f&&f.r)L.push({c:snapC(k,f),f:f});
+    });
+    return L;
+  }
+  window.favReset=function(n){
+    if(n===1){FRES=true;draw();return}
+    if(n===0){FRES=false;draw();return}
+    var L=listaFav(),st=stat(L),t0=Date.now();
+    Object.keys(FAV).forEach(function(k){if(FAV[k]&&FAV[k].t&&FAV[k].t<t0)t0=FAV[k].t});
+    if(L.length||Object.keys(FAV).length){
+      ET.unshift({a:t0,b:Date.now(),n:st.n,g:st.g,p:st.p,nl:st.nl,pe:st.pe,ac:st.ac,roi:st.roi});
+      try{localStorage.setItem("rev_etapas",JSON.stringify(ET.slice(0,30)))}catch(e){}
+    }
+    FAV={};guardaFav();FRES=false;FP="todo";draw();window.scrollTo(0,0);
+  };
+  function fdia2(t){try{return new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}catch(e){return ''}}
+  function colaFav(hay){
+    var h='';
+    if(hay){
+      if(FRES)h+='<div class="frs ask"><p>Se guardará un resumen de esta etapa y se borrarán tus favoritos y sus estadísticas para empezar de cero.</p><div><button type="button" class="ajp" onclick="favReset(2)">Sí, empezar de cero</button><button type="button" class="ajt" onclick="favReset(0)">Cancelar</button></div></div>';
+      else h+='<div class="frs"><button type="button" class="ajt" onclick="favReset(1)">Empezar de cero</button></div>';
+    }
+    if(ET.length){
+      h+='<div class="fdia">Etapas anteriores</div><div class="box">'+ET.map(function(e){
+        return '<div class="fet"><b>'+esc(fdia2(e.a))+' – '+esc(fdia2(e.b))+'</b><span>'+e.n+' seguidas · '+e.g+' ganadas · '+e.p+' perdidas · acierto '+(e.ac==null?'–':e.ac+'%')+' · balance '+(e.roi==null?'–':(e.roi>=0?'+':'')+e.roi.toFixed(0)+'%')+'</span></div>';
+      }).join('')+'</div>';
+    }
+    return h;
+  }
+  (function(){
+    var st=document.createElement('style');
+    st.textContent='.frs{margin:18px 0 8px;text-align:center}.frs.ask{background:var(--card,#fff);border:1px solid var(--line,#dde3ea);border-radius:12px;padding:12px}.frs.ask p{margin:0 0 10px;font-size:14px;line-height:1.4}.frs.ask div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.frs button{border:1px solid var(--line,#cbd5e1);background:var(--card,#fff);color:var(--tx,#111);border-radius:10px;padding:10px 16px;font:600 14px/1 inherit;cursor:pointer}.frs .ajp{background:#dc2626;border-color:#dc2626;color:#fff}.fet{padding:10px 14px;border-bottom:1px solid var(--line,#e5e7eb)}.fet:last-child{border-bottom:0}.fet b{display:block;font-size:14px}.fet span{display:block;margin-top:2px;font-size:13px;color:var(--mu,#6b7280);line-height:1.4}';
+    document.head.appendChild(st);
+  })();
   function starB(c){
     var on=!!FAV[c.k];
     return '<button type="button" class="st27'+(on?' on':'')+'" data-fk="'+esc(c.k)+'" aria-label="Favorito">'+SV.star+'</button>';
@@ -38,7 +110,7 @@ TABS=[["radar","Radar"],["rachas","Racha"],["errores","Errores"]];
     e.preventDefault();e.stopPropagation();
     var k=b.getAttribute('data-fk'),c=S.data.filter(function(x){return x.k===k})[0];
     if(FAV[k])delete FAV[k];
-    else FAV[k]={t:Date.now(),c:c?c.best.c:null,b:c?c.best.b:null,d:c?c.dia:null};
+    else FAV[k]={t:Date.now(),c:c?c.best.c:null,b:c?c.best.b:null,d:c?c.dia:null,i:c?{s:c.suceso,l:c.local,v:c.visitante,hm:c.hm,dia:c.dia}:null};
     guardaFav();pintaStars(k);
     if(S.tab==='favoritos')draw();
     else if(FAV[k])invita();
@@ -211,29 +283,21 @@ TABS=[["radar","Radar"],["rachas","Racha"],["errores","Errores"]];
   },true);
   function favRow(c,i){
     var f=FAV[c.k]||{},cu=f.c||c.best.c,b=f.b||c.best.b;
+    if(c.snap){
+      var p0=c.estado==="ganada"?'<span class="v pos">Ganada</span>':c.estado==="perdida"?'<span class="v neg">Perdida</span>':'<span class="v gr">Nula</span>';
+      return '<div class="tr"><div class="row"><span class="n">'+(i+1)+'</span><div class="g">'+esc(c.suceso)+'<small>'+esc(c.local)+' v '+esc(c.visitante)+' · '+fnum2(cu)+(b?' en '+esc(b):'')+'</small></div>'+p0+'</div></div>';
+    }
     var p=c.estado==="ganada"?'<span class="v pos">Ganada</span>':c.estado==="perdida"?'<span class="v neg">Perdida</span>':c.estado==="nula"?'<span class="v gr">Nula</span>':'<span class="v gr">'+esc(c.hm)+'</span>';
     return '<details class="tr" data-fk2="'+esc(c.k)+'"'+(FOPEN[c.k]?' open':'')+'><summary class="row"><span class="n">'+(i+1)+'</span><div class="g">'+esc(c.suceso)+'<small>'+esc(c.local)+' v '+esc(c.visitante)+' · '+fnum2(cu)+' en '+esc(b)+'</small></div>'+p+starB(c)+'<span class="ar">▾</span></summary><div class="tb">'+favEd(c,f)+bd(c)+cbody(c)+'</div></details>';
   }
   function favoritos(){
-    var ks=Object.keys(FAV),L=[];
-    ks.forEach(function(k){
-      var c=S.data.filter(function(x){return x.k===k})[0];
-      if(c)L.push({c:c,f:FAV[k]});
-    });
+    var ks=Object.keys(FAV),L=listaFav();
     var lim=0;
     if(FP==="7")lim=Date.now()-7*864e5;
     if(FP==="hoy")lim=-1;
     if(FP==="7")L=L.filter(function(x){return (x.f.t||0)>=lim});
     if(FP==="hoy")L=L.filter(function(x){return x.c.dia===hoyS()});
-    var g=0,pd=0,nl=0,pe=0,pr=0;
-    L.forEach(function(x){
-      var c=x.c,cu=x.f.c||c.best.c;
-      if(c.estado==="ganada"){g++;pr+=cu-1}
-      else if(c.estado==="perdida"){pd++;pr-=1}
-      else if(c.estado==="nula")nl++;
-      else pe++;
-    });
-    var res=g+pd,ac=res?Math.round(g/res*100):null,roi=res?pr/res*100:null;
+    var T=stat(L),g=T.g,pd=T.p,pe=T.pe,ac=T.ac,roi=T.roi;
     var h='<h2 class="h2f">Favoritos</h2>';
     if(window.CUENTA&&CUENTA.ok&&!CUENTA.user)h+='<div class="fvb"><span>Inicia sesión y tus favoritos te seguirán en todos tus dispositivos.</span><button type="button" onclick="modalCuenta()">Entrar</button></div>';
     else if(window.CUENTA&&CUENTA.user)h+='<div class="fvb ok"><span>Sesión iniciada como '+esc(CUENTA.user.email||CUENTA.user.name||'')+'</span></div>';
@@ -242,14 +306,14 @@ TABS=[["radar","Radar"],["rachas","Racha"],["errores","Errores"]];
     h+='<div class="fst f2"><div><span>Acierto</span><b>'+(ac==null?'–':ac+'%')+'</b></div><div><span>Balance con la cuota que marcaste</span><b class="'+(roi==null?'':roi>=0?'pos':'neg')+'">'+(roi==null?'–':(roi>=0?'+':'')+roi.toFixed(0).replace('.',',')+'%')+'</b></div></div>';
     if(!L.length){
       h+='<div class="t5e big">'+SV.star+'<span>'+(ks.length?'No hay favoritos en este periodo.':'Aún no tienes favoritos. Toca la estrella de una selección para seguirla y ver aquí tu estadística.')+'</span></div>';
-      return h;
+      return h+colaFav(ks.length>0);
     }
     var dias={};
     L.forEach(function(x){var d=x.c.dia||'';(dias[d]=dias[d]||[]).push(x.c)});
     Object.keys(dias).sort().reverse().forEach(function(d){
       h+='<div class="fdia">'+esc(diaL(d))+'</div><div class="box">'+dias[d].map(favRow).join("")+'</div>';
     });
-    return h;
+    return h+colaFav(true);
   }
   // ---------- Ajustes ----------
   function ajustes(){
@@ -265,6 +329,7 @@ TABS=[["radar","Radar"],["rachas","Racha"],["errores","Errores"]];
   }
   var d0=draw;
   draw=function(){
+    snapFav();
     var n=document.getElementById('nav'),esR=grupo(S.tab)==='radar';
     if(S.tab==='favoritos'||S.tab==='ajustes'||S.tab==='rachas'){
       nav();
