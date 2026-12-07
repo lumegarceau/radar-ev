@@ -298,12 +298,20 @@ def referencia(juegos, stat, n, es_local):
         return None
 
 
+N_LARGO = 14        # con 14 o mas partidos validos se aplica la regla normal
+N_MIN_CORTA = 10    # muestra corta: de 10 a 13 partidos validos...
+UMBRAL_CORTA = 0.81  # ...siempre que acierte al menos el 81 % de ellos (9/11 entra)
+
+
 def prob_jug(juegos, stat, n, es_local):
     jj = validos(juegos, stat)
     N = len(jj)
-    if N < 14:
+    if N < N_MIN_CORTA:
         return None
+    corta = N < N_LARGO
     hits = sum(1 for g in jj if g[stat] >= n)
+    if corta and hits < UMBRAL_CORTA * N:
+        return None
     cond = [g for g in jj if g["local"] == es_local][-10:]
     nc = len(cond)
     hc = sum(1 for g in cond if g[stat] >= n)
@@ -314,11 +322,13 @@ def prob_jug(juegos, stat, n, es_local):
     if nc and hc < 0.7 * nc:
         return None
     p = hits / N
+    if corta:
+        p = (hits + 1) / (N + 2)   # muestra corta: se suma un acierto y un fallo ficticios (mas prudente)
     if nc:
         w = nc / (nc + 10)
         p = ((1 - w) * p + w * hc / nc)
     return {"N": N, "hits": hits, "h10": h10, "hc": hc, "nc": nc,
-            "prob": round(p, 3)}
+            "prob": round(p, 3), "corta": corta}
 
 
 def extras(juegos, stat):
