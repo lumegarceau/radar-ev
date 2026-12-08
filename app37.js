@@ -56,6 +56,22 @@
       '<label>Cuota mínima<input id="al-c" inputmode="decimal" value="'+v(c.c)+'"></label>'+
       '<label>Prob. mínima (%)<input id="al-p" inputmode="decimal" value="'+v(c.p)+'"></label></div>';
   }
+  // Surebets (pruebas, solo administrador): margen minimo y casas que se excluyen
+  var SBX_DEF="";
+  function sbAdmin(){return !!(window.CUENTA&&CUENTA.admin)}
+  function sbCampos(c){
+    var on=c&&c.sb!=null,min=on?c.sb:1,x=on?(c.sx||""):SBX_DEF;
+    return '<div class="al-sb"><h4>Surebets <em>pruebas</em></h4><label class="al-ck"><input type="checkbox" id="al-sbon"'+(on?' checked':'')+'> Avisarme de surebets</label>'+
+      '<div class="al-f2"><label>Margen mínimo (%)<input id="al-sbmin" inputmode="decimal" value="'+String(min).replace(".",",")+'"></label>'+
+      '<label>Casas a excluir<input id="al-sbx" value="'+x.replace(/"/g,"")+'" placeholder="por ejemplo: 1xbet"></label></div>'+
+      '<p class="al-m">Con 1XBET solo se avisa desde el 5 %. Casas separadas por comas, en minúsculas y sin espacios (por ejemplo: 1xbet,paf). Déjalo vacío para recibir de todas.</p></div>';
+  }
+  function sbLeer(){
+    if(!sbAdmin())return {};
+    var on=document.getElementById("al-sbon");
+    if(!on||!on.checked)return {s:null};
+    return {s:Math.max(0,num("al-sbmin",1)),x:String((document.getElementById("al-sbx")||{}).value||"").toLowerCase().replace(/[^a-z0-9,]/g,"")};
+  }
   function pinta(){
     var cont=document.getElementById("al-cont");
     if(!cont)return;
@@ -72,7 +88,7 @@
     navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription()}).then(function(sub){
       return leer("cfg").then(function(cfg){
         var on=!!sub&&!!cfg&&Notification.permission==="granted";
-        cont.innerHTML=campos(on?cfg:null)+
+        cont.innerHTML=campos(on?cfg:null)+(sbAdmin()?sbCampos(on?cfg:null):'')+
           '<div class="al-b">'+
           (on?'<button type="button" class="ajp" onclick="AL37.guardar()">Guardar cambios</button><button type="button" onclick="AL37.probar()">Probar</button><button type="button" onclick="AL37.quitar()">Desactivar</button>'
              :'<button type="button" class="ajp" onclick="AL37.activar()">Activar alertas</button>')+
@@ -93,13 +109,13 @@
               return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(v.pub)});
             });
           }).then(function(sub){
-            return post("/api/suscribir",{endpoint:sub.endpoint,ev:ev,c:c,p:p}).then(function(r){
+            var q=sbLeer();return post("/api/suscribir",{endpoint:sub.endpoint,ev:ev,c:c,p:p,s:q.s,x:q.x}).then(function(r){
               if(!r.ok)throw new Error("servidor");
               return fetch(API+"/api/alertas").then(function(x){return x.json()}).catch(function(){return {alertas:[]}});
             });
           }).then(function(d){
             var visto=(d.alertas||[]).reduce(function(m,a){return Math.max(m,a.ts||0)},0);
-            return guardar("cfg",{api:API,ev:ev,c:c,p:p,visto:visto});
+            var q=sbLeer();return guardar("cfg",{api:API,ev:ev,c:c,p:p,sb:q.s==null?null:q.s,sx:q.x||"",visto:visto});
           }).then(function(){pinta()});
         });
       }).catch(function(){msg("No se han podido activar las alertas. Inténtalo de nuevo.")});
@@ -109,13 +125,15 @@
       if(ev<5){msg("El EV mínimo es 5 %.");return}
       navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription()}).then(function(sub){
         if(!sub)throw new Error("sin suscripción");
-        return post("/api/suscribir",{endpoint:sub.endpoint,ev:ev,c:c,p:p});
+        var q=sbLeer();
+        return post("/api/suscribir",{endpoint:sub.endpoint,ev:ev,c:c,p:p,s:q.s,x:q.x});
       }).then(function(r){
         if(!r.ok)throw new Error("servidor");
         return leer("cfg");
       }).then(function(cfg){
         cfg=cfg||{api:API};
         cfg.ev=ev;cfg.c=c;cfg.p=p;
+        if(sbAdmin()){var q=sbLeer();cfg.sb=q.s==null?null:q.s;cfg.sx=q.x||""}
         return guardar("cfg",cfg);
       }).then(function(){msg("Cambios guardados.");toast("✓ Cambios guardados correctamente")}).catch(function(){msg("No se han podido guardar los cambios.");toast("No se han podido guardar los cambios",1)});
     },
@@ -144,7 +162,7 @@
     }
   };
   var st=document.createElement("style");
-  st.textContent=".al-f{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:6px 0 10px}.al-f label{font-size:12px;color:#64748b;display:flex;flex-direction:column;gap:4px}.al-f input{font-size:16px;padding:9px 10px;border:1px solid var(--line,#dde3ea);border-radius:10px;background:#fff;color:var(--tx,#111);width:100%;box-sizing:border-box}.al-b{display:flex;flex-wrap:wrap;gap:8px}.al-m{margin:8px 0 0;font-size:12px;color:#64748b}";
+  st.textContent=".al-f{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:6px 0 10px}.al-f label{font-size:12px;color:#64748b;display:flex;flex-direction:column;gap:4px}.al-f input{font-size:16px;padding:9px 10px;border:1px solid var(--line,#dde3ea);border-radius:10px;background:#fff;color:var(--tx,#111);width:100%;box-sizing:border-box}.al-b{display:flex;flex-wrap:wrap;gap:8px}.al-m{margin:8px 0 0;font-size:12px;color:#64748b}.al-sb{margin:12px 0 10px;padding-top:10px;border-top:1px solid var(--line,#dde3ea)}.al-sb h4{margin:0 0 6px;font-size:14px}.al-sb h4 em{font-style:normal;font-size:11px;color:#b45309;margin-left:6px}.al-ck{display:flex;gap:8px;align-items:center;font-size:14px}.al-f2{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin:8px 0}.al-f2 label{font-size:12px;color:#64748b;display:flex;flex-direction:column;gap:4px}.al-f2 input{font-size:16px;padding:9px 10px;border:1px solid var(--line,#dde3ea);border-radius:10px;background:#fff;color:var(--tx,#111);width:100%;box-sizing:border-box}";
   document.head.appendChild(st);
   var d0=draw;
   draw=function(){

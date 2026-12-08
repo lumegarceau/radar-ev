@@ -3,10 +3,9 @@
 // y la app los aplica al momento a todos los usuarios.
 (function(){
   var VENTANA=10*60*1000;           // un reporte solo elimina la cuota si se hace dentro de estos minutos desde la publicación
-  var SB={ts:null,rows:null,t:0,carg:false},REP={},CFG={min:1,inc:false,imp:100};
+  var SB={ts:null,rows:null,t:0,carg:false},REP={},CFG={min:1,x1:true,imp:100};
   var MK={corners:"córners",cards:"tarjetas",shots:"remates",sot:"remates a puerta",fouls:"faltas",offsides:"fueras de juego",goals:"goles",saves:"paradas",tk:"entradas",drawn:"faltas recibidas"};
-  var EXCL={betfair:1,kirolbet:1};
-  try{var c0=JSON.parse(localStorage.getItem("rev_sb")||"{}");if(c0.min>=0)CFG.min=c0.min;CFG.inc=!!c0.inc;if(c0.imp>0)CFG.imp=c0.imp}catch(e){}
+  try{var c0=JSON.parse(localStorage.getItem("rev_sb")||"{}");if(c0.min>=0)CFG.min=c0.min;if(c0.x1===false)CFG.x1=false;if(c0.imp>0)CFG.imp=c0.imp}catch(e){}
   function gcfg(){try{localStorage.setItem("rev_sb",JSON.stringify(CFG))}catch(e){}}
   function adm(){return !!(window.CUENTA&&CUENTA.admin)}
   function esc2(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -137,16 +136,15 @@
     if(SB.carg)return;SB.carg=true;
     fetch("surebets.json?"+Date.now()).then(function(r){return r.json()}).then(function(j){SB.ts=j.ts;SB.rows=j.sure||[];SB.t=Date.now()}).catch(function(){SB.rows=SB.rows||[]}).then(function(){SB.carg=false;if(S.tab==="surebets")draw()});
   }
-  function permitida(casa){return CFG.inc||!EXCL[nkc(casa)]}
-  function mejor(r){
+    function mejor(r){
     var best=null;
     (r.o||[]).forEach(function(a){
-      if(!permitida(a[0])||REP[sbKey(r,"o",a[0])])return;
+      if(REP[sbKey(r,"o",a[0])])return;
       (r.u||[]).forEach(function(b){
-        if(!permitida(b[0])||REP[sbKey(r,"u",b[0])]||nkc(a[0])===nkc(b[0]))return;
+        if(REP[sbKey(r,"u",b[0])]||nkc(a[0])===nkc(b[0]))return;
         var s=1/a[1]+1/b[1],m=(1/s-1)*100;
         var x1=nkc(a[0])==="1xbet"||nkc(b[0])==="1xbet";
-        if(x1&&m<5)return;
+        if(x1&&(!CFG.x1||m<5))return;
         if(m<CFG.min)return;
         if(!best||m>best.m)best={m:m,s:s,a:a,b:b,x:x1};
       });
@@ -174,7 +172,7 @@
       var b=mejor(r);if(b)L.push([r,b]);
     });
     L.sort(function(x,y){return y[1].m-x[1].m});
-    h+='<div class="sbf"><label>Mínimo <input id="sbmin" type="number" min="0" step="0.5" value="'+CFG.min+'"> %</label><label>Importe <input id="sbimp" type="number" min="1" step="10" value="'+CFG.imp+'"> €</label><label><input id="sbinc" type="checkbox"'+(CFG.inc?' checked':'')+'> Incluir Betfair y Kirolbet</label></div>';
+    h+='<div class="sbf"><label>Mínimo <input id="sbmin" type="number" min="0" step="0.5" value="'+CFG.min+'"> %</label><label>Importe <input id="sbimp" type="number" min="1" step="10" value="'+CFG.imp+'"> €</label><label><input id="sbx1" type="checkbox"'+(CFG.x1?' checked':'')+'> Mostrar surebets de 1XBET (desde el 5 %)</label></div>';
     h+='<p class="ra-nt" style="margin:0 0 10px">Datos del radar de las '+esc2(String(SB.ts||"").slice(11,16))+'. 1XBET solo aparece desde el 5 %. Compruebe las dos cuotas en las casas antes de apostar: pueden haber cambiado.</p>';
     if(!L.length)return h+'<div class="empty">Ahora mismo no hay surebets con esos filtros.</div>';
     h+='<p class="ra-nt" style="margin:0 0 8px">'+L.length+' surebets</p>';
@@ -198,7 +196,7 @@
     var t=e.target;if(!t||S.tab!=="surebets")return;
     if(t.id==="sbmin"){CFG.min=Math.max(0,parseFloat(String(t.value).replace(",","."))||0);gcfg();draw()}
     if(t.id==="sbimp"){CFG.imp=Math.max(1,parseFloat(String(t.value).replace(",","."))||100);gcfg();draw()}
-    if(t.id==="sbinc"){CFG.inc=!!t.checked;gcfg();draw()}
+    if(t.id==="sbx1"){CFG.x1=!!t.checked;gcfg();draw()}
   });
   setInterval(function(){if(S.tab==="surebets"&&Date.now()-SB.t>120000)carga()},30000);
 })();
