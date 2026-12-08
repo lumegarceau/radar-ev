@@ -78,6 +78,9 @@ jobs:
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           LIMITE: "800"
+      - name: Aplicar reportes de cuota (administrador)
+        run: python aplicar_reportes.py
+        continue-on-error: true
       - name: Guardar historial
         run: python guardar.py
         continue-on-error: true
