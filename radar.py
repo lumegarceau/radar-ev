@@ -254,22 +254,24 @@ for lid, (pais, liga) in LIGAS.items():
             for (kind_, stat_, lado_, ln_), v_ in _g.items():
                 if "over" not in v_ or "under" not in v_:
                     continue
+                o_ = sorted(v_["over"].items(), key=lambda t_: -t_[1])[:6]
+                u_ = sorted(v_["under"].items(), key=lambda t_: -t_[1])[:6]
                 mejor_ = None
-                for co_, co_c in v_["over"].items():
-                    for cu_, cu_c in v_["under"].items():
+                for co_, co_c in o_:
+                    for cu_, cu_c in u_:
                         if co_ == cu_:
                             continue
-                        m_ = (1 / co_c + 1 / cu_c)
-                        if mejor_ is None or m_ < mejor_[0]:
-                            mejor_ = (m_, co_, co_c, cu_, cu_c)
-                if mejor_ and mejor_[0] < 1.05:
+                        m_ = 1 / co_c + 1 / cu_c
+                        if mejor_ is None or m_ < mejor_:
+                            mejor_ = m_
+                if mejor_ is not None and mejor_ < 1.02:
                     SURE.append({
+                        "k": "%s|%s|%s|%s|%s" % (x["fixture"]["id"], kind_, stat_, lado_, ln_),
                         "fixture": x["fixture"]["id"], "partido": loc["name"] + " - " + vis["name"],
-                        "hora": dt.strftime("%d/%m %H:%M"), "tipo": kind_, "mercado": stat_,
-                        "lado": (loc["name"] if lado_ == "home" else vis["name"]) if kind_ == "eq" else "total",
-                        "linea": ln_, "over": [mejor_[1], mejor_[2]], "under": [mejor_[3], mejor_[4]],
-                        "margen": round((1 / mejor_[0] - 1) * 100, 2),
-                        "casas_over": len(v_["over"]), "casas_under": len(v_["under"])})
+                        "liga": liga, "hora": dt.strftime("%d/%m %H:%M"), "inicio": dt.isoformat(timespec="minutes"),
+                        "tipo": kind_, "mercado": stat_, "lado": lado_,
+                        "equipo": (loc["name"] if lado_ == "home" else vis["name"]) if kind_ == "eq" else "",
+                        "linea": ln_, "o": [[a_, b_] for a_, b_ in o_], "u": [[a_, b_] for a_, b_ in u_]})
         except Exception as e_sb:
             print("surebets fallo:", repr(e_sb)[:80])
         try:
@@ -418,12 +420,11 @@ print("Sin pareja en valueodds:", len(sin_par), sin_par[:6])
 print("Tarjetas omitidas (formato distinto):", rv.omitidas["tarjetas"])
 sa = sorted(rv.saltadas.items(), key=lambda kv: -kv[1])
 print("Casas sin afiliado:", sa[:20])
-# vigilancia de surebets: solo se guarda para observar, no se publica en la app
+# surebets: se guardan los mejores precios de cada lado; la app y los avisos calculan el margen
 try:
-    SURE.sort(key=lambda z: -z["margen"])
     json.dump({"ts": datetime.now(MAD).isoformat(timespec="seconds"), "n": len(SURE), "sure": SURE},
               open("surebets.json", "w"), ensure_ascii=False, separators=(",", ":"))
-    print("surebets: cruces comparados:", len(SURE), "| con margen positivo:", sum(1 for z in SURE if z["margen"] > 0))
+    print("surebets: mercados guardados:", len(SURE))
 except Exception as e_sb:
     print("surebets no se guarda:", repr(e_sb)[:80])
 # fin
