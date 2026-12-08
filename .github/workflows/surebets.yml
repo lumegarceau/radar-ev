@@ -1,0 +1,58 @@
+name: Surebets rapido
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: radar
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recalcular surebets con cuotas recientes
+        run: python surebets_rapido.py
+      - name: Publicar (rama datos, sin tocar la web)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f surebets_rapido.json ]; then echo "nada que publicar"; exit 0; fi
+          rm -rf /tmp/pub && mkdir /tmp/pub && cp surebets_rapido.json /tmp/pub/surebets.json
+          cd /tmp/pub
+          git init -q -b datos
+          git config user.name "radar-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add surebets.json
+          git commit -q -m "surebets"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push -q -f origin datos
+      - name: Avisos de surebet
+        run: python alertas.py
+        continue-on-error: true
+        env:
+          SOLO_SB: "1"
+          SB_ARCHIVO: surebets_rapido.json
+          PUSH_URL: ${{ secrets.PUSH_URL }}
+          PUSH_SECRETO: ${{ secrets.PUSH_SECRETO }}
+      - name: Guardar estado de avisos
+        if: always()
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add alertas_estado.json || true
+          git commit -m "avisos" || { echo "sin cambios"; exit 0; }
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort || true
+            sleep 5
+          done
+          exit 1
+# fin
