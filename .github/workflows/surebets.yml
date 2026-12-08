@@ -4,7 +4,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: radar
+  group: surebets
 env:
   PYTHONDONTWRITEBYTECODE: "1"
 jobs:
