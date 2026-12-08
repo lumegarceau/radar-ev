@@ -112,7 +112,8 @@
     var h='<div class="al8'+(a.leida?'':' no')+(cad?' cd':'')+'" data-k="'+esc(a.k)+'">';
     h+='<div class="t"><span class="pt"></span><b>+'+coma(a.ev,1)+' % · '+esc(a.suceso)+'</b><em>'+hace(a.rec)+'</em></div>';
     h+='<small>'+esc(a.partido)+(a.hora?' · '+esc(a.hora):'')+'</small>';
-    h+='<small>Cuota '+coma(a.cuota,2)+(a.casa?' en '+esc(a.casa):'')+' · Prob. '+Math.round(a.prob)+' %'+(a.prev!=null?' · Antes +'+coma(a.prev,1)+' %':'')+'</small>';
+    if(a.sb!=null)h+='<small>'+esc(a.casa)+(a.prev!=null?' · Antes +'+coma(a.prev,1)+' %':'')+'</small>';
+    else h+='<small>Cuota '+coma(a.cuota,2)+(a.casa?' en '+esc(a.casa):'')+' · Prob. '+Math.round(a.prob)+' %'+(a.prev!=null?' · Antes +'+coma(a.prev,1)+' %':'')+'</small>';
     if(cad)h+='<span class="cad">Partido empezado</span>';
     if(!cad&&!r)h+='<span class="cad">No aparece ahora en el Radar</span>';
     h+='<div class="ac">'+(r&&!cad?'<button type="button" class="p" data-a="ver">Ver en el Radar</button>':'')+'<button type="button" data-a="t">'+(a.leida?'Marcar como no leída':'Marcar como leída')+'</button></div></div>';

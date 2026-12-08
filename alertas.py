@@ -3,6 +3,7 @@ cuyo EV ha subido (el servidor decide a quién avisar segun el umbral de cada us
 Necesita los secretos PUSH_URL y PUSH_SECRETO. Sin ellos no hace nada."""
 import json
 import os
+import re
 import sys
 import time
 import urllib.request
@@ -18,6 +19,9 @@ MIN_EV = 0.05      # por debajo no se avisa nunca (el usuario puede pedir 5 % co
 CUOTA_MIN = 1.40   # igual que en la pestana Radar
 OBJETIVO = 1.83    # igual que en la pestana Radar: una linea por partido
 MAX_ALERTAS = 30
+SB_MIN = 1.0       # surebets: margen minimo (%) para avisar
+SB_MIN_1XBET = 5.0  # con 1XBET solo se avisa desde este margen (se equivoca mucho)
+FS = "surebets.json"
 DIAS_ESTADO = 3
 WEB = os.environ.get("WEB_URL", "https://lumegarceau.github.io/radar-ev").rstrip("/")
 ESPERA_MAX = int(os.environ.get("ESPERA_MAX", "480"))   # segundos como maximo esperando a la web
@@ -77,6 +81,57 @@ except Exception as e:
     print("sin datos del radar:", e)
     sys.exit(0)
 
+def nkc(x):
+    return re.sub(r"[^a-z0-9]", "", str(x).lower())
+
+
+def surebets():
+    """Avisos de surebet: cruza mas-de de una casa con menos-de de otra. Solo partidos sin empezar."""
+    try:
+        sj = json.load(open(FS))
+        filas = sj.get("sure") or []
+    except Exception:
+        return []
+    out = []
+    for r in filas:
+        try:
+            ini = datetime.fromisoformat(r["inicio"]) if r.get("inicio") else None
+        except Exception:
+            ini = None
+        if ini is not None and ini.tzinfo is None:
+            ini = ini.replace(tzinfo=MAD)
+        if ini is None or ahora >= ini:
+            continue
+        mej = None
+        for ca, qa in r.get("o") or []:
+            for cb, qb in r.get("u") or []:
+                if nkc(ca) == nkc(cb) or not qa or not qb:
+                    continue
+                m = (1 / (1 / qa + 1 / qb) - 1) * 100
+                x1 = "1xbet" in (nkc(ca), nkc(cb))
+                if m < (SB_MIN_1XBET if x1 else SB_MIN):
+                    continue
+                if mej is None or m > mej[0]:
+                    mej = (m, ca, qa, cb, qb)
+        if not mej:
+            continue
+        m, ca, qa, cb, qb = mej
+        mk = {"corners": "córners", "cards": "tarjetas", "shots": "remates", "sot": "remates a puerta",
+              "fouls": "faltas", "offsides": "fueras de juego", "goals": "goles"}.get(r.get("mercado"), r.get("mercado"))
+        quien = ("%s de %s" % (mk, r.get("equipo"))) if r.get("tipo") == "eq" else ("%s del partido" % mk)
+        ln = ("%g" % r.get("linea")).replace(".", ",")
+        out.append({
+            "id": "sb|%s|%s|%s" % (r.get("k"), nkc(ca), nkc(cb)),
+            "sb": round(m, 1), "ev": round(m, 1), "_m": m,
+            "cuota": round(min(qa, qb), 2), "prob": 0,
+            "casa": "%s %s · %s %s" % (ca, ("%.2f" % qa).replace(".", ","), cb, ("%.2f" % qb).replace(".", ",")),
+            "suceso": "Surebet · %s · más/menos %s" % (quien, ln),
+            "partido": r.get("partido", ""), "hora": r.get("hora", ""), "liga": r.get("liga", ""),
+            "cs": [nkc(ca), nkc(cb)],
+        })
+    return out
+
+
 # una linea por jugador/equipo y mercado (la de cuota mas cercana a 1,83), solo partidos sin empezar
 lineas = {}
 for c in cands:
@@ -125,6 +180,16 @@ for k, (d, c, cu, casa, ini) in lineas.items():
         alertas[-1]["_ev"] = max(ev, previo or 0)
     elif clave in evs:
         evs[clave]["t"] = hoy
+
+for a in surebets():
+    previo = (evs.get(a["id"]) or {}).get("ev")
+    m = a.pop("_m") / 100
+    a["prev"] = None if previo is None else round(previo * 100, 1)
+    if previo is None or m > previo + 0.01:
+        a["_ev"] = max(m, previo or 0)
+        alertas.append(a)
+    elif a["id"] in evs:
+        evs[a["id"]]["t"] = hoy
 
 todas = list(alertas)
 alertas.sort(key=lambda a: -a["ev"])
