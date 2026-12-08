@@ -3,15 +3,7 @@ on:
   workflow_dispatch:
   push:
     paths: ["go.txt"]
-  schedule:
-    # 00, 07, 10, 14, 17, 20 y 22 h (Madrid en invierno = UTC+1)
-    - cron: "12 23 * * *"
-    - cron: "12 6 * * *"
-    - cron: "12 9 * * *"
-    - cron: "12 13 * * *"
-    - cron: "12 16 * * *"
-    - cron: "12 19 * * *"
-    - cron: "12 21 * * *"
+  # El lanzamiento horario lo hace el Worker de Cloudflare "radar-lanzador" (workflow_dispatch)
 permissions:
   contents: write
   actions: write
