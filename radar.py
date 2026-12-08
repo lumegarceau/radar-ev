@@ -196,6 +196,7 @@ con_es = 0
 res = []
 sin_par = []
 ALLE = {}  # cuotas de equipo para la pestaña Racha
+SURE = []  # cruces mas/menos de entre casas distintas (vigilancia de surebets)
 con_bw = 0
 con_vo = 0
 con_wi = 0
@@ -245,6 +246,32 @@ for lid, (pais, liga) in LIGAS.items():
             hv0 = hist(vis["id"])
         except Exception:
             hl0 = hv0 = []
+        try:
+            _g = {}
+            for (kind_, stat_, lado_, ln_, sent_), q_ in cu.items():
+                if sent_ in ("over", "under") and kind_ in ("eq", "tot") and q_:
+                    _g.setdefault((kind_, stat_, lado_, ln_), {})[sent_] = q_
+            for (kind_, stat_, lado_, ln_), v_ in _g.items():
+                if "over" not in v_ or "under" not in v_:
+                    continue
+                mejor_ = None
+                for co_, co_c in v_["over"].items():
+                    for cu_, cu_c in v_["under"].items():
+                        if co_ == cu_:
+                            continue
+                        m_ = (1 / co_c + 1 / cu_c)
+                        if mejor_ is None or m_ < mejor_[0]:
+                            mejor_ = (m_, co_, co_c, cu_, cu_c)
+                if mejor_ and mejor_[0] < 1.05:
+                    SURE.append({
+                        "fixture": x["fixture"]["id"], "partido": loc["name"] + " - " + vis["name"],
+                        "hora": dt.strftime("%d/%m %H:%M"), "tipo": kind_, "mercado": stat_,
+                        "lado": (loc["name"] if lado_ == "home" else vis["name"]) if kind_ == "eq" else "total",
+                        "linea": ln_, "over": [mejor_[1], mejor_[2]], "under": [mejor_[3], mejor_[4]],
+                        "margen": round((1 / mejor_[0] - 1) * 100, 2),
+                        "casas_over": len(v_["over"]), "casas_under": len(v_["under"])})
+        except Exception as e_sb:
+            print("surebets fallo:", repr(e_sb)[:80])
         try:
             ALLE[str(x["fixture"]["id"])] = {
                 "%s|%d|%d" % (k[1], loc["id"] if k[2] == "home" else vis["id"], int(k[3] + 0.5)): dict(q_)
@@ -391,6 +418,14 @@ print("Sin pareja en valueodds:", len(sin_par), sin_par[:6])
 print("Tarjetas omitidas (formato distinto):", rv.omitidas["tarjetas"])
 sa = sorted(rv.saltadas.items(), key=lambda kv: -kv[1])
 print("Casas sin afiliado:", sa[:20])
+# vigilancia de surebets: solo se guarda para observar, no se publica en la app
+try:
+    SURE.sort(key=lambda z: -z["margen"])
+    json.dump({"ts": datetime.now(MAD).isoformat(timespec="seconds"), "n": len(SURE), "sure": SURE},
+              open("surebets.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    print("surebets: cruces comparados:", len(SURE), "| con margen positivo:", sum(1 for z in SURE if z["margen"] > 0))
+except Exception as e_sb:
+    print("surebets no se guarda:", repr(e_sb)[:80])
 # fin
 try:
     if ALLE:
