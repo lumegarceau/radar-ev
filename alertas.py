@@ -21,7 +21,9 @@ OBJETIVO = 1.83    # igual que en la pestana Radar: una linea por partido
 MAX_ALERTAS = 30
 SB_MIN = 1.0       # surebets: margen minimo (%) para avisar
 SB_MIN_1XBET = 5.0  # con 1XBET solo se avisa desde este margen (se equivoca mucho)
-FS = "surebets.json"
+FS = os.environ.get("SB_ARCHIVO", "surebets.json")
+SOLO_SB = bool(os.environ.get("SOLO_SB"))   # lo lanza el lector rapido de surebets: solo avisos de surebet
+SB_EDAD_MAX = 30   # minutos: solo se avisa con cuotas actualizadas hace menos de esto
 DIAS_ESTADO = 3
 WEB = os.environ.get("WEB_URL", "https://lumegarceau.github.io/radar-ev").rstrip("/")
 ESPERA_MAX = int(os.environ.get("ESPERA_MAX", "480"))   # segundos como maximo esperando a la web
@@ -76,7 +78,7 @@ def post(ruta, cuerpo):
 ahora = datetime.now(MAD)
 try:
     radar = json.load(open(FR))
-    cands = radar["days"][-1]["candidatos"]
+    cands = [] if SOLO_SB else radar["days"][-1]["candidatos"]
 except Exception as e:
     print("sin datos del radar:", e)
     sys.exit(0)
@@ -87,6 +89,8 @@ def nkc(x):
 
 def surebets():
     """Avisos de surebet: cruza mas-de de una casa con menos-de de otra. Solo partidos sin empezar."""
+    if not SOLO_SB:
+        return []
     try:
         sj = json.load(open(FS))
         filas = sj.get("sure") or []
@@ -103,9 +107,11 @@ def surebets():
         if ini is None or ahora >= ini:
             continue
         mej = None
-        for ca, qa in r.get("o") or []:
-            for cb, qb in r.get("u") or []:
-                if nkc(ca) == nkc(cb) or not qa or not qb:
+        for ca, qa, ea in [x for x in (r.get("o") or []) if len(x) >= 3]:
+            if ea > SB_EDAD_MAX:
+                continue
+            for cb, qb, eb in [x for x in (r.get("u") or []) if len(x) >= 3]:
+                if eb > SB_EDAD_MAX or nkc(ca) == nkc(cb) or not qa or not qb:
                     continue
                 m = (1 / (1 / qa + 1 / qb) - 1) * 100
                 x1 = "1xbet" in (nkc(ca), nkc(cb))
@@ -216,6 +222,8 @@ if not alertas:
 def esperar_web():
     """Los avisos salen despues de que la web ya muestre los datos de esta pasada, para que
     al abrir un aviso la ficha ya este actualizada. Si no se publica a tiempo, se envian igual."""
+    if SOLO_SB:
+        return
     try:
         objetivo = json.load(open(FR)).get("updated_at")
     except Exception:

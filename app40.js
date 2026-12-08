@@ -3,9 +3,10 @@
 // y la app los aplica al momento a todos los usuarios.
 (function(){
   var VENTANA=10*60*1000;           // un reporte solo elimina la cuota si se hace dentro de estos minutos desde la publicación
-  var SB={ts:null,rows:null,t:0,carg:false},REP={},CFG={min:1,x1:true,imp:100};
+  var SB={ts:null,rows:null,t:0,carg:false},REP={},CFG={min:1,x1:true,rec:true,imp:100};
+  var SBURL="https://raw.githubusercontent.com/lumegarceau/radar-ev/datos/surebets.json";
   var MK={corners:"córners",cards:"tarjetas",shots:"remates",sot:"remates a puerta",fouls:"faltas",offsides:"fueras de juego",goals:"goles",saves:"paradas",tk:"entradas",drawn:"faltas recibidas"};
-  try{var c0=JSON.parse(localStorage.getItem("rev_sb")||"{}");if(c0.min>=0)CFG.min=c0.min;if(c0.x1===false)CFG.x1=false;if(c0.imp>0)CFG.imp=c0.imp}catch(e){}
+  try{var c0=JSON.parse(localStorage.getItem("rev_sb")||"{}");if(c0.min>=0)CFG.min=c0.min;if(c0.x1===false)CFG.x1=false;if(c0.rec===false)CFG.rec=false;if(c0.imp>0)CFG.imp=c0.imp}catch(e){}
   function gcfg(){try{localStorage.setItem("rev_sb",JSON.stringify(CFG))}catch(e){}}
   function adm(){return !!(window.CUENTA&&CUENTA.admin)}
   function esc2(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -75,7 +76,7 @@
   function reportar(key,casa,desc,fuente){
     var d=db();
     if(!adm()||!d){toast("Solo el administrador puede reportar",1);return Promise.resolve()}
-    var url=fuente==="sb"?"surebets.json":"radar-data.json",campo=fuente==="sb"?"ts":"updated_at";
+    var url=fuente==="sb"?SBURL:"radar-data.json",campo=fuente==="sb"?"ts":"updated_at";
     return publicado(url,campo).then(function(pub){
       var ahora=Date.now(),ok=!isNaN(pub)&&ahora-pub<=VENTANA;
       var o={};o[key]={ok:ok,t:ahora,pub:isNaN(pub)?null:pub,casa:casa,desc:desc};
@@ -134,7 +135,7 @@
 
   function carga(){
     if(SB.carg)return;SB.carg=true;
-    fetch("surebets.json?"+Date.now()).then(function(r){return r.json()}).then(function(j){SB.ts=j.ts;SB.rows=j.sure||[];SB.t=Date.now()}).catch(function(){SB.rows=SB.rows||[]}).then(function(){SB.carg=false;if(S.tab==="surebets")draw()});
+    fetch(SBURL+"?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return fetch("surebets.json?"+Date.now()).then(function(r){return r.json()})}).then(function(j){SB.ts=j.ts;SB.rows=j.sure||[];SB.t=Date.now()}).catch(function(){SB.rows=SB.rows||[]}).then(function(){SB.carg=false;if(S.tab==="surebets")draw()});
   }
     function mejor(r){
     var best=null;
@@ -143,6 +144,7 @@
       (r.u||[]).forEach(function(b){
         if(REP[sbKey(r,"u",b[0])]||nkc(a[0])===nkc(b[0]))return;
         var s=1/a[1]+1/b[1],m=(1/s-1)*100;
+        if(CFG.rec&&(a.length<3||b.length<3))return;
         var x1=nkc(a[0])==="1xbet"||nkc(b[0])==="1xbet";
         if(x1&&(!CFG.x1||m<5))return;
         if(m<CFG.min)return;
@@ -151,6 +153,7 @@
     });
     return best;
   }
+  function edad(q){return q.length>=3?" · hace "+(q[2]<1?"menos de 1":q[2])+" min":" · de la pasada completa"}
   function inicio(r){var t=Date.parse(r.inicio);return isNaN(t)?0:t}
   function fila(r,b){
     var l=r.linea,mk=MK[r.mercado]||r.mercado;
@@ -158,7 +161,7 @@
     var T=CFG.imp,so=T*(1/b.a[1])/b.s,su=T*(1/b.b[1])/b.s,gan=T/b.s-T;
     var h='<div class="sb4"><span class="mg'+(b.x?' x':'')+'">+'+co(b.m,2)+' %</span><h3>'+esc2(r.partido)+'</h3>';
     h+='<small>'+esc2(r.liga)+' · '+esc2(r.hora)+' · '+quien+' · línea '+co(l,1)+(b.x?' · incluye 1XBET (poco fiable)':'')+'</small>';
-    h+='<div class="par"><div><span>Más de '+co(l,1)+'</span><b>'+co(b.a[1],2)+'</b><span>'+esc2(b.a[0])+'</span></div><div><span>Menos de '+co(l,1)+'</span><b>'+co(b.b[1],2)+'</b><span>'+esc2(b.b[0])+'</span></div></div>';
+    h+='<div class="par"><div><span>Más de '+co(l,1)+'</span><b>'+co(b.a[1],2)+'</b><span>'+esc2(b.a[0])+edad(b.a)+'</span></div><div><span>Menos de '+co(l,1)+'</span><b>'+co(b.b[1],2)+'</b><span>'+esc2(b.b[0])+edad(b.b)+'</span></div></div>';
     h+='<div class="gn">Con '+co(T,0)+' €: '+co(so,2)+' € a "más" y '+co(su,2)+' € a "menos" → beneficio '+co(gan,2)+' €</div>';
     h+='<div><button type="button" class="rp4" data-f="sb" data-rp="'+esc2(sbKey(r,"o",b.a[0]))+'" data-ca="'+esc2(b.a[0])+'" data-d="'+esc2(r.partido+' · '+mk+' más de '+l)+'">'+esc2(b.a[0])+' (más) no está</button><button type="button" class="rp4" data-f="sb" data-rp="'+esc2(sbKey(r,"u",b.b[0]))+'" data-ca="'+esc2(b.b[0])+'" data-d="'+esc2(r.partido+' · '+mk+' menos de '+l)+'">'+esc2(b.b[0])+' (menos) no está</button></div></div>';
     return h;
@@ -172,8 +175,8 @@
       var b=mejor(r);if(b)L.push([r,b]);
     });
     L.sort(function(x,y){return y[1].m-x[1].m});
-    h+='<div class="sbf"><label>Mínimo <input id="sbmin" type="number" min="0" step="0.5" value="'+CFG.min+'"> %</label><label>Importe <input id="sbimp" type="number" min="1" step="10" value="'+CFG.imp+'"> €</label><label><input id="sbx1" type="checkbox"'+(CFG.x1?' checked':'')+'> Mostrar surebets de 1XBET (desde el 5 %)</label></div>';
-    h+='<p class="ra-nt" style="margin:0 0 10px">Datos del radar de las '+esc2(String(SB.ts||"").slice(11,16))+'. 1XBET solo aparece desde el 5 %. Compruebe las dos cuotas en las casas antes de apostar: pueden haber cambiado.</p>';
+    h+='<div class="sbf"><label>Mínimo <input id="sbmin" type="number" min="0" step="0.5" value="'+CFG.min+'"> %</label><label>Importe <input id="sbimp" type="number" min="1" step="10" value="'+CFG.imp+'"> €</label><label><input id="sbrec" type="checkbox"'+(CFG.rec?' checked':'')+'> Solo cuotas recientes (menos de 20 min)</label><label><input id="sbx1" type="checkbox"'+(CFG.x1?' checked':'')+'> Mostrar surebets de 1XBET (desde el 5 %)</label></div>';
+    h+='<p class="ra-nt" style="margin:0 0 10px">Actualizado a las '+esc2(String(SB.ts||"").slice(11,16))+'. 1XBET solo aparece desde el 5 %. Compruebe las dos cuotas en las casas antes de apostar: pueden haber cambiado.</p>';
     if(!L.length)return h+'<div class="empty">Ahora mismo no hay surebets con esos filtros.</div>';
     h+='<p class="ra-nt" style="margin:0 0 8px">'+L.length+' surebets</p>';
     return h+L.slice(0,60).map(function(p){return fila(p[0],p[1])}).join("");
@@ -196,6 +199,7 @@
     var t=e.target;if(!t||S.tab!=="surebets")return;
     if(t.id==="sbmin"){CFG.min=Math.max(0,parseFloat(String(t.value).replace(",","."))||0);gcfg();draw()}
     if(t.id==="sbimp"){CFG.imp=Math.max(1,parseFloat(String(t.value).replace(",","."))||100);gcfg();draw()}
+    if(t.id==="sbrec"){CFG.rec=!!t.checked;gcfg();draw()}
     if(t.id==="sbx1"){CFG.x1=!!t.checked;gcfg();draw()}
   });
   setInterval(function(){if(S.tab==="surebets"&&Date.now()-SB.t>120000)carga()},30000);

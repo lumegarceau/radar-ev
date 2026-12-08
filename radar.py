@@ -267,7 +267,7 @@ for lid, (pais, liga) in LIGAS.items():
                 if mejor_ is not None and mejor_ < 1.02:
                     SURE.append({
                         "k": "%s|%s|%s|%s|%s" % (x["fixture"]["id"], kind_, stat_, lado_, ln_),
-                        "fixture": x["fixture"]["id"], "partido": loc["name"] + " - " + vis["name"],
+                        "fixture": x["fixture"]["id"], "vid": rv.idde(o) if o else None, "partido": loc["name"] + " - " + vis["name"],
                         "liga": liga, "hora": dt.strftime("%d/%m %H:%M"), "inicio": dt.isoformat(timespec="minutes"),
                         "tipo": kind_, "mercado": stat_, "lado": lado_,
                         "equipo": (loc["name"] if lado_ == "home" else vis["name"]) if kind_ == "eq" else "",
