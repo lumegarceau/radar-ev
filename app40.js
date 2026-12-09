@@ -23,7 +23,7 @@
    ".sb4 .mg{float:right;font-size:20px;font-weight:800;color:#15803d;margin-left:8px}.sb4 .mg.x{color:#b45309}.sb4 .par{display:flex;gap:8px;margin-top:10px}.sb4 .par>div{flex:1;border:1px solid var(--line,#dde3ea);border-radius:10px;padding:8px 10px}.sb4 .par b{display:block;font-size:18px}.sb4 .par span{font-size:12px;color:var(--mu,#6b7280)}"+
    ".sb4 .gn{margin-top:8px;font-size:13px}.rp4{border:1px solid #b91c1c;color:#b91c1c;background:transparent;border-radius:8px;padding:5px 9px;font:600 12px/1 inherit;cursor:pointer;margin:6px 6px 0 0}.rp4.q{background:#b91c1c;color:#fff}.rp4[disabled]{opacity:.5}"+
    ".sbf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}.sbf label{font-size:13px;color:var(--mu,#6b7280)}.sbf select{padding:7px;border:1px solid var(--line,#dde3ea);border-radius:8px;font:inherit;background:var(--card,#fff);color:inherit;max-width:160px}.sbf input[type=number]{width:70px;padding:7px;border:1px solid var(--line,#dde3ea);border-radius:8px;font:inherit;background:var(--card,#fff);color:inherit}"+
-   ".lg4{margin:8px 0 0;padding:6px 9px;border-radius:8px;background:#fef3c7;color:#92400e;font-size:12px;line-height:1.35}.rpb{margin-top:8px}.rpb summary{cursor:pointer;font-size:13px;color:#b91c1c}#tst40{position:fixed;left:12px;right:12px;bottom:90px;z-index:99999;border-radius:12px;padding:12px 14px;color:#fff;font:600 14px/1.3 system-ui,sans-serif;text-align:center;box-shadow:0 4px 18px #0004}";
+   ".nv4{float:right;margin-left:8px;background:#2563eb;color:#fff;font:700 11px/1 system-ui,sans-serif;padding:4px 7px;border-radius:6px;letter-spacing:.3px}.lg4{margin:8px 0 0;padding:6px 9px;border-radius:8px;background:#fef3c7;color:#92400e;font-size:12px;line-height:1.35}.rpb{margin-top:8px}.rpb summary{cursor:pointer;font-size:13px;color:#b91c1c}#tst40{position:fixed;left:12px;right:12px;bottom:90px;z-index:99999;border-radius:12px;padding:12px 14px;color:#fff;font:600 14px/1.3 system-ui,sans-serif;text-align:center;box-shadow:0 4px 18px #0004}";
   document.head.appendChild(st);
   function toast(t,mal){
     var e=document.getElementById("tst40");
@@ -137,17 +137,17 @@
     if(SB.carg)return;SB.carg=true;
     fetch(SBURL+"?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return fetch("surebets.json?"+Date.now()).then(function(r){return r.json()})}).then(function(j){SB.ts=j.ts;SB.rows=j.sure||[];SB.t=Date.now()}).catch(function(){SB.rows=SB.rows||[]}).then(function(){SB.carg=false;if(S.tab==="surebets")draw()});
   }
-    function mejor(r){
+    function mejor(r,todo){
     var best=null;
     (r.o||[]).forEach(function(a){
       if(REP[sbKey(r,"o",a[0])])return;
       (r.u||[]).forEach(function(b){
         if(REP[sbKey(r,"u",b[0])]||nkc(a[0])===nkc(b[0]))return;
         var s=1/a[1]+1/b[1],m=(1/s-1)*100;
-        if(CFG.casa&&nkc(a[0])!==CFG.casa&&nkc(b[0])!==CFG.casa)return;
+        if(!todo&&CFG.casa&&nkc(a[0])!==CFG.casa&&nkc(b[0])!==CFG.casa)return;
         var x1=nkc(a[0])==="1xbet"||nkc(b[0])==="1xbet";
         if(x1&&(!CFG.x1||m<5))return;
-        if(m<CFG.min)return;
+        if(m<(todo?1:CFG.min))return;
         if(!best||m>best.m)best={m:m,s:s,a:a,b:b,x:x1};
       });
     });
@@ -155,12 +155,18 @@
   }
   function vieja(q){return q.length<3||q[2]>30}
   function edad(q){return q.length>=3&&q[2]<=30?" · hace "+(q[2]<1?"menos de 1":q[2])+" min":""}
+  // NUEVA = no estaba la ultima vez que se salio de la pestana (se guarda en este dispositivo)
+  var BASE=null,CUR=[],CUROK=false,ENTRADA=false;
+  function leeVisto(){try{var j=JSON.parse(localStorage.getItem("rev_sbvisto")||"null");if(!j||!j.ids)return null;var o={};j.ids.forEach(function(k){o[k]=1});return o}catch(e){return null}}
+  function guardaVisto(){try{if(CUROK)localStorage.setItem("rev_sbvisto",JSON.stringify({t:Date.now(),ids:CUR}))}catch(e){}}
+  window.addEventListener("pagehide",function(){if(ENTRADA)guardaVisto()});
+  document.addEventListener("visibilitychange",function(){if(document.hidden&&ENTRADA)guardaVisto()});
   function inicio(r){var t=Date.parse(r.inicio);return isNaN(t)?0:t}
-  function fila(r,b){
+  function fila(r,b,nueva){
     var l=r.linea,mk=MK[r.mercado]||r.mercado;
     var quien=r.tipo==="eq"?mk+" de "+esc2(r.equipo):mk+" totales del partido";
     var T=CFG.imp,so=T*(1/b.a[1])/b.s,su=T*(1/b.b[1])/b.s,gan=T/b.s-T;
-    var h='<div class="sb4"><span class="mg'+(b.x?' x':'')+'">+'+co(b.m,2)+' %</span><h3>'+esc2(r.partido)+'</h3>';
+    var h='<div class="sb4">'+(nueva?'<span class="nv4">NUEVA</span>':'')+'<span class="mg'+(b.x?' x':'')+'">+'+co(b.m,2)+' %</span><h3>'+esc2(r.partido)+'</h3>';
     h+='<small>'+esc2(r.liga)+' · '+esc2(r.hora)+' · '+quien+' · línea '+co(l,1)+(b.x?' · incluye 1XBET (poco fiable)':'')+'</small>';
     h+='<div class="par"><div><span>Más de '+co(l,1)+'</span><b>'+co(b.a[1],2)+'</b><span>'+esc2(b.a[0])+edad(b.a)+'</span></div><div><span>Menos de '+co(l,1)+'</span><b>'+co(b.b[1],2)+'</b><span>'+esc2(b.b[0])+edad(b.b)+'</span></div></div>';
     if(vieja(b.a)||vieja(b.b))h+='<p class="lg4">Alguna de estas cuotas lleva más de 30 minutos sin actualizarse. Compruébela antes de apostar.</p>';
@@ -171,24 +177,28 @@
   function vista(){
     var h='<h2 class="h2f">Surebets <small style="font-size:12px;color:#b45309">pruebas</small></h2>';
     if(!SB.rows){carga();return h+'<div class="empty">Cargando…</div>'}
-    var ahora=Date.now(),L=[];
+    var ahora=Date.now(),L=[],ids=[];
     SB.rows.forEach(function(r){
       if(inicio(r)&&inicio(r)<=ahora)return;
-      var b=mejor(r);if(b)L.push([r,b]);
+      if(mejor(r,true))ids.push(r.k);
+      var b=mejor(r);if(b)L.push([r,b,!!BASE&&!BASE[r.k]]);
     });
-    L.sort(function(x,y){return y[1].m-x[1].m});
+    CUR=ids;CUROK=true;
+    L.sort(function(x,y){return (y[2]-x[2])||(y[1].m-x[1].m)});
+    var nn=L.filter(function(p){return p[2]}).length;
     var CS={};
     SB.rows.forEach(function(r){(r.o||[]).concat(r.u||[]).forEach(function(q){CS[nkc(q[0])]=q[0]})});
     var ops='<option value="">Todas las casas</option>'+Object.keys(CS).sort().map(function(k){return '<option value="'+k+'"'+(CFG.casa===k?' selected':'')+'>'+esc2(CS[k])+'</option>'}).join("");
     h+='<div class="sbf"><label>Casa <select id="sbcasa">'+ops+'</select></label><label>Mínimo <input id="sbmin" type="number" min="0" step="0.5" value="'+CFG.min+'"> %</label><label>Importe <input id="sbimp" type="number" min="1" step="10" value="'+CFG.imp+'"> €</label><label><input id="sbx1" type="checkbox"'+(CFG.x1?' checked':'')+'> Mostrar surebets de 1XBET (desde el 5 %)</label></div>';
     h+='<p class="ra-nt" style="margin:0 0 10px">Actualizado a las '+esc2(String(SB.ts||"").slice(11,16))+'. 1XBET solo aparece desde el 5 %. Compruebe las dos cuotas en las casas antes de apostar: pueden haber cambiado.</p>';
     if(!L.length)return h+'<div class="empty">Ahora mismo no hay surebets con esos filtros.</div>';
-    h+='<p class="ra-nt" style="margin:0 0 8px">'+L.length+' surebets</p>';
-    return h+L.slice(0,60).map(function(p){return fila(p[0],p[1])}).join("");
+    h+='<p class="ra-nt" style="margin:0 0 8px">'+L.length+' surebets'+(nn?' · '+nn+' nuevas desde su última visita':'')+'</p>';
+    return h+L.slice(0,60).map(function(p){return fila(p[0],p[1],p[2])}).join("");
   }
   var d40=draw;
   draw=function(){
     if(S.tab==="surebets"&&adm()){
+      if(!ENTRADA){ENTRADA=true;BASE=leeVisto();CUROK=false}
       S.tab="ajustes";
       try{d40()}finally{S.tab="surebets"}
       var a=document.getElementById("app");
@@ -196,6 +206,7 @@
       var n=document.getElementById("nav");
       if(n){nav();n.style.display="";document.body.classList.remove("sinnav")}
     }else{
+      if(ENTRADA){ENTRADA=false;guardaVisto()}
       if(S.tab==="surebets")S.tab="radar";
       d40();
     }
