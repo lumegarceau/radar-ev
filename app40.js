@@ -3,10 +3,10 @@
 // y la app los aplica al momento a todos los usuarios.
 (function(){
   var VENTANA=10*60*1000;           // un reporte solo elimina la cuota si se hace dentro de estos minutos desde la publicación
-  var SB={ts:null,rows:null,t:0,carg:false},REP={},CFG={min:1,x1:true,rec:true,imp:100};
+  var SB={ts:null,rows:null,t:0,carg:false},REP={},CFG={min:1,x1:true,casa:"",imp:100};
   var SBURL="https://raw.githubusercontent.com/lumegarceau/radar-ev/datos/surebets.json";
   var MK={corners:"córners",cards:"tarjetas",shots:"remates",sot:"remates a puerta",fouls:"faltas",offsides:"fueras de juego",goals:"goles",saves:"paradas",tk:"entradas",drawn:"faltas recibidas"};
-  try{var c0=JSON.parse(localStorage.getItem("rev_sb")||"{}");if(c0.min>=0)CFG.min=c0.min;if(c0.x1===false)CFG.x1=false;if(c0.rec===false)CFG.rec=false;if(c0.imp>0)CFG.imp=c0.imp}catch(e){}
+  try{var c0=JSON.parse(localStorage.getItem("rev_sb")||"{}");if(c0.min>=0)CFG.min=c0.min;if(c0.x1===false)CFG.x1=false;if(c0.casa)CFG.casa=String(c0.casa);if(c0.imp>0)CFG.imp=c0.imp}catch(e){}
   function gcfg(){try{localStorage.setItem("rev_sb",JSON.stringify(CFG))}catch(e){}}
   function adm(){return !!(window.CUENTA&&CUENTA.admin)}
   function esc2(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -22,8 +22,8 @@
   st.textContent=".sb4{background:var(--card,#fff);border:1px solid var(--line,#dde3ea);border-radius:14px;padding:12px 14px;margin:0 0 10px}.sb4 h3{margin:0;font-size:15px;line-height:1.3}.sb4 small{display:block;color:var(--mu,#6b7280);font-size:13px;margin-top:3px;line-height:1.4}"+
    ".sb4 .mg{float:right;font-size:20px;font-weight:800;color:#15803d;margin-left:8px}.sb4 .mg.x{color:#b45309}.sb4 .par{display:flex;gap:8px;margin-top:10px}.sb4 .par>div{flex:1;border:1px solid var(--line,#dde3ea);border-radius:10px;padding:8px 10px}.sb4 .par b{display:block;font-size:18px}.sb4 .par span{font-size:12px;color:var(--mu,#6b7280)}"+
    ".sb4 .gn{margin-top:8px;font-size:13px}.rp4{border:1px solid #b91c1c;color:#b91c1c;background:transparent;border-radius:8px;padding:5px 9px;font:600 12px/1 inherit;cursor:pointer;margin:6px 6px 0 0}.rp4.q{background:#b91c1c;color:#fff}.rp4[disabled]{opacity:.5}"+
-   ".sbf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}.sbf label{font-size:13px;color:var(--mu,#6b7280)}.sbf input[type=number]{width:70px;padding:7px;border:1px solid var(--line,#dde3ea);border-radius:8px;font:inherit;background:var(--card,#fff);color:inherit}"+
-   ".rpb{margin-top:8px}.rpb summary{cursor:pointer;font-size:13px;color:#b91c1c}#tst40{position:fixed;left:12px;right:12px;bottom:90px;z-index:99999;border-radius:12px;padding:12px 14px;color:#fff;font:600 14px/1.3 system-ui,sans-serif;text-align:center;box-shadow:0 4px 18px #0004}";
+   ".sbf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}.sbf label{font-size:13px;color:var(--mu,#6b7280)}.sbf select{padding:7px;border:1px solid var(--line,#dde3ea);border-radius:8px;font:inherit;background:var(--card,#fff);color:inherit;max-width:160px}.sbf input[type=number]{width:70px;padding:7px;border:1px solid var(--line,#dde3ea);border-radius:8px;font:inherit;background:var(--card,#fff);color:inherit}"+
+   ".lg4{margin:8px 0 0;padding:6px 9px;border-radius:8px;background:#fef3c7;color:#92400e;font-size:12px;line-height:1.35}.rpb{margin-top:8px}.rpb summary{cursor:pointer;font-size:13px;color:#b91c1c}#tst40{position:fixed;left:12px;right:12px;bottom:90px;z-index:99999;border-radius:12px;padding:12px 14px;color:#fff;font:600 14px/1.3 system-ui,sans-serif;text-align:center;box-shadow:0 4px 18px #0004}";
   document.head.appendChild(st);
   function toast(t,mal){
     var e=document.getElementById("tst40");
@@ -144,7 +144,7 @@
       (r.u||[]).forEach(function(b){
         if(REP[sbKey(r,"u",b[0])]||nkc(a[0])===nkc(b[0]))return;
         var s=1/a[1]+1/b[1],m=(1/s-1)*100;
-        if(CFG.rec&&(a.length<3||b.length<3))return;
+        if(CFG.casa&&nkc(a[0])!==CFG.casa&&nkc(b[0])!==CFG.casa)return;
         var x1=nkc(a[0])==="1xbet"||nkc(b[0])==="1xbet";
         if(x1&&(!CFG.x1||m<5))return;
         if(m<CFG.min)return;
@@ -153,7 +153,8 @@
     });
     return best;
   }
-  function edad(q){return q.length>=3?" · hace "+(q[2]<1?"menos de 1":q[2])+" min":" · de la pasada completa"}
+  function vieja(q){return q.length<3||q[2]>30}
+  function edad(q){return q.length>=3&&q[2]<=30?" · hace "+(q[2]<1?"menos de 1":q[2])+" min":""}
   function inicio(r){var t=Date.parse(r.inicio);return isNaN(t)?0:t}
   function fila(r,b){
     var l=r.linea,mk=MK[r.mercado]||r.mercado;
@@ -162,6 +163,7 @@
     var h='<div class="sb4"><span class="mg'+(b.x?' x':'')+'">+'+co(b.m,2)+' %</span><h3>'+esc2(r.partido)+'</h3>';
     h+='<small>'+esc2(r.liga)+' · '+esc2(r.hora)+' · '+quien+' · línea '+co(l,1)+(b.x?' · incluye 1XBET (poco fiable)':'')+'</small>';
     h+='<div class="par"><div><span>Más de '+co(l,1)+'</span><b>'+co(b.a[1],2)+'</b><span>'+esc2(b.a[0])+edad(b.a)+'</span></div><div><span>Menos de '+co(l,1)+'</span><b>'+co(b.b[1],2)+'</b><span>'+esc2(b.b[0])+edad(b.b)+'</span></div></div>';
+    if(vieja(b.a)||vieja(b.b))h+='<p class="lg4">Alguna de estas cuotas lleva más de 30 minutos sin actualizarse. Compruébela antes de apostar.</p>';
     h+='<div class="gn">Con '+co(T,0)+' €: '+co(so,2)+' € a "más" y '+co(su,2)+' € a "menos" → beneficio '+co(gan,2)+' €</div>';
     h+='<div><button type="button" class="rp4" data-f="sb" data-rp="'+esc2(sbKey(r,"o",b.a[0]))+'" data-ca="'+esc2(b.a[0])+'" data-d="'+esc2(r.partido+' · '+mk+' más de '+l)+'">'+esc2(b.a[0])+' (más) no está</button><button type="button" class="rp4" data-f="sb" data-rp="'+esc2(sbKey(r,"u",b.b[0]))+'" data-ca="'+esc2(b.b[0])+'" data-d="'+esc2(r.partido+' · '+mk+' menos de '+l)+'">'+esc2(b.b[0])+' (menos) no está</button></div></div>';
     return h;
@@ -175,7 +177,10 @@
       var b=mejor(r);if(b)L.push([r,b]);
     });
     L.sort(function(x,y){return y[1].m-x[1].m});
-    h+='<div class="sbf"><label>Mínimo <input id="sbmin" type="number" min="0" step="0.5" value="'+CFG.min+'"> %</label><label>Importe <input id="sbimp" type="number" min="1" step="10" value="'+CFG.imp+'"> €</label><label><input id="sbrec" type="checkbox"'+(CFG.rec?' checked':'')+'> Solo cuotas recientes (menos de 20 min)</label><label><input id="sbx1" type="checkbox"'+(CFG.x1?' checked':'')+'> Mostrar surebets de 1XBET (desde el 5 %)</label></div>';
+    var CS={};
+    SB.rows.forEach(function(r){(r.o||[]).concat(r.u||[]).forEach(function(q){CS[nkc(q[0])]=q[0]})});
+    var ops='<option value="">Todas las casas</option>'+Object.keys(CS).sort().map(function(k){return '<option value="'+k+'"'+(CFG.casa===k?' selected':'')+'>'+esc2(CS[k])+'</option>'}).join("");
+    h+='<div class="sbf"><label>Casa <select id="sbcasa">'+ops+'</select></label><label>Mínimo <input id="sbmin" type="number" min="0" step="0.5" value="'+CFG.min+'"> %</label><label>Importe <input id="sbimp" type="number" min="1" step="10" value="'+CFG.imp+'"> €</label><label><input id="sbx1" type="checkbox"'+(CFG.x1?' checked':'')+'> Mostrar surebets de 1XBET (desde el 5 %)</label></div>';
     h+='<p class="ra-nt" style="margin:0 0 10px">Actualizado a las '+esc2(String(SB.ts||"").slice(11,16))+'. 1XBET solo aparece desde el 5 %. Compruebe las dos cuotas en las casas antes de apostar: pueden haber cambiado.</p>';
     if(!L.length)return h+'<div class="empty">Ahora mismo no hay surebets con esos filtros.</div>';
     h+='<p class="ra-nt" style="margin:0 0 8px">'+L.length+' surebets</p>';
@@ -199,7 +204,7 @@
     var t=e.target;if(!t||S.tab!=="surebets")return;
     if(t.id==="sbmin"){CFG.min=Math.max(0,parseFloat(String(t.value).replace(",","."))||0);gcfg();draw()}
     if(t.id==="sbimp"){CFG.imp=Math.max(1,parseFloat(String(t.value).replace(",","."))||100);gcfg();draw()}
-    if(t.id==="sbrec"){CFG.rec=!!t.checked;gcfg();draw()}
+    if(t.id==="sbcasa"){CFG.casa=String(t.value||"");gcfg();draw()}
     if(t.id==="sbx1"){CFG.x1=!!t.checked;gcfg();draw()}
   });
   setInterval(function(){if(S.tab==="surebets"&&Date.now()-SB.t>120000)carga()},30000);
