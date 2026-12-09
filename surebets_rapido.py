@@ -16,7 +16,7 @@ import rvalue as rv
 ENTRADA = "surebets.json"
 SALIDA = "surebets_rapido.json"
 MAXEDAD = 20 * 60        # segundos: una cuota de valueodds mas vieja que esto se ignora
-MAX_PARTIDOS = 80
+MAX_PARTIDOS = 160
 
 
 def nk(s):
