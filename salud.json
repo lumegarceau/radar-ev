@@ -1,6 +1,9 @@
 {
- "ts": 1796932952.4452279,
- "problemas": [],
+ "ts": 1796939873.4837897,
+ "problemas": [
+  "Betsson: sin actualizarse desde hace 14 h.",
+  "Betway: sin actualizarse desde hace 14 h."
+ ],
  "estado": {
   "sportium": {
    "ceros": 0,
@@ -33,5 +36,8 @@
    "bajos": 0
   }
  },
- "avisados": {}
+ "avisados": {
+  "betsson": 1796939873.4837897,
+  "betway": 1796939873.4837897
+ }
 }
