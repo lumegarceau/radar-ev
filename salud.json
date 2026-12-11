@@ -1,8 +1,6 @@
 {
- "ts": 1796947068.6842642,
- "problemas": [
-  "Betsson: sin actualizarse desde hace 16 h."
- ],
+ "ts": 1796972166.3549957,
+ "problemas": [],
  "estado": {
   "sportium": {
    "ceros": 0,
@@ -16,7 +14,7 @@
   },
   "betsson": {
    "ceros": 0,
-   "max": 19,
+   "max": 28,
    "bajos": 0
   },
   "betway": {
@@ -26,16 +24,14 @@
   },
   "eldorado": {
    "ceros": 0,
-   "max": 138,
+   "max": 137,
    "bajos": 0
   },
   "betinia": {
    "ceros": 0,
-   "max": 15,
-   "bajos": 0
+   "max": 13,
+   "bajos": 1
   }
  },
- "avisados": {
-  "betsson": 1796939873.4837897
- }
+ "avisados": {}
 }
