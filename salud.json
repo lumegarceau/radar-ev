@@ -1,5 +1,5 @@
 {
- "ts": 1797058589.0459492,
+ "ts": 1797069360.6470177,
  "problemas": [],
  "estado": {
   "sportium": {
@@ -24,12 +24,12 @@
   },
   "eldorado": {
    "ceros": 0,
-   "max": 136,
+   "max": 135,
    "bajos": 0
   },
   "betinia": {
    "ceros": 0,
-   "max": 4,
+   "max": 3,
    "bajos": 0
   }
  },
