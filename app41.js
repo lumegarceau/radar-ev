@@ -49,12 +49,16 @@
     }).catch(function(){b.disabled=false;toast("No se ha podido guardar",1)});
   },true);
   window.TIT41=function(b){
-    var p=b.parentNode.parentNode.querySelector(".infp.t41");
+    var w=b.closest(".t41w"),p=w.parentNode.querySelector(".infp.t41");
     if(p){p.parentNode.removeChild(p);b.className="inf";return}
     p=document.createElement("div");p.className="infp t41";
     p.innerHTML=INFO.split("\n").map(function(x){return "<p>"+e2(x)+"</p>"}).join("");
-    b.parentNode.parentNode.insertBefore(p,b.parentNode.nextSibling);b.className="inf on";
+    w.parentNode.insertBefore(p,w.nextSibling);b.className="inf on";
   };
+  function cuando(t){
+    var d=new Date(t),n=new Date(),p=function(x){return (x<10?"0":"")+x},hm=p(d.getHours())+":"+p(d.getMinutes());
+    return d.toDateString()===n.toDateString()?"hoy "+hm:p(d.getDate())+"/"+p(d.getMonth()+1)+" "+hm;
+  }
   var k0=window.k2cuotas;
   if(typeof k0!=="function")return;
   k2cuotas=function(c){
@@ -64,30 +68,30 @@
       var no=c.q.filter(function(o){return o.b&&!anula(o.b)}).map(function(o){return o.b});
       if(!no.length)return h;
       var m=/^(.*?)\s+\d+(?:[.,]\d+)?\+/.exec(c.suceso||""),nom=m?m[1]:(c.suceso||"");
-      var cuando=c.hora||((c.dia||"")+" "+(c.hm||""));
-      var q="Según la prensa local y deportiva, ¿qué porcentaje de probabilidad hay de que "+nom+" ("+c.equipo+") sea titular en el partido "+c.local+" - "+c.visitante+" ("+[c.liga,cuando.trim()].filter(Boolean).join(", ")+")? "+
+      var cu=c.hora||((c.dia||"")+" "+(c.hm||""));
+      var q="Según la prensa local y deportiva, ¿qué porcentaje de probabilidad hay de que "+nom+" ("+c.equipo+") sea titular en el partido "+c.local+" - "+c.visitante+" ("+[c.liga,cu.trim()].filter(Boolean).join(", ")+")? "+
         "Busca alineaciones probables, lesiones, sanciones, rotaciones y declaraciones del entrenador en medios locales y deportivos. "+
         "Responde primero con un porcentaje y después con 2 o 3 líneas explicando por qué y qué fuentes has usado. Si no hay información, dilo.";
-      var mejor=c.best&&c.best.b&&!anula(c.best.b)?c.best.b:null;
-      var ley=mejor?e2(mejor)+" no anula si no es titular.":"No anulan si no es titular: "+no.map(e2).join(", ")+".";
-      var btn='<span style="display:inline-flex;align-items:center;gap:6px"><a href="https://claude.ai/new?q='+encodeURIComponent(q)+'" target="_blank" rel="noopener" '+
-        'style="background:var(--acbg);color:var(--ac);border:1.5px solid var(--ac);border-radius:999px;padding:6px 16px;font-weight:800;font-size:14px;text-decoration:none">¿Titular?</a>'+
-        '<button type="button" class="inf" aria-label="Qué es esto: ¿Titular?" onclick="TIT41(this)">i</button></span>';
-      var leg='<div class="k2f" style="margin:4px 0 0;text-align:right">'+ley+'</div>';
-      var ck=clave(c),g=TT[ck];
-      if(g&&g.p!=null)leg+='<div style="margin:6px 0 0;text-align:right;font-size:13px"><b style="color:var(--ac)">Titular según prensa: '+g.p+' %</b> <span style="color:var(--mu)">· consultado '+fh(g.t)+'</span>'+
-        (adm()?' <button type="button" data-tt="'+e2(ck)+'" data-a="borrar" style="border:0;background:none;color:#b91c1c;font-size:12px;text-decoration:underline">borrar</button>':'')+'</div>';
-      if(adm())leg+='<div style="margin:6px 0 0;text-align:right;font-size:13px"><span style="color:var(--mu)">Administrador:</span> <input type="number" inputmode="numeric" min="0" max="100" placeholder="%" style="width:64px;padding:5px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--card);color:inherit"> <button type="button" data-tt="'+e2(ck)+'" style="border:1.5px solid var(--ac);background:var(--acbg);color:var(--ac);border-radius:8px;padding:5px 10px;font-weight:700">Guardar %</button></div>';
+      var ck=clave(c),g=TT[ck],tiene=g&&g.p!=null;
+      var col=!tiene?"var(--ac)":g.p>=70?"#15803d":g.p>=40?"#b45309":"#b91c1c";
+      var txt=tiene?g.p+" % titular":"¿Titular?";
+      var btn='<a href="https://claude.ai/new?q='+encodeURIComponent(q)+'" target="_blank" rel="noopener" style="display:inline-block;border:1.5px solid '+col+';color:'+(tiene?'#fff':col)+';background:'+(tiene?col:'var(--acbg)')+';border-radius:999px;padding:6px 16px;font-weight:800;font-size:14px;text-decoration:none">'+txt+'</a>'+
+        ' <button type="button" class="inf" aria-label="Qué es esto: ¿Titular?" onclick="TIT41(this)">i</button>';
+      var der='<div class="t41w" style="float:right;text-align:right;margin-left:8px">'+btn+(tiene?'<div style="font-size:12px;color:var(--mu);margin:3px 4px 0 0">consultado '+cuando(g.t)+'</div>':'')+'</div>';
+      var ley=(c.best&&c.best.b&&!anula(c.best.b)?e2(c.best.b)+" no anula":"No anulan: "+no.map(e2).join(", "))+" si no es titular";
+      var pie='<div class="k2f" style="clear:both;margin:6px 0 0;text-align:right">'+ley+'</div>';
+      if(adm())pie+='<div style="margin:6px 0 0;text-align:right"><input type="number" inputmode="numeric" min="0" max="100" placeholder="% titular" style="width:84px;padding:5px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--card);color:inherit"> <button type="button" data-tt="'+e2(ck)+'" style="border:1.5px solid var(--ac);background:var(--acbg);color:var(--ac);border-radius:8px;padding:5px 10px;font-weight:700">Guardar</button>'+
+        (tiene?' <button type="button" data-tt="'+e2(ck)+'" data-a="borrar" style="border:0;background:none;color:#b91c1c;font-size:12px;text-decoration:underline">borrar</button>':'')+'</div>';
       var i=h.indexOf('<details class="mo"><summary>Más cuotas');
       if(i>=0){
         var j=h.indexOf("</details>",i);
         if(j>=0){
           j+=10;
-          return h.slice(0,i)+'<div style="position:relative"><div style="position:absolute;right:0;top:0">'+btn+'</div>'+h.slice(i,j)+'</div>'+leg+h.slice(j);
+          return h.slice(0,i)+der+h.slice(i,j)+pie+h.slice(j);
         }
       }
       var k=h.indexOf('<div class="k2f">');
-      var blk='<div style="text-align:right;margin-top:8px">'+btn+'</div>'+leg;
+      var blk=der+pie;
       return k>=0?h.slice(0,k)+blk+h.slice(k):h+blk;
     }catch(e){}
     return h;
