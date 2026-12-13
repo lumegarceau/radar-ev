@@ -1,12 +1,10 @@
 {
- "ts": 1797168255.6702523,
- "problemas": [
-  "Props de jugador: la ultima pasada no ha leido cuotas de Winamax."
- ],
+ "ts": 1797171866.0449407,
+ "problemas": [],
  "estado": {
   "sportium": {
    "ceros": 0,
-   "max": 27,
+   "max": 24,
    "bajos": 0
   },
   "marca": {
@@ -26,7 +24,7 @@
   },
   "eldorado": {
    "ceros": 0,
-   "max": 97,
+   "max": 87,
    "bajos": 0
   },
   "betinia": {
@@ -35,7 +33,5 @@
    "bajos": 0
   }
  },
- "avisados": {
-  "props": 1797168255.6702523
- }
+ "avisados": {}
 }
