@@ -64,6 +64,14 @@ jobs:
           LIMITE: "650"
           MAX_REFRESCOS_STATS: "40"
           MAX_REFRESCOS_JUG: "30"
+      - name: H2H (jugadores y equipos contra el rival)
+        run: python h2h.py
+        continue-on-error: true
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          LIMITE: "500"
+          MAX_REFRESCOS_STATS: "40"
+          MAX_REFRESCOS_JUG: "30"
       - name: Arbitros
         run: python arbitros.py
         continue-on-error: true
