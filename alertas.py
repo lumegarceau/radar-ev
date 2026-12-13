@@ -161,6 +161,7 @@ except Exception:
 evs = estado.setdefault("evs", {})
 
 hoy = ahora.isoformat(timespec="minutes")
+REFRESCO = (ahora - timedelta(hours=6)).isoformat(timespec="minutes")   # la fecha de un aviso ya conocido solo se renueva cada 6 h (asi no hay un commit por pasada)
 alertas = []
 for k, (d, c, cu, casa, ini) in lineas.items():
     ev = c["prob"] * cu - 1
@@ -185,7 +186,8 @@ for k, (d, c, cu, casa, ini) in lineas.items():
         })
         alertas[-1]["_ev"] = max(ev, previo or 0)
     elif clave in evs:
-        evs[clave]["t"] = hoy
+        if str(evs[clave].get("t", "")) < REFRESCO:
+            evs[clave]["t"] = hoy
 
 for a in surebets():
     previo = (evs.get(a["id"]) or {}).get("ev")
@@ -195,7 +197,8 @@ for a in surebets():
         a["_ev"] = max(m, previo or 0)
         alertas.append(a)
     elif a["id"] in evs:
-        evs[a["id"]]["t"] = hoy
+        if str(evs[a["id"]].get("t", "")) < REFRESCO:
+            evs[a["id"]]["t"] = hoy
 
 todas = list(alertas)
 alertas.sort(key=lambda a: -a["ev"])
