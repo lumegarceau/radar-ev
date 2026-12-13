@@ -474,6 +474,7 @@ for lid, (pais, liga) in LIGAS.items():
             if pid < 0:
                 cuenta("eq_publicada")
             ex = rjug.extras(e["g"], stat)
+            tpct, tn, tN = (None, 0, 0) if pid < 0 else rjug.titularidad(jug, e)
             sq = squad(eq["id"])
             num = (sq.get(str(pid)) or {}).get("num")
             nombre = disp.get(pid, e["n"])
@@ -511,7 +512,8 @@ for lid, (pais, liga) in LIGAS.items():
                 "media": ex["media"],
                 "minmed": ex["minmed"],
                 "por90": ex["por90"],
-                "tit": ex["tit"],
+                "tit": tpct,
+                "titd": ("%d de los ultimos %d partidos del equipo" % (tn, tN)) if tpct is not None else None,
                 "nota": notas.get(key),
                 "cuotas": [{"b": b, "c": c} for b, c in q.items()],
             })

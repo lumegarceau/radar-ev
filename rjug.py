@@ -352,4 +352,26 @@ def extras(juegos, stat):
         "tit": None,
         "det": list(reversed(det))[:10],
     }
+
+TIT_N = 8
+
+
+def titularidad(jug, e):
+    """Estimacion por historial: en cuantos de los ultimos 8 partidos del equipo fue titular.
+    Devuelve (porcentaje, titular, partidos) o (None, 0, 0) si no hay base."""
+    if e is None:
+        return None, 0, 0
+    fechas = set()
+    for v in jug.values():
+        for g in v.get("g", []):
+            if g.get("fe"):
+                fechas.add(g["fe"])
+    fechas = sorted(fechas)[-TIT_N:]
+    if len(fechas) < 4:
+        return None, 0, 0
+    tit = 0
+    for g in e.get("g", []):
+        if g.get("fe") in fechas and g.get("sub") is False and (g.get("min") or 0) > 0:
+            tit += 1
+    return round(100 * tit / len(fechas)), tit, len(fechas)
 # fin
