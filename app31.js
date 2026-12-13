@@ -1,6 +1,6 @@
 // Pestaña Racha: rachas vivas de jugadores y equipos (rachas.json, lo genera rachas.py).
 // No necesita cuotas; si el radar ya tiene cuotas para esa línea, se muestran con su EV.
-var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",cmax:"",emin:"",emax:"",rtipo:"todos",ayer:null,carg2:false,rs:"todos",data:null,cargando:false,dia:"todos",tipo:"todos",mk:"todos",niv:{dificil:1,medio:1,facil:0},ord:"prob",cuota:0,max:60};
+var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",cmax:"",emin:"",emax:"",rtipo:"todos",ayer:null,carg2:false,rs:"todos",data:null,cargando:false,dia:"todos",liga:"todos",hd:"",hh:"",tipo:"todos",mk:"todos",niv:{dificil:1,medio:1,facil:0},ord:"prob",cuota:0,max:60};
 (function(){
   var st=document.createElement("style");
   st.textContent=[
@@ -75,6 +75,22 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
   window.raNiv=function(k){RA.niv[k]=RA.niv[k]?0:1;RA.max=60;draw()};
   window.raRNiv=function(k){RA.rn[k]=RA.rn[k]?0:1;RA.max=60;draw()};
   window.raMas=function(){RA.max+=60;draw()};
+  function lhOk(x){
+    if(RA.liga!=="todos"&&x.liga!==RA.liga)return false;
+    var hm=String(x.hora||"").slice(-5);
+    if(RA.hd&&hm<RA.hd)return false;
+    if(RA.hh&&hm>RA.hh)return false;
+    return true;
+  }
+  function lhUI(L){
+    var seen={},ls=[];
+    L.forEach(function(x){if(x.liga&&!seen[x.liga]){seen[x.liga]=1;ls.push(x.liga)}});
+    ls.sort(function(a,b){var i=LIGAS.indexOf(a),j=LIGAS.indexOf(b);return (i<0?99:i)-(j<0?99:j)||a.localeCompare(b)});
+    if(RA.liga!=="todos"&&!seen[RA.liga])RA.liga="todos";
+    var h='<div class="ra-l">Liga</div>'+chips([["todos","Todas"]].concat(ls.map(function(l){return [l,l]})),RA.liga,"raSet.bind(null,'liga')");
+    h+='<div class="rs-i"><label>Partido desde<input type="time" value="'+E(RA.hd)+'" onchange="raSet(\'hd\',this.value)"></label><label>Partido hasta<input type="time" value="'+E(RA.hh)+'" onchange="raSet(\'hh\',this.value)"></label></div>';
+    return h;
+  }
   function aff(b){try{return (typeof AFF!=="undefined"&&AFF[b])||(typeof AFFN!=="undefined"&&typeof nk==="function"&&AFFN[nk(b)])||""}catch(e){return ""}}
   function lk(b,t,cl){var u=aff(b);return u?'<a'+(cl?' class="'+cl+'"':'')+' href="'+E(u)+'" target="_blank" rel="sponsored noopener">'+t+'</a>':t}
   function crs(id){try{return id&&typeof cr==="function"?cr(id):""}catch(e){return ""}}
@@ -94,7 +110,7 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
       h+=e==="acierto"?'<div class="ra-res ok">✅ Acertada · salió '+v+'</div>':e==="fallo"?'<div class="ra-res ko">❌ Fallada · salió '+v+'</div>':'<div class="ra-res no">'+(e==="no jugó"?(((x.res||{}).motivo==="suplente")?"Salió de suplente · nula":"No jugó · nula"):e==="aplazado"?"Partido aplazado":"Pendiente de resultado")+'</div>';
     }
     var evc=x.ev!=null&&x.ev>=0?"pos":"neg";
-    h+='<div class="n-big"><div class="n-a"><b>'+E(mkt(x))+'</b><i>'+Math.round(x.prob*100)+'%</i><span>Probabilidad estimada</span></div>';
+    h+='<div class="n-big"><div class="n-a"><b>'+E(mkt(x))+'</b><i>'+Math.round(x.prob*100)+'%</i><span>'+(x.h2h?"Probabilidad estimada (H2H)":"Probabilidad estimada")+'</span></div>';
     if(x.mejor!=null)h+='<div class="n-e"><u>EV</u><i class="'+evc+'">'+(x.ev>=0?'+':'')+Math.round(x.ev*100)+'%</i><span>Cuota estimada '+f2(x.justa)+'</span></div></div>';
     else h+='<div class="n-e"><u>Cuota</u><i>'+f2(x.justa)+'</i><span>Justa · sin cuota aún</span></div></div>';
     h+='<div class="bar"><u style="width:'+Math.round(x.prob*100)+'%"></u></div>';
@@ -102,11 +118,12 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
     var pt=x.patron;
     var rt=(x.viva>=big?x.viva+' seguidos':'')+(pt?(x.viva>=big?' · ':'')+pt:'');
     var T=[["Racha",rt||(x.viva+" seguidos")]];
+    if(x.h2h)T=[["H2H",x.h2h]];
     if(x.mejor!=null)T.push(["Mejor cuota",lk(x.casa,E(f2(x.mejor)+" · "+(x.casa||"")),"ra-a"),1]);
-    T.push(["Dificultad",x.nivel==="dificil"?"Difícil":x.nivel==="medio"?"Media":"Fácil"]);
+    if(!x.h2h)T.push(["Dificultad",x.nivel==="dificil"?"Difícil":x.nivel==="medio"?"Media":"Fácil"]);
     h+='<div class="k2t">'+T.map(function(p){return '<div><span>'+E(p[0])+'</span><b>'+(p[2]?p[1]:E(p[1]))+'</b></div>'}).join("")+'</div>';
     h+='<div class="ra-d">'+x.hist.map(function(v){return v?'<i>●</i>':'<u>○</u>'}).join("")+'</div>';
-    h+='<div class="ra-v">Últimos '+x.vals.length+': '+x.vals.join(' · ')+' (más reciente a la derecha)</div>';
+    h+='<div class="ra-v">'+(x.h2h?'Contra este rival ('+E(x.h2ht||'')+'): ':'Últimos '+x.vals.length+': ')+x.vals.join(' · ')+' (más reciente a la derecha)</div>';
     if(x.cuotas&&x.cuotas.length>1){
       var cs=x.cuotas.slice().sort(function(a,b){return b.c-a.c});
       h+='<details class="n-d"><summary><span>Cuotas por casa</span><em>Ver detalle</em></summary><div class="ra-q">'+cs.map(function(q){return '<span>'+lk(q.b,E(q.b)+' <b>'+f2(q.c)+'</b>',"ra-a")+'</span>'}).join("")+'</div></details>';
@@ -168,11 +185,12 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
     h+=chips([["ligas","Por ligas"],["buscar","Buscador"],["hoy","Hoy"],["ayer","Ayer"],["res","Resultados"]],RA.sub,"raSet.bind(null,'sub')");
     h+='<div class="ra-l">Resultado</div>'+chips([["todos","Todas"],["acierto","Acertadas"],["fallo","Falladas"]],RA.rs,"raSet.bind(null,'rs')");
     h+='<div class="ra-l">Dificultad</div><div class="ra-f">'+NIV.map(function(n){return '<button type="button" class="'+(RA.niv[n[0]]?'on':'')+'" onclick="raNiv(\''+n[0]+'\')">'+n[1]+'</button>'}).join("")+'</div>';
-    h+='<div class="rs-i">'+numI("qmin","Cuota mínima")+'</div>';
+    h+='<div class="rs-i">'+numI("qmin","Cuota mínima")+'</div>'+lhUI(L);
     var F=L.filter(function(x){
       if(!RA.niv[x.nivel])return false;
       if(RA.rs!=="todos"&&(x.res||{}).estado!==RA.rs)return false;
       if(!qOk(x))return false;
+      if(!lhOk(x))return false;
       return true;
     });
     h+='<div class="ra-l">'+F.length+' rachas</div>';
@@ -195,11 +213,12 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
     h+=chips([["ligas","Por ligas"],["buscar","Buscador"],["hoy","Hoy"],["ayer","Ayer"],["res","Resultados"]],RA.sub,"raSet.bind(null,'sub')");
     h+='<div class="ra-l">Resultado</div>'+chips([["todos","Todas"],["acierto","Acertadas"],["fallo","Falladas"]],RA.rs,"raSet.bind(null,'rs')");
     h+='<div class="ra-l">Dificultad</div><div class="ra-f">'+NIV.map(function(n){return '<button type="button" class="'+(RA.niv[n[0]]?'on':'')+'" onclick="raNiv(\''+n[0]+'\')">'+n[1]+'</button>'}).join("")+'</div>';
-    h+='<div class="rs-i">'+numI("qmin","Cuota mínima")+'</div>';
+    h+='<div class="rs-i">'+numI("qmin","Cuota mínima")+'</div>'+lhUI(L);
     var F=L.filter(function(x){
       if(!RA.niv[x.nivel])return false;
       if(RA.rs!=="todos"&&(x.res||{}).estado!==RA.rs)return false;
       if(!qOk(x))return false;
+      if(!lhOk(x))return false;
       return true;
     });
     h+='<div class="ra-l">'+F.length+' rachas</div>';
@@ -257,12 +276,14 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
     h+=chips([["ligas","Por ligas"],["buscar","Buscador"],["hoy","Hoy"],["ayer","Ayer"],["res","Resultados"]],RA.sub,"raSet.bind(null,'sub')");
     h+='<p class="ra-nt">Solo se guardan las rachas con EV positivo en el momento de publicarse y se cuentan con la mejor cuota que había antes del partido. Beneficio en unidades: 1 unidad apostada a cada una (acertada = cuota − 1, fallada = −1; si el jugador no juega o se aplaza, se anula). Actualizado '+E(RA.res.updated_at||"—")+'.</p>';
     if(!L.length)return h+'<div class="empty">'+(RA.res.vacio?'Todavía no hay resultados guardados. Se empiezan a guardar con las rachas que ya han jugado y tienen EV positivo; empezarán a salir tras las próximas ejecuciones del radar.':'Todavía no hay rachas corregidas con EV positivo.')+'</div>';
+    h+=lhUI(L);
     h+='<div class="rs-i">'+numI("cmin","Cuota mín.")+numI("cmax","Cuota máx.")+numI("emin","EV mín. (%)")+numI("emax","EV máx. (%)")+'</div>';
     h+='<div class="ra-l">Quién</div>'+chips([["todos","Todos"],["jugador","Jugadores"],["equipo","Equipos"]],RA.rtipo,"raSet.bind(null,'rtipo')");
     h+='<div class="ra-l">Dificultad</div><div class="ra-f">'+NIV.map(function(n){return '<button type="button" class="'+(RA.rn[n[0]]?'on':'')+'" onclick="raRNiv(\''+n[0]+'\')">'+n[1]+'</button>'}).join("")+'</div>';
     var c1=num(RA.cmin),c2=num(RA.cmax),e1=num(RA.emin),e2=num(RA.emax);
     var F=L.filter(function(x){
       if(!RA.rn[x.nivel])return false;
+      if(!lhOk(x))return false;
       if(RA.rtipo!=="todos"&&x.tipo!==RA.rtipo)return false;
       if(c1!=null&&x.mejor<c1)return false;
       if(c2!=null&&x.mejor>c2)return false;
@@ -308,7 +329,7 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
       h+='<div class="ra-l">Mercado</div>'+chips([["todos","Todos"]].concat(Object.keys(mks).sort().map(function(k){return [k,MKT[k]||k]})),RA.mk,"raSet.bind(null,'mk')");
     }
     h+='<div class="ra-l">Dificultad</div><div class="ra-f">'+NIV.map(function(n){return '<button type="button" class="'+(RA.niv[n[0]]?'on':'')+'" onclick="raNiv(\''+n[0]+'\')">'+n[1]+'</button>'}).join("")+'<button type="button" class="'+(RA.cuota?'on':'')+'" onclick="raSet(\'cuota\','+(RA.cuota?0:1)+')">Solo con cuota</button></div>';
-    h+='<div class="rs-i">'+numI("qmin","Cuota mínima")+'</div>';
+    h+='<div class="rs-i">'+numI("qmin","Cuota mínima")+'</div>'+lhUI(L);
     if(RA.sub==="buscar")h+='<div class="ra-l">Ordenar por</div>'+chips([["prob","Probabilidad"],["ev","EV"],["racha","Racha"]],RA.ord,"raSet.bind(null,'ord')");
     var F=L.filter(function(x){
       if(RA.dia!=="todos"&&x.dia!==RA.dia)return false;
@@ -317,6 +338,7 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
       if(!RA.niv[x.nivel])return false;
       if(RA.cuota&&!x.mejor)return false;
       if(!qOk(x))return false;
+      if(!lhOk(x))return false;
       return true;
     });
     F.sort(function(a,b){
@@ -332,6 +354,7 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
     h+='<p class="ra-nt">La probabilidad es una estimación del modelo con el historial de los últimos partidos; no es una garantía. Las faltas cometidas de jugadores no se incluyen porque sus rachas no aportan información.</p>';
     return h;
   };
+  window.RAX={chips:chips,numI:numI,num:num,E:E,f2:f2,diaL:diaL,MKJ:MKJ,MKE:MKE,porLigas:porLigas,ficha:ficha,qOk:qOk,lhOk:lhOk,lhUI:lhUI};
   // icono de la pestaña Racha en el menú superior
   var ICO={
     radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6"/>',

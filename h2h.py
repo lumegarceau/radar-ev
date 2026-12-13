@@ -73,7 +73,7 @@ for lid, (pais, liga) in ligas.items():
         dt = datetime.fromisoformat(x["fixture"]["date"]).astimezone(MAD)
         if dt < datetime.now(MAD) - timedelta(minutes=5):
             continue
-        fixtures.append({"fid": x["fixture"]["id"], "pais": pais, "liga": liga, "dt": dt,
+        fixtures.append({"fid": x["fixture"]["id"], "lid": lid, "pais": pais, "liga": liga, "dt": dt,
                          "h": x["teams"]["home"], "a": x["teams"]["away"]})
 fixtures.sort(key=lambda f: f["dt"])
 # solo partidos con cuotas guardadas (si no, no habria nada que publicar)
@@ -110,7 +110,7 @@ for f in fixtures:
         p = i.get("player") or {}
         if p.get("id") is not None:
             bj[p["id"]] = (p.get("type") or "")
-    base = {"fixture": f["fid"], "pais": f["pais"], "liga": f["liga"],
+    base = {"fixture": f["fid"], "lid": f["lid"], "pais": f["pais"], "liga": f["liga"],
             "hora": f["dt"].strftime("%d/%m %H:%M"), "ts": int(f["dt"].timestamp()),
             "local": f["h"]["name"], "visitante": f["a"]["name"], "hid": hid, "aid": aid}
     for lado, eq in (("home", f["h"]), ("away", f["a"])):
@@ -149,7 +149,7 @@ for f in fixtures:
                            "num": (sq.get(str(pid)) or {}).get("num"), "mercado": s, "n": n, "aciertos": a,
                            "total": t, "alcance": alc, "cuotas": cs, "mejor": m["c"], "casa": m["b"],
                            "serie": [{"v": p.get(s) or 0, "l": 1 if fl else 0, "f": x["fixture"]["date"][:10]}
-                                     for x, fl, p in e["g"]],
+                                     for x, fl, p in reversed(e["g"]) if alc == "total" or fl == es_local],
                            "duda": bj.get(pid) or None})
                 items.append(it)
         # ---- equipo
@@ -173,7 +173,8 @@ for f in fixtures:
             it.update({"tipo": "equipo", "tid": tid, "equipo": eq["name"], "nombre": eq["name"],
                        "mercado": s, "n": n, "aciertos": a, "total": t, "alcance": alc, "cuotas": cs,
                        "mejor": m["c"], "casa": m["b"],
-                       "serie": [{"v": v, "l": 1 if fl else 0, "f": fe} for v, fl, fe in vals]})
+                       "serie": [{"v": v, "l": 1 if fl else 0, "f": fe} for v, fl, fe in reversed(vals)
+                                 if alc == "total" or fl == es_local]})
             items.append(it)
 
 items.sort(key=lambda i: (-(i["aciertos"] / i["total"]), -i["total"], i["ts"]))
