@@ -66,7 +66,7 @@
   }
   window.TIT41=function(b){
     var r=REG[b.getAttribute("data-r")];if(!r)return;
-    var row=b.closest(".k2p");if(!row)return;
+    var row=b.closest(".n-p")||b.closest(".k2p");if(!row)return;
     var p=row.parentNode.querySelector(".t41p");
     if(p){p.parentNode.removeChild(p);return}
     p=document.createElement("div");p.className="t41p";
@@ -92,9 +92,10 @@
       REG[id]={ck:ck,ley:ley,url:"https://claude.ai/new?q="+encodeURIComponent(q)};
       var bd='<button type="button" data-r="'+e2(id)+'" onclick="TIT41(this)" aria-label="Probabilidad de titular" title="Titular según prensa local" style="margin-left:8px;vertical-align:2px;min-width:28px;height:24px;padding:0 6px;border-radius:7px;font:800 12px/22px system-ui,sans-serif;'+
         (tiene?'border:0;background:'+colN(g.p)+';color:#fff':'border:1.5px solid var(--mu);background:transparent;color:var(--mu)')+'">'+(tiene?g.p:"T")+'</button>';
-      var a=h.indexOf('<div class="k2n"><h3>');
-      if(a<0)return h;
-      var z=h.indexOf("</h3>",a);
+      var a=h.indexOf('class="n-p"'),z=-1;
+      if(a>=0)z=h.indexOf("</b>",a);
+      else{a=h.indexOf('<div class="k2n"><h3>');if(a>=0)z=h.indexOf("</h3>",a)}
+      if(z<0)return h;
       return h.slice(0,z)+bd+h.slice(z);
     }catch(e){}
     return h;
