@@ -59,6 +59,34 @@ def h2h_resumen(juegos, stat):
             "menos": sum(1 for a, b, _, _ in juegos if a < b)}
 
 
+CLAVES = ("corner", "card", "booking", "foul", "offside")
+
+
+def descubrir(api, fixtures):
+    """Guarda los nombres de mercado de corners/tarjetas/faltas/fueras de juego que ofrece la API y que casas
+    los traen (mercados_vistos.json), para saber si existe el mercado 'mayor numero de...' y con que nombre."""
+    vistos = {}
+    try:
+        old = json.load(open("mercados_vistos.json"))
+        vistos = old.get("mercados", {})
+    except Exception:
+        pass
+    for fid in dict.fromkeys(fixtures):
+        for o in api("/odds", fixture=fid) or []:
+            for bk in o.get("bookmakers", []):
+                for b in bk.get("bets", []):
+                    nm = str(b.get("name"))
+                    if not any(k in nm.lower() for k in CLAVES):
+                        continue
+                    e = vistos.setdefault(nm, {"casas": [], "ejemplo": [x.get("value") for x in b.get("values", [])][:6],
+                                              "partidos": 0})
+                    if bk["name"] not in e["casas"]:
+                        e["casas"].append(bk["name"])
+                    e["partidos"] += 1
+    json.dump({"updated_at": datetime.now(MAD).strftime("%Y-%m-%d %H:%M"), "mercados": vistos},
+              open("mercados_vistos.json", "w"), ensure_ascii=False, indent=1)
+
+
 def main():
     import rjug
     import rmodelo
@@ -117,6 +145,7 @@ def main():
                 it = dict(base)
                 it.update({"mercado": s, "local_r": rl, "visit_r": rv, "p": p, "h2h": h2h_resumen(jj, s)})
                 items.append(it)
+    descubrir(api, [i["fixture"] for i in items][:12])
     json.dump({"updated_at": datetime.now(MAD).strftime("%Y-%m-%d %H:%M"), "items": items},
               open("masrival.json", "w"), ensure_ascii=False, separators=(",", ":"))
     print("masrival:", len(items), "peticiones API:", gasto[0])
