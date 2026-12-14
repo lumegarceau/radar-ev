@@ -1,12 +1,12 @@
 {
- "ts": 1797239952.7483835,
+ "ts": 1797248136.1720152,
  "problemas": [
-  "Marca Apuestas: sin actualizarse desde hace 22 h."
+  "Marca Apuestas: sin actualizarse desde hace 25 h."
  ],
  "estado": {
   "sportium": {
    "ceros": 0,
-   "max": 14,
+   "max": 12,
    "bajos": 0
   },
   "marca": {
@@ -16,7 +16,7 @@
   },
   "betsson": {
    "ceros": 0,
-   "max": 15,
+   "max": 13,
    "bajos": 0
   },
   "betway": {
@@ -26,7 +26,7 @@
   },
   "eldorado": {
    "ceros": 0,
-   "max": 64,
+   "max": 57,
    "bajos": 0
   },
   "betinia": {
