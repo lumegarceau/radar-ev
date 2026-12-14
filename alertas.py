@@ -154,14 +154,32 @@ for c in cands:
 
 try:
     estado = json.load(open(FE))
+    ORIG = json.dumps(estado, sort_keys=True)
     primera_vez = False
 except Exception:
     estado = {"evs": {}}
+    ORIG = None
     primera_vez = True
 evs = estado.setdefault("evs", {})
 
 hoy = ahora.isoformat(timespec="minutes")
 REFRESCO = (ahora - timedelta(hours=6)).isoformat(timespec="minutes")   # la fecha de un aviso ya conocido solo se renueva cada 6 h (asi no hay un commit por pasada)
+
+
+def guarda():
+    """Escribe el estado SOLO si hay algo nuevo. Si lo unico que cambia es que caducan entradas viejas
+    (menos de 20), no se escribe: asi no hay un commit cada 15 minutos."""
+    if ORIG is not None:
+        nuevo = json.loads(json.dumps(estado))
+        if json.dumps(nuevo, sort_keys=True) == ORIG:
+            return
+        viejo = json.loads(ORIG)
+        solo_caducan = all(k in viejo["evs"] and viejo["evs"][k] == v for k, v in nuevo["evs"].items())
+        if solo_caducan and len(viejo["evs"]) - len(nuevo["evs"]) < 20:
+            return
+    json.dump(estado, open(FE, "w"), ensure_ascii=False)
+
+
 alertas = []
 for k, (d, c, cu, casa, ini) in lineas.items():
     ev = c["prob"] * cu - 1
@@ -213,12 +231,12 @@ if primera_vez:
     for a in todas:
         if "_ev" in a:
             estado["evs"][a["id"]] = {"ev": a.pop("_ev"), "t": hoy}
-    json.dump(estado, open(FE, "w"), ensure_ascii=False)
+    guarda()
     print("primera pasada: estado guardado sin enviar avisos (%d lineas)" % len(estado["evs"]))
     sys.exit(0)
 
 if not alertas:
-    json.dump(estado, open(FE, "w"), ensure_ascii=False)
+    guarda()
     print("sin cambios que avisar")
     sys.exit(0)
 
@@ -262,7 +280,7 @@ try:
         cursor = r.get("cursor")
         if not cursor:
             break
-    json.dump(estado, open(FE, "w"), ensure_ascii=False)
+    guarda()
     print("avisos: %d selecciones nuevas, %d notificaciones enviadas" % (len(alertas), total))
 except Exception as e:
     # no se guarda el estado: en la proxima pasada se vuelve a intentar
