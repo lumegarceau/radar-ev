@@ -62,6 +62,35 @@ def h2h_resumen(juegos, stat):
 CLAVES = ("corner", "card", "booking", "foul", "offside")
 
 
+def odds_de(api, fid, memo={}):
+    if fid not in memo:
+        memo[fid] = api("/odds", fixture=fid) or []
+    return memo[fid]
+
+
+def corners_1x2(api, fid):
+    """Mejor cuota por casa de 'Corners 1x2': {'home':{casa:c},'draw':{...},'away':{...}}."""
+    import rvalue as rv
+    out = {"home": {}, "draw": {}, "away": {}}
+    for o in odds_de(api, fid):
+        for bk in o.get("bookmakers", []):
+            casa = rv.canon(bk.get("name", "")) or bk.get("name")
+            for b in bk.get("bets", []):
+                if b.get("name") != "Corners 1x2":
+                    continue
+                for v in b.get("values", []):
+                    k = str(v.get("value", "")).lower()
+                    if k not in out:
+                        continue
+                    try:
+                        c = float(v["odd"])
+                    except Exception:
+                        continue
+                    if c > out[k].get(casa, 0):
+                        out[k][casa] = c
+    return out if any(out.values()) else None
+
+
 def descubrir(api, fixtures):
     """Guarda los nombres de mercado de corners/tarjetas/faltas/fueras de juego que ofrece la API y que casas
     los traen (mercados_vistos.json), para saber si existe el mercado 'mayor numero de...' y con que nombre."""
@@ -72,7 +101,7 @@ def descubrir(api, fixtures):
     except Exception:
         pass
     for fid in dict.fromkeys(fixtures):
-        for o in api("/odds", fixture=fid) or []:
+        for o in odds_de(api, fid):
             for bk in o.get("bookmakers", []):
                 for b in bk.get("bets", []):
                     nm = str(b.get("name"))
@@ -144,6 +173,11 @@ def main():
                         jj.append((ph, pa, y["fixture"]["date"][:10], y["teams"]["home"]["id"] == h["id"]))
                 it = dict(base)
                 it.update({"mercado": s, "local_r": rl, "visit_r": rv, "p": p, "h2h": h2h_resumen(jj, s)})
+                if s == "corners":
+                    try:
+                        it["cuotas"] = corners_1x2(api, fid)
+                    except Exception as e_c:
+                        print("corners 1x2 fallo:", repr(e_c)[:80])
                 items.append(it)
     descubrir(api, [i["fixture"] for i in items][:12])
     json.dump({"updated_at": datetime.now(MAD).strftime("%Y-%m-%d %H:%M"), "items": items},
