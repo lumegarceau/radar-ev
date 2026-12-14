@@ -2,7 +2,7 @@
 // Los reportes se guardan en Firestore (config/errores, campo "rep"); el radar los aplica en cada pasada
 // y la app los aplica al momento a todos los usuarios.
 (function(){
-  var VENTANA=10*60*1000;           // un reporte solo elimina la cuota si se hace dentro de estos minutos desde la publicación
+  var VENTANA=120*60*1000;           // un reporte solo elimina la cuota si se hace dentro de estos minutos desde la publicación
   var SB={ts:null,rows:null,t:0,carg:false},REP={},CFG={min:1,x1:true,casa:"",imp:100};
   var SBURL="https://raw.githubusercontent.com/lumegarceau/radar-ev/datos/surebets.json";
   var MK={corners:"córners",cards:"tarjetas",shots:"remates",sot:"remates a puerta",fouls:"faltas",offsides:"fueras de juego",goals:"goles",saves:"paradas",tk:"entradas",drawn:"faltas recibidas"};
@@ -85,7 +85,7 @@
           REP[key]=1;aplicaRepRadar();draw();
           toast("Cuota de "+casa+" eliminada");
         }else{
-          var m=isNaN(pub)?"no se sabe cuándo se publicó":"han pasado "+Math.round((ahora-pub)/60000)+" min desde la publicación (máx. 10)";
+          var m=isNaN(pub)?"no se sabe cuándo se publicó":"han pasado "+Math.round((ahora-pub)/60000)+" min desde la publicación (máx. 120)";
           toast("Guardado, pero NO se elimina: "+m,1);
         }
       });

@@ -143,6 +143,22 @@ var RV={f:{ev:"",evmin:"",evmax:"",p:"",c:"",liga:"",mk:"",tipo:"",ver:""},t5:5,
     RV.f={ev:"",evmin:"",evmax:"",p:"",c:"",liga:"",mk:"",tipo:"",ver:v};
     draw();
   };
+  var MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  window.rMes=function(v){R.per=v||"todo";draw()};
+  function mesSel(all){
+    var ms={};all.forEach(function(r){var f=fmd(r);if(f)ms[f.slice(0,7)]=1});
+    var ks=Object.keys(ms).sort().reverse();
+    if(!ks.length)return "";
+    return '<div class="rf"><label>Mes<select onchange="rMes(this.value)"><option value="">Elegir mes…</option>'+ks.map(function(m){
+      var n=MESES[+m.slice(5,7)-1];
+      return '<option value="m:'+m+'"'+(R.per==="m:"+m?" selected":"")+'>'+n+" "+m.slice(0,4)+'</option>';
+    }).join("")+'</select></label></div>';
+  }
+  var enPer0=enPer;
+  enPer=function(f){
+    if(typeof R.per==="string"&&R.per.indexOf("m:")===0)return String(f).slice(0,7)===R.per.slice(2);
+    return enPer0(f);
+  };
   resultados=function(){
     if(R.data===null){
       if(!R.cargando){
@@ -160,7 +176,7 @@ var RV={f:{ev:"",evmin:"",evmax:"",p:"",c:"",liga:"",mk:"",tipo:"",ver:""},t5:5,
     var pub=pubSet(allV);
     var base=allV.filter(function(r){return pub[kf(r)]&&enPer(fmd(r))&&cuo(r)>0});
     var L=base.filter(okF);
-    var h="<h2>Resultados</h2>"+chips(PERS,R.per,"rP");
+    var h="<h2>Resultados</h2>"+chips(PERS,R.per,"rP")+mesSel(all);
     h+='<div class="upd">Cuota usada en el balance</div>'+chips(BASES,R.base,"rB");
     var vs=distintos(all,ver);
     var oligas=[["","Todas"]].concat(distintos(base,function(r){return r.liga}).map(function(x){return [x,x]}));
@@ -187,8 +203,8 @@ var RV={f:{ev:"",evmin:"",evmax:"",p:"",c:"",liga:"",mk:"",tipo:"",ver:""},t5:5,
     h+='<h2>Por liga</h2><div class="upd">En gris, menos de 30 resueltas: aún no es fiable.</div>'+tabla(cab,grupo(L,function(r){return r.liga}));
     h+='<h2>Dónde está el valor</h2><div class="upd">Solo selecciones resueltas. En gris, menos de 30 resueltas.</div>';
     h+='<h3 class="h3r">Por tramo de EV</h3>';
-    var N1=["menos del 10 %","10 a 20 %","20 a 30 %","30 a 50 %","más del 50 %"];
-    h+=tabla(cab,grupo(L,function(r){return tramo(evR(r),[10,20,30,50],N1)},N1));
+    var N1=["negativo (menos de 0 %)","0 a 10 %","10 a 20 %","20 a 30 %","30 a 50 %","más del 50 %"];
+    h+=tabla(cab,grupo(L,function(r){return tramo(evR(r),[0,10,20,30,50],N1)},N1));
     h+='<h3 class="h3r">Por tramo de probabilidad</h3>';
     var N3=["menos del 65 %","65 a 70 %","70 a 75 %","75 a 80 %","80 a 85 %","85 % o más"];
     h+=tabla(cab,grupo(L,function(r){return tramo(r.prob*100,[65,70,75,80,85],N3)},N3));
