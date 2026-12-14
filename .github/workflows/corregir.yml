@@ -34,6 +34,10 @@ jobs:
         run: python resolver_errores.py
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      - name: Podar errores.json (limite de GitHub)
+        if: always()
+        run: python podar_errores.py
+        continue-on-error: true
       - name: Guardar datos
         if: always()
         run: |

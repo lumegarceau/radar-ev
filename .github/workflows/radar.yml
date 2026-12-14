@@ -106,6 +106,10 @@ jobs:
       - name: Descartar pasada incompleta (se conserva la anterior)
         run: python proteger.py
         continue-on-error: true
+      - name: Podar errores.json (limite de GitHub)
+        if: always()
+        run: python podar_errores.py
+        continue-on-error: true
       - name: Guardar datos
         if: always()
         run: |
