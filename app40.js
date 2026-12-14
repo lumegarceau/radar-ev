@@ -126,8 +126,7 @@
   function ponTab(){
     if(typeof TABS==="undefined")return;
     var i=-1;TABS.forEach(function(t,k){if(t[0]==="surebets")i=k});
-    if(adm()&&i<0)TABS.push(["surebets","Surebets"]);
-    if(!adm()&&i>=0)TABS.splice(i,1);
+    if(i<0)TABS.push(["surebets","Surebets"]);
   }
   var cc0=window.cuentaCambio;
   window.cuentaCambio=function(){try{ponTab()}catch(e){}if(cc0)cc0();else if(window.S&&S.data&&S.data.length)draw()};
@@ -171,7 +170,7 @@
     h+='<div class="par"><div><span>Más de '+co(l,1)+'</span><b>'+co(b.a[1],2)+'</b><span>'+esc2(b.a[0])+edad(b.a)+'</span></div><div><span>Menos de '+co(l,1)+'</span><b>'+co(b.b[1],2)+'</b><span>'+esc2(b.b[0])+edad(b.b)+'</span></div></div>';
     if(vieja(b.a)||vieja(b.b))h+='<p class="lg4">Alguna de estas cuotas lleva más de 30 minutos sin actualizarse. Compruébela antes de apostar.</p>';
     h+='<div class="gn">Con '+co(T,0)+' €: '+co(so,2)+' € a "más" y '+co(su,2)+' € a "menos" → beneficio '+co(gan,2)+' €</div>';
-    h+='<div><button type="button" class="rp4" data-f="sb" data-rp="'+esc2(sbKey(r,"o",b.a[0]))+'" data-ca="'+esc2(b.a[0])+'" data-d="'+esc2(r.partido+' · '+mk+' más de '+l)+'">'+esc2(b.a[0])+' (más) no está</button><button type="button" class="rp4" data-f="sb" data-rp="'+esc2(sbKey(r,"u",b.b[0]))+'" data-ca="'+esc2(b.b[0])+'" data-d="'+esc2(r.partido+' · '+mk+' menos de '+l)+'">'+esc2(b.b[0])+' (menos) no está</button></div></div>';
+    if(adm())h+='<div><button type="button" class="rp4" data-f="sb" data-rp="'+esc2(sbKey(r,"o",b.a[0]))+'" data-ca="'+esc2(b.a[0])+'" data-d="'+esc2(r.partido+' · '+mk+' más de '+l)+'">'+esc2(b.a[0])+' (más) no está</button><button type="button" class="rp4" data-f="sb" data-rp="'+esc2(sbKey(r,"u",b.b[0]))+'" data-ca="'+esc2(b.b[0])+'" data-d="'+esc2(r.partido+' · '+mk+' menos de '+l)+'">'+esc2(b.b[0])+' (menos) no está</button></div></div>';
     return h;
   }
   function vista(){
@@ -197,7 +196,7 @@
   }
   var d40=draw;
   draw=function(){
-    if(S.tab==="surebets"&&adm()){
+    if(S.tab==="surebets"){
       if(!ENTRADA){ENTRADA=true;BASE=leeVisto();CUROK=false}
       S.tab="ajustes";
       try{d40()}finally{S.tab="surebets"}
