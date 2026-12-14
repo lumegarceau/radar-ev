@@ -45,7 +45,7 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
   ].join("");
   document.head.appendChild(st);
   var MKJ={sot:"remates a puerta",shots:"remates",drawn:"faltas recibidas",tk:"entradas",goals:"gol"};
-  var MKE={corners:"córners",cards:"tarjetas",shots:"remates",sot:"remates a puerta",fouls:"faltas"};
+  var MKE={corners:"córners",cards:"tarjetas",shots:"remates",sot:"remates a puerta",fouls:"faltas",mas_corners:"Más córners que el rival",mas_fouls:"Más faltas que el rival",mas_cards:"Más tarjetas que el rival",mas_offsides:"Más fueras de juego que el rival"};
   var NIV=[["dificil","Difíciles"],["medio","Medios"],["facil","Fáciles"]];
   function E(s){return typeof esc==="function"?esc(s):String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   function f2(x){return Number(x).toFixed(2).replace(".",",")}
@@ -60,6 +60,7 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
       if(x.mercado==="goals")return x.n>1?x.n+"+ goles":"Marca gol";
       return x.n+"+ "+(MKJ[x.mercado]||x.mercado);
     }
+    if(x.mas)return "Más "+(({corners:"córners",fouls:"faltas",cards:"tarjetas",offsides:"fueras de juego"})[x.mercado.slice(4)]||x.mercado.slice(4))+" que el rival"+(x.condTxt?" ("+x.condTxt+")":"");
     return x.n+"+ "+(MKE[x.mercado]||x.mercado);
   }
   function diaL(d){
