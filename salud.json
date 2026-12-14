@@ -1,7 +1,9 @@
 {
- "ts": 1797275995.5968914,
+ "ts": 1797283139.4195664,
  "problemas": [
-  "Marca Apuestas: sin actualizarse desde hace 32 h."
+  "Betinia: sin actualizarse desde hace 21 h.",
+  "Betsson: sin actualizarse desde hace 14 h.",
+  "Marca Apuestas: sin actualizarse desde hace 34 h."
  ],
  "estado": {
   "sportium": {
@@ -36,6 +38,8 @@
   }
  },
  "avisados": {
-  "marca": 1797229149.6256254
+  "marca": 1797229149.6256254,
+  "betsson": 1797283139.4195664,
+  "betinia": 1797283139.4195664
  }
 }
