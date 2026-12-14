@@ -1,13 +1,12 @@
 {
- "ts": 1797252997.5615044,
+ "ts": 1797254364.041491,
  "problemas": [
-  "Marca Apuestas: sin actualizarse desde hace 26 h.",
-  "Props de jugador: la ultima pasada no ha leido cuotas de Winamax."
+  "Marca Apuestas: sin actualizarse desde hace 26 h."
  ],
  "estado": {
   "sportium": {
    "ceros": 0,
-   "max": 9,
+   "max": 8,
    "bajos": 0
   },
   "marca": {
@@ -17,7 +16,7 @@
   },
   "betsson": {
    "ceros": 0,
-   "max": 9,
+   "max": 8,
    "bajos": 0
   },
   "betway": {
@@ -27,7 +26,7 @@
   },
   "eldorado": {
    "ceros": 0,
-   "max": 45,
+   "max": 40,
    "bajos": 0
   },
   "betinia": {
@@ -37,7 +36,6 @@
   }
  },
  "avisados": {
-  "marca": 1797229149.6256254,
-  "props": 1797251737.1784
+  "marca": 1797229149.6256254
  }
 }
