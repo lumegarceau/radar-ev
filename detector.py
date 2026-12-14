@@ -104,13 +104,19 @@ def _prob_radar(r, ctx, snap):
     """Guarda en el registro la probabilidad del radar: la del modelo calibrada con las cuotas de ahora
     (rcommon.calibrar), igual que en la lista. Con ella el EV de Errores = prob * cuota - 1, como en el radar."""
     pm = ctx.get("pm")
-    if pm is None:
-        return
     try:
         from rcommon import calibrar
         q = {x["b"]: x["c"] for x in (snap.get("cuotas") or [])}
-        r["pm"] = pm
-        r["prob"] = calibrar(pm, q)
+        if pm is not None:
+            r["pm"] = pm
+            r["prob"] = calibrar(pm, q)
+            r.pop("pf", None)
+        else:
+            # el modelo del radar no da dato (muestra corta): se calibra la estimacion propia con la misma regla
+            t10, t20, n10 = _tasas(r.get("hist") or ctx.get("hist"))
+            if n10 >= 10:
+                r["prob"] = calibrar((t10 + t20) / 2, q)
+                r["pf"] = 1
     except Exception:
         pass
 
