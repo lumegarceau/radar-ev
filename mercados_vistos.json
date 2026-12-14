@@ -1,0 +1,329 @@
+{
+ "updated_at": "2026-12-14 14:29",
+ "mercados": {
+  "Corners 1x2": {
+   "casas": [
+    "William Hill",
+    "Bet365",
+    "Marathonbet",
+    "Betfair",
+    "1xBet",
+    "Betano"
+   ],
+   "ejemplo": [
+    "Home",
+    "Draw",
+    "Away"
+   ],
+   "partidos": 17
+  },
+  "Corners Over Under": {
+   "casas": [
+    "Bet365",
+    "Marathonbet",
+    "Betfair",
+    "Pinnacle",
+    "1xBet",
+    "Betano"
+   ],
+   "ejemplo": [
+    "Over 8.5",
+    "Under 8.5"
+   ],
+   "partidos": 17
+  },
+  "Corners Asian Handicap": {
+   "casas": [
+    "Bet365",
+    "Marathonbet",
+    "Pinnacle",
+    "1xBet",
+    "Betano"
+   ],
+   "ejemplo": [
+    "Home -0.5",
+    "Away -0.5"
+   ],
+   "partidos": 15
+  },
+  "Home Corners Over/Under": {
+   "casas": [
+    "Bet365",
+    "Marathonbet",
+    "Pinnacle",
+    "1xBet",
+    "Betano"
+   ],
+   "ejemplo": [
+    "Over 4.5",
+    "Under 4.5"
+   ],
+   "partidos": 15
+  },
+  "Away Corners Over/Under": {
+   "casas": [
+    "Bet365",
+    "Marathonbet",
+    "Pinnacle",
+    "1xBet",
+    "Betano"
+   ],
+   "ejemplo": [
+    "Over 4.5",
+    "Under 4.5"
+   ],
+   "partidos": 15
+  },
+  "Total Corners (3 way)": {
+   "casas": [
+    "Bet365",
+    "Marathonbet"
+   ],
+   "ejemplo": [
+    "Exactly 1",
+    "Over 1",
+    "Under 1",
+    "Exactly 2",
+    "Over 2",
+    "Under 2"
+   ],
+   "partidos": 6
+  },
+  "Total Corners (1st Half)": {
+   "casas": [
+    "Bet365",
+    "Marathonbet",
+    "Pinnacle",
+    "1xBet",
+    "Betano"
+   ],
+   "ejemplo": [
+    "Exactly 4",
+    "Over 4",
+    "Under 4"
+   ],
+   "partidos": 15
+  },
+  "Cards European Handicap": {
+   "casas": [
+    "Bet365"
+   ],
+   "ejemplo": [
+    "Home +0",
+    "Away +0",
+    "Draw +0"
+   ],
+   "partidos": 3
+  },
+  "Cards Over/Under": {
+   "casas": [
+    "Bet365",
+    "Pinnacle",
+    "1xBet",
+    "Betano"
+   ],
+   "ejemplo": [
+    "Over 4.5",
+    "Under 4.5",
+    "Over 5.5",
+    "Under 5.5"
+   ],
+   "partidos": 12
+  },
+  "Cards Asian Handicap": {
+   "casas": [
+    "Bet365",
+    "Pinnacle",
+    "Betano"
+   ],
+   "ejemplo": [
+    "Home +0",
+    "Away +0"
+   ],
+   "partidos": 9
+  },
+  "Home Team Total Cards": {
+   "casas": [
+    "Bet365",
+    "Betano"
+   ],
+   "ejemplo": [
+    "Over 2.5",
+    "Under 2.5"
+   ],
+   "partidos": 6
+  },
+  "Away Team Total Cards": {
+   "casas": [
+    "Bet365",
+    "Betano"
+   ],
+   "ejemplo": [
+    "Over 2.5",
+    "Under 2.5"
+   ],
+   "partidos": 6
+  },
+  "Corners. European Handicap": {
+   "casas": [
+    "Bet365"
+   ],
+   "ejemplo": [
+    "Home -1",
+    "Away -1",
+    "Draw -1"
+   ],
+   "partidos": 3
+  },
+  "Player Fouls Committed": {
+   "casas": [
+    "Bet365"
+   ],
+   "ejemplo": [
+    "Hugo Gonzalez - 1",
+    "Hugo Gonzalez - 2",
+    "Hugo Gonzalez - 3",
+    "Hugo Gonzalez - 4",
+    "Sebastian Caceres - 1",
+    "Sebastian Caceres - 2"
+   ],
+   "partidos": 2
+  },
+  "Corners. Total (Range)": {
+   "casas": [
+    "Bet365"
+   ],
+   "ejemplo": [
+    "Under 6",
+    "6 - 8",
+    "9 - 11",
+    "12 - 14",
+    "Over 14"
+   ],
+   "partidos": 3
+  },
+  "Corners Race To": {
+   "casas": [
+    "Bet365"
+   ],
+   "ejemplo": [
+    "Home 3",
+    "Away 3",
+    "Draw 3",
+    "Home 5",
+    "Away 5",
+    "Draw 5"
+   ],
+   "partidos": 3
+  },
+  "Multicorners": {
+   "casas": [
+    "Bet365"
+   ],
+   "ejemplo": [
+    "Over 16.5",
+    "Under 16.5"
+   ],
+   "partidos": 3
+  },
+  "Corners. total between 0 and 10m": {
+   "casas": [
+    "Bet365"
+   ],
+   "ejemplo": [
+    "Over 0.5",
+    "Under 0.5"
+   ],
+   "partidos": 3
+  },
+  "First Card Received (3 way)": {
+   "casas": [
+    "Bet365"
+   ],
+   "ejemplo": [
+    "Home",
+    "Draw",
+    "Away"
+   ],
+   "partidos": 3
+  },
+  "Cards over/under between 0 and 10 m": {
+   "casas": [
+    "Bet365"
+   ],
+   "ejemplo": [
+    "Over",
+    "Under"
+   ],
+   "partidos": 3
+  },
+  "Player Cards (Booked)": {
+   "casas": [
+    "Bet365"
+   ],
+   "ejemplo": [
+    "Roger Hinojo",
+    "Vanja Drkusic",
+    "Marcos Fernandez",
+    "Miguel Roman",
+    "Alex Calatrava",
+    "Hugo Gonzalez"
+   ],
+   "partidos": 2
+  },
+  "Corners. Odd/Even": {
+   "casas": [
+    "1xBet",
+    "Betano"
+   ],
+   "ejemplo": [
+    "Odd",
+    "Even"
+   ],
+   "partidos": 5
+  },
+  "Corners. Double Chance": {
+   "casas": [
+    "1xBet"
+   ],
+   "ejemplo": [
+    "Home/Draw",
+    "Home/Away",
+    "Draw/Away"
+   ],
+   "partidos": 3
+  },
+  "Offsides Total": {
+   "casas": [
+    "Bet365"
+   ],
+   "ejemplo": [
+    "Over 3.5",
+    "Under 3.5"
+   ],
+   "partidos": 1
+  },
+  "Offsides Home Total": {
+   "casas": [
+    "Bet365"
+   ],
+   "ejemplo": [
+    "Over 1.5",
+    "Under 1.5"
+   ],
+   "partidos": 1
+  },
+  "Offsides Away Total": {
+   "casas": [
+    "Bet365"
+   ],
+   "ejemplo": [
+    "Over 1.5",
+    "Under 1.5",
+    "Over 2.5",
+    "Under 2.5"
+   ],
+   "partidos": 1
+  }
+ }
+}
