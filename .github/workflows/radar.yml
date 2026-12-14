@@ -72,6 +72,13 @@ jobs:
           LIMITE: "500"
           MAX_REFRESCOS_STATS: "40"
           MAX_REFRESCOS_JUG: "30"
+      - name: Mayor numero (mas corners, faltas, tarjetas que el rival)
+        run: python masrival.py
+        continue-on-error: true
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          LIMITE: "500"
+          MAX_REFRESCOS_STATS: "40"
       - name: Arbitros
         run: python arbitros.py
         continue-on-error: true
