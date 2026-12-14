@@ -103,6 +103,14 @@ CASAS_VIGILADAS = set(["Daznbet", "Codere", "Eldorado", "Gran Casino Madrid", "B
                        "Sportium", "Marcaapuestas", "Betway"])
 
 
+def _pm_jug(g, stat, n, es_local):
+    """Probabilidad del modelo del radar (la misma que usa la lista) para el detector de errores."""
+    try:
+        r = rjug.prob_jug(g or [], stat, n, es_local)
+        return r["prob"] if r else None
+    except Exception:
+        return None
+
 def casas_sospechosas(cu):
     """(casa, pid) con >= 4 mercados del jugador a >= 1,6 veces la mediana de las demas casas
     (y al menos el 65 % de los comparados)."""
@@ -410,6 +418,7 @@ for lid, (pais, liga) in LIGAS.items():
                      "inicio": dt.isoformat(timespec="minutes"),
                      "mercado": stat_d, "linea": n_d, "sentido": "over",
                      "suceso": nom_d + " " + str(n_d) + "+ " + NOM[stat_d],
+                     "pm": _pm_jug((jg_d.get(pid_d) or {}).get("g"), stat_d, n_d, lado_d == "home"),
                      "hist": {"jug": rjug.referencia(
                          (jg_d.get(pid_d) or {}).get("g") or [], stat_d, n_d,
                          lado_d == "home")}},

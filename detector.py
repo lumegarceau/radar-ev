@@ -100,6 +100,21 @@ def _tasas(h):
     return min(t10), min(t20), min(n10)
 
 
+def _prob_radar(r, ctx, snap):
+    """Guarda en el registro la probabilidad del radar: la del modelo calibrada con las cuotas de ahora
+    (rcommon.calibrar), igual que en la lista. Con ella el EV de Errores = prob * cuota - 1, como en el radar."""
+    pm = ctx.get("pm")
+    if pm is None:
+        return
+    try:
+        from rcommon import calibrar
+        q = {x["b"]: x["c"] for x in (snap.get("cuotas") or [])}
+        r["pm"] = pm
+        r["prob"] = calibrar(pm, q)
+    except Exception:
+        pass
+
+
 def _decidir(r, snap, t):
     """Seleccion automatica de un error de cuota. Se decide una vez, cuando el error
     cumple por primera vez el criterio, con la cuota y el historial de ese momento."""
@@ -113,6 +128,8 @@ def _decidir(r, snap, t):
         out.update({"ok": False, "m": "menos de 10 partidos de titular"})
         return out
     p = (t10 + t20) / 2
+    if r.get("prob") is not None:   # misma probabilidad (y mismo EV) que la lista del radar
+        p = r["prob"]
     ev = p * snap["c"] - 1
     out.update({"p": round(p, 3), "ev": round(ev, 3)})
     if ev < AUTO_EV_MIN:
@@ -161,6 +178,7 @@ def guardar(tipos):
             sel[clave] = r
             nuevos += 1
         r["ultima"] = snap
+        _prob_radar(r, ctx, snap)
         if ctx.get("hist"):
             r["hist"] = ctx["hist"]
         r["vistas"] = r.get("vistas", 0) + 1
@@ -174,6 +192,17 @@ def guardar(tipos):
         r["serie"] = r["serie"][-MAX_SERIE:]
         if "auto" not in r and _ok_error(snap):
             r["auto"] = _decidir(r, snap, t)
+    # EV con la formula del radar para los pendientes que aun no han empezado
+    try:
+        _ah = datetime.now(ZoneInfo("Europe/Madrid"))
+        for r in sel.values():
+            a = r.get("auto")
+            if (a and r.get("prob") is not None and a.get("c") and r.get("estado") == "pendiente"
+                    and datetime.fromisoformat(r["inicio"]) > _ah):
+                a["p"] = round(r["prob"], 3)
+                a["ev"] = round(r["prob"] * a["c"] - 1, 3)
+    except Exception as e:
+        print("detector: EV radar fallo", repr(e)[:80])
     # Criterio nuevo (EV >= 0): se reevaluan los ya publicados de partidos sin empezar.
     # Los de partidos ya jugados no se tocan.
     try:

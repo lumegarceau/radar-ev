@@ -67,6 +67,19 @@ NOM = {
 memo = {}
 
 
+def _pm_eq(kind, hl0, hv0, stat, ln, sent, lado):
+    """Probabilidad del modelo del radar (la misma que usa la lista) para el detector de errores."""
+    try:
+        if kind == "eq":
+            es_l = lado == "home"
+            r = analizar(hl0 if es_l else hv0, hv0 if es_l else hl0, stat, ln, es_l, sent)
+        else:
+            r = analizar_total(hl0, hv0, stat, ln, sent)
+        return r["prob"] if r else None
+    except Exception:
+        return None
+
+
 def hist(tid):
     if tid not in memo:
         memo[tid] = historial(tid)
@@ -301,6 +314,7 @@ for lid, (pais, liga) in LIGAS.items():
                      "inicio": dt.isoformat(timespec="minutes"),
                      "mercado": stat, "linea": ln, "sentido": sent,
                      "suceso": nombre_e + frase_e + fl(ln) + " " + NOM[stat],
+                     "pm": _pm_eq(kind, hl0, hv0, stat, ln, sent, lado),
                      "hist": hist0},
                     q)
         except Exception as e_det:
