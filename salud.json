@@ -1,7 +1,7 @@
 {
- "ts": 1797265231.6280894,
+ "ts": 1797275995.5968914,
  "problemas": [
-  "Marca Apuestas: sin actualizarse desde hace 29 h."
+  "Marca Apuestas: sin actualizarse desde hace 32 h."
  ],
  "estado": {
   "sportium": {
@@ -26,7 +26,7 @@
   },
   "eldorado": {
    "ceros": 0,
-   "max": 28,
+   "max": 27,
    "bajos": 0
   },
   "betinia": {
