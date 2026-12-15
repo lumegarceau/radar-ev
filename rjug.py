@@ -239,7 +239,8 @@ def buscar(nombre, jug):
         return unico(c)
     f2 = " ".join(t)
     c = [p for p, u in items
-         if difflib.SequenceMatcher(None, f2, " ".join(u)).ratio() >= 0.9]
+         if difflib.SequenceMatcher(None, f2, " ".join(u)).ratio() >= 0.9
+         and (len(u) != len(t) or compat(t[0], u[0]))]
     if c:
         return unico(c)
     if len(t) >= 2:
@@ -268,7 +269,9 @@ def buscar(nombre, jug):
         if len(t) == 1 or len(u) == 1:
             if len(ape) >= 4:
                 return p
-        elif compat(t[0], u[0]) or (len(ape) >= 6 and min(len(t[0]), len(u[0])) < 4):
+        elif compat(t[0], u[0]) or (len(ape) >= 6 and min(len(t[0]), len(u[0])) < 4
+                                    and len(t[0]) > 1 and len(u[0]) > 1):
+            # con inicial (S. Esposito vs F. Esposito) la inicial tiene que coincidir
             # mismo apellido pero nombres de pila distintos (Matheus Silva Duarte vs Bruno Duarte) = otro jugador
             return p
     elif len(cs) > 1 and len(t) > 1:
