@@ -32,6 +32,8 @@ IDS_LIGAS = {
 }
 HORAS = 80
 DIAG = [0]
+DIAG2 = [0]
+EVID = {"filas": 0, "nada": 0}   # pruebas de que la web carga bien aunque no haya partidos
 MAX_EVENTOS = 45
 LIMITE_S = 25 * 60
 T0 = time.time()
@@ -123,6 +125,12 @@ def filas_competicion(pg, base, cid, ahora):
     pg.wait_for_timeout(9000)
     out = []
     filas_js = pg.evaluate(JS_FILAS)
+    if not filas_js:
+        try:
+            if "no hay nada ahora mismo" in pg.inner_text("body").lower():
+                EVID["nada"] += 1
+        except Exception:
+            pass
     if not filas_js and DIAG[0] < 4 and str(cid) not in ("46767", "556801"):
         DIAG[0] += 1
         try:
@@ -137,6 +145,12 @@ def filas_competicion(pg, base, cid, ahora):
     for f in filas_js:
         ini = rsport.inicio_de(f["t"])
         eq = rsport.equipos_de_fila(f["t"])
+        if ini and eq:
+            EVID["filas"] += 1
+        if DIAG2[0] < 6:
+            DIAG2[0] += 1
+            print("      DIAG2 fila:", repr(f["t"][:220]), "| inicio:", ini, "| equipos:", eq,
+                  "| ahora:", int(ahora))
         if not ini or not eq:
             continue
         if ini < ahora - 3600 or ini > ahora + HORAS * 3600:
@@ -217,6 +231,7 @@ def main():
             except Exception as e:
                 print("   descubrimiento falla", repr(e)[:100])
             partidos = []
+            EVID["filas"] = EVID["nada"] = 0
             n_ev = 0
             t_casa = time.time()
             for nom, cid in comps.items():
@@ -247,7 +262,13 @@ def main():
                 prev = json.load(open(casa["archivo"], encoding="utf-8")).get("partidos", [])
             except Exception:
                 prev = []
-            if len(prev) >= 8 and len(partidos) < len(prev) * 0.4:
+            vacio_legit = not partidos and (EVID["filas"] > 0 or EVID["nada"] >= 3)
+            if vacio_legit:
+                print("   sin partidos en la ventana, pero la web responde (filas leidas:", EVID["filas"],
+                      "| paginas 'no hay nada':", EVID["nada"], "): se guarda vacio")
+                json.dump({"ts": time.time(), "partidos": [], "vacio_legit": True},
+                          open(casa["archivo"], "w", encoding="utf-8"), ensure_ascii=False)
+            elif len(prev) >= 8 and len(partidos) < len(prev) * 0.4:
                 print("   lectura mala (", len(partidos), "frente a", len(prev),
                       "): se conserva el archivo anterior", casa["archivo"])
             else:

@@ -71,6 +71,9 @@ def main():
             continue
         n = len(d["partidos"])
         h = (AHORA - d["ts"]) / 3600 if d.get("ts") else None
+        if n == 0 and d.get("vacio_legit"):
+            nuevo[f] = st   # la casa responde pero no hay partidos en la ventana (parón de ligas): no es un fallo
+            continue
         if n == 0:
             st["ceros"] = st.get("ceros", 0) + 1
         else:
