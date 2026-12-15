@@ -256,8 +256,70 @@ def main():
           "| peticiones API:", gasto[0])
 
 
+MAS_ST = {"mas_fouls": ("fouls", "faltas"), "mas_cards": ("cards", "tarjetas")}
+
+
+def anotar_mas():
+    """Informativo: para 'mas faltas/tarjetas que el rival' (Rachas y H2H) anade lo que hace el arbitro
+    designado: en cuantos de sus partidos el local superó al visitante y al reves, y su media."""
+    nuevas = [0]
+    listas = {}
+    cache = {}
+    for fn in ("rachas.json", "h2h.json"):
+        try:
+            data = json.load(open(fn))
+        except Exception:
+            continue
+        its = [x for x in data.get("items", []) if x.get("mercado") in MAS_ST]
+        for x in its:
+            x.pop("arb", None)
+        con = 0
+        for x in its:
+            lid = x.get("lid")
+            if lid is None:
+                continue
+            if lid not in listas:
+                todos, vistos = [], set()
+                for t in TEMPS:
+                    for y in api("/fixtures", league=lid, season=t) or []:
+                        if y["fixture"]["id"] not in vistos:
+                            vistos.add(y["fixture"]["id"])
+                            todos.append(y)
+                listas[lid] = todos
+            ref = None
+            for y in listas[lid]:
+                if y["fixture"]["id"] == x["fixture"]:
+                    ref = y["fixture"].get("referee")
+                    break
+            if not ref:
+                continue
+            key = (lid, norm(nombre(ref)))
+            if key not in cache:
+                cache[key] = partidos_arbitro(listas[lid], ref, None, nuevas)
+            ps = cache[key]
+            k, u = MAS_ST[x["mercado"]]
+            v = [(p["h"][k], p["a"][k]) for p in ps if k in p["h"] and k in p["a"]]
+            if len(v) < MIN_ARB:
+                continue
+            n = len(v)
+            hh = sum(1 for a, b in v if a > b)
+            aa = sum(1 for a, b in v if b > a)
+            med = sum(a + b for a, b in v) / n
+            x["arb"] = {"nom": nombre(ref), "n": n, "l": [
+                "En " + str(n) + " partidos suyos en " + (x.get("liga") or "la liga") + ": el local tuvo más "
+                + u + " en " + str(hh) + ", el visitante en " + str(aa) + " y empataron " + str(n - hh - aa) + ".",
+                "Media del partido: " + num(med) + " " + u + "."]}
+            con += 1
+        json.dump(data, open(fn, "w"), ensure_ascii=False)
+        print("arbitros (mas):", fn, "items", len(its), "con arbitro", con)
+
+
 try:
     main()
 except Exception as e:
     print("arbitros: fallo", repr(e)[:200])
+try:
+    anotar_mas()
+except Exception as e:
+    print("arbitros (mas): fallo", repr(e)[:200])
 # fin

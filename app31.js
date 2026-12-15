@@ -130,6 +130,7 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
       h+='<details class="n-d"><summary><span>Cuotas por casa</span><em>Ver detalle</em></summary><div class="ra-q">'+cs.map(function(q){return '<span>'+lk(q.b,E(q.b)+' <b>'+f2(q.c)+'</b>',"ra-a")+'</span>'}).join("")+'</div></details>';
     }
     if(x.frio)h+='<div class="ra-fr">Ojo: los 12 partidos anteriores a la racha estaban por debajo del 40 %. Puede ser una racha de suerte.</div>';
+    if(x.arb&&x.arb.l&&x.arb.l.length)h+='<div class="k2f" style="margin-top:10px"><b style="color:var(--tx)">Árbitro: '+E(x.arb.nom)+'</b><br>'+x.arb.l.map(E).join('<br>')+'</div>';
     return h+'<div class="n-f">Las cuotas pueden cambiar.</div></div>';
   }
   var fila=ficha;
