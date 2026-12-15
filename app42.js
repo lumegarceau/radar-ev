@@ -17,7 +17,7 @@
     var o=Object.assign({},x);
     o.prob=p;o.justa=1/p;o.ev=x.mejor?p*x.mejor-1:null;
     o.vals=ser.map(function(s){return s.v});
-    o.hist=ser.map(function(s){return s.v>=x.n?1:0});
+    o.hist=ser.map(function(s){return x.mas?s.g:(s.v>=x.n?1:0)});
     o.nivel="medio";o.viva=0;o.patron=null;o.frio=false;o.dia=dayStr(x.ts);
     var E=x.alcance==="local"?"Local":x.alcance==="visitante"?"Visitante":"Total";
     o.h2h=x.aciertos+"/"+x.total+" "+E;
@@ -28,7 +28,7 @@
     var X=window.RAX;
     carga();
     if(!H.d)return h+'<div class="empty">Cargando…</div>';
-    var ahora=Date.now()/1000,L=(H.d.items||[]).filter(function(x){return x.ts>ahora&&x.mejor}).map(item);
+    var ahora=Date.now()/1000,L=(H.d.items||[]).filter(function(x){return x.ts>ahora&&(x.mejor||x.mas)}).map(item);
     h+=X.chips([["ligas","Por ligas"],["buscar","Buscador"]],RA.sub==="buscar"?"buscar":"ligas","raSet.bind(null,'sub')");
     h+='<p class="ra-nt">H2H: cómo se ha comportado cada jugador o equipo contra el rival de hoy. Mínimo 4 partidos y 75 % de acierto, en total o como local/visitante; solo sale el escalón más alto. La probabilidad es prudente: (aciertos + 1) / (partidos + 2). Muestras pequeñas: sirve como contexto.'+(H.d.updated_at?' Actualizado '+X.E(H.d.updated_at)+'.':'')+'</p>';
     if(!L.length)return h+'<div class="empty">'+(H.d.vacio?'Todavía no hay datos de H2H. Aparecerán tras la próxima ejecución del radar.':'Ahora mismo no hay sucesos que cumplan las condiciones.')+'</div>';

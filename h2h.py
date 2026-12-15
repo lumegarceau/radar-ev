@@ -49,6 +49,37 @@ def mejor_escalon(vals, maxn, es_local):
     return mejor
 
 
+STATS_MAS = ["corners", "fouls", "cards", "offsides"]
+memo_odds = {}
+
+
+def corners_1x2_lado(fid, lado):
+    """Cuotas de 'Corners 1x2' (gana local / gana visitante en corners): [{'b':casa,'c':cuota}]."""
+    import rvalue as rv
+    if fid not in memo_odds:
+        try:
+            memo_odds[fid] = api("/odds", fixture=fid) or []
+        except Exception:
+            memo_odds[fid] = []
+    out = {}
+    for o in memo_odds[fid]:
+        for bk in o.get("bookmakers", []):
+            casa = rv.canon(bk.get("name", "")) or bk.get("name")
+            for b in bk.get("bets", []):
+                if b.get("name") != "Corners 1x2":
+                    continue
+                for v in b.get("values", []):
+                    if str(v.get("value", "")).lower() != lado:
+                        continue
+                    try:
+                        c = float(v["odd"])
+                    except Exception:
+                        continue
+                    if c > out.get(casa, 0):
+                        out[casa] = c
+    return [{"b": b_, "c": c_} for b_, c_ in out.items()]
+
+
 # ---------------- cuotas ya guardadas por el radar
 cuo = {}
 for fn_, tp_ in (("cuotas_j.json", "j"), ("cuotas_e.json", "e")):
@@ -175,6 +206,28 @@ for f in fixtures:
                        "mejor": m["c"], "casa": m["b"],
                        "serie": [{"v": v, "l": 1 if fl else 0, "f": fe} for v, fl, fe in reversed(vals)
                                  if alc == "total" or fl == es_local]})
+            items.append(it)
+        # ---- MAYOR NUMERO: mas corners/faltas/tarjetas/fueras de juego que el rival en los H2H
+        rid = (f["a"] if es_local else f["h"])["id"]
+        for s in STATS_MAS:
+            vals = []
+            for x in ok:
+                d_ = st.get(x["fixture"]["id"]) or {}
+                a_, b_ = (d_.get(str(tid)) or {}).get(s), (d_.get(str(rid)) or {}).get(s)
+                if a_ is not None and b_ is not None:
+                    vals.append((a_, b_, x["teams"]["home"]["id"] == tid, x["fixture"]["date"][:10]))
+            r = mejor_escalon([(1 if a_ > b_ else 0, fl) for a_, b_, fl, _ in vals], 1, es_local)
+            if not r:
+                continue
+            n, a, t, alc = r
+            cs = corners_1x2_lado(f["fid"], lado) if s == "corners" else []
+            m = max(cs, key=lambda q: q["c"]) if cs else None
+            it = dict(base)
+            it.update({"tipo": "equipo", "tid": tid, "rid": rid, "equipo": eq["name"], "nombre": eq["name"],
+                       "mercado": "mas_" + s, "mas": 1, "n": 0, "aciertos": a, "total": t, "alcance": alc,
+                       "cuotas": cs, "mejor": m["c"] if m else None, "casa": m["b"] if m else None,
+                       "serie": [{"v": "%s-%s" % (a_, b_), "g": 1 if a_ > b_ else 0, "l": 1 if fl else 0, "f": fe}
+                                 for a_, b_, fl, fe in reversed(vals) if alc == "total" or fl == es_local]})
             items.append(it)
 
 items.sort(key=lambda i: (-(i["aciertos"] / i["total"]), -i["total"], i["ts"]))
