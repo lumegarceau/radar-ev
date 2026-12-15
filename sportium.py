@@ -123,7 +123,7 @@ def filas_competicion(pg, base, cid, ahora):
     pg.wait_for_timeout(9000)
     out = []
     filas_js = pg.evaluate(JS_FILAS)
-    if not filas_js and DIAG[0] < 3:
+    if not filas_js and DIAG[0] < 4 and str(cid) not in ("46767", "556801"):
         DIAG[0] += 1
         try:
             print("      DIAG url:", pg.url)
