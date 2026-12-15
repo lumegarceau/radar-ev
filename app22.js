@@ -104,7 +104,7 @@ TABS[2]=["bookies","Bonos"];
       var p=Math.round(v/mx*100);
       h+='<div class="bc"'+da(dt[i])+'><em style="bottom:calc('+p+'% + 2px)">'+v+'</em><i class="'+(hitT(c,v)?"h":"")+'" style="height:'+p+'%"></i></div>';
     });
-    h+='<div class="thr" style="bottom:'+t+'%"><span>'+(c.sentido==="under"?"<":"+")+String(c.linea).replace(".",",")+'</span></div></div>';
+    h+='<div class="thr" style="bottom:'+t+'%"><span>'+(c.sentido==="mas"?"✓":(c.sentido==="under"?"<":"+")+String(c.linea).replace(".",","))+'</span></div></div>';
     return dt.length?h+LEG:h;
   }
   var kc0=k2cuotas;

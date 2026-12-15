@@ -48,6 +48,7 @@ function sT(x){FT=x;draw()}
   };
   etq=function(c,d){
     if(d.J)return c.linea+"+";
+    if(c.sentido==="mas")return "Gana";
     return (c.sentido==="under"?"<":"+")+String(c.linea).replace(".",",");
   };
   var cs0=camisaSvg;

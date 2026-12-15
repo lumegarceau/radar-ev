@@ -7,6 +7,7 @@ import rvalue as rv
 import rwina as rw
 import rnivel
 import rbway
+import rmas
 import detector as det
 
 MAD = ZoneInfo("Europe/Madrid")
@@ -323,6 +324,38 @@ for lid, (pais, liga) in LIGAS.items():
         hv = hist(vis["id"])
         if not hl or not hv:
             continue
+        # ---- MAS CORNERS QUE EL RIVAL (mercado 'Corners 1x2'): solo si el equipo cumple la racha
+        try:
+            for lado_m, eqp_m, h_m in (("home", loc, hl), ("away", vis, hv)):
+                es_l_m = lado_m == "home"
+                rm = rmas.racha_mas(h_m, "corners", es_l_m)
+                if not rm:
+                    continue
+                hh, pv_m, cv_m, txt_m, p_m = rm
+                q_m = rmas.corners_1x2_lado(api, x["fixture"]["id"], lado_m)
+                if not q_m:
+                    continue
+                rows_m = [y for y in h_m if "corners" in y["pro"] and "corners" in y["contra"]]
+                bin_ = lambda r: [1 if y["pro"]["corners"] > y["contra"]["corners"] else 0 for y in r]
+                b20, b10 = bin_(rows_m[-20:]), bin_(rows_m[-10:])
+                bc = bin_([y for y in rows_m if y["local"] == es_l_m][-12:])
+                res.append({
+                    "tipo": "equipo", "sentido": "mas", "pais": pais, "liga": liga, "lid": lid,
+                    "fixture": x["fixture"]["id"], "equipo": eqp_m["name"], "tid": eqp_m["id"],
+                    "rid": (vis if es_l_m else loc)["id"], "hid": loc["id"], "aid": vis["id"],
+                    "mercado": "mas_corners", "linea": 0.5, "mas": 1,
+                    "local": loc["name"], "visitante": vis["name"], "hora": dt.strftime("%d/%m %H:%M"),
+                    "suceso": eqp_m["name"] + " más córners que el rival",
+                    "l20": "%d/%d" % (sum(b20), len(b20)), "l10": "%d/%d" % (sum(b10), len(b10)),
+                    "cond": "%d/%d" % (sum(bc), len(bc)), "condTxt": "local" if es_l_m else "visitante",
+                    "rival": None, "prob": calibrar(p_m, q_m), "prob_modelo": round(p_m, 4),
+                    "serie": list(reversed(bin_(rows_m)))[:10], "serieL": None, "serieV": None,
+                    "serieD": list(reversed([{"r": y.get("rv") or "", "l": 1 if y["local"] else 0}
+                                             for y in rows_m]))[:10],
+                    "serieDL": None, "serieDV": None, "media": round(sum(pv_m) / len(pv_m), 2),
+                    "cuotas": [{"b": b_, "c": c_} for b_, c_ in q_m.items()]})
+        except Exception as e_mas:
+            print("mas corners fallo:", repr(e_mas)[:100])
         orden = sorted(cu.items(), key=lambda kv: str(kv[0]))
         for (kind, stat, lado, ln, sent), q in orden:
             if max(q.values()) < 1.40:

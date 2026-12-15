@@ -69,6 +69,12 @@ def valor(r, fx, st, th, ta):
             return None
         return va + vb
     es_h = r["condTxt"] == "local"
+    if m == "mas_corners":
+        mio = (st.get(str(th if es_h else ta)) or {}).get("corners")
+        rv_ = (st.get(str(ta if es_h else th)) or {}).get("corners")
+        if mio is None or rv_ is None:
+            return None
+        return mio - rv_
     if m == "goals":
         return fx["goals"]["home" if es_h else "away"]
     tid = th if es_h else ta
