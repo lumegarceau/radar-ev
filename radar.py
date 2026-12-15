@@ -40,9 +40,13 @@ LIGAS = {
     218: ("Austria", "Bundesliga Austria"),
     262: ("México", "Liga MX"),
     197: ("Grecia", "Super League Grecia"),
+    188: ("Australia", "A-League"),
+    106: ("Polonia", "Ekstraklasa"),
+    103: ("Noruega", "Eliteserien"),
 }
 PAIS_API = {128: "Argentina", 307: "Saudi-Arabia", 179: "Scotland", 207: "Switzerland",
-            218: "Austria", 262: "Mexico", 197: "Greece", 13: "World"}
+            218: "Austria", 262: "Mexico", 197: "Greece", 13: "World",
+            188: "Australia", 106: "Poland", 103: "Norway"}
 SRIDS = set([
     "sr:tournament:8", "sr:tournament:54", "sr:tournament:17",
     "sr:tournament:18", "sr:tournament:23", "sr:tournament:34",
@@ -55,6 +59,7 @@ SRIDS = set([
     "sr:tournament:384", "sr:tournament:955", "sr:tournament:36",
     "sr:tournament:215", "sr:tournament:45", "sr:tournament:27464",
     "sr:tournament:185",
+    "sr:tournament:136", "sr:tournament:202", "sr:tournament:20",
 ])
 NOM = {
     "corners": "córners",
