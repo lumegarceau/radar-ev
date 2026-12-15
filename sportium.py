@@ -31,6 +31,7 @@ IDS_LIGAS = {
                       "Champions": 19161, "Europa League": 19162, "MLS": 19302},
 }
 HORAS = 80
+DIAG = [0]
 MAX_EVENTOS = 45
 LIMITE_S = 25 * 60
 T0 = time.time()
@@ -121,7 +122,19 @@ def filas_competicion(pg, base, cid, ahora):
     aceptar(pg)
     pg.wait_for_timeout(9000)
     out = []
-    for f in pg.evaluate(JS_FILAS):
+    filas_js = pg.evaluate(JS_FILAS)
+    if not filas_js and DIAG[0] < 3:
+        DIAG[0] += 1
+        try:
+            print("      DIAG url:", pg.url)
+            print("      DIAG enlaces /events/:", pg.evaluate("()=>document.querySelectorAll('a[href*=\"/events/\"]').length"),
+                  "| enlaces totales:", pg.evaluate("()=>document.querySelectorAll('a').length"))
+            print("      DIAG ejemplos de enlace:", pg.evaluate(
+                "()=>Array.from(document.querySelectorAll('a')).slice(0,400).map(a=>a.getAttribute('href')).filter(h=>h&&/event|match|partido/i.test(h)).slice(0,6)"))
+            print("      DIAG texto:", re.sub(r"\s+", " ", pg.inner_text("body"))[:700])
+        except Exception as e_d:
+            print("      DIAG fallo", repr(e_d)[:80])
+    for f in filas_js:
         ini = rsport.inicio_de(f["t"])
         eq = rsport.equipos_de_fila(f["t"])
         if not ini or not eq:
