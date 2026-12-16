@@ -9,21 +9,18 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 MAD = ZoneInfo("Europe/Madrid")
-MANUAL = {
-    "fixture": 1654581,   # Guadalajara Chivas - Cruz Azul (14/12 03:07)
-    "equipos": {          # estadisticas de equipo conocidas
-        "Cruz Azul": {"shots": 14, "sot": 3, "corners": 4, "cards": 3, "fouls": 10},
-        "Guadalajara Chivas": {"sot": 8},   # 11 tiros a puerta en total - 3 de Cruz Azul
-    },
-    "total": {"sot": 11},
-    "jugadores": {        # nombre sin tildes en minusculas -> estadisticas
-        "willer ditta": {"fouls": 0},
-        "roberto alvarado": {"fouls": 4},
-        "erik lira": {"fouls": 0},
-        "daniel aguirre": {"fouls": 1},
-        "nicolas ibanez": {"shots": 4, "sot": 1},
-    },
-}
+def _p(fid, equipos=None):
+    return {"fixture": fid, "equipos": equipos or {}, "total": {}, "jugadores": {}}
+
+
+LISTA = [
+    _p(1636297, {"Celta Vigo": {"offsides": 0}}),   # Marseille - Celta
+    _p(1575252, {"SC Freiburg": {"offsides": 0}}),  # Mainz - Friburgo
+    _p(1556735),  # St Johnstone - Rangers (aplazado)
+    _p(1556730),  # Celtic - Hibernian (aplazado)
+    _p(1552257),  # Twente - Sparta (no se jugo)
+]
+MANUAL = LISTA[0]
 
 
 def nk(s):
@@ -104,4 +101,5 @@ def main():
         print(k[0], k[1], n)
 
 
-main()
+for MANUAL in LISTA:
+    main()
