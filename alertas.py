@@ -19,6 +19,7 @@ MIN_EV = 0.05      # por debajo no se avisa nunca (el usuario puede pedir 5 % co
 CUOTA_MIN = 1.40   # igual que en la pestana Radar
 OBJETIVO = 1.83    # igual que en la pestana Radar: una linea por partido
 MAX_ALERTAS = 30
+ALTO_EV = float(os.environ.get("ALTO_EV", "0.24"))   # con este EV o mas se avisa SIEMPRE, sea cual sea la linea
 SB_MIN = 1.0       # surebets: margen minimo (%) para avisar
 SB_MIN_1XBET = 5.0  # con 1XBET solo se avisa desde este margen (se equivoca mucho)
 FS = os.environ.get("SB_ARCHIVO", "surebets.json")
@@ -152,6 +153,17 @@ for c in cands:
     if k not in lineas or d < lineas[k][0] - 1e-9 or (abs(d - lineas[k][0]) < 1e-9 and c["prob"] > lineas[k][1]["prob"]):
         lineas[k] = (d, c, cu, casa, ini)
 
+# lineas con EV alto: aunque no sea la linea "mas cercana a 1,83" de su mercado, se avisan igualmente
+for c in cands:
+    ini = inicio_de(c.get("hora", ""), ahora)
+    if ini is None or ahora >= ini:
+        continue
+    cu, casa = mejor(c)
+    if cu < CUOTA_MIN or not c.get("prob") or c["prob"] * cu - 1 < ALTO_EV:
+        continue
+    kk = grupo(c) + "|L" + str(c.get("linea"))
+    lineas.setdefault(kk, (0, c, cu, casa, ini))
+
 try:
     estado = json.load(open(FE))
     ORIG = json.dumps(estado, sort_keys=True)
@@ -181,11 +193,15 @@ def guarda():
 
 
 alertas = []
+claves_vistas = set()
 for k, (d, c, cu, casa, ini) in lineas.items():
     ev = c["prob"] * cu - 1
     if ev < MIN_EV:
         continue
     clave = "%s|%s" % (c["fixture"], c["suceso"])
+    if clave in claves_vistas:
+        continue
+    claves_vistas.add(clave)
     previo = (evs.get(clave) or {}).get("ev")
     qs = sorted((o["c"] for o in (c.get("cuotas") or []) if o.get("c")), reverse=True)
     sospechosa = len(qs) > 1 and qs[0] > 1.25 * qs[1]   # misma regla que "error de cuota" en la app
