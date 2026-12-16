@@ -124,12 +124,14 @@ def main():
     except Exception as e:
         print("betinia: menu falla:", repr(e)[:80])
     evs = []
+    vistos = 0
     for cid, nom in camps.items():
         j = get("widget/GetEvents", champIds=cid, sportId=SPORT_FUTBOL) or {}
         lst = j.get("events") or []
         if not lst:
             j = get("widget/GetUpcoming", champIds=cid, sportId=SPORT_FUTBOL, eventCount=30) or {}
             lst = j.get("events") or []
+        vistos += len(lst)
         n_ok = 0
         for e in lst:
             try:
@@ -164,6 +166,10 @@ def main():
     if partidos:
         json.dump({"ts": time.time(), "partidos": partidos}, open("betinia.json", "w"), ensure_ascii=False)
         print("guardado betinia.json")
+    elif vistos > 0:
+        # la web responde y lista partidos, pero ninguno cae en la ventana o tiene props: no es un fallo
+        json.dump({"ts": time.time(), "partidos": [], "vacio_legit": True}, open("betinia.json", "w"), ensure_ascii=False)
+        print("betinia: sin partidos con props en la ventana (la web responde); guardado vacio legitimo")
     else:
         print("betinia: sin partidos con props; no se sobrescribe el archivo")
 
