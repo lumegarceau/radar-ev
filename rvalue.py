@@ -39,6 +39,7 @@ ALIAS = {
     "888sport": "888 Sports",
     "888sports": "888 Sports",
     "bet365": "Bet365",
+    "betano": "Betano",
     "betfair": "Betfair",
     "betsson": "Betsson",
     "betway": "Betway",

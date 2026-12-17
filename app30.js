@@ -37,6 +37,7 @@
     "Kirolbet":["#2e2e2e","#464646","#fe9121","#1a1008","#fff"],
     "Luckia":["#5a1a0a","#d44113","#fff","#b0340e","#fff"],
     "Marcaapuestas":["#7a0f1a","#c8102e","#fff","#7a0f1a","#fff"],
+    "Betano":["#2a1000","#4d2300","#ff6a13","#2a1000","#fff"],
     "Paf":["#0b3a2f","#12624d","#ea5429","#fff","#fff"],
     "Retabet":["#111","#2b2b2b","#c6cc4f","#111","#fff"],
     "Speedybet":["#12384f","#1f6a8f","#7fd3ff","#08293d","#fff"],
