@@ -81,14 +81,18 @@ def main():
         top = None
         for u, s_, n, t in RESP:
             if "top-events-v2" in u:
-                top = json.loads(t)
+                print("top-events-v2 ->", s_, n)
+                try:
+                    top = json.loads(t)
+                except Exception:
+                    print("   (no es JSON):", t[:120].replace("\n", " "))
         evs = (((top or {}).get("data") or {}).get("topEventsV2") or {}).get("events") or {}
         futbol = [e for e in evs.values() if e.get("sportId") == "FOOT" and e.get("url")]
         print("eventos de futbol en portada:", len(futbol))
         for e in futbol[:8]:
             print("  ", e["id"], e["url"], e.get("totalMarketsAvailable"), time.strftime("%d/%m %H:%M", time.localtime(e["startTime"] / 1000)))
         if not futbol:
-            return
+            print("sin lista de partidos; se sigue con el menu")
         pg.mouse.wheel(0, 1500)
         pg.wait_for_timeout(2500)
         enl = pg.eval_on_selector_all("a", "els=>els.map(e=>e.getAttribute('href')||'')")
