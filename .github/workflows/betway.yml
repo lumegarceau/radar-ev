@@ -2,10 +2,8 @@ name: Cuotas Betway
 on:
   workflow_dispatch:
   schedule:
-    - cron: "10 6 * * *"
-    - cron: "10 10 * * *"
-    - cron: "10 13 * * *"
-    - cron: "10 18 * * *"
+    # cada hora de 7:10 a 21:10 (Madrid, invierno); sin proxy, asi que no cuesta datos
+    - cron: "10 6-20 * * *"
 permissions:
   contents: write
 concurrency:

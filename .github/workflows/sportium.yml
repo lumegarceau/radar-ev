@@ -2,14 +2,9 @@ name: Cuotas Sportium y Marca
 on:
   workflow_dispatch:
   schedule:
-    # 45 min antes de cada pasada del radar
+    # cada hora de 6:15 a 21:15 (Madrid, invierno) y a las 23:15; sin proxy
+    - cron: "15 5-20 * * *"
     - cron: "15 22 * * *"
-    - cron: "15 5 * * *"
-    - cron: "15 8 * * *"
-    - cron: "15 12 * * *"
-    - cron: "15 15 * * *"
-    - cron: "15 18 * * *"
-    - cron: "15 20 * * *"
 permissions:
   contents: write
 concurrency:
