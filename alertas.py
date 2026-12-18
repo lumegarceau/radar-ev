@@ -235,6 +235,93 @@ for a in surebets():
         if str(evs[a["id"]].get("t", "")) < REFRESCO:
             evs[a["id"]]["t"] = hoy
 
+# ---------- errores de cuota: aviso en cuanto se detectan (cuota >= ERR_RATIO veces la del resto) ----------
+ERR_RATIO = float(os.environ.get("ERR_RATIO", "2.0"))
+ERR_REF_MAX = 2.5
+KAMBI = {"Paf", "Speedybet", "EnRacha", "Yosports"}
+# casas que suelen pagar por DEBAJO en ciertos mercados: si la "referencia" viene solo de ellas, puede no ser un error
+BAJAS = {"*": set()}   # sin exclusiones por ahora: cuando haya datos se decide
+NOMBRE_ST = {"shots": "remates", "sot": "remates a puerta", "fouls": "faltas", "tk": "entradas",
+             "drawn": "faltas recibidas", "goals": "goles", "saves": "paradas", "cards": "tarjetas",
+             "corners": "córners"}
+
+
+def fnum(x):
+    return ("%.2f" % x).replace(".", ",").rstrip("0").rstrip(",") if x < 10 else ("%.1f" % x).replace(".", ",").rstrip("0").rstrip(",")
+
+
+def errores_cuota():
+    if SOLO_SB:
+        return []
+    try:
+        sel = json.load(open("errores.json")).get("sel") or {}
+    except Exception:
+        return []
+    out = []
+    for k, x in sel.items():
+        try:
+            if x.get("estado") != "pendiente" or not x.get("activo") or x.get("aus"):
+                continue
+            ini = datetime.fromisoformat(x["inicio"])
+            if ini.tzinfo is None:
+                ini = ini.replace(tzinfo=MAD)
+            if ahora >= ini or (ini - ahora).total_seconds() > 86400 * 4:
+                continue
+            u = x.get("ultima") or x.get("primera") or {}
+            if (ahora - datetime.fromisoformat(u["t"])).total_seconds() > 3 * 3600 + 900:
+                continue      # ya no se ve en la ultima pasada
+            c = float(u["c"])
+            alta = set(u.get("casas") or [])
+            otras = [(o["b"], float(o["c"])) for o in (u.get("cuotas") or []) if o.get("b") not in alta and o.get("c")]
+            if len(otras) < 3:
+                continue
+            bajas = BAJAS["*"] | BAJAS.get(x.get("mercado"), set())
+            normales = [q for b, q in otras if b not in bajas]
+            ref_all = sorted(q for _, q in otras)[len(otras) // 2]
+            ref = sorted(normales)[len(normales) // 2] if normales else ref_all
+            if ref >= ERR_REF_MAX or c / ref < ERR_RATIO:
+                continue
+            ratio = c / ref
+            lineas_i = []
+            for v in (x.get("hist") or {}).values():
+                if isinstance(v, dict) and v.get("l10"):
+                    lineas_i.append("lo ha cumplido: últ.10 %s · últ.20 %s%s" % (
+                        v.get("l10"), v.get("l20"), (" · %s %s" % (v.get("condTxt"), v.get("cond"))) if v.get("cond") else ""))
+                    break
+            prob = x.get("prob")
+            ev_mod = (prob * c - 1) if prob else None
+            info = []
+            info.append("resto: " + ", ".join("%s %s" % (b, fnum(q)) for b, q in sorted(otras, key=lambda t: -t[1])[:5]))
+            if not normales:
+                info.append("⚠ el resto son casas que suelen pagar bajo (posible falso error)")
+            elif len(normales) < len(otras):
+                info.append("(ref. sin %s)" % "/".join(sorted(b for b, _ in otras if b in bajas)))
+            if prob:
+                info.append("nuestra cuota estimada %s (EV %+.0f %%)" % (fnum(1 / prob), ev_mod * 100))
+            if lineas_i and (not prob or not normales):
+                info.append(lineas_i[0])
+            ev_push = min(ratio - 1, 5.0)   # el aviso sale siempre (tambien con EV propio negativo): el EV propio va en el texto
+            out.append({
+                "id": "err|" + k, "_ev": ev_push, "ev": round(ev_push * 100, 1), "cuota": c,
+                "casa": ", ".join(sorted(alta)) or "", "prob": round((prob or 0) * 100), "err": round(ratio, 2),
+                "suceso": "%s · error de cuota x%s · %s" % (x["suceso"], fnum(ratio), " · ".join(info)),
+                "partido": "%s v %s" % (x.get("local", ""), x.get("visitante", "")),
+                "hora": ini.astimezone(MAD).strftime("%d/%m %H:%M"), "liga": x.get("liga", ""),
+            })
+        except Exception:
+            continue
+    return out
+
+
+for a in errores_cuota():
+    previo = (evs.get(a["id"]) or {}).get("ev")
+    a["prev"] = None if previo is None else round(previo * 100, 1)
+    if previo is None:
+        alertas.append(a)
+    elif a["id"] in evs:
+        if str(evs[a["id"]].get("t", "")) < REFRESCO:
+            evs[a["id"]]["t"] = hoy
+
 todas = list(alertas)
 alertas.sort(key=lambda a: -a["ev"])
 alertas = alertas[:MAX_ALERTAS]
