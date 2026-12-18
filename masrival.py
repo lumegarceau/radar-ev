@@ -74,7 +74,9 @@ def corners_1x2(api, fid):
     out = {"home": {}, "draw": {}, "away": {}}
     for o in odds_de(api, fid):
         for bk in o.get("bookmakers", []):
-            casa = rv.canon(bk.get("name", "")) or bk.get("name")
+            casa = rv.canon(bk.get("name", ""))
+            if not casa:      # solo casas que operan en Espana (Marathonbet, Pinnacle... fuera)
+                continue
             for b in bk.get("bets", []):
                 if b.get("name") != "Corners 1x2":
                     continue
