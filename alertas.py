@@ -240,6 +240,7 @@ for a in surebets():
 # ---------- errores de cuota: aviso en cuanto se detectan (cuota >= ERR_RATIO veces la del resto) ----------
 ERR_RATIO = float(os.environ.get("ERR_RATIO", "2.0"))
 ERR_REF_MAX = 2.5
+ERR_EV_MIN = float(os.environ.get("ERR_EV_MIN", "0.10"))   # con estimacion propia, solo se avisa si el EV estimado llega a este minimo
 KAMBI = {"Paf", "Speedybet", "EnRacha", "Yosports"}
 # casas que suelen pagar por DEBAJO en ciertos mercados: si la "referencia" viene solo de ellas, puede no ser un error
 BAJAS = {"*": set()}   # sin exclusiones por ahora: cuando haya datos se decide
@@ -292,6 +293,8 @@ def errores_cuota():
                     break
             prob = x.get("prob")
             ev_mod = (prob * c - 1) if prob else None
+            if ev_mod is not None and ev_mod < ERR_EV_MIN:
+                continue
             info = []
             info.append("resto: " + ", ".join("%s %s" % (b, fnum(q)) for b, q in sorted(otras, key=lambda t: -t[1])[:5]))
             if not normales:
