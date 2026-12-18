@@ -253,6 +253,24 @@ def fnum(x):
     return ("%.2f" % x).replace(".", ",").rstrip("0").rstrip(",") if x < 10 else ("%.1f" % x).replace(".", ",").rstrip("0").rstrip(",")
 
 
+def prob_historial(h):
+    """Probabilidad estimada SOLO con el historial (media de la tasa de los ultimos 10 y 20 partidos), sin mirar
+    las cuotas de las casas: en un error de cuota, mezclarla con el mercado la inflaba. None si hay menos de 10 partidos."""
+    try:
+        ps = [h.get("eq") or h.get("jug")] if (h.get("eq") or h.get("jug")) else [h.get("loc"), h.get("vis")]
+        t10, t20 = [], []
+        for p in ps:
+            a, b = str(p["l10"]).split("/")
+            c, d = str(p["l20"]).split("/")
+            if int(b) < 10 or int(d) < 10:
+                return None
+            t10.append(int(a) / int(b))
+            t20.append(int(c) / int(d))
+        return (min(t10) + min(t20)) / 2
+    except Exception:
+        return None
+
+
 def errores_cuota():
     if SOLO_SB:
         return []
@@ -291,8 +309,8 @@ def errores_cuota():
                     lineas_i.append("lo ha cumplido: últ.10 %s · últ.20 %s%s" % (
                         v.get("l10"), v.get("l20"), (" · %s %s" % (v.get("condTxt"), v.get("cond"))) if v.get("cond") else ""))
                     break
-            prob = x.get("prob")
-            ev_mod = (prob * c - 1) if prob else None
+            prob = prob_historial(x.get("hist") or {})
+            ev_mod = (prob * c - 1) if prob is not None else None
             if ev_mod is not None and ev_mod < ERR_EV_MIN:
                 continue
             info = []
@@ -302,8 +320,8 @@ def errores_cuota():
             elif len(normales) < len(otras):
                 info.append("(ref. sin %s)" % "/".join(sorted(b for b, _ in otras if b in bajas)))
             if prob:
-                info.append("nuestra cuota estimada %s (EV %+.0f %%)" % (fnum(1 / prob), ev_mod * 100))
-            if lineas_i and (not prob or not normales):
+                info.append("según su historial: cuota justa %s (EV %+.0f %%)" % (fnum(1 / prob), ev_mod * 100))
+            if lineas_i and not prob:
                 info.append(lineas_i[0])
             ev_push = min(ratio - 1, 5.0)   # el aviso sale siempre (tambien con EV propio negativo): el EV propio va en el texto
             out.append({
