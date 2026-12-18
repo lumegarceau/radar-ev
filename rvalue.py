@@ -65,6 +65,7 @@ ALIAS = {
     "versus": "Versus",
     "williamhill": "William Hill",
     "winamax": "Winamax",
+    "winamaxes": "Winamax",
     "yosports": "Yosports",
 }
 STOP = set([

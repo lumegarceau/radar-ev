@@ -318,6 +318,8 @@ for lid, (pais, liga) in LIGAS.items():
                 if (casa, stat) in EXCLUIR_CASA_STAT or excluida(casa, nom, nom_api):
                     cuenta("excluidas_casa_jugador")
                     continue
+                if casa == "Winamax" and "Winamax" in d:
+                    continue    # ya la trae nuestro lector: prevalece sobre la de valueodds
                 if c > d.get(casa, 0):
                     d[casa] = c
         if bwp:

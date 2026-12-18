@@ -97,6 +97,7 @@ def fl(n):
 
 
 def cuotas_af(fid):
+    """Cuotas de corners de API-Football: equipo (local/visitante) y total, mas y menos de."""
     out = {}
     for o in api("/odds", fixture=fid) or []:
         for bk in o["bookmakers"]:
@@ -105,14 +106,16 @@ def cuotas_af(fid):
                 continue
             for b in bk["bets"]:
                 if b["name"] == "Home Corners Over/Under":
-                    lado = "home"
+                    kind, lado = "eq", "home"
                 elif b["name"] == "Away Corners Over/Under":
-                    lado = "away"
+                    kind, lado = "eq", "away"
+                elif b["name"] == "Corners Over Under":
+                    kind, lado = "tot", "total"
                 else:
                     continue
                 for v in b["values"]:
                     t = str(v["value"]).split()
-                    if len(t) != 2 or t[0] != "Over":
+                    if len(t) != 2 or t[0] not in ("Over", "Under"):
                         continue
                     try:
                         ln = float(t[1])
@@ -121,7 +124,7 @@ def cuotas_af(fid):
                         continue
                     if abs(ln % 1 - 0.5) > 0.001:
                         continue
-                    k = ("eq", "corners", lado, ln, "over")
+                    k = (kind, "corners", lado, ln, t[0].lower())
                     d = out.setdefault(k, {})
                     if c > d.get(can, 0):
                         d[can] = c
@@ -129,10 +132,11 @@ def cuotas_af(fid):
 
 
 def unir(a, b):
+    """a = valueodds (mas fresco). De b (API-Football) solo se anaden las casas que a no trae en esa linea."""
     for k, q in b.items():
         d = a.setdefault(k, {})
         for casa, c in q.items():
-            if c > d.get(casa, 0):
+            if casa not in d:
                 d[casa] = c
     return a
 
@@ -168,14 +172,20 @@ def buscar_wina(loc, vis, dt, lista):
 
 
 def anadir_wina(cu, w):
+    """Nuestro lector de Winamax prevalece sobre el 'Winamax ES' de valueodds."""
+    propias = set()
     for stat, lado, ln, c, s in w["equipo"]:
-        d = cu.setdefault(("eq", stat, lado, ln, s), {})
-        if c > d.get("Winamax", 0):
+        k = ("eq", stat, lado, ln, s)
+        d = cu.setdefault(k, {})
+        if k not in propias or c > d.get("Winamax", 0):
             d["Winamax"] = c
+            propias.add(k)
     for stat, ln, c, s in w["total"]:
-        d = cu.setdefault(("tot", stat, "total", ln, s), {})
-        if c > d.get("Winamax", 0):
+        k = ("tot", stat, "total", ln, s)
+        d = cu.setdefault(k, {})
+        if k not in propias or c > d.get("Winamax", 0):
             d["Winamax"] = c
+            propias.add(k)
 
 
 hoy = datetime.now(MAD).date()
