@@ -8,7 +8,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 MAD = ZoneInfo("Europe/Madrid")
-ARCH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "errores.json")
+ARCH = os.environ.get("ERRORES_ARCH") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "errores.json")
 MIN_CASAS = 4
 MIN_COMPARAR = 6
 UMBRAL = 0.25

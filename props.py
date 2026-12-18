@@ -1,5 +1,7 @@
 import difflib
 import json
+import os
+import sys
 import statistics
 ALLJ = {}  # todas las cuotas de jugador (para la pestaña Racha)
 import time
@@ -15,6 +17,8 @@ import conv
 import detector as det
 
 MAD = ZoneInfo("Europe/Madrid")
+# Pasada rapida de errores de cuota (errores_rapido.yml): solo lee cuotas y alimenta el detector, sin modelo ni publicacion
+RAPIDO = bool(os.environ.get("RAPIDO"))
 TEMP = 2026
 DIAS = 3
 LIGAS = {
@@ -172,6 +176,8 @@ def squad(tid):
 
 def bajas(fid):
     out = {}
+    if RAPIDO:
+        return out
     for i in api("/injuries", fixture=fid) or []:
         p = i.get("player") or {}
         if p.get("id") is None:
@@ -438,6 +444,8 @@ for lid, (pais, liga) in LIGAS.items():
                 for k, q_ in cu.items() if k[1] >= 0}
         except Exception as e_all:
             print("cuotas_j fallo:", repr(e_all)[:80])
+        if RAPIDO:
+            continue    # la pasada rapida no calcula candidatas
         for key in sorted(cu, key=str):
             stat, pid, n, lado = key
             q = cu[key]
@@ -534,6 +542,13 @@ for lid, (pais, liga) in LIGAS.items():
                 "cuotas": [{"b": b, "c": c} for b, c in q.items()],
             })
 
+if RAPIDO:
+    try:
+        det.guardar(("jugador",))
+    except Exception as e_det:
+        print("detector (guardar) fallo:", repr(e_det)[:100])
+    print("pasada rapida: partidos con cuotas de jugador:", n_part, "| peticiones API-Football:", gasto[0])
+    sys.exit(0)
 try:
     if ALLJ:
         json.dump(ALLJ, open("cuotas_j.json", "w"), separators=(",", ":"))

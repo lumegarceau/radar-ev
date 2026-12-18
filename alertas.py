@@ -24,6 +24,8 @@ ALTO_EV = float(os.environ.get("ALTO_EV", str(MIN_EV)))
 SB_MIN = 1.0       # surebets: margen minimo (%) para avisar
 SB_MIN_1XBET = 5.0  # con 1XBET solo se avisa desde este margen (se equivoca mucho)
 FS = os.environ.get("SB_ARCHIVO", "surebets.json")
+SOLO_ERR = bool(os.environ.get("SOLO_ERR"))   # lo lanza errores_rapido.yml: solo avisos de errores de cuota, leidos de ERR_ARCHIVO
+ERR_ARCHIVO = os.environ.get("ERR_ARCHIVO", "errores.json")
 SOLO_SB = bool(os.environ.get("SOLO_SB"))   # lo lanza el lector rapido de surebets: solo avisos de surebet
 SB_EDAD_MAX = 30   # minutos: solo se avisa con cuotas actualizadas hace menos de esto
 DIAS_ESTADO = 3
@@ -80,7 +82,7 @@ def post(ruta, cuerpo):
 ahora = datetime.now(MAD)
 try:
     radar = json.load(open(FR))
-    cands = [] if SOLO_SB else radar["days"][-1]["candidatos"]
+    cands = [] if (SOLO_SB or SOLO_ERR) else radar["days"][-1]["candidatos"]
 except Exception as e:
     print("sin datos del radar:", e)
     sys.exit(0)
@@ -254,7 +256,7 @@ def errores_cuota():
     if SOLO_SB:
         return []
     try:
-        sel = json.load(open("errores.json")).get("sel") or {}
+        sel = json.load(open(ERR_ARCHIVO)).get("sel") or {}
     except Exception:
         return []
     out = []
@@ -347,7 +349,7 @@ if not alertas:
 def esperar_web():
     """Los avisos salen despues de que la web ya muestre los datos de esta pasada, para que
     al abrir un aviso la ficha ya este actualizada. Si no se publica a tiempo, se envian igual."""
-    if SOLO_SB:
+    if SOLO_SB or SOLO_ERR:
         return
     try:
         objetivo = json.load(open(FR)).get("updated_at")
