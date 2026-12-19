@@ -18,7 +18,7 @@
     o.prob=p;o.justa=1/p;o.ev=x.mejor?p*x.mejor-1:null;
     o.vals=ser.map(function(s){return s.v});
     o.hist=ser.map(function(s){return x.mas?s.g:(s.v>=x.n?1:0)});
-    o.nivel="medio";o.viva=0;o.patron=null;o.frio=false;o.dia=dayStr(x.ts);
+    o.nivel="medio";o.viva=0;for(var i=o.hist.length-1;i>=0&&o.hist[i];i--)o.viva++;o.patron=null;o.frio=false;o.dia=dayStr(x.ts);
     var E=x.alcance==="local"?"Local":x.alcance==="visitante"?"Visitante":"Total";
     o.h2h=x.aciertos+"/"+x.total+" "+E;
     o.h2ht=x.alcance==="local"?"jugando como local":x.alcance==="visitante"?"jugando como visitante":"todos los partidos";
@@ -42,7 +42,7 @@
       h+='<div class="ra-l">Mercado</div>'+X.chips([["todos","Todos"]].concat(Object.keys(mks).sort().map(function(k){return [k,MKT[k]||k]})),RA.hmk,"raSet.bind(null,'hmk')");
     }
     h+='<div class="rs-i">'+X.numI("qmin","Cuota mínima")+X.numI("hemin","EV mínimo (%)")+'</div>'+X.lhUI(L);
-    if(RA.sub==="buscar")h+='<div class="ra-l">Ordenar por</div>'+X.chips([["prob","Probabilidad"],["ev","EV"],["muestra","Partidos"]],RA.hord,"raSet.bind(null,'hord')");
+    h+='<div class="ra-l">Ordenar por</div>'+X.chips([["prob","Probabilidad"],["ev","EV"],["racha","Racha"],["muestra","Partidos"]],RA.hord,"raSet.bind(null,'hord')");
     var e1=X.num(RA.hemin);
     var F=L.filter(function(x){
       if(RA.hdia!=="todos"&&x.dia!==RA.hdia)return false;
@@ -54,14 +54,10 @@
       if(e1!=null&&(x.ev==null||x.ev*100<e1))return false;
       return true;
     });
-    F.sort(function(a,b){
-      if(RA.hord==="ev"){if(b.ev!==a.ev)return (b.ev||-9)-(a.ev||-9)}
-      else if(RA.hord==="muestra"){if(b.total!==a.total)return b.total-a.total}
-      return b.prob-a.prob||a.ts-b.ts;
-    });
+    F.sort(X.cmpOrd(RA.hord));
     h+='<div class="ra-l">'+F.length+' sucesos</div>';
     if(!F.length)return h+'<div class="empty">Ninguno con estos filtros.</div>';
-    if(RA.sub!=="buscar")return h+X.porLigas(F).replace(/La probabilidad es una estimación del modelo[^<]*/,"En H2H las muestras son pequeñas: no es una garantía.");
+    if(RA.sub!=="buscar")return h+X.porLigas(F,RA.hord).replace(/La probabilidad es una estimación del modelo[^<]*/,"En H2H las muestras son pequeñas: no es una garantía.");
     h+=F.slice(0,RA.max).map(X.ficha).join("");
     if(F.length>RA.max)h+='<button type="button" class="ra-mas" onclick="raMas()">Ver más ('+(F.length-RA.max)+')</button>';
     return h;

@@ -143,7 +143,15 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
     if(n)t.push(n+" nula"+(n>1?"s":""));
     return t.join(" · ");
   }
-  function porLigas(F){
+  function cmpOrd(o){
+    return function(a,b){
+      if(o==="ev"){var ea=a.ev==null?-9:a.ev,eb=b.ev==null?-9:b.ev;if(ea!==eb)return eb-ea}
+      else if(o==="racha"){if((b.viva||0)!==(a.viva||0))return (b.viva||0)-(a.viva||0)}
+      else if(o==="muestra"){if((b.total||0)!==(a.total||0))return (b.total||0)-(a.total||0)}
+      return b.prob-a.prob||a.ts-b.ts;
+    };
+  }
+  function porLigas(F,ord){
     var P={};
     F.forEach(function(x){var a=(P[x.pais]=P[x.pais]||{});var b=(a[x.liga]=a[x.liga]||{});(b[x.fixture]=b[x.fixture]||[]).push(x)});
     var ps=Object.keys(P).sort(function(a,b){var i=ORDER.indexOf(a),j=ORDER.indexOf(b);return (i<0?99:i)-(j<0?99:j)||a.localeCompare(b)});
@@ -161,7 +169,7 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
         var m=0;fx.forEach(function(f){m+=P[p][lg][f].length});
         h+='<details class="lg" data-k="'+E(kl)+'"'+(S.open[kl]?" open":"")+'><summary><span>'+E(lg)+'</span><span class="ct">'+m+'</span></summary><div class="lgb">';
         fx.forEach(function(f){
-          var g=P[p][lg][f].slice().sort(function(a,b){return b.prob-a.prob}),c0=g[0],km="rm|"+f;
+          var g=P[p][lg][f].slice().sort(cmpOrd(ord||"prob")),c0=g[0],km="rm|"+f;
           S.keys.push(km);
           h+='<details class="pm" data-k="'+E(km)+'"'+(S.open[km]?" open":"")+'><summary><div class="pt"><b>'+crs(c0.hid)+E(c0.local)+' v '+crs(c0.aid)+E(c0.visitante)+'</b><small>'+E(c0.hora)+'</small></div>'+(resP(g)?'<span class="res">'+resP(g)+'</span>':'')+'<span class="ct">'+g.length+'</span></summary><div class="pb">'+g.map(ficha).join("")+'</div></details>';
         });
@@ -230,7 +238,17 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
   function num(v){v=String(v==null?"":v).replace(",",".").trim();if(v==="")return null;var n=parseFloat(v);return isNaN(n)?null:n}
   window.raNum=function(k,v){RA[k]=v;RA.max=60;draw()};
   function qOk(x){var q=num(RA.qmin);return q==null||(x.mejor!=null&&x.mejor>=q)}
-  function numI(k,tit){return '<label>'+tit+'<input type="text" inputmode="decimal" placeholder="—" value="'+E(RA[k])+'" onchange="raNum(\''+k+'\',this.value)"></label>'}
+  function numI(k,tit){return '<label>'+tit+'<input type="text" inputmode="decimal" placeholder="—" data-rk="'+k+'" value="'+E(RA[k])+'" onchange="raNum(\''+k+'\',this.value)" oninput="raNumD(\''+k+'\',this.value)"></label>'}
+  var TND=null;
+  window.raNumD=function(k,v){
+    clearTimeout(TND);
+    TND=setTimeout(function(){
+      if(RA[k]===v)return;
+      RA[k]=v;RA.max=60;draw();
+      var e=document.querySelector('input[data-rk="'+k+'"]');
+      if(e){e.focus();try{e.setSelectionRange(v.length,v.length)}catch(x){}}
+    },900);
+  };
   function cargaRes(){
     if(RA.res||RA.carg3)return;
     RA.carg3=true;
@@ -332,7 +350,7 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
     }
     h+='<div class="ra-l">Dificultad</div><div class="ra-f">'+NIV.map(function(n){return '<button type="button" class="'+(RA.niv[n[0]]?'on':'')+'" onclick="raNiv(\''+n[0]+'\')">'+n[1]+'</button>'}).join("")+'<button type="button" class="'+(RA.cuota?'on':'')+'" onclick="raSet(\'cuota\','+(RA.cuota?0:1)+')">Solo con cuota</button></div>';
     h+='<div class="rs-i">'+numI("qmin","Cuota mínima")+'</div>'+lhUI(L);
-    if(RA.sub==="buscar")h+='<div class="ra-l">Ordenar por</div>'+chips([["prob","Probabilidad"],["ev","EV"],["racha","Racha"]],RA.ord,"raSet.bind(null,'ord')");
+    h+='<div class="ra-l">Ordenar por</div>'+chips([["prob","Probabilidad"],["ev","EV"],["racha","Racha"]],RA.ord,"raSet.bind(null,'ord')");
     var F=L.filter(function(x){
       if(RA.dia!=="todos"&&x.dia!==RA.dia)return false;
       if(RA.tipo!=="todos"&&x.tipo!==RA.tipo)return false;
@@ -350,13 +368,13 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
     });
     h+='<div class="ra-l">'+F.length+' rachas</div>';
     if(!F.length)return h+'<div class="empty">Ninguna con estos filtros.</div>';
-    if(RA.sub==="ligas")return h+porLigas(F);
+    if(RA.sub==="ligas")return h+porLigas(F,RA.ord);
     h+=F.slice(0,RA.max).map(fila).join("");
     if(F.length>RA.max)h+='<button type="button" class="ra-mas" onclick="raMas()">Ver más ('+(F.length-RA.max)+')</button>';
     h+='<p class="ra-nt">La probabilidad es una estimación del modelo con el historial de los últimos partidos; no es una garantía. Las faltas cometidas de jugadores no se incluyen porque sus rachas no aportan información.</p>';
     return h;
   };
-  window.RAX={chips:chips,numI:numI,num:num,E:E,f2:f2,diaL:diaL,MKJ:MKJ,MKE:MKE,porLigas:porLigas,ficha:ficha,qOk:qOk,lhOk:lhOk,lhUI:lhUI};
+  window.RAX={chips:chips,numI:numI,num:num,E:E,f2:f2,diaL:diaL,MKJ:MKJ,MKE:MKE,porLigas:porLigas,cmpOrd:cmpOrd,ficha:ficha,qOk:qOk,lhOk:lhOk,lhUI:lhUI};
   // icono de la pestaña Racha en el menú superior
   var ICO={
     radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6"/>',
