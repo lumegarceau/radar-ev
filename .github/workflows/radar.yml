@@ -113,6 +113,9 @@ jobs:
       - name: Descartar pasada incompleta (se conserva la anterior)
         run: python proteger.py
         continue-on-error: true
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT: ${{ secrets.TELEGRAM_CHAT }}
       - name: Podar errores.json (limite de GitHub)
         if: always()
         run: python podar_errores.py
