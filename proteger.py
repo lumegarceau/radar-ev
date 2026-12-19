@@ -1,6 +1,6 @@
 """Si la pasada del radar sale incompleta (p. ej. se acabo el cupo de la API), se
 conserva la anterior en vez de publicar una con muchos menos sucesos."""
-import json, subprocess, sys
+import json, os, subprocess, sys, urllib.parse, urllib.request
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
@@ -27,6 +27,17 @@ def futuros(lista, ahora):
             res.add((c.get("fixture"), c.get("suceso")))
     return res
 
+def avisar(texto):
+    t, c = os.environ.get("TELEGRAM_TOKEN", ""), os.environ.get("TELEGRAM_CHAT", "")
+    if not t or not c:
+        print(texto); return
+    try:
+        urllib.request.urlopen(urllib.request.Request("https://api.telegram.org/bot" + t + "/sendMessage",
+            data=urllib.parse.urlencode({"chat_id": c, "text": texto}).encode()), timeout=30)
+    except Exception as e:
+        print("no se pudo avisar:", repr(e)[:80])
+
+
 def incompleta(viejo, nuevo, ahora):
     a = futuros(cands(viejo), ahora)
     if len(a) < MIN_PREVIOS:
@@ -44,6 +55,8 @@ if __name__ == "__main__":
     print("sucesos por jugar: antes %d, ahora %d" % (antes, ahora_n))
     if mala:
         print("PASADA INCOMPLETA: se conserva la anterior")
+        avisar("EV RADAR: pasada descartada por incompleta (%d de %d sucesos de la anterior). Se mantiene la pasada anterior; la web no se actualiza. "
+               "Suele ser un fallo de valueodds o de la API de futbol. Puedes relanzar con ?probar=1." % (ahora_n, antes))
         subprocess.run(["git", "checkout", "HEAD", "--"] + ARCH)
     else:
         print("Pasada correcta")

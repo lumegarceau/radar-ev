@@ -77,16 +77,30 @@ saltadas = {}
 omitidas = {"tarjetas": 0}
 
 
+seguidos_fallos = [0]
+
+
 def vget(path):
+    """Pide a valueodds con reintentos. Si ya han fallado 6 peticiones seguidas (servidor caido) no se insiste:
+    un solo intento corto, para no alargar la pasada."""
     h = {"User-Agent": UA, "Accept": "application/json"}
     req = urllib.request.Request(BASE + path, headers=h)
     time.sleep(0.6)
-    try:
-        r = urllib.request.urlopen(req, timeout=30)
-        return json.loads(r.read().decode("utf-8", "ignore"))
-    except Exception as e:
-        print("valueodds fallo", path[:60], str(e)[:60])
-        return None
+    caido = seguidos_fallos[0] >= 6
+    intentos = 1 if caido else 3
+    for i in range(intentos):
+        try:
+            r = urllib.request.urlopen(req, timeout=15 if caido else 40)
+            out = json.loads(r.read().decode("utf-8", "ignore"))
+            seguidos_fallos[0] = 0
+            return out
+        except Exception as e:
+            err = str(e)[:60]
+            if i < intentos - 1:
+                time.sleep(4 * (i + 1))
+    seguidos_fallos[0] += 1
+    print("valueodds fallo", path[:60], err)
+    return None
 
 
 def listar(fecha):
