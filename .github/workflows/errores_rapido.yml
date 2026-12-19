@@ -2,18 +2,20 @@ name: Errores de cuota rapido
 on:
   workflow_dispatch:
   schedule:
-    # cada hora al minuto 35 de 8:35 a 21:35 (Madrid, invierno): lee cuotas de jugadores y avisa de errores
-    - cron: "35 7-20 * * *"
+    # copia de seguridad: el radar ya lo relanza en cada pasada
+    - cron: "35 7,10,13,16,19 * * *"
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: errores-rapido
+  cancel-in-progress: true
 env:
   PYTHONDONTWRITEBYTECODE: "1"
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,66 +29,11 @@ jobs:
         run: |
           git fetch --depth 1 origin errores || true
           git show origin/errores:errores_rapido.json > errores_rapido.json 2>/dev/null || rm -f errores_rapido.json
-          ls -la errores_rapido.json || echo "sin registro previo"
-      - name: Leer cuotas de jugadores (sin modelo ni publicacion)
-        run: python props.py
-        env:
-          RAPIDO: "1"
-          ERRORES_ARCH: errores_rapido.json
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-          LIMITE: "1500"
-          TIEMPO: "1500"
-          MAX_REFRESCOS_STATS: "0"
-          MAX_REFRESCOS_JUG: "0"
-      - name: Podar el registro (solo partidos de los ultimos 3 dias)
-        run: |
-          python3 - <<'PY'
-          import json, os
-          from datetime import datetime, timedelta
-          from zoneinfo import ZoneInfo
-          f = "errores_rapido.json"
-          if not os.path.exists(f):
-              raise SystemExit
-          d = json.load(open(f))
-          corte = (datetime.now(ZoneInfo("Europe/Madrid")) - timedelta(days=3)).isoformat(timespec="minutes")
-          d["sel"] = {k: v for k, v in (d.get("sel") or {}).items() if str(v.get("inicio", "")) >= corte}
-          json.dump(d, open(f, "w"), ensure_ascii=False)
-          print("registros:", len(d["sel"]))
-          PY
-      - name: Avisos de errores de cuota
-        run: python alertas.py
-        continue-on-error: true
-        env:
-          SOLO_ERR: "1"
-          ERR_ARCHIVO: errores_rapido.json
-          PUSH_URL: ${{ secrets.PUSH_URL }}
-          PUSH_SECRETO: ${{ secrets.PUSH_SECRETO }}
-      - name: Publicar el registro (rama errores, sin historial)
-        if: always()
+      - name: Bucle de lectura de cuotas y avisos (unas 3 h y media)
+        run: python errores_bucle.py
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          if [ ! -f errores_rapido.json ]; then echo "nada que publicar"; exit 0; fi
-          rm -rf /tmp/pub && mkdir /tmp/pub && cp errores_rapido.json /tmp/pub/
-          cd /tmp/pub
-          git init -q -b errores
-          git config user.name "radar-bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add errores_rapido.json
-          git commit -q -m "errores rapido"
-          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git push -q -f origin errores
-      - name: Guardar estado de avisos
-        if: always()
-        run: |
-          git config user.name "radar-bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add alertas_estado.json || true
-          git commit -m "avisos" || { echo "sin cambios"; exit 0; }
-          for i in 1 2 3; do
-            git pull --rebase -X theirs && git push && exit 0
-            git rebase --abort || true
-            sleep 5
-          done
-          exit 1
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          PUSH_URL: ${{ secrets.PUSH_URL }}
+          PUSH_SECRETO: ${{ secrets.PUSH_SECRETO }}
 # fin

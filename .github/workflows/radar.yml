@@ -154,4 +154,10 @@ jobs:
             sleep 5
           done
           exit 1
+      - name: Relanzar el bucle de errores de cuota (cancela el anterior)
+        if: always()
+        run: gh workflow run errores_rapido.yml
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
 # fin
