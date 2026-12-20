@@ -79,6 +79,13 @@ jobs:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
           LIMITE: "500"
           MAX_REFRESCOS_STATS: "40"
+      - name: Orsay (fueras de juego de equipo, pruebas)
+        run: python orsay.py
+        continue-on-error: true
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          LIMITE: "400"
+          MAX_REFRESCOS_STATS: "10"
       - name: Arbitros
         run: python arbitros.py
         continue-on-error: true
