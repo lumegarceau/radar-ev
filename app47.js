@@ -3,7 +3,7 @@
   var C={d:null,carg:false,t:0};
   RA.cdia="todos";RA.cord="prob";RA.cemin="";
   function carga(){
-    if(C.carg)return;C.carg=true;
+    if(C.carg||(C.d&&Date.now()-C.t<300000))return;C.carg=true;
     fetch("h2h.json?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return {items:[],vacio:true}})
       .then(function(j){C.d=j;C.t=Date.now();C.carg=false;if(S.tab==="rachas"&&RA.vista==="combo")draw()});
   }

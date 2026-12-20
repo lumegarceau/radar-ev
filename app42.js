@@ -6,7 +6,7 @@
   function adm(){return !!(window.CUENTA&&CUENTA.admin)}
   function ver(){return !SOLO_ADMIN||adm()}
   function carga(){
-    if(H.carg)return;H.carg=true;
+    if(H.carg||(H.d&&Date.now()-H.t<300000))return;H.carg=true;
     fetch("h2h.json?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return {items:[],vacio:true}})
       .then(function(j){H.d=j;H.t=Date.now();H.carg=false;if(S.tab==="rachas"&&RA.vista==="h2h")draw()});
   }

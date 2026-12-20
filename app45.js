@@ -9,7 +9,7 @@
   function n2(x){return Number(x).toFixed(2).replace(".",",")}
   function n1(x){return x==null?"-":String(x).replace(".",",")}
   function carga(){
-    if(M.carg)return;M.carg=true;
+    if(M.carg||(M.d&&Date.now()-M.t<300000))return;M.carg=true;
     fetch("masrival.json?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return {items:[],vacio:true}})
       .then(function(j){M.d=j;M.t=Date.now();M.carg=false;if(S.tab==="rachas"&&RA.vista==="mas")draw()});
   }
