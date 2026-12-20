@@ -1,4 +1,4 @@
-// Pestaña Orsay (pruebas, solo administrador): fueras de juego de EQUIPO en LaLiga, Premier y Ligue 1.
+// Pestaña Orsay (pruebas, solo administrador): fueras de juego de EQUIPO en LaLiga, Premier, Ligue 1 y Serie A.
 // Datos: orsay.json (lo genera orsay.py). Probabilidad según lo que hace el equipo y lo que concede el rival.
 (function(){
   var O={d:null,carg:false,t:0,dia:"todos",liga:"todos",sent:"todos",casa:"todas",emin:"",qmin:"",ord:"ev",max:40,sin:0};
@@ -62,7 +62,7 @@
     carga();
     if(!O.d)return h+'<div class="empty">Cargando…</div>';
     var ahora=Date.now()/1000,L=(O.d.items||[]).filter(function(x){return x.ts>ahora});
-    h+='<p class="ra-nt">Fueras de juego de equipo en LaLiga, Premier y Ligue 1, con las cuotas de '+((O.d.casas||[]).length?E(O.d.casas.join(" y ")):'todas las casas que las ofrecen (Winamax, Codere, 1XBET y las de Kambi: Paf, LeoVegas, Speedybet...)')+'. La probabilidad sale de lo que hace el equipo y lo que concede el rival (últimos 10 partidos), corregida con unos 12.000 partidos reales. Es una prueba: todas las selecciones se guardan y, cuando se juegan, se anota si salieron, para medir el ROI.'+(O.d.updated_at?' Actualizado '+E(O.d.updated_at)+'.':'')+'</p>';
+    h+='<p class="ra-nt">Fueras de juego de equipo en LaLiga, Premier, Ligue 1 y Serie A, con las cuotas de '+((O.d.casas||[]).length?E(O.d.casas.join(" y ")):'todas las casas que las ofrecen (Winamax, Codere, 1XBET y las de Kambi: Paf, LeoVegas, Speedybet...)')+'. La probabilidad sale de lo que hace el equipo y lo que concede el rival (últimos 10 partidos), corregida con unos 12.000 partidos reales. Es una prueba: todas las selecciones se guardan y, cuando se juegan, se anota si salieron, para medir el ROI.'+(O.d.updated_at?' Actualizado '+E(O.d.updated_at)+'.':'')+'</p>';
     h+=balance(O.d.balance);
     if(!L.length)return h+'<div class="empty">'+(O.d.vacio?'Todavía no hay datos. Aparecerán tras la próxima pasada del radar con la versión nueva.':'Ahora mismo no hay cuotas de fueras de juego de equipo en estas ligas.')+'</div>';
     var dias=[],ligas=[],casas=[];

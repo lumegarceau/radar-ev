@@ -305,7 +305,7 @@ for lid, (pais, liga) in LIGAS.items():
         except Exception as e_sb:
             print("surebets fallo:", repr(e_sb)[:80])
         try:
-            if lid in (140, 39, 61):
+            if lid in (140, 39, 61, 135):
                 _c = {}
                 for (kind_, stat_, lado_, ln_, sent_), q_ in cu.items():
                     if kind_ == "eq" and stat_ == "offsides" and sent_ in ("over", "under") and q_:
