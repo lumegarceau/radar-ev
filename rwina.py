@@ -17,6 +17,7 @@ EQUIPO = [
     ("corners", r"^Número total córneres (.+)$"),
     ("fouls", r"^Número de faltas cometidas por (.+)$"),
     ("goals", r"^Número total de goles marcados por (.+)$"),
+    ("offsides", r"^Número de fueras de juego de (.+)$"),
 ]
 TOTAL = [
     ("corners", r"^Número total córneres$"),

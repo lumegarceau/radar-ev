@@ -225,6 +225,7 @@ con_es = 0
 res = []
 sin_par = []
 ALLE = {}  # cuotas de equipo para la pestaña Racha
+ORS = {}   # fueras de juego de equipo (mas/menos) de LaLiga, Premier y Ligue 1 para la pestana Orsay
 SURE = []  # cruces mas/menos de entre casas distintas (vigilancia de surebets)
 con_bw = 0
 con_vo = 0
@@ -303,6 +304,18 @@ for lid, (pais, liga) in LIGAS.items():
                         "linea": ln_, "o": [[a_, b_] for a_, b_ in o_], "u": [[a_, b_] for a_, b_ in u_]})
         except Exception as e_sb:
             print("surebets fallo:", repr(e_sb)[:80])
+        try:
+            if lid in (140, 39, 61):
+                _c = {}
+                for (kind_, stat_, lado_, ln_, sent_), q_ in cu.items():
+                    if kind_ == "eq" and stat_ == "offsides" and sent_ in ("over", "under") and q_:
+                        _c["%d|%d|%s" % (loc["id"] if lado_ == "home" else vis["id"], int(ln_ + 0.5), sent_)] = dict(q_)
+                if _c:
+                    ORS[str(x["fixture"]["id"])] = {
+                        "lid": lid, "liga": liga, "hora": dt.strftime("%d/%m %H:%M"), "ts": int(dt.timestamp()),
+                        "local": loc["name"], "visitante": vis["name"], "hid": loc["id"], "aid": vis["id"], "c": _c}
+        except Exception as e_or:
+            print("orsay cuotas fallo:", repr(e_or)[:80])
         try:
             ALLE[str(x["fixture"]["id"])] = {
                 "%s|%d|%d" % (k[1], loc["id"] if k[2] == "home" else vis["id"], int(k[3] + 0.5)): dict(q_)
@@ -490,6 +503,12 @@ try:
 except Exception as e_sb:
     print("surebets no se guarda:", repr(e_sb)[:80])
 # fin
+try:
+    if ORS:
+        json.dump({"ts": datetime.now(MAD).isoformat(timespec="seconds"), "f": ORS}, open("orsay_cuotas.json", "w"), ensure_ascii=False, separators=(",", ":"))
+        print("orsay: partidos con cuotas de fueras de juego:", len(ORS))
+except Exception as e_or:
+    print("orsay_cuotas no se guarda:", repr(e_or)[:80])
 try:
     if ALLE:
         json.dump(ALLE, open("cuotas_e.json", "w"), separators=(",", ":"))
