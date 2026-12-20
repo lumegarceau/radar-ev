@@ -123,8 +123,10 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
     if(x.mejor!=null)T.push(["Mejor cuota",lk(x.casa,E(f2(x.mejor)+" · "+(x.casa||"")),"ra-a"),1]);
     if(!x.h2h)T.push(["Dificultad",x.nivel==="dificil"?"Difícil":x.nivel==="medio"?"Media":"Fácil"]);
     h+='<div class="k2t">'+T.map(function(p){return '<div><span>'+E(p[0])+'</span><b>'+(p[2]?p[1]:E(p[1]))+'</b></div>'}).join("")+'</div>';
+    if(x.hh)h+='<div class="k2t"><div><span>H2H contra este rival</span><b>'+x.hh.a+'/'+x.hh.t+' · '+E(x.hh.alc)+'</b></div></div>';
     h+='<div class="ra-d">'+x.hist.map(function(v){return v?'<i>●</i>':'<u>○</u>'}).join("")+'</div>';
     h+='<div class="ra-v">'+(x.h2h?'Contra este rival ('+E(x.h2ht||'')+'): ':'Últimos '+x.vals.length+': ')+x.vals.join(' · ')+' (más reciente a la derecha)</div>';
+    if(x.hh)h+='<div class="ra-v">Contra este rival: '+x.hh.vals.join(' · ')+' (más reciente a la derecha)</div>';
     if(x.cuotas&&x.cuotas.length>1){
       var cs=x.cuotas.slice().sort(function(a,b){return b.c-a.c});
       h+='<details class="n-d"><summary><span>Cuotas por casa</span><em>Ver detalle</em></summary><div class="ra-q">'+cs.map(function(q){return '<span>'+lk(q.b,E(q.b)+' <b>'+f2(q.c)+'</b>',"ra-a")+'</span>'}).join("")+'</div></details>';

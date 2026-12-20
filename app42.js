@@ -65,7 +65,7 @@
   var r0=window.rachasHtml;
   window.rachasHtml=function(){
     if(!ver()){RA.vista="rachas";return r0()}
-    var sel=window.RAX.chips([["rachas","Rachas"],["h2h","H2H"]],RA.vista,"raSet.bind(null,'vista')");
+    var sel=window.RAX.chips([["rachas","Rachas"],["h2h","H2H"],["combo","Rachas + H2H"]],RA.vista,"raSet.bind(null,'vista')");
     if(RA.vista==="h2h")return vistaH2H('<h2>Rachas</h2>'+sel);
     return r0().replace("</h2>","</h2>"+sel);
   };
