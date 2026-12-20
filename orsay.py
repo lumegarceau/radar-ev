@@ -8,7 +8,7 @@ import rmodelo
 from orsay_calib import prob
 
 MAD = ZoneInfo("Europe/Madrid")
-CASAS = [c.strip() for c in os.environ.get("ORSAY_CASAS", "Winamax,Codere").split(",") if c.strip()]
+CASAS = [c.strip() for c in os.environ.get("ORSAY_CASAS", "").split(",") if c.strip()]
 MIN_PART = 8
 MAX_RESOLVER = int(os.environ.get("ORSAY_RESOLVER", "40"))
 GUARDAR_DIAS = 90
@@ -63,7 +63,7 @@ def main(hist=None):
                 n = int(n)
                 po = prob(T, lam, n)
                 p = po if side == "over" else 1 - po
-                cs = {c: v for c, v in q.items() if c in CASAS}
+                cs = {c: v for c, v in q.items() if not CASAS or c in CASAS}
                 if not cs:
                     continue
                 casa = max(cs, key=cs.get)
