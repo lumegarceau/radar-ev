@@ -34,7 +34,7 @@ GOLES = {"Jugador- Anotará en cualquier momento": 1, "Anota 2 o más": 2}
 T0 = time.time()
 BYTES = [0]
 CUENTA = {}
-DIAG = [0]
+DIAG = [0, 0, 0]
 
 
 def proxy():
@@ -124,6 +124,10 @@ def parsear(det, c1, c2):
                         mt = re.match(r"^(.+?) - Total de Córners$", tn)
                         if mt:
                             stat = "corners"
+                        else:
+                            mt = re.match(r"^(.+?) - .*(?:fueras? de juego|offsides?).*$", tn, re.I)
+                            if mt:
+                                stat = "offsides"
             if mt and (re.search(r"mitad|half|tiempo", mt.group(1), re.I) or re.search(r"1st|2nd|half|1h|2h", str(m.get("name") or ""), re.I)):
                 cuenta("equipo_mitad_ignorado")
                 continue
@@ -133,7 +137,14 @@ def parsear(det, c1, c2):
                     cuenta("equipo_sin_lado")
                     continue
         if stat is None:
+            if re.search(r"fueras? de juego|offsides?", tn, re.I) and DIAG[2] < 6:
+                DIAG[2] += 1
+                print("   DIAG offsides SIN RECONOCER:", c1, "-", c2, "| tn:", tn, "| outs:", [(o.get("name"), o.get("specifier"), o.get("odds")) for o in outs[:4]])
             continue
+        if stat == "offsides" and DIAG[1] < 8:
+            DIAG[1] += 1
+            print("   DIAG offsides:", c1, "-", c2, "| tn:", tn, "| name:", m.get("name"), "| lado:", lado,
+                  "| outs:", [(o.get("name"), o.get("specifier"), o.get("odds")) for o in outs[:6]])
         if stat == "corners" and DIAG[0] < 8:
             DIAG[0] += 1
             print("   DIAG corners:", c1, "-", c2, "| tn:", tn, "| name:", m.get("name"), "| specifiers:", m.get("specifiers"),
