@@ -1,20 +1,20 @@
 {
- "ts": 1797869863.3527637,
+ "ts": 1797880609.922018,
  "problemas": [],
  "estado": {
   "sportium": {
    "ceros": 0,
-   "max": 10,
+   "max": 9,
    "bajos": 0
   },
   "marca": {
    "ceros": 0,
-   "max": 11,
+   "max": 9,
    "bajos": 0
   },
   "betsson": {
    "ceros": 0,
-   "max": 8,
+   "max": 7,
    "bajos": 0
   },
   "betway": {
@@ -24,12 +24,12 @@
   },
   "eldorado": {
    "ceros": 0,
-   "max": 25,
+   "max": 22,
    "bajos": 0
   },
   "betinia": {
    "ceros": 0,
-   "max": 12,
+   "max": 10,
    "bajos": 0
   }
  },
