@@ -40,7 +40,7 @@
   if(typeof cb0==="function"){
     window.cbody=cbody=function(c){
       var h=cb0(c);
-      return h.replace('<span>EV</span>','<span>EV ajust.</span>');
+      return adm()?h.replace('<span>EV</span>','<span>EV ajust.</span>'):h;
     };
   }
 
@@ -48,7 +48,7 @@
   if(typeof k0==="function"){
     window.k2html=k2html=function(c){
       var h=k0(c);
-      return (c&&c._po!=null)?h.replace('<u>EV</u>','<u>EV ajust.</u>'):h;
+      return (adm()&&c&&c._po!=null)?h.replace('<u>EV</u>','<u>EV ajust.</u>'):h;
     };
   }
 
