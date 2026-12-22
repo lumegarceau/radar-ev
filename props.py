@@ -62,6 +62,7 @@ SRIDS = set([
     "sr:tournament:35", "sr:tournament:37", "sr:tournament:238",
     "sr:tournament:7", "sr:tournament:679", "sr:tournament:23755",
     "sr:tournament:242",
+    "sr:tournament:341",
     "sr:tournament:325", "sr:tournament:38", "sr:tournament:44",
     "sr:tournament:52", "sr:tournament:39",
     "sr:tournament:155",
