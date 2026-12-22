@@ -535,6 +535,7 @@ for lid, (pais, liga) in LIGAS.items():
                 "prob_modelo": r["prob"],
                 "serie": ex["serie"],
                 "serieD": ex["det"],
+                "serieS": ex.get("serieS"),
                 "media": ex["media"],
                 "minmed": ex["minmed"],
                 "por90": ex["por90"],

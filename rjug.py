@@ -95,6 +95,48 @@ def jugadores_fixture(fid, viejo):
     return d
 
 
+import atexit
+
+
+def _diag():
+    if EVENTOS[0] or DIAG_CAMBIOS["pares"]:
+        print("DIAG cambios: peticiones de eventos %d | parejas %d, validas %d, sin dato %d" % (
+            EVENTOS[0], DIAG_CAMBIOS["pares"], DIAG_CAMBIOS["valid"], DIAG_CAMBIOS["sin_datos"]))
+
+
+atexit.register(_diag)
+MAX_EVENTOS = int(os.environ.get("MAX_EVENTOS", "500"))
+EVENTOS = [0]
+DIAG_CAMBIOS = {"pares": 0, "valid": 0, "sin_datos": 0}
+
+
+def cambios_fixture(fid):
+    """Parejas de cambios de un partido: lista [saliente, entrante, minuto]. Cache en cache/e<fid>.json.
+    Devuelve None si no hay dato (sin presupuesto de peticiones, error de la API...)."""
+    f = "cache/e" + str(fid) + ".json"
+    if os.path.exists(f):
+        try:
+            return json.load(open(f)).get("p")
+        except Exception:
+            pass
+    if EVENTOS[0] >= MAX_EVENTOS or agotado():
+        return None
+    EVENTOS[0] += 1
+    r = api("/fixtures/events", fixture=fid)
+    if r is None:
+        return None
+    pares = []
+    for e in r:
+        if e.get("type") != "subst":
+            continue
+        sale = (e.get("player") or {}).get("id")
+        entra = (e.get("assist") or {}).get("id")
+        if sale and entra:
+            pares.append([sale, entra, (e.get("time") or {}).get("elapsed")])
+    json.dump({"v": 1, "p": pares}, open(f, "w"))
+    return pares
+
+
 def plantilla(tid):
     f = "cache/sq" + str(tid) + ".json"
     if os.path.exists(f):
@@ -119,6 +161,7 @@ def plantilla(tid):
 
 
 HIST_MAX = 40
+STATS_SS = ("shots", "sot", "fouls", "drawn", "saves", "goals", "tk")
 PARAR = 11
 MIN_JUEGO = 45
 
@@ -174,10 +217,34 @@ def hist_jug(tid):
             eqsaves.append({
                 "min": 90, "saves": sum(p["saves"] for p in gk),
                 "local": es_h, "sub": False, "rv": rival, "fe": fecha})
+        # supersub: solo hace falta en los 10 partidos mas recientes (los que se dibujan)
+        sal = None
+        if usados <= 12:
+            pares = cambios_fixture(fid)
+            if pares is not None:
+                sal = {}
+                por_id = {q["id"]: q for q in mis}
+                for a, b, _m in pares:
+                    if a in por_id:
+                        DIAG_CAMBIOS["pares"] += 1
+                        if b in por_id and por_id[b].get("sub") is True and (por_id[b].get("min") or 0) > 0:
+                            sal[a] = {k: por_id[b].get(k) or 0 for k in STATS_SS}
+                            DIAG_CAMBIOS["valid"] += 1
+                        else:
+                            sal[a] = None  # pareja que no cuadra: sin dato
+                            DIAG_CAMBIOS["sin_datos"] += 1
         for p in mis:
             e = jug.setdefault(
                 p["id"], {"n": p["n"], "pos": p["pos"], "g": []})
-            e["g"].append(dict(p, local=es_h, rv=rival, fe=fecha))
+            g = dict(p, local=es_h, rv=rival, fe=fecha, fid=fid)
+            if sal is not None and (p.get("min") or 0) > 0:
+                # {} = no le sustituyeron; dict = lo que hizo quien entro; sin clave = sin dato
+                if p["id"] in sal:
+                    if sal[p["id"]] is not None:
+                        g["ss"] = sal[p["id"]]
+                else:
+                    g["ss"] = {}
+            e["g"].append(g)
             if calif(p):
                 cnt[p["id"]] = cnt.get(p["id"], 0) + 1
         if sum(1 for v in cnt.values() if v >= 20) >= PARAR:
@@ -337,7 +404,7 @@ def prob_jug(juegos, stat, n, es_local):
 def extras(juegos, stat):
     jj = validos(juegos, stat)
     vacio = {"serie": [], "media": None, "minmed": None,
-             "por90": None, "tit": None, "det": []}
+             "por90": None, "tit": None, "det": [], "serieS": None}
     if not jj:
         return vacio
     vals = [g[stat] for g in jj]
@@ -347,7 +414,15 @@ def extras(juegos, stat):
         por90 = round(sum(vals) * 90 / mins, 2)
     det = [{"r": g.get("rv") or "", "l": 1 if g.get("local") else 0,
             "m": g["min"]} for g in jj]
+    ss = []
+    for g in jj:
+        if "ss" not in g:
+            ss.append(None)
+        else:
+            ss.append(g["ss"].get(stat) or 0)
+    ss = list(reversed(ss))[:10]
     return {
+        "serieS": ss if any(v is not None for v in ss) else None,
         "serie": list(reversed(vals))[:10],
         "media": round(sum(vals) / len(vals), 2),
         "minmed": round(mins / len(jj)),
