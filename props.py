@@ -29,6 +29,7 @@ LIGAS = {
     39: ("Inglaterra", "Premier League"),
     40: ("Inglaterra", "Championship"),
     135: ("Italia", "Serie A"),
+    547: ("Italia", "Supercopa de Italia"),
     61: ("Francia", "Ligue 1"),
     78: ("Alemania", "Bundesliga"),
     88: ("Países Bajos", "Eredivisie"),
