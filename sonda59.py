@@ -11,19 +11,29 @@ import urllib.request
 KEY = os.environ.get("THESTATSAPI_KEY", "")
 BASE = "https://api.thestatsapi.com/api"
 gasto = [0]
+PAUSA = float(os.environ.get("PAUSA", "7"))  # la prueba gratuita limita las peticiones por minuto
 
 
 def api(ruta, **p):
     url = BASE + ruta + ("?" + urllib.parse.urlencode(p) if p else "")
     req = urllib.request.Request(url, headers={"Authorization": "Bearer " + KEY, "Accept": "application/json"})
-    time.sleep(0.6)
-    gasto[0] += 1
-    try:
-        return json.load(urllib.request.urlopen(req, timeout=30))
-    except urllib.error.HTTPError as e:
-        print("  HTTP", e.code, ruta, p, e.read()[:200])
-    except Exception as e:
-        print("  fallo", ruta, str(e)[:100])
+    for intento in range(6):
+        time.sleep(PAUSA)
+        gasto[0] += 1
+        try:
+            return json.load(urllib.request.urlopen(req, timeout=30))
+        except urllib.error.HTTPError as e:
+            cuerpo = e.read()[:200]
+            if e.code == 429:
+                espera = 30 * (intento + 1)
+                print("  429 limite por minuto; espero %ss" % espera, flush=True)
+                time.sleep(espera)
+                continue
+            print("  HTTP", e.code, ruta, p, cuerpo)
+            return None
+        except Exception as e:
+            print("  fallo", ruta, str(e)[:100])
+            return None
     return None
 
 
@@ -34,8 +44,6 @@ def norm(s):
 
 # (jugador, busqueda de equipo, apellido a buscar, remates en ValueStats/Sofascore del mas nuevo al mas antiguo con rival)
 OBJ = [
-    ("George Hirst", "Stoke City", "hirst",
-     [("19 dic", 2), ("12 dic West Brom", 2), ("9 dic", 2), ("5 dic QPR", 4), ("28 nov West Ham", 0), ("25 nov Millwall", 3), ("21 nov Birmingham", 4)]),
     ("Bruno Fernandes", "Manchester United", "fernandes",
      [("Arsenal", 5), ("Crystal Palace", 2), ("Leipzig", 1), ("Coventry", 6), ("Newcastle", 3), ("Brentford", 5), ("Sporting", 3)]),
     ("Rafik El Arguioui", "Cambuur", "arguioui",
