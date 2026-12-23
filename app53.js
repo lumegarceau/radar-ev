@@ -50,7 +50,8 @@
   }
   var b0=barras2;
   function inner(c,d,on){
-    var h=on?barrasSS(c,d):b0(c,d);
+    var h;
+    if(on){h=window.F54&&window.F54.ss?window.F54.ss(c,d):null;if(!h)h=barrasSS(c,d)}else h=b0(c,d);
     return '<div class="ssb'+(on?" on":"")+'" data-k="'+esc(key(c))+'"><i></i>Supersub: suma lo que hizo quien le sustituyó</div>'+h;
   }
   barras2=function(c,d){
