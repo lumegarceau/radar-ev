@@ -1,0 +1,188 @@
+[
+ {
+  "jugador": "George Hirst",
+  "equipo": {
+   "id": "tm_7348",
+   "name": "Stoke City",
+   "short_name": "Stoke",
+   "country": "England",
+   "is_mens_team": true,
+   "primary_competition": {
+    "id": "comp_8321",
+    "name": "Championship"
+   }
+  },
+  "partidos": [
+   {
+    "fecha": "2026-12-19",
+    "local": "Burnley",
+    "visit": "Stoke City",
+    "mid": "mt_899703685",
+    "detalle": "available",
+    "nombre": "George Hirst",
+    "min": 63,
+    "titular": true,
+    "total": 2,
+    "puerta": 1,
+    "fuera": 1,
+    "bloq": 0
+   },
+   {
+    "fecha": "2026-12-12",
+    "local": "Stoke City",
+    "visit": "West Bromwich Albion",
+    "mid": "mt_988327444",
+    "detalle": "available",
+    "nombre": "George Hirst",
+    "min": 74,
+    "titular": true,
+    "total": 2,
+    "puerta": 0,
+    "fuera": 1,
+    "bloq": 1
+   },
+   {
+    "fecha": "2026-12-09",
+    "local": "Lincoln City",
+    "visit": "Stoke City",
+    "mid": "mt_200175893",
+    "detalle": "available",
+    "nombre": "George Hirst",
+    "min": 61,
+    "titular": true,
+    "total": 2,
+    "puerta": 0,
+    "fuera": 1,
+    "bloq": 1
+   },
+   {
+    "fecha": "2026-12-05",
+    "local": "Stoke City",
+    "visit": "Queens Park Rangers",
+    "mid": "mt_155869605",
+    "detalle": "available",
+    "nombre": "George Hirst",
+    "min": 65,
+    "titular": true,
+    "total": 4,
+    "puerta": 2,
+    "fuera": 2,
+    "bloq": 0
+   },
+   {
+    "fecha": "2026-11-28",
+    "local": "West Ham United",
+    "visit": "Stoke City",
+    "mid": "mt_988327190",
+    "detalle": "available",
+    "nombre": "George Hirst",
+    "min": 64,
+    "titular": true,
+    "total": 0,
+    "puerta": 0,
+    "fuera": 0,
+    "bloq": 0
+   },
+   {
+    "fecha": "2026-11-25",
+    "local": "Stoke City",
+    "visit": "Millwall",
+    "mid": "mt_511948229",
+    "detalle": "available",
+    "nombre": "George Hirst",
+    "min": 75,
+    "titular": true,
+    "total": 3,
+    "puerta": 3,
+    "fuera": 0,
+    "bloq": 0
+   },
+   {
+    "fecha": "2026-11-21",
+    "local": "Stoke City",
+    "visit": "Birmingham City",
+    "mid": "mt_644094850",
+    "detalle": "available",
+    "nombre": "George Hirst",
+    "min": 82,
+    "titular": true,
+    "total": 4,
+    "puerta": 1,
+    "fuera": 0,
+    "bloq": 3
+   },
+   {
+    "fecha": "2026-11-07",
+    "local": "Portsmouth",
+    "visit": "Stoke City",
+    "mid": "mt_988328027",
+    "detalle": "available",
+    "nombre": "George Hirst",
+    "min": 33,
+    "titular": false,
+    "total": 0,
+    "puerta": 0,
+    "fuera": 0,
+    "bloq": 0
+   },
+   {
+    "fecha": "2026-11-03",
+    "local": "Blackburn Rovers",
+    "visit": "Stoke City",
+    "mid": "mt_466286966",
+    "detalle": "available",
+    "nombre": "George Hirst",
+    "min": 8,
+    "titular": false,
+    "total": 0,
+    "puerta": 0,
+    "fuera": 0,
+    "bloq": 0
+   },
+   {
+    "fecha": "2026-10-31",
+    "local": "Stoke City",
+    "visit": "Preston North End",
+    "mid": "mt_155865498",
+    "detalle": "available",
+    "nombre": "George Hirst",
+    "min": 17,
+    "titular": false,
+    "total": 1,
+    "puerta": 0,
+    "fuera": 1,
+    "bloq": 0
+   }
+  ],
+  "ref": [
+   [
+    "19 dic",
+    2
+   ],
+   [
+    "12 dic West Brom",
+    2
+   ],
+   [
+    "9 dic",
+    2
+   ],
+   [
+    "5 dic QPR",
+    4
+   ],
+   [
+    "28 nov West Ham",
+    0
+   ],
+   [
+    "25 nov Millwall",
+    3
+   ],
+   [
+    "21 nov Birmingham",
+    4
+   ]
+  ]
+ }
+]
