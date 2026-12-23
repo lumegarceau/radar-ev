@@ -1,0 +1,850 @@
+{
+ "2": {
+  "liga": "Champions League",
+  "comp": {
+   "id": "comp_3498",
+   "name": "UEFA Champions League",
+   "country": null,
+   "country_code": null,
+   "subdivision_code": null,
+   "confederation": "UEFA",
+   "type": "tournament",
+   "has_team_stats": true,
+   "has_player_stats": true,
+   "odds_available": true,
+   "live_odds_available": false,
+   "xg_available": true
+  },
+  "season": "sn_8406903",
+  "n_tsa": 18,
+  "n_af": 15,
+  "jug": [
+   {
+    "mid": "mt_467222995",
+    "detalle": "available",
+    "jug_con_min": 30,
+    "jug_con_tiros": 42
+   },
+   {
+    "mid": "mt_378442340",
+    "detalle": "available",
+    "jug_con_min": 31,
+    "jug_con_tiros": 43
+   },
+   {
+    "mid": "mt_024559043",
+    "detalle": "available",
+    "jug_con_min": 32,
+    "jug_con_tiros": 44
+   }
+  ]
+ },
+ "3": {
+  "liga": "Europa League",
+  "comp": {
+   "id": "comp_7739",
+   "name": "UEFA Europa League",
+   "country": null,
+   "country_code": null,
+   "subdivision_code": null,
+   "confederation": "UEFA",
+   "type": "tournament",
+   "has_team_stats": true,
+   "has_player_stats": true,
+   "odds_available": true,
+   "live_odds_available": false,
+   "xg_available": true
+  },
+  "season": "sn_9624824",
+  "n_tsa": 18,
+  "n_af": 15,
+  "jug": [
+   {
+    "mid": "mt_643065649",
+    "detalle": "available",
+    "jug_con_min": 30,
+    "jug_con_tiros": 43
+   },
+   {
+    "mid": "mt_739670271",
+    "detalle": "available",
+    "jug_con_min": 30,
+    "jug_con_tiros": 45
+   },
+   {
+    "mid": "mt_150817384",
+    "detalle": "available",
+    "jug_con_min": 31,
+    "jug_con_tiros": 46
+   }
+  ]
+ },
+ "140": {
+  "liga": "LaLiga",
+  "comp": {
+   "id": "comp_8814",
+   "name": "LaLiga",
+   "country": "Spain",
+   "country_code": "ES",
+   "subdivision_code": null,
+   "confederation": null,
+   "type": "league",
+   "has_team_stats": true,
+   "has_player_stats": true,
+   "odds_available": true,
+   "live_odds_available": false,
+   "xg_available": true
+  },
+  "season": "sn_8407970",
+  "n_tsa": 15,
+  "n_af": 15,
+  "jug": [
+   {
+    "mid": "mt_155183559",
+    "detalle": "available",
+    "jug_con_min": 32,
+    "jug_con_tiros": 45
+   },
+   {
+    "mid": "mt_644601446",
+    "detalle": "available",
+    "jug_con_min": 32,
+    "jug_con_tiros": 46
+   },
+   {
+    "mid": "mt_988936812",
+    "detalle": "available",
+    "jug_con_min": 29,
+    "jug_con_tiros": 44
+   }
+  ]
+ },
+ "141": {
+  "liga": "Segunda División",
+  "error": "competicion no encontrada"
+ },
+ "39": {
+  "liga": "Premier League",
+  "comp": {
+   "id": "comp_3039",
+   "name": "Premier League",
+   "country": "England",
+   "country_code": "GB",
+   "subdivision_code": "GB-ENG",
+   "confederation": null,
+   "type": "league",
+   "has_team_stats": true,
+   "has_player_stats": true,
+   "odds_available": true,
+   "live_odds_available": false,
+   "xg_available": true
+  },
+  "season": "sn_8406098",
+  "n_tsa": 16,
+  "n_af": 15,
+  "jug": [
+   {
+    "mid": "mt_644018020",
+    "detalle": "available",
+    "jug_con_min": 30,
+    "jug_con_tiros": 40
+   },
+   {
+    "mid": "mt_200193155",
+    "detalle": "available",
+    "jug_con_min": 31,
+    "jug_con_tiros": 40
+   },
+   {
+    "mid": "mt_200193100",
+    "detalle": "available",
+    "jug_con_min": 29,
+    "jug_con_tiros": 39
+   }
+  ]
+ },
+ "40": {
+  "liga": "Championship",
+  "comp": {
+   "id": "comp_8321",
+   "name": "Championship",
+   "country": "England",
+   "country_code": "GB",
+   "subdivision_code": "GB-ENG",
+   "confederation": null,
+   "type": "league",
+   "has_team_stats": true,
+   "has_player_stats": true,
+   "odds_available": true,
+   "live_odds_available": false,
+   "xg_available": true
+  },
+  "season": "sn_3014533",
+  "n_tsa": 23,
+  "n_af": 15,
+  "jug": [
+   {
+    "mid": "mt_733654647",
+    "detalle": "available",
+    "jug_con_min": 28,
+    "jug_con_tiros": 40
+   },
+   {
+    "mid": "mt_644092013",
+    "detalle": "available",
+    "jug_con_min": 27,
+    "jug_con_tiros": 40
+   },
+   {
+    "mid": "mt_511948977",
+    "detalle": "available",
+    "jug_con_min": 30,
+    "jug_con_tiros": 40
+   }
+  ]
+ },
+ "135": {
+  "liga": "Serie A",
+  "comp": {
+   "id": "comp_5840",
+   "name": "Serie A",
+   "country": "Italy",
+   "country_code": "IT",
+   "subdivision_code": null,
+   "confederation": null,
+   "type": "league",
+   "has_team_stats": true,
+   "has_player_stats": true,
+   "odds_available": true,
+   "live_odds_available": false,
+   "xg_available": true
+  },
+  "season": "sn_6199313",
+  "n_tsa": 16,
+  "n_af": 15,
+  "jug": [
+   {
+    "mid": "mt_377145331",
+    "detalle": "available",
+    "jug_con_min": 32,
+    "jug_con_tiros": 43
+   },
+   {
+    "mid": "mt_155684111",
+    "detalle": "available",
+    "jug_con_min": 31,
+    "jug_con_tiros": 52
+   },
+   {
+    "mid": "mt_733562117",
+    "detalle": "available",
+    "jug_con_min": 32,
+    "jug_con_tiros": 49
+   }
+  ]
+ },
+ "61": {
+  "liga": "Ligue 1",
+  "comp": {
+   "id": "comp_0256",
+   "name": "Ligue 1",
+   "country": "France",
+   "country_code": "FR",
+   "subdivision_code": null,
+   "confederation": null,
+   "type": "league",
+   "has_team_stats": true,
+   "has_player_stats": true,
+   "odds_available": true,
+   "live_odds_available": true,
+   "xg_available": true
+  },
+  "season": "sn_3011424",
+  "n_tsa": 17,
+  "n_af": 15,
+  "jug": [
+   {
+    "mid": "mt_511386257",
+    "detalle": "available",
+    "jug_con_min": 28,
+    "jug_con_tiros": 40
+   },
+   {
+    "mid": "mt_644528363",
+    "detalle": "available",
+    "jug_con_min": 31,
+    "jug_con_tiros": 40
+   },
+   {
+    "mid": "mt_988470190",
+    "detalle": "available",
+    "jug_con_min": 32,
+    "jug_con_tiros": 40
+   }
+  ]
+ },
+ "78": {
+  "liga": "Bundesliga",
+  "comp": {
+   "id": "comp_4643",
+   "name": "Bundesliga",
+   "country": "Germany",
+   "country_code": "DE",
+   "subdivision_code": null,
+   "confederation": null,
+   "type": "league",
+   "has_team_stats": true,
+   "has_player_stats": true,
+   "odds_available": true,
+   "live_odds_available": false,
+   "xg_available": true
+  },
+  "season": "sn_0835912",
+  "n_tsa": 17,
+  "n_af": 15,
+  "jug": [
+   {
+    "mid": "mt_200251078",
+    "detalle": "available",
+    "jug_con_min": 32,
+    "jug_con_tiros": 40
+   },
+   {
+    "mid": "mt_511589145",
+    "detalle": "available",
+    "jug_con_min": 32,
+    "jug_con_tiros": 40
+   },
+   {
+    "mid": "mt_377364716",
+    "detalle": "available",
+    "jug_con_min": 32,
+    "jug_con_tiros": 40
+   }
+  ]
+ },
+ "88": {
+  "liga": "Eredivisie",
+  "comp": {
+   "id": "comp_3809",
+   "name": "Eredivisie",
+   "country": "Netherlands",
+   "country_code": "NL",
+   "subdivision_code": null,
+   "confederation": null,
+   "type": "league",
+   "has_team_stats": true,
+   "has_player_stats": true,
+   "odds_available": true,
+   "live_odds_available": false,
+   "xg_available": true
+  },
+  "season": "sn_5744954",
+  "n_tsa": 17,
+  "n_af": 15,
+  "jug": [
+   {
+    "mid": "mt_899633258",
+    "detalle": "available",
+    "jug_con_min": 28,
+    "jug_con_tiros": 45
+   },
+   {
+    "mid": "mt_022911744",
+    "detalle": "available",
+    "jug_con_min": 31,
+    "jug_con_tiros": 46
+   },
+   {
+    "mid": "mt_733044151",
+    "detalle": "available",
+    "jug_con_min": 30,
+    "jug_con_tiros": 46
+   }
+  ]
+ },
+ "94": {
+  "liga": "Primeira Liga",
+  "error": "competicion no encontrada"
+ },
+ "253": {
+  "liga": "MLS",
+  "comp": {
+   "id": "comp_9799",
+   "name": "MLS",
+   "country": "USA",
+   "country_code": "US",
+   "subdivision_code": null,
+   "confederation": null,
+   "type": "league",
+   "has_team_stats": true,
+   "has_player_stats": true,
+   "odds_available": true,
+   "live_odds_available": true,
+   "xg_available": true
+  },
+  "season": "sn_8454787",
+  "n_tsa": 18,
+  "n_af": 15,
+  "jug": [
+   {
+    "mid": "mt_896234555",
+    "detalle": "available",
+    "jug_con_min": 29,
+    "jug_con_tiros": 40
+   },
+   {
+    "mid": "mt_984076119",
+    "detalle": "available",
+    "jug_con_min": 29,
+    "jug_con_tiros": 40
+   },
+   {
+    "mid": "mt_372560887",
+    "detalle": "available",
+    "jug_con_min": 31,
+    "jug_con_tiros": 40
+   }
+  ]
+ },
+ "5": {
+  "liga": "Nations League",
+  "comp": {
+   "id": "comp_574977",
+   "name": "UEFA Nations League",
+   "country": null,
+   "country_code": null,
+   "subdivision_code": null,
+   "confederation": "UEFA",
+   "type": "tournament",
+   "has_team_stats": true,
+   "has_player_stats": true,
+   "odds_available": true,
+   "live_odds_available": false,
+   "xg_available": true
+  },
+  "season": "sn_4571664",
+  "n_tsa": 18,
+  "n_af": 15,
+  "jug": [
+   {
+    "mid": "mt_518864958",
+    "detalle": "available",
+    "jug_con_min": 32,
+    "jug_con_tiros": 46
+   },
+   {
+    "mid": "mt_205537123",
+    "detalle": "available",
+    "jug_con_min": 32,
+    "jug_con_tiros": 45
+   },
+   {
+    "mid": "mt_021173551",
+    "detalle": "available",
+    "jug_con_min": 32,
+    "jug_con_tiros": 44
+   }
+  ]
+ },
+ "144": {
+  "liga": "Jupiler Pro League",
+  "comp": {
+   "id": "comp_8531",
+   "name": "Pro League",
+   "country": "Belgium",
+   "country_code": "BE",
+   "subdivision_code": null,
+   "confederation": null,
+   "type": "league",
+   "has_team_stats": true,
+   "has_player_stats": true,
+   "odds_available": true,
+   "live_odds_available": false,
+   "xg_available": true
+  },
+  "season": "sn_6195301",
+  "n_tsa": 17,
+  "n_af": 15,
+  "jug": [
+   {
+    "mid": "mt_733604970",
+    "detalle": "available",
+    "jug_con_min": 32,
+    "jug_con_tiros": 40
+   },
+   {
+    "mid": "mt_377426838",
+    "detalle": "available",
+    "jug_con_min": 29,
+    "jug_con_tiros": 40
+   },
+   {
+    "mid": "mt_511938256",
+    "detalle": "available",
+    "jug_con_min": 32,
+    "jug_con_tiros": 40
+   }
+  ]
+ },
+ "79": {
+  "liga": "2. Bundesliga",
+  "comp": {
+   "id": "comp_0406",
+   "name": "2. Bundesliga",
+   "country": "Germany",
+   "country_code": "DE",
+   "subdivision_code": null,
+   "confederation": null,
+   "type": "league",
+   "has_team_stats": true,
+   "has_player_stats": true,
+   "odds_available": true,
+   "live_odds_available": true,
+   "xg_available": true
+  },
+  "season": "sn_6190936",
+  "n_tsa": 16,
+  "n_af": 15,
+  "jug": [
+   {
+    "mid": "mt_733741059",
+    "detalle": "available",
+    "jug_con_min": 32,
+    "jug_con_tiros": 40
+   },
+   {
+    "mid": "mt_644628591",
+    "detalle": "available",
+    "jug_con_min": 32,
+    "jug_con_tiros": 40
+   },
+   {
+    "mid": "mt_466409189",
+    "detalle": "available",
+    "jug_con_min": 31,
+    "jug_con_tiros": 40
+   }
+  ]
+ },
+ "203": {
+  "liga": "Süper Lig",
+  "comp": {
+   "id": "comp_9639",
+   "name": "Romanian Super Liga",
+   "country": "Romania",
+   "country_code": "RO",
+   "subdivision_code": null,
+   "confederation": null,
+   "type": "league",
+   "has_team_stats": true,
+   "has_player_stats": true,
+   "odds_available": true,
+   "live_odds_available": false,
+   "xg_available": true
+  },
+  "season": "sn_0835173",
+  "n_tsa": 14,
+  "n_af": 15,
+  "jug": [
+   {
+    "mid": "mt_644002828",
+    "detalle": "available",
+    "jug_con_min": 31,
+    "jug_con_tiros": 44
+   },
+   {
+    "mid": "mt_466220954",
+    "detalle": "available",
+    "jug_con_min": 31,
+    "jug_con_tiros": 45
+   },
+   {
+    "mid": "mt_155889435",
+    "detalle": "available",
+    "jug_con_min": 31,
+    "jug_con_tiros": 44
+   }
+  ]
+ },
+ "119": {
+  "liga": "Superliga",
+  "comp": {
+   "id": "comp_7938",
+   "name": "Danish Superliga",
+   "country": "Denmark",
+   "country_code": "DK",
+   "subdivision_code": null,
+   "confederation": null,
+   "type": "league",
+   "has_team_stats": true,
+   "has_player_stats": true,
+   "odds_available": true,
+   "live_odds_available": false,
+   "xg_available": true
+  },
+  "season": "sn_4588672",
+  "n_tsa": 17,
+  "n_af": 15,
+  "jug": [
+   {
+    "mid": "mt_733509342",
+    "detalle": "available",
+    "jug_con_min": 32,
+    "jug_con_tiros": 40
+   },
+   {
+    "mid": "mt_022394219",
+    "detalle": "available",
+    "jug_con_min": 29,
+    "jug_con_tiros": 40
+   },
+   {
+    "mid": "mt_377128780",
+    "detalle": "available",
+    "jug_con_min": 32,
+    "jug_con_tiros": 40
+   }
+  ]
+ },
+ "128": {
+  "liga": "Liga Argentina",
+  "comp": {
+   "id": "comp_4540",
+   "name": "Liga Profesional de Fútbol",
+   "country": "Argentina",
+   "country_code": "AR",
+   "subdivision_code": null,
+   "confederation": null,
+   "type": "league",
+   "has_team_stats": true,
+   "has_player_stats": true,
+   "odds_available": true,
+   "live_odds_available": true,
+   "xg_available": true
+  },
+  "season": "sn_5721417",
+  "n_tsa": 15,
+  "n_af": 15,
+  "jug": [
+   {
+    "mid": "mt_513169913",
+    "detalle": "available",
+    "jug_con_min": 34,
+    "jug_con_tiros": 46
+   },
+   {
+    "mid": "mt_208590628",
+    "detalle": "available",
+    "jug_con_min": 30,
+    "jug_con_tiros": 46
+   },
+   {
+    "mid": "mt_513871255",
+    "detalle": "available",
+    "jug_con_min": 32,
+    "jug_con_tiros": 46
+   }
+  ]
+ },
+ "307": {
+  "liga": "Saudi Pro League",
+  "comp": {
+   "id": "comp_45025",
+   "name": "Saudi Pro League",
+   "country": "Saudi Arabia",
+   "country_code": "SA",
+   "subdivision_code": null,
+   "confederation": null,
+   "type": "league",
+   "has_team_stats": true,
+   "has_player_stats": true,
+   "odds_available": true,
+   "live_odds_available": true,
+   "xg_available": true
+  },
+  "season": "sn_4515588",
+  "n_tsa": 17,
+  "n_af": 15,
+  "jug": [
+   {
+    "mid": "mt_371186223",
+    "detalle": "available",
+    "jug_con_min": 32,
+    "jug_con_tiros": 40
+   },
+   {
+    "mid": "mt_735591530",
+    "detalle": "available",
+    "jug_con_min": 32,
+    "jug_con_tiros": 40
+   },
+   {
+    "mid": "mt_890870594",
+    "detalle": "available",
+    "jug_con_min": 30,
+    "jug_con_tiros": 40
+   }
+  ]
+ },
+ "179": {
+  "liga": "Scottish Premiership",
+  "comp": {
+   "id": "comp_6387",
+   "name": "Scottish Premiership",
+   "country": "Scotland",
+   "country_code": "GB",
+   "subdivision_code": "GB-SCT",
+   "confederation": null,
+   "type": "league",
+   "has_team_stats": true,
+   "has_player_stats": true,
+   "odds_available": true,
+   "live_odds_available": false,
+   "xg_available": true
+  },
+  "season": "sn_8406037",
+  "n_tsa": 16,
+  "n_af": 15,
+  "jug": [
+   {
+    "mid": "mt_466292858",
+    "detalle": "available",
+    "jug_con_min": 32,
+    "jug_con_tiros": 40
+   },
+   {
+    "mid": "mt_511969471",
+    "detalle": "available",
+    "jug_con_min": 32,
+    "jug_con_tiros": 40
+   },
+   {
+    "mid": "mt_200131755",
+    "detalle": "available",
+    "jug_con_min": 31,
+    "jug_con_tiros": 40
+   }
+  ]
+ },
+ "207": {
+  "liga": "Super League Suiza",
+  "comp": {
+   "id": "comp_4084",
+   "name": "Swiss Super League",
+   "country": "Switzerland",
+   "country_code": "CH",
+   "subdivision_code": null,
+   "confederation": null,
+   "type": "league",
+   "has_team_stats": true,
+   "has_player_stats": true,
+   "odds_available": true,
+   "live_odds_available": true,
+   "xg_available": true
+  },
+  "season": "sn_7250992",
+  "n_tsa": 14,
+  "n_af": 14,
+  "jug": [
+   {
+    "mid": "mt_023789500",
+    "detalle": "available",
+    "jug_con_min": 30,
+    "jug_con_tiros": 38
+   },
+   {
+    "mid": "mt_514673959",
+    "detalle": "available",
+    "jug_con_min": 29,
+    "jug_con_tiros": 40
+   },
+   {
+    "mid": "mt_982064394",
+    "detalle": "available",
+    "jug_con_min": 30,
+    "jug_con_tiros": 40
+   }
+  ]
+ },
+ "218": {
+  "liga": "Bundesliga Austria",
+  "comp": {
+   "id": "comp_4893",
+   "name": "Austrian Bundesliga",
+   "country": "Austria",
+   "country_code": "AT",
+   "subdivision_code": null,
+   "confederation": null,
+   "type": "league",
+   "has_team_stats": true,
+   "has_player_stats": true,
+   "odds_available": true,
+   "live_odds_available": true,
+   "xg_available": true
+  },
+  "season": "sn_5749764",
+  "n_tsa": 15,
+  "n_af": 15,
+  "jug": [
+   {
+    "mid": "mt_377417415",
+    "detalle": "available",
+    "jug_con_min": 31,
+    "jug_con_tiros": 39
+   },
+   {
+    "mid": "mt_024753583",
+    "detalle": "available",
+    "jug_con_min": 29,
+    "jug_con_tiros": 40
+   },
+   {
+    "mid": "mt_466286272",
+    "detalle": "available",
+    "jug_con_min": 29,
+    "jug_con_tiros": 40
+   }
+  ]
+ },
+ "262": {
+  "liga": "Liga MX",
+  "comp": {
+   "id": "comp_298265",
+   "name": "Liga MX, Apertura",
+   "country": "Mexico",
+   "country_code": "MX",
+   "subdivision_code": null,
+   "confederation": null,
+   "type": "league",
+   "has_team_stats": true,
+   "has_player_stats": true,
+   "odds_available": true,
+   "live_odds_available": true,
+   "xg_available": true
+  },
+  "season": "sn_2977262",
+  "n_tsa": 15,
+  "n_af": 15,
+  "jug": [
+   {
+    "mid": "mt_461048225",
+    "detalle": "available",
+    "jug_con_min": 34,
+    "jug_con_tiros": 42
+   },
+   {
+    "mid": "mt_029103557",
+    "detalle": null,
+    "jug_con_min": 0,
+    "jug_con_tiros": 0
+   },
+   {
+    "mid": "mt_029182145",
+    "detalle": null,
+    "jug_con_min": 0,
+    "jug_con_tiros": 0
+   }
+  ]
+ }
+}
