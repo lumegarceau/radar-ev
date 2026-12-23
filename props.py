@@ -534,6 +534,7 @@ for lid, (pais, liga) in LIGAS.items():
                 "prob": calibrar(r["prob"], q),
                 "prob_modelo": r["prob"],
                 "serie": ex["serie"],
+                "serie20": ex.get("serie20"),
                 "serieD": ex["det"],
                 "serieS": ex.get("serieS"),
                 "media": ex["media"],

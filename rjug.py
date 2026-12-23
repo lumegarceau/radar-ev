@@ -290,7 +290,7 @@ def completar_traspasos(jug, tid, usados):
                 continue
             es_h = x["teams"]["home"]["id"] == prev
             rival = x["teams"]["away" if es_h else "home"].get("name") or ""
-            gg = dict(fila[0], local=es_h, rv=rival, fe=fecha, fid=fid, ex=True)
+            gg = dict(fila[0], local=es_h, rv=rival, ri=x["teams"]["away" if es_h else "home"].get("id"), fe=fecha, fid=fid, ex=True)
             nuevos.append(gg)
             if calif(gg):
                 calif_n += 1
@@ -326,6 +326,7 @@ def hist_jug(tid):
         es_h = x["teams"]["home"]["id"] == tid
         tname = x["teams"]["home" if es_h else "away"].get("name") or tname
         rival = x["teams"]["away" if es_h else "home"].get("name") or ""
+        rival_id = x["teams"]["away" if es_h else "home"].get("id")
         fecha = x["fixture"]["date"][:10]
         gk = [p for p in mis if p.get("pos") == "G"]
         if gk:
@@ -351,7 +352,7 @@ def hist_jug(tid):
         for p in mis:
             e = jug.setdefault(
                 p["id"], {"n": p["n"], "pos": p["pos"], "g": []})
-            g = dict(p, local=es_h, rv=rival, fe=fecha, fid=fid)
+            g = dict(p, local=es_h, rv=rival, ri=rival_id, fe=fecha, fid=fid)
             if sal is not None and (p.get("min") or 0) > 0:
                 # {} = no le sustituyeron; dict = lo que hizo quien entro; sin clave = sin dato
                 if p["id"] in sal:
@@ -522,7 +523,7 @@ def prob_jug(juegos, stat, n, es_local):
 
 def extras(juegos, stat):
     jj = validos(juegos, stat)
-    vacio = {"serie": [], "media": None, "minmed": None,
+    vacio = {"serie": [], "serie20": [], "media": None, "minmed": None,
              "por90": None, "tit": None, "det": [], "serieS": None}
     if not jj:
         return vacio
@@ -532,7 +533,7 @@ def extras(juegos, stat):
     if mins > 0:
         por90 = round(sum(vals) * 90 / mins, 2)
     det = [{"r": g.get("rv") or "", "l": 1 if g.get("local") else 0,
-            "m": g["min"]} for g in jj]
+            "m": g["min"], "f": g.get("fe"), "i": g.get("ri")} for g in jj]
     ss = []
     for g in jj:
         if "ss" not in g:
@@ -543,11 +544,12 @@ def extras(juegos, stat):
     return {
         "serieS": ss if any(v is not None for v in ss) else None,
         "serie": list(reversed(vals))[:10],
+        "serie20": list(reversed(vals))[:20],
         "media": round(sum(vals) / len(vals), 2),
         "minmed": round(mins / len(jj)),
         "por90": por90,
         "tit": None,
-        "det": list(reversed(det))[:10],
+        "det": list(reversed(det))[:20],
     }
 
 TIT_N = 8
