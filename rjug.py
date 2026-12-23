@@ -186,6 +186,121 @@ def amistoso(x):
     return "friendl" in n or "amistos" in n
 
 
+MAX_TRASPASOS = int(os.environ.get("MAX_TRASPASOS", "80"))     # consultas /transfers nuevas por pasada
+MAX_TRASP_FIX = int(os.environ.get("MAX_TRASP_FIX", "250"))    # partidos nuevos del club anterior por pasada
+TR = {"cand": 0, "consultas": 0, "completados": 0, "juegos": 0, "sin_traspaso": 0, "sin_presupuesto": 0, "fix": 0}
+PREV_MEMO = {}
+
+
+def _diag_tr():
+    if TR["cand"]:
+        print("DIAG traspasos: candidatos %d | consultas nuevas %d | completados %d (partidos anadidos %d) | "
+              "sin traspaso a este equipo %d | sin presupuesto %d | partidos nuevos del club anterior %d" % (
+                  TR["cand"], TR["consultas"], TR["completados"], TR["juegos"], TR["sin_traspaso"],
+                  TR["sin_presupuesto"], TR["fix"]))
+
+
+atexit.register(_diag_tr)
+
+
+def traspasos(pid):
+    """Traspasos de un jugador: lista [fecha, id_equipo_destino, id_equipo_origen]. Cache 14 dias en cache/tr<pid>.json.
+    None si no hay presupuesto o la API falla."""
+    f = "cache/tr" + str(pid) + ".json"
+    if os.path.exists(f):
+        try:
+            d = json.load(open(f))
+            if d.get("t", 0) > time.time() - 14 * 86400:
+                return d.get("d", [])
+        except Exception:
+            pass
+    if TR["consultas"] >= MAX_TRASPASOS or agotado():
+        return None
+    TR["consultas"] += 1
+    r = api("/transfers", player=pid)
+    if r is None:
+        return None
+    out = []
+    for blk in r:
+        for t in blk.get("transfers") or []:
+            tm = t.get("teams") or {}
+            a = (tm.get("in") or {}).get("id")
+            b = (tm.get("out") or {}).get("id")
+            if t.get("date") and a and b:
+                out.append([t["date"][:10], a, b])
+    json.dump({"t": time.time(), "d": out}, open(f, "w"))
+    return out
+
+
+def _fixtures_prev(prev):
+    if prev not in PREV_MEMO:
+        lista = api("/fixtures", team=prev, last=HIST_MAX) or []
+        PREV_MEMO[prev] = sorted(lista, key=lambda x: x["fixture"]["date"], reverse=True)
+    return PREV_MEMO[prev]
+
+
+def completar_traspasos(jug, tid, usados):
+    """Un jugador fichado hace poco solo tiene partidos con su equipo actual. Si es habitual (3 de sus 5 ultimas
+    apariciones con 45+ min), le faltan partidos respecto a su equipo y tiene menos de 20 validos, se miran sus traspasos y,
+    si llego a este equipo, se le anaden (al principio) sus partidos del club anterior anteriores al traspaso.
+    Esos partidos llevan "ex": True (no cuentan para la titularidad del equipo actual)."""
+    for pid, e in list(jug.items()):
+        if pid < 0:
+            continue
+        g = e["g"]
+        ncal = sum(1 for x in g if calif(x))
+        if ncal >= 20 or ncal < 3:
+            continue
+        ap = [x for x in g if (x.get("min") or 0) > 0][-5:]
+        if len(ap) < 3 or sum(1 for x in ap if (x.get("min") or 0) >= MIN_JUEGO) < 3:
+            continue
+        if len(g) >= usados - 3:
+            continue
+        TR["cand"] += 1
+        tr = traspasos(pid)
+        if tr is None:
+            TR["sin_presupuesto"] += 1
+            continue
+        mios = [t for t in tr if t[1] == tid and t[2] != tid]
+        if not mios:
+            TR["sin_traspaso"] += 1
+            continue
+        fecha_t, _a, prev = max(mios, key=lambda t: t[0])
+        nuevos = []
+        calif_n = ncal
+        mirados = 0
+        for x in _fixtures_prev(prev):
+            if calif_n >= 20 or mirados >= 30:
+                break
+            if x["fixture"]["status"]["short"] not in ("FT", "AET", "PEN") or amistoso(x):
+                continue
+            fecha = x["fixture"]["date"][:10]
+            if fecha >= fecha_t:
+                continue
+            fid = x["fixture"]["id"]
+            if not os.path.exists("cache/p" + str(fid) + ".json"):
+                if TR["fix"] >= MAX_TRASP_FIX or agotado():
+                    TR["sin_presupuesto"] += 1
+                    break
+                TR["fix"] += 1
+            mirados += 1
+            d = jugadores_fixture(fid, fecha < CORTE)
+            fila = [q for q in (d.get(str(prev)) or []) if q["id"] == pid]
+            if not fila:
+                continue
+            es_h = x["teams"]["home"]["id"] == prev
+            rival = x["teams"]["away" if es_h else "home"].get("name") or ""
+            gg = dict(fila[0], local=es_h, rv=rival, fe=fecha, fid=fid, ex=True)
+            nuevos.append(gg)
+            if calif(gg):
+                calif_n += 1
+        if nuevos:
+            TR["completados"] += 1
+            TR["juegos"] += len(nuevos)
+            nuevos.reverse()  # de mas antiguo a mas reciente
+            e["g"] = nuevos + g
+
+
 def hist_jug(tid):
     jug = {}
     usados = 0
@@ -254,6 +369,10 @@ def hist_jug(tid):
                      "g": eqsaves}
     for e in jug.values():
         e["g"].reverse()
+    try:
+        completar_traspasos(jug, tid, usados)
+    except Exception as ex:
+        print("aviso: completar_traspasos fallo:", str(ex)[:120])
     return jug, usados
 
 
@@ -442,14 +561,14 @@ def titularidad(jug, e):
     fechas = set()
     for v in jug.values():
         for g in v.get("g", []):
-            if g.get("fe"):
+            if g.get("fe") and not g.get("ex"):
                 fechas.add(g["fe"])
     fechas = sorted(fechas)[-TIT_N:]
     if len(fechas) < 4:
         return None, 0, 0
     tit = 0
     for g in e.get("g", []):
-        if g.get("fe") in fechas and g.get("sub") is False and (g.get("min") or 0) > 0:
+        if g.get("fe") in fechas and not g.get("ex") and g.get("sub") is False and (g.get("min") or 0) > 0:
             tit += 1
     return round(100 * tit / len(fechas)), tit, len(fechas)
 # fin
