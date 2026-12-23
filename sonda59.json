@@ -1,26 +1,40 @@
 [
  {
-  "jugador": "George Hirst",
+  "jugador": "Bruno Fernandes",
   "equipo": {
-   "id": "tm_7348",
-   "name": "Stoke City",
-   "short_name": "Stoke",
+   "id": "tm_4643",
+   "name": "Manchester United",
+   "short_name": "Man Utd",
    "country": "England",
    "is_mens_team": true,
    "primary_competition": {
-    "id": "comp_8321",
-    "name": "Championship"
+    "id": "comp_3039",
+    "name": "Premier League"
    }
   },
   "partidos": [
    {
-    "fecha": "2026-12-19",
-    "local": "Burnley",
-    "visit": "Stoke City",
-    "mid": "mt_899703685",
+    "fecha": "2026-12-20",
+    "local": "Arsenal",
+    "visit": "Manchester United",
+    "mid": "mt_200193155",
     "detalle": "available",
-    "nombre": "George Hirst",
-    "min": 63,
+    "nombre": "Bruno Fernandes",
+    "min": 90,
+    "titular": true,
+    "total": 5,
+    "puerta": 4,
+    "fuera": 1,
+    "bloq": 0
+   },
+   {
+    "fecha": "2026-12-13",
+    "local": "Crystal Palace",
+    "visit": "Manchester United",
+    "mid": "mt_511976971",
+    "detalle": "available",
+    "nombre": "Bruno Fernandes",
+    "min": 90,
     "titular": true,
     "total": 2,
     "puerta": 1,
@@ -28,56 +42,813 @@
     "bloq": 0
    },
    {
-    "fecha": "2026-12-12",
-    "local": "Stoke City",
-    "visit": "West Bromwich Albion",
-    "mid": "mt_988327444",
+    "fecha": "2026-12-08",
+    "local": "Manchester United",
+    "visit": "RB Leipzig",
+    "mid": "mt_739660070",
     "detalle": "available",
-    "nombre": "George Hirst",
-    "min": 74,
+    "nombre": "Bruno Fernandes",
+    "min": 90,
     "titular": true,
-    "total": 2,
-    "puerta": 0,
-    "fuera": 1,
-    "bloq": 1
-   },
-   {
-    "fecha": "2026-12-09",
-    "local": "Lincoln City",
-    "visit": "Stoke City",
-    "mid": "mt_200175893",
-    "detalle": "available",
-    "nombre": "George Hirst",
-    "min": 61,
-    "titular": true,
-    "total": 2,
-    "puerta": 0,
-    "fuera": 1,
-    "bloq": 1
+    "total": 1,
+    "puerta": 1,
+    "fuera": 0,
+    "bloq": 0
    },
    {
     "fecha": "2026-12-05",
-    "local": "Stoke City",
-    "visit": "Queens Park Rangers",
-    "mid": "mt_155869605",
+    "local": "Manchester United",
+    "visit": "Coventry City",
+    "mid": "mt_466259297",
     "detalle": "available",
-    "nombre": "George Hirst",
-    "min": 65,
+    "nombre": "Bruno Fernandes",
+    "min": 90,
     "titular": true,
-    "total": 4,
-    "puerta": 2,
+    "total": 5,
+    "puerta": 3,
     "fuera": 2,
     "bloq": 0
    },
    {
-    "fecha": "2026-11-28",
-    "local": "West Ham United",
-    "visit": "Stoke City",
-    "mid": "mt_988327190",
+    "fecha": "2026-12-02",
+    "local": "Newcastle United",
+    "visit": "Manchester United",
+    "mid": "mt_200193812",
     "detalle": "available",
-    "nombre": "George Hirst",
-    "min": 64,
+    "nombre": "Bruno Fernandes",
+    "min": 90,
     "titular": true,
+    "total": 3,
+    "puerta": 0,
+    "fuera": 2,
+    "bloq": 1
+   },
+   {
+    "fecha": "2026-11-28",
+    "local": "Manchester United",
+    "visit": "Brentford",
+    "mid": "mt_988360423",
+    "detalle": "available",
+    "nombre": "Bruno Fernandes",
+    "min": 90,
+    "titular": true,
+    "total": 5,
+    "puerta": 0,
+    "fuera": 3,
+    "bloq": 2
+   },
+   {
+    "fecha": "2026-11-25",
+    "local": "Sporting",
+    "visit": "Manchester United",
+    "mid": "mt_378442451",
+    "detalle": "available",
+    "nombre": "Bruno Fernandes",
+    "min": 89,
+    "titular": true,
+    "total": 3,
+    "puerta": 2,
+    "fuera": 1,
+    "bloq": 0
+   },
+   {
+    "fecha": "2026-11-22",
+    "local": "Liverpool",
+    "visit": "Manchester United",
+    "mid": "mt_155834700",
+    "detalle": "available",
+    "nombre": "Bruno Fernandes",
+    "min": 90,
+    "titular": true,
+    "total": 4,
+    "puerta": 3,
+    "fuera": 1,
+    "bloq": 0
+   },
+   {
+    "fecha": "2026-11-08",
+    "local": "Manchester United",
+    "visit": "Aston Villa",
+    "mid": "mt_899744264",
+    "detalle": "available",
+    "nombre": "Bruno Fernandes",
+    "min": 90,
+    "titular": true,
+    "total": 6,
+    "puerta": 1,
+    "fuera": 2,
+    "bloq": 3
+   },
+   {
+    "fecha": "2026-11-03",
+    "local": "Manchester United",
+    "visit": "Roma",
+    "mid": "mt_895776680",
+    "detalle": "available",
+    "nombre": "Bruno Fernandes",
+    "min": 88,
+    "titular": true,
+    "total": 4,
+    "puerta": 1,
+    "fuera": 2,
+    "bloq": 1
+   }
+  ],
+  "ref": [
+   [
+    "Arsenal",
+    5
+   ],
+   [
+    "Crystal Palace",
+    2
+   ],
+   [
+    "Leipzig",
+    1
+   ],
+   [
+    "Coventry",
+    6
+   ],
+   [
+    "Newcastle",
+    3
+   ],
+   [
+    "Brentford",
+    5
+   ],
+   [
+    "Sporting",
+    3
+   ]
+  ]
+ },
+ {
+  "jugador": "Rafik El Arguioui",
+  "equipo": {
+   "id": "tm_10474",
+   "name": "SC Cambuur",
+   "short_name": "Cambuur",
+   "country": "Netherlands",
+   "is_mens_team": true,
+   "primary_competition": {
+    "id": "comp_3809",
+    "name": "Eredivisie"
+   }
+  },
+  "partidos": [
+   {
+    "fecha": "2026-12-20",
+    "local": "SC Cambuur",
+    "visit": "FC Groningen",
+    "mid": "mt_733044151",
+    "detalle": "available",
+    "nombre": "Rafik El Arguioui",
+    "min": 90,
+    "titular": true,
+    "total": 2,
+    "puerta": 1,
+    "fuera": 0,
+    "bloq": 1
+   },
+   {
+    "fecha": "2026-12-13",
+    "local": "AFC Ajax",
+    "visit": "SC Cambuur",
+    "mid": "mt_899633236",
+    "detalle": "available",
+    "nombre": "Rafik El Arguioui",
+    "min": 90,
+    "titular": true,
+    "total": 8,
+    "puerta": 3,
+    "fuera": 3,
+    "bloq": 2
+   },
+   {
+    "fecha": "2026-12-01",
+    "local": "RKC Waalwijk",
+    "visit": "SC Cambuur",
+    "mid": "mt_023507338",
+    "detalle": "available",
+    "nombre": "Rafik El Arguioui",
+    "min": 90,
+    "titular": true,
+    "total": 2,
+    "puerta": 1,
+    "fuera": 1,
+    "bloq": 0
+   },
+   {
+    "fecha": "2026-11-28",
+    "local": "SC Cambuur",
+    "visit": "Sparta Rotterdam",
+    "mid": "mt_200855303",
+    "detalle": "available",
+    "nombre": "Rafik El Arguioui",
+    "min": 74,
+    "titular": true,
+    "total": 3,
+    "puerta": 1,
+    "fuera": 2,
+    "bloq": 0
+   },
+   {
+    "fecha": "2026-11-21",
+    "local": "FC Utrecht",
+    "visit": "SC Cambuur",
+    "mid": "mt_377266557",
+    "detalle": "available",
+    "nombre": "Rafik El Arguioui",
+    "min": 66,
+    "titular": true,
+    "total": 1,
+    "puerta": 0,
+    "fuera": 1,
+    "bloq": 0
+   },
+   {
+    "fecha": "2026-11-08",
+    "local": "SC Cambuur",
+    "visit": "PSV Eindhoven",
+    "mid": "mt_022910490",
+    "detalle": "available",
+    "nombre": "Rafik El Arguioui",
+    "min": 89,
+    "titular": true,
+    "total": 1,
+    "puerta": 0,
+    "fuera": 1,
+    "bloq": 0
+   },
+   {
+    "fecha": "2026-10-31",
+    "local": "SC Cambuur",
+    "visit": "Go Ahead Eagles",
+    "mid": "mt_733047903",
+    "detalle": "available",
+    "nombre": "Rafik El Arguioui",
+    "min": 81,
+    "titular": true,
+    "total": 3,
+    "puerta": 1,
+    "fuera": 2,
+    "bloq": 0
+   },
+   {
+    "fecha": "2026-10-27",
+    "local": "VV Kloetinge",
+    "visit": "SC Cambuur",
+    "mid": "mt_890997837",
+    "detalle": "available"
+   },
+   {
+    "fecha": "2026-10-24",
+    "local": "Willem II Tilburg",
+    "visit": "SC Cambuur",
+    "mid": "mt_899638504",
+    "detalle": "available",
+    "nombre": "Rafik El Arguioui",
+    "min": 90,
+    "titular": true,
+    "total": 5,
+    "puerta": 3,
+    "fuera": 0,
+    "bloq": 2
+   },
+   {
+    "fecha": "2026-10-18",
+    "local": "SC Cambuur",
+    "visit": "AZ Alkmaar",
+    "mid": "mt_022910449",
+    "detalle": "available",
+    "nombre": "Rafik El Arguioui",
+    "min": 84,
+    "titular": true,
+    "total": 3,
+    "puerta": 1,
+    "fuera": 0,
+    "bloq": 2
+   }
+  ],
+  "ref": [
+   [
+    "Groningen",
+    2
+   ],
+   [
+    "Ajax",
+    8
+   ],
+   [
+    "Heerenveen",
+    4
+   ],
+   [
+    "RKC",
+    2
+   ],
+   [
+    "Sparta",
+    3
+   ],
+   [
+    "Utrecht",
+    1
+   ],
+   [
+    "PSV",
+    1
+   ]
+  ]
+ },
+ {
+  "jugador": "Leandro Antunes",
+  "equipo": {
+   "id": "tm_13457576",
+   "name": "Al Riyadh",
+   "short_name": "Al Riyadh",
+   "country": "Saudi Arabia",
+   "is_mens_team": false,
+   "primary_competition": null
+  },
+  "partidos": [],
+  "ref": [
+   [
+    "Al-Hilal",
+    3
+   ],
+   [
+    "Al-Ittihad",
+    2
+   ],
+   [
+    "Abha",
+    1
+   ],
+   [
+    "(4)",
+    4
+   ],
+   [
+    "Al-Fateh",
+    4
+   ],
+   [
+    "Al-Ahli",
+    3
+   ],
+   [
+    "NEOM",
+    1
+   ]
+  ]
+ },
+ {
+  "jugador": "Jules Ahoka",
+  "equipo": {
+   "id": "tm_2674",
+   "name": "Sunderland",
+   "short_name": "Sunderland",
+   "country": "England",
+   "is_mens_team": true,
+   "primary_competition": {
+    "id": "comp_3039",
+    "name": "Premier League"
+   }
+  },
+  "partidos": [
+   {
+    "fecha": "2026-12-20",
+    "local": "Sunderland",
+    "visit": "Crystal Palace",
+    "mid": "mt_200193100",
+    "detalle": "available",
+    "nombre": "Jules Ahoka",
+    "min": 90,
+    "titular": true,
+    "total": 1,
+    "puerta": 0,
+    "fuera": 0,
+    "bloq": 1
+   },
+   {
+    "fecha": "2026-12-16",
+    "local": "Crystal Palace",
+    "visit": "Sunderland",
+    "mid": "mt_890733534",
+    "detalle": "available",
+    "nombre": "Jules Ahoka",
+    "min": 70,
+    "titular": true,
+    "total": 0,
+    "puerta": 0,
+    "fuera": 0,
+    "bloq": 0
+   },
+   {
+    "fecha": "2026-12-13",
+    "local": "Sunderland",
+    "visit": "Nottingham Forest",
+    "mid": "mt_155834893",
+    "detalle": "available",
+    "nombre": "Jules Ahoka",
+    "min": 90,
+    "titular": true,
+    "total": 4,
+    "puerta": 1,
+    "fuera": 3,
+    "bloq": 0
+   },
+   {
+    "fecha": "2026-12-10",
+    "local": "Milan",
+    "visit": "Sunderland",
+    "mid": "mt_378438245",
+    "detalle": "available",
+    "nombre": "Jules Ahoka",
+    "min": 66,
+    "titular": true,
+    "total": 2,
+    "puerta": 1,
+    "fuera": 1,
+    "bloq": 0
+   },
+   {
+    "fecha": "2026-12-06",
+    "local": "Newcastle United",
+    "visit": "Sunderland",
+    "mid": "mt_644018089",
+    "detalle": "available",
+    "nombre": "Jules Ahoka",
+    "min": 90,
+    "titular": true,
+    "total": 1,
+    "puerta": 0,
+    "fuera": 1,
+    "bloq": 0
+   },
+   {
+    "fecha": "2026-12-02",
+    "local": "Liverpool",
+    "visit": "Sunderland",
+    "mid": "mt_377405248",
+    "detalle": "available",
+    "nombre": "Jules Ahoka",
+    "min": 90,
+    "titular": true,
+    "total": 1,
+    "puerta": 1,
+    "fuera": 0,
+    "bloq": 0
+   },
+   {
+    "fecha": "2026-11-29",
+    "local": "Sunderland",
+    "visit": "Tottenham Hotspur",
+    "mid": "mt_466259115",
+    "detalle": "available",
+    "nombre": "Jules Ahoka",
+    "min": 90,
+    "titular": true,
+    "total": 1,
+    "puerta": 1,
+    "fuera": 0,
+    "bloq": 0
+   },
+   {
+    "fecha": "2026-11-26",
+    "local": "Sunderland",
+    "visit": "Jagiellonia Białystok",
+    "mid": "mt_024509803",
+    "detalle": "available",
+    "nombre": "Jules Ahoka",
+    "min": 45,
+    "titular": false,
+    "total": 1,
+    "puerta": 0,
+    "fuera": 0,
+    "bloq": 1
+   },
+   {
+    "fecha": "2026-11-21",
+    "local": "Aston Villa",
+    "visit": "Sunderland",
+    "mid": "mt_022587925",
+    "detalle": "available",
+    "nombre": "Jules Ahoka",
+    "min": 90,
+    "titular": true,
+    "total": 1,
+    "puerta": 0,
+    "fuera": 0,
+    "bloq": 1
+   },
+   {
+    "fecha": "2026-11-08",
+    "local": "Sunderland",
+    "visit": "Chelsea",
+    "mid": "mt_155833475",
+    "detalle": "available",
+    "nombre": "Jules Ahoka",
+    "min": 86,
+    "titular": false,
+    "total": 0,
+    "puerta": 0,
+    "fuera": 0,
+    "bloq": 0
+   }
+  ],
+  "ref": [
+   [
+    "Crystal Palace (casa)",
+    1
+   ],
+   [
+    "Crystal Palace (fuera)",
+    0
+   ],
+   [
+    "Forest",
+    4
+   ],
+   [
+    "Milan",
+    2
+   ],
+   [
+    "Newcastle",
+    1
+   ],
+   [
+    "Liverpool",
+    1
+   ]
+  ]
+ },
+ {
+  "jugador": "Carlos Hernandez",
+  "equipo": {
+   "id": "tm_73736",
+   "name": "AD Ceuta",
+   "short_name": "AD Ceuta",
+   "country": "Spain",
+   "is_mens_team": true,
+   "primary_competition": {
+    "id": "comp_0976",
+    "name": "LaLiga 2"
+   }
+  },
+  "partidos": [
+   {
+    "fecha": "2026-12-19",
+    "local": "AD Ceuta",
+    "visit": "Eibar",
+    "mid": "mt_155145300",
+    "detalle": "available"
+   },
+   {
+    "fecha": "2026-12-12",
+    "local": "Leganés",
+    "visit": "AD Ceuta",
+    "mid": "mt_155145773",
+    "detalle": "available",
+    "nombre": "Carlos Hernández",
+    "min": 83,
+    "titular": true,
+    "total": 0,
+    "puerta": 0,
+    "fuera": 0,
+    "bloq": 0
+   },
+   {
+    "fecha": "2026-12-06",
+    "local": "AD Ceuta",
+    "visit": "Albacete Balompié",
+    "mid": "mt_466492616",
+    "detalle": "available",
+    "nombre": "Carlos Hernández",
+    "min": 90,
+    "titular": true,
+    "total": 1,
+    "puerta": 0,
+    "fuera": 1,
+    "bloq": 0
+   },
+   {
+    "fecha": "2026-12-02",
+    "local": "AD Ceuta",
+    "visit": "Cádiz",
+    "mid": "mt_645143616",
+    "detalle": "unavailable",
+    "nombre": "Carlos Hernández",
+    "min": 0,
+    "titular": false,
+    "total": null,
+    "puerta": null,
+    "fuera": null,
+    "bloq": null
+   },
+   {
+    "fecha": "2026-11-29",
+    "local": "Granada",
+    "visit": "AD Ceuta",
+    "mid": "mt_899829735",
+    "detalle": "available",
+    "nombre": "Carlos Hernández",
+    "min": 90,
+    "titular": true,
+    "total": 1,
+    "puerta": 0,
+    "fuera": 0,
+    "bloq": 1
+   },
+   {
+    "fecha": "2026-11-23",
+    "local": "AD Ceuta",
+    "visit": "Almería",
+    "mid": "mt_022072532",
+    "detalle": "available",
+    "nombre": "Carlos Hernández",
+    "min": 90,
+    "titular": true,
+    "total": 1,
+    "puerta": 0,
+    "fuera": 0,
+    "bloq": 1
+   },
+   {
+    "fecha": "2026-11-15",
+    "local": "CD Tenerife",
+    "visit": "AD Ceuta",
+    "mid": "mt_644684524",
+    "detalle": "available",
+    "nombre": "Carlos Hernández",
+    "min": 90,
+    "titular": true,
+    "total": 4,
+    "puerta": 0,
+    "fuera": 1,
+    "bloq": 3
+   },
+   {
+    "fecha": "2026-11-07",
+    "local": "Córdoba",
+    "visit": "AD Ceuta",
+    "mid": "mt_899829645",
+    "detalle": "available",
+    "nombre": "Carlos Hernández",
+    "min": 90,
+    "titular": true,
+    "total": 2,
+    "puerta": 0,
+    "fuera": 1,
+    "bloq": 1
+   },
+   {
+    "fecha": "2026-11-01",
+    "local": "AD Ceuta",
+    "visit": "Sporting Gijón",
+    "mid": "mt_511561975",
+    "detalle": "available",
+    "nombre": "Carlos Hernández",
+    "min": 90,
+    "titular": true,
+    "total": 2,
+    "puerta": 0,
+    "fuera": 1,
+    "bloq": 1
+   },
+   {
+    "fecha": "2026-10-29",
+    "local": "UD Poblense",
+    "visit": "AD Ceuta",
+    "mid": "mt_890536240",
+    "detalle": "unavailable",
+    "nombre": "Carlos Hernández",
+    "min": null,
+    "titular": true,
+    "total": null,
+    "puerta": null,
+    "fuera": null,
+    "bloq": null
+   }
+  ],
+  "ref": [
+   [
+    "Leganes",
+    0
+   ],
+   [
+    "Albacete",
+    1
+   ],
+   [
+    "Granada",
+    1
+   ],
+   [
+    "Almeria",
+    1
+   ],
+   [
+    "Tenerife",
+    4
+   ],
+   [
+    "Cordoba",
+    2
+   ]
+  ]
+ },
+ {
+  "jugador": "Dayot Upamecano",
+  "equipo": {
+   "id": "tm_98299",
+   "name": "FC Bayern München",
+   "short_name": "Bayern",
+   "country": "Germany",
+   "is_mens_team": true,
+   "primary_competition": {
+    "id": "comp_4643",
+    "name": "Bundesliga"
+   }
+  },
+  "partidos": [
+   {
+    "fecha": "2026-12-18",
+    "local": "FC Bayern München",
+    "visit": "SV Werder Bremen",
+    "mid": "mt_511589129",
+    "detalle": "available",
+    "nombre": "Dayot Upamecano",
+    "min": 90,
+    "titular": true,
+    "total": 1,
+    "puerta": 1,
+    "fuera": 0,
+    "bloq": 0
+   },
+   {
+    "fecha": "2026-12-13",
+    "local": "TSG Hoffenheim",
+    "visit": "FC Bayern München",
+    "mid": "mt_466402664",
+    "detalle": "available",
+    "nombre": "Dayot Upamecano",
+    "min": 90,
+    "titular": true,
+    "total": 0,
+    "puerta": 0,
+    "fuera": 0,
+    "bloq": 0
+   },
+   {
+    "fecha": "2026-12-08",
+    "local": "FC Bayern München",
+    "visit": "SK Slavia Praha",
+    "mid": "mt_206118888",
+    "detalle": "available",
+    "nombre": "Dayot Upamecano",
+    "min": 90,
+    "titular": true,
+    "total": 2,
+    "puerta": 0,
+    "fuera": 1,
+    "bloq": 1
+   },
+   {
+    "fecha": "2026-12-04",
+    "local": "FC Bayern München",
+    "visit": "SC Paderborn 07",
+    "mid": "mt_644620426",
+    "detalle": "available"
+   },
+   {
+    "fecha": "2026-12-01",
+    "local": "FC Bayern München",
+    "visit": "Hertha BSC",
+    "mid": "mt_649009426",
+    "detalle": "available",
+    "nombre": "Dayot Upamecano",
+    "min": 85,
+    "titular": true,
+    "total": 2,
+    "puerta": 2,
+    "fuera": 0,
+    "bloq": 0
+   },
+   {
+    "fecha": "2026-11-28",
+    "local": "Hamburger SV",
+    "visit": "FC Bayern München",
+    "mid": "mt_988973871",
+    "detalle": "available",
+    "nombre": "Dayot Upamecano",
+    "min": 0,
+    "titular": false,
     "total": 0,
     "puerta": 0,
     "fuera": 0,
@@ -85,103 +856,85 @@
    },
    {
     "fecha": "2026-11-25",
-    "local": "Stoke City",
-    "visit": "Millwall",
-    "mid": "mt_511948229",
+    "local": "Lille",
+    "visit": "FC Bayern München",
+    "mid": "mt_150887154",
     "detalle": "available",
-    "nombre": "George Hirst",
-    "min": 75,
+    "nombre": "Dayot Upamecano",
+    "min": 90,
     "titular": true,
-    "total": 3,
-    "puerta": 3,
+    "total": 2,
+    "puerta": 1,
     "fuera": 0,
+    "bloq": 1
+   },
+   {
+    "fecha": "2026-11-20",
+    "local": "FC Bayern München",
+    "visit": "1. FC Köln",
+    "mid": "mt_377364754",
+    "detalle": "available",
+    "nombre": "Dayot Upamecano",
+    "min": 70,
+    "titular": true,
+    "total": 1,
+    "puerta": 0,
+    "fuera": 1,
     "bloq": 0
    },
    {
-    "fecha": "2026-11-21",
-    "local": "Stoke City",
-    "visit": "Birmingham City",
-    "mid": "mt_644094850",
-    "detalle": "available",
-    "nombre": "George Hirst",
-    "min": 82,
-    "titular": true,
-    "total": 4,
-    "puerta": 1,
-    "fuera": 0,
-    "bloq": 3
-   },
-   {
     "fecha": "2026-11-07",
-    "local": "Portsmouth",
-    "visit": "Stoke City",
-    "mid": "mt_988328027",
+    "local": "1. FSV Mainz 05",
+    "visit": "FC Bayern München",
+    "mid": "mt_200251039",
     "detalle": "available",
-    "nombre": "George Hirst",
-    "min": 33,
-    "titular": false,
-    "total": 0,
-    "puerta": 0,
-    "fuera": 0,
+    "nombre": "Dayot Upamecano",
+    "min": 90,
+    "titular": true,
+    "total": 2,
+    "puerta": 1,
+    "fuera": 1,
     "bloq": 0
    },
    {
     "fecha": "2026-11-03",
-    "local": "Blackburn Rovers",
-    "visit": "Stoke City",
-    "mid": "mt_466286966",
+    "local": "Atlético Madrid",
+    "visit": "FC Bayern München",
+    "mid": "mt_895776070",
     "detalle": "available",
-    "nombre": "George Hirst",
-    "min": 8,
-    "titular": false,
-    "total": 0,
-    "puerta": 0,
-    "fuera": 0,
-    "bloq": 0
-   },
-   {
-    "fecha": "2026-10-31",
-    "local": "Stoke City",
-    "visit": "Preston North End",
-    "mid": "mt_155865498",
-    "detalle": "available",
-    "nombre": "George Hirst",
-    "min": 17,
-    "titular": false,
+    "nombre": "Dayot Upamecano",
+    "min": 90,
+    "titular": true,
     "total": 1,
-    "puerta": 0,
-    "fuera": 1,
+    "puerta": 1,
+    "fuera": 0,
     "bloq": 0
    }
   ],
   "ref": [
    [
-    "19 dic",
-    2
+    "Werder",
+    1
    ],
    [
-    "12 dic West Brom",
-    2
-   ],
-   [
-    "9 dic",
-    2
-   ],
-   [
-    "5 dic QPR",
-    4
-   ],
-   [
-    "28 nov West Ham",
+    "Hoffenheim",
     0
    ],
    [
-    "25 nov Millwall",
-    3
+    "Slavia",
+    2
    ],
    [
-    "21 nov Birmingham",
-    4
+    "Hertha",
+    2
+   ],
+   [
+    "Lille",
+    2
+   ],
+   [
+    "Colonia",
+    1
    ]
   ]
  }
