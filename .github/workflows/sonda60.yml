@@ -1,0 +1,35 @@
+name: Sonda 60 Cobertura TheStatsAPI
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: manual
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sonda
+        run: python sonda60.py
+        env:
+          THESTATSAPI_KEY: ${{ secrets.THESTATSAPI_KEY }}
+      - name: Guardar datos
+        if: always()
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add sonda60.json
+          git commit -m "sonda60 cobertura TheStatsAPI" || echo "sin cambios"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort || true
+            sleep 5
+          done
+          exit 1
