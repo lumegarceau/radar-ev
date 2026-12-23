@@ -53,8 +53,8 @@
   // o: {s: valores (nuevo primero), det, thr, hit(v), lab, tit, ss: (opcional) lo que hizo quien le sustituyo}
   function pinta(o,n){
     var s=o.s,det=o.det||[];
-    if(o.ss)n=Math.min(10,n);
     n=Math.min(n,s.length);
+    if(o.ss)n=Math.min(n,o.ss.length);
     var u=s.slice(0,n).reverse(),dt=det.slice(0,n).reverse(),sx=o.ss?o.ss.slice(0,n).reverse():null;
     var tot=u.map(function(v,i){return v+(sx?(sx[i]||0):0)});
     var thr=o.thr,mx=Math.max.apply(null,tot.concat([thr,1]))*1.2,t=thr/mx*100;
@@ -66,7 +66,7 @@
     var pct=u.length?Math.round(100*hits/u.length):0;
     var ult=dt.length?hace(dt[dt.length-1].f):null;
     var h='<div class="f54h"><b>'+(o.tit?esc(o.tit)+' · últimos ':'Últimos ')+' '+u.length+(sx?' · con el supersub':'')+'</b>';
-    if(s.length>10&&!o.ss)h+='<div class="f54t"><button data-n="10"'+(n<=10?' class="on"':'')+'>L10</button><button data-n="20"'+(n>10?' class="on"':'')+'>L20</button></div>';
+    if((o.ss?Math.min(s.length,o.ss.length):s.length)>10)h+='<div class="f54t"><button data-n="10"'+(n<=10?' class="on"':'')+'>L10</button><button data-n="20"'+(n>10?' class="on"':'')+'>L20</button></div>';
     h+='</div><div class="f54s"><div>Línea<b>'+o.lab+'</b></div><div>Acierto<b class="g">'+hits+'/'+u.length+' · '+pct+'%</b></div><div>Media<b>'+(sm/u.length).toFixed(1).replace(".",",")+'</b></div>'+(nm?'<div>Min. medios<b>'+Math.round(mm/nm)+'</b></div>':'')+(ult?'<div'+(ult.largo?' class="a"':'')+'>Último<b>'+ult.t+'</b></div>':'')+'</div>';
     if(sx)h+='<div class="f54n">Sin el supersub se habría cumplido en <b>'+hits0+' de '+u.length+'</b> partidos.</div>';
     h+='<div class="f54w"><div class="f54c'+(u.length>10?' v20':'')+'">';
@@ -106,8 +106,9 @@
   window.F54={ss:function(c,d){
     var g=graficos(c,d);
     if(!g||!c.serieS)return null;
-    var o=Object.assign({},g[0].o,{ss:c.serieS});
-    return '<div class="f54">'+pinta(o,10)+'</div>';
+    var o=Object.assign({},g[0].o,{ss:c.serieS}),kk=key(c)+"|S";
+    CH[kk]=o;
+    return '<div class="f54" data-k="'+esc(kk)+'">'+pinta(o,W[kk]||10)+'</div>';
   }};
   var b0=barras2;
   barras2=function(c,d){

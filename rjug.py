@@ -333,9 +333,9 @@ def hist_jug(tid):
             eqsaves.append({
                 "min": 90, "saves": sum(p["saves"] for p in gk),
                 "local": es_h, "sub": False, "rv": rival, "fe": fecha})
-        # supersub: solo hace falta en los 10 partidos mas recientes (los que se dibujan)
+        # supersub: hace falta en los 20 partidos mas recientes (L20)
         sal = None
-        if usados <= 12:
+        if usados <= 22:
             pares = cambios_fixture(fid)
             if pares is not None:
                 sal = {}
@@ -540,7 +540,7 @@ def extras(juegos, stat):
             ss.append(None)
         else:
             ss.append(g["ss"].get(stat) or 0)
-    ss = list(reversed(ss))[:10]
+    ss = list(reversed(ss))[:20]
     return {
         "serieS": ss if any(v is not None for v in ss) else None,
         "serie": list(reversed(vals))[:10],

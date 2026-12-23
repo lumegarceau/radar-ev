@@ -23,7 +23,7 @@
   }
   function hay(c){
     if(c.tipo!=="jugador"||!c.serieS)return false;
-    var s=c.serieS.slice(0,10);
+    var s=c.serieS.slice(0,20);
     return s.some(function(v){return v>0});
   }
   function barrasSS(c,d){
