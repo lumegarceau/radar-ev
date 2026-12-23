@@ -12,7 +12,7 @@ FR = "radar-data.json"
 CAMPOS = ["tid", "hid", "aid", "lid", "pid", "num", "pos", "serie",
           "media", "minmed", "por90", "tit", "sentido", "duda",
           "serieL", "serieV", "nota", "arb", "serieD", "serieDL",
-          "serieDV", "corta", "serieS", "serie20"]
+          "serieDV", "corta", "serieS", "serie20", "serieL20", "serieV20"]
 
 
 def cargar(f, vacio):

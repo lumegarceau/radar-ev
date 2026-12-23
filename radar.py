@@ -94,6 +94,11 @@ def hist(tid):
     return memo[tid]
 
 
+def dd(y):
+    """Detalle de un partido para la ficha: rival, sede, fecha e id del rival (escudo)."""
+    return {"r": y.get("rv") or "", "l": 1 if y["local"] else 0, "f": y.get("fe"), "i": y.get("ri")}
+
+
 def fl(n):
     return str(n).replace(".", ",")
 
@@ -380,8 +385,8 @@ for lid, (pais, liga) in LIGAS.items():
                     "cond": "%d/%d" % (sum(bc), len(bc)), "condTxt": "local" if es_l_m else "visitante",
                     "rival": None, "prob": calibrar(p_m, q_m), "prob_modelo": round(p_m, 4),
                     "serie": list(reversed(bin_(rows_m)))[:10], "serieL": None, "serieV": None,
-                    "serieD": list(reversed([{"r": y.get("rv") or "", "l": 1 if y["local"] else 0}
-                                             for y in rows_m]))[:10],
+                    "serie20": list(reversed(bin_(rows_m)))[:20],
+                    "serieD": list(reversed([dd(y) for y in rows_m]))[:20],
                     "serieDL": None, "serieDV": None, "media": round(sum(pv_m) / len(pv_m), 2),
                     "cuotas": [{"b": b_, "c": c_} for b_, c_ in q_m.items()]})
         except Exception as e_mas:
@@ -404,9 +409,9 @@ for lid, (pais, liga) in LIGAS.items():
                     continue
                 vals = [y["pro"][stat] for y in h if stat in y["pro"]]
                 serie = list(reversed(vals))[:10]
-                dets = [{"r": y.get("rv") or "", "l": 1 if y["local"] else 0}
-                        for y in h if stat in y["pro"]]
-                serie_d = list(reversed(dets))[:10]
+                serie20 = list(reversed(vals))[:20]
+                dets = [dd(y) for y in h if stat in y["pro"]]
+                serie_d = list(reversed(dets))[:20]
                 serie_dl = None
                 serie_dv = None
                 media = round(sum(vals) / len(vals), 2)
@@ -415,11 +420,14 @@ for lid, (pais, liga) in LIGAS.items():
                 cond_txt = "local" if es_local else "visitante"
                 serie_l = None
                 serie_v = None
+                serie_l20 = None
+                serie_v20 = None
             else:
                 r = analizar_total(hl, hv, stat, ln, sent)
                 if r is None:
                     continue
                 serie = []
+                serie20 = None
                 media = None
                 nombre = "Total del partido"
                 tid = None
@@ -428,13 +436,13 @@ for lid, (pais, liga) in LIGAS.items():
                 vv = [v for _, v in tot_vals(hv, stat)]
                 serie_l = list(reversed(vl))[:10]
                 serie_v = list(reversed(vv))[:10]
-                dl = [{"r": y.get("rv") or "", "l": 1 if y["local"] else 0}
-                      for y in hl if stat in y["pro"] and stat in y["contra"]]
-                dv = [{"r": y.get("rv") or "", "l": 1 if y["local"] else 0}
-                      for y in hv if stat in y["pro"] and stat in y["contra"]]
+                serie_l20 = list(reversed(vl))[:20]
+                serie_v20 = list(reversed(vv))[:20]
+                dl = [dd(y) for y in hl if stat in y["pro"] and stat in y["contra"]]
+                dv = [dd(y) for y in hv if stat in y["pro"] and stat in y["contra"]]
                 serie_d = None
-                serie_dl = list(reversed(dl))[:10]
-                serie_dv = list(reversed(dv))[:10]
+                serie_dl = list(reversed(dl))[:20]
+                serie_dv = list(reversed(dv))[:20]
             frase = " +" if sent == "over" else " menos de "
             suceso = nombre + frase + fl(ln) + " " + NOM[stat]
             res.append({
@@ -462,8 +470,11 @@ for lid, (pais, liga) in LIGAS.items():
                 "prob": calibrar(r["prob"], q),
                 "prob_modelo": r["prob"],
                 "serie": serie,
+                "serie20": serie20,
                 "serieL": serie_l,
                 "serieV": serie_v,
+                "serieL20": serie_l20,
+                "serieV20": serie_v20,
                 "serieD": serie_d,
                 "serieDL": serie_dl,
                 "serieDV": serie_dv,

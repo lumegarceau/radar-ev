@@ -1,4 +1,4 @@
-// Ficha de jugador estilo StatsHub (23/12/2026): botones L10 / L20, y bajo cada barra sede (casa/avión), minutos,
+// Ficha de jugador y de equipo estilo StatsHub (23/12/2026): botones L10 / L20, y bajo cada barra sede (casa/avión), minutos,
 // escudo del rival y fecha. Es solo una vista de los datos guardados: no cambia probabilidades ni EV.
 (function(){
   var W={},CH={};
@@ -29,36 +29,33 @@
   document.head.appendChild(css);
   var d0=window.deHist;
   if(typeof d0==="function"){
-    window.deHist=deHist=function(r){var o=d0(r);o.serie20=r.serie20;return o};
+    window.deHist=deHist=function(r){var o=d0(r);o.serie20=r.serie20;o.serieL20=r.serieL20;o.serieV20=r.serieV20;return o};
   }
-  function key(c){return [c.fixture,c.pid,c.mercado,c.linea].join("|")}
+  function key(c){return [c.fixture,c.pid,c.tid,c.mercado,c.linea,c.sentido].join("|")}
   function fecha(f){
     if(!f)return "";
     var p=String(f).split("-");
     return p.length<3?"":(+p[2])+" "+MES[(+p[1])-1];
   }
-  function vals(c){
-    var s=(c.serie20&&c.serie20.length>(c.serie||[]).length)?c.serie20:(c.serie||[]);
-    return s;
-  }
-  function pinta(c,d,n){
-    var s=vals(c),det=c.serieD||[];
+  function mas(a,b){return (a&&a.length>(b||[]).length)?a:(b||[])}
+  // o: {s: valores (nuevo primero), det, thr, hit(v), lab, tit}
+  function pinta(o,n){
+    var s=o.s,det=o.det||[];
     n=Math.min(n,s.length);
     var u=s.slice(0,n).reverse(),dt=det.slice(0,n).reverse();
-    var thr=c.linea-0.5,mx=Math.max.apply(null,u.concat([thr,1]))*1.2,t=thr/mx*100;
+    var thr=o.thr,mx=Math.max.apply(null,u.concat([thr,1]))*1.2,t=thr/mx*100;
     var hits=0,sm=0,mm=0,nm=0;
     u.forEach(function(v,i){
-      if(d.hit(v))hits++;sm+=v;
+      if(o.hit(v))hits++;sm+=v;
       var m=dt[i]&&dt[i].m;if(m){mm+=m;nm++}
     });
     var pct=u.length?Math.round(100*hits/u.length):0;
-    var h='<div class="f54h"><b>Últimos '+u.length+' partidos</b>';
+    var h='<div class="f54h"><b>'+(o.tit?esc(o.tit)+' · ':'')+'últimos '+u.length+'</b>';
     if(s.length>10)h+='<div class="f54t"><button data-n="10"'+(n<=10?' class="on"':'')+'>L10</button><button data-n="20"'+(n>10?' class="on"':'')+'>L20</button></div>';
     h+='</div><div class="f54s"><div>Acierto<b class="g">'+hits+'/'+u.length+' · '+pct+'%</b></div><div>Media<b>'+(sm/u.length).toFixed(1).replace(".",",")+'</b></div>'+(nm?'<div>Min. medios<b>'+Math.round(mm/nm)+'</b></div>':'')+'</div>';
     h+='<div class="f54w"><div class="f54c'+(u.length>10?' v20':'')+'">';
     u.forEach(function(v,i){
-      var x=dt[i]||{},p=v/mx*100,ok=d.hit(v);
-      var lb=Math.max(p,t+9);
+      var x=dt[i]||{},p=v/mx*100,ok=o.hit(v);
       h+='<div class="f54k"><div class="f54b"><em style="bottom:calc('+(ok?p:Math.max(p,t+2))+'% + 2px)">'+v+'</em><i class="'+(ok?"h":"")+'" style="height:'+p+'%"></i></div>';
       if(x.l!=null)h+=(x.l?CASA:AVION);
       if(x.m)h+='<span class="m">'+x.m+"'</span>";
@@ -67,24 +64,47 @@
       var f=fecha(x.f);if(f)h+='<span class="d">'+f+'</span>';
       h+='</div>';
     });
-    h+='<div class="f54l" style="top:calc(96px*'+(1-t/100)+')"><span>'+c.linea+'+</span></div></div></div>';
+    h+='<div class="f54l" style="top:calc(96px*'+(1-t/100)+')"><span>'+o.lab+'</span></div></div></div>';
     return h;
   }
-  function ok(c){return c&&c.tipo==="jugador"&&c.serieD&&c.serieD.length&&(c.serie||[]).length}
+  function hitf(c){return c.sentido==="under"?function(v){return v<c.linea}:function(v){return v>c.linea}}
+  function lab(c){return (c.sentido==="under"?"<":"+")+String(c.linea).replace(".",",")}
+  // devuelve la lista de graficos de la ficha: [{id, o}] o null si no hay datos para dibujarlos
+  function graficos(c,d){
+    if(c.tipo==="jugador"){
+      if(!(c.serieD&&c.serieD.length&&(c.serie||[]).length&&d&&d.hit))return null;
+      return [{id:"J",o:{s:mas(c.serie20,c.serie),det:c.serieD,thr:c.linea-0.5,hit:d.hit,lab:c.linea+"+"}}];
+    }
+    if(c.tipo==="equipo"){
+      if(!(c.serieD&&c.serieD.length&&(c.serie||[]).length))return null;
+      return [{id:"E",o:{s:mas(c.serie20,c.serie),det:c.serieD,thr:c.linea,hit:hitf(c),lab:lab(c)}}];
+    }
+    if(c.tipo==="total"){
+      var out=[];
+      if(c.serieL&&c.serieDL&&c.serieDL.length)out.push({id:"L",o:{s:mas(c.serieL20,c.serieL),det:c.serieDL,thr:c.linea,hit:hitf(c),lab:lab(c),tit:c.local}});
+      if(c.serieV&&c.serieDV&&c.serieDV.length)out.push({id:"V",o:{s:mas(c.serieV20,c.serieV),det:c.serieDV,thr:c.linea,hit:hitf(c),lab:lab(c),tit:c.visitante}});
+      return out.length?out:null;
+    }
+    return null;
+  }
   var b0=barras2;
   barras2=function(c,d){
-    var h=b0(c,d);
-    if(!h||!ok(c)||!d||!d.hit)return h;
-    var k=key(c);CH[k]=[c,d];
-    return '<div class="f54" data-k="'+esc(k)+'">'+pinta(c,d,W[k]||10)+'</div>';
+    var h=b0(c,d),g;
+    try{g=graficos(c,d)}catch(e){g=null}
+    if(!h||!g)return h;
+    var k=key(c);
+    return g.map(function(z){
+      var kk=k+"|"+z.id;CH[kk]=z.o;
+      return '<div class="f54" data-k="'+esc(kk)+'">'+pinta(z.o,W[kk]||10)+'</div>';
+    }).join("");
   };
   document.addEventListener("click",function(e){
     var b=e.target&&e.target.closest?e.target.closest(".f54t button"):null;
     if(!b)return;
-    var w=b.closest(".f54"),k=w&&w.getAttribute("data-k"),z=CH[k];
-    if(!z)return;
+    var w=b.closest(".f54"),k=w&&w.getAttribute("data-k"),o=CH[k];
+    if(!o)return;
     W[k]=+b.getAttribute("data-n");
-    w.innerHTML=pinta(z[0],z[1],W[k]);
+    w.innerHTML=pinta(o,W[k]);
     var sc=w.querySelector(".f54w");if(sc)sc.scrollLeft=sc.scrollWidth;
     e.stopPropagation();
   },true);

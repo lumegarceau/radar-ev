@@ -94,7 +94,8 @@ def historial(tid):
         pro["goals"] = gh if es_h else ga
         con["goals"] = ga if es_h else gh
         rname = x["teams"]["away" if es_h else "home"].get("name") or ""
-        out.append({"local": es_h, "pro": pro, "contra": con, "rv": rname})
+        out.append({"local": es_h, "pro": pro, "contra": con, "rv": rname,
+                    "fe": x["fixture"]["date"][:10], "ri": rival})
     out.reverse()
     if agotado():
         return []
