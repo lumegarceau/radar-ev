@@ -20,8 +20,10 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 STEALTH = ("Object.defineProperty(navigator,'webdriver',{get:()=>undefined});"
            "Object.defineProperty(navigator,'languages',{get:()=>['es-ES','es']});window.chrome={runtime:{}};")
 PESADO = ("image", "media", "font")
-HORAS = 60
+HORAS = 72  # el radar mira 3 dias; las mejores cuotas estan cuando la casa publica
 MAX_EVENTOS = 140
+EV_VISTOS = [0]    # eventos vistos en total
+EV_VENTANA = [0]   # eventos dentro de la ventana y con mercados suficientes
 MIN_MERCADOS = 120
 MAX_LIGAS = 130
 LIMITE_S = 24 * 60
@@ -281,6 +283,8 @@ def main():
         print("eldorado: ahora (epoch):", int(ahora))
         lista.sort(key=lambda x: x[0])
         lista = lista[:MAX_EVENTOS]
+        EV_VISTOS[0] = len(eventos)
+        EV_VENTANA[0] = len(lista)
         print("eldorado: partidos a leer:", len(lista), "| MB hasta aqui: %.1f" % (BYTES[0] / 1048576.0))
         for t, e in lista:
             if time.time() - T0 > LIMITE_S:
@@ -319,6 +323,10 @@ def main():
     if partidos:
         json.dump({"ts": time.time(), "partidos": partidos}, open(ARCH, "w", encoding="utf-8"), ensure_ascii=False)
         print("eldorado: ejemplo:", partidos[0]["jugador"][:4])
+    elif EV_VISTOS[0] > 0 and EV_VENTANA[0] == 0:
+        # la web responde y lista eventos, pero ninguno entra en la ventana: no es un fallo
+        json.dump({"ts": time.time(), "partidos": [], "vacio_legit": True}, open(ARCH, "w", encoding="utf-8"), ensure_ascii=False)
+        print("eldorado: ningun partido en la ventana (la web responde); guardado vacio legitimo")
     else:
         print("eldorado: nada que guardar (se conserva el archivo anterior)")
 

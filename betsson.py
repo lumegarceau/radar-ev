@@ -11,11 +11,12 @@ from datetime import datetime, timedelta, timezone
 from playwright.sync_api import sync_playwright
 
 ARCH = "betsson.json"
+NEV = [0]   # eventos vistos en el listado (para distinguir "vacio legitimo" de fallo)
 LISTADO = "https://www.betsson.es/apuestas-deportivas/futbol"
 API = "https://www.betsson.es/api/sb/v1/widgets/"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
-HORAS = 40            # solo partidos que empiezan en las proximas horas
+HORAS = 72            # partidos que empiezan en las proximas 72 h (el radar mira 3 dias; Betsson publica props con mucha antelacion)
 MAX_EVENTOS = 70
 PAISES_EXTRA = ["brasil", "belgica", "alemania", "turquia", "dinamarca"]
 LIMITE_S = 25 * 60
@@ -205,6 +206,7 @@ def main():
                 pg.wait_for_timeout(8000)
             except Exception as ex:
                 print("betsson: pais", pais, "falla", repr(ex)[:60])
+        NEV[0] = len(evs)
         print("betsson: eventos tras paginas de pais:", len(evs))
         h = {k: v for k, v in hdr.items()
              if not k.startswith(":") and not k.startswith("sec-") and k not in PROHIBIDAS}
@@ -265,6 +267,11 @@ def main():
     if partidos:
         json.dump({"ts": time.time(), "partidos": partidos}, open(ARCH, "w", encoding="utf-8"),
                   ensure_ascii=False)
+    elif NEV[0] > 0:
+        # la web responde y lista partidos, pero ninguno tiene cuotas de jugador en la ventana (p. ej. Navidad): no es un fallo
+        json.dump({"ts": time.time(), "partidos": [], "vacio_legit": True}, open(ARCH, "w", encoding="utf-8"),
+                  ensure_ascii=False)
+        print("betsson: sin partidos con cuotas de jugador en la ventana (la web responde); guardado vacio legitimo")
     print("betsson: partidos con cuotas:", len(partidos),
           "| cuotas de jugador:", sum(len(p["jugador"]) for p in partidos),
           "| tipos de mercado de jugador no usados:", sorted(otros)[:12])
