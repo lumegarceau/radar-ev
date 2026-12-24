@@ -15,6 +15,7 @@
    +".f54c{position:relative;display:flex;min-width:100%}"
    +".f54k{flex:1 0 0;min-width:30px;display:flex;flex-direction:column;align-items:center}"
    +".f54c.v20 .f54k{flex:0 0 34px}"
+   +".f54c.v20{width:max-content}"
    +".f54b{position:relative;width:100%;height:96px}"
    +".f54b i{position:absolute;left:14%;right:14%;bottom:0;border-radius:5px 5px 0 0;background:#cbd5e1}"
    +".f54b i.h{background:linear-gradient(#34d399,#059669)}"
