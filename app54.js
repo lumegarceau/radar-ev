@@ -14,12 +14,18 @@
    +".f54w{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:8px;padding-bottom:2px}"
    +".f54c{position:relative;display:flex;min-width:100%}"
    +".f54k{flex:1 0 0;min-width:30px;display:flex;flex-direction:column;align-items:center}"
-   +".f54c.v20 .f54k{flex:0 0 34px}"
-   +".f54c.v20{width:max-content}"
+   +".f54c.v20 .f54k{min-width:0}"
+   +".f54c.v20 .f54b i,.f54c.v20 .f54b u{left:9%;right:9%;border-radius:3px 3px 0 0}"
+   +".f54c.v20 .f54b em{font-size:10px}.f54c.v20 .f54b em s{display:block;font-size:8px;line-height:8px;margin:0}"
+   +".f54c.v20 svg{width:11px;height:11px}.f54c.v20 .m{font-size:8px;letter-spacing:-.3px}"
+   +".f54c.v20 img{width:13px;height:13px}.f54c.v20 .r{font-size:7px;letter-spacing:-.3px}"
+   +".f54c.v20 .d{font-size:8px;line-height:9px;text-align:center;letter-spacing:-.2px}.f54c.v20 .d s{display:block;text-decoration:none}"
+   +"@media(max-width:359px){.f54c.v20 .m,.f54c.v20 .d{font-size:6.8px;letter-spacing:-.4px}}"
+   +".f54b i.q{background:repeating-linear-gradient(45deg,#e2e8f0 0 3px,#f8fafc 3px 6px)}.f54b em.q{color:var(--mu)}"
    +".f54b{position:relative;width:100%;height:96px}"
    +".f54b i{position:absolute;left:14%;right:14%;bottom:0;border-radius:5px 5px 0 0;background:#cbd5e1}"
    +".f54b i.h{background:linear-gradient(#34d399,#059669)}"
-   +".f54b em{position:absolute;left:0;right:0;text-align:center;font-style:normal;font-size:11px;font-weight:800;color:var(--tx)}"
+   +".f54b em{position:absolute;left:0;right:0;text-align:center;font-style:normal;font-size:11px;font-weight:800;color:var(--tx);z-index:1;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff}"
    +".f54b u{position:absolute;left:14%;right:14%;background:#5eead4;border-radius:5px 5px 0 0}"
    +".f54b em s{text-decoration:none;color:#0f766e;font-size:9px;margin-left:1px}"
    +".f54s .a b{color:#b45309}.f54n{font-size:11px;color:var(--mu);margin-top:4px}.f54n b{color:var(--tx)}"
@@ -57,28 +63,32 @@
     n=Math.min(n,s.length);
     if(o.ss)n=Math.min(n,o.ss.length);
     var u=s.slice(0,n).reverse(),dt=det.slice(0,n).reverse(),sx=o.ss?o.ss.slice(0,n).reverse():null;
+    // sin dato del suplente (null): ese partido no se cuenta en la vista del supersub
+    function sd(i){return !!sx&&sx[i]==null}
     var tot=u.map(function(v,i){return v+(sx?(sx[i]||0):0)});
-    var thr=o.thr,mx=Math.max.apply(null,tot.concat([thr,1]))*1.2,t=thr/mx*100;
-    var hits=0,hits0=0,sm=0,mm=0,nm=0;
+    var thr=o.thr,mx=Math.max.apply(null,tot.concat([thr,1]))*(sx&&u.length>10?1.42:1.2),t=thr/mx*100;
+    var hits=0,hits0=0,sm=0,mm=0,nm=0,nc=0;
     u.forEach(function(v,i){
-      if(o.hit(tot[i]))hits++;if(o.hit(v))hits0++;sm+=v;
+      if(!sd(i)){nc++;if(o.hit(tot[i]))hits++;if(o.hit(v))hits0++}
+      sm+=v;
       var m=dt[i]&&dt[i].m;if(m){mm+=m;nm++}
     });
-    var pct=u.length?Math.round(100*hits/u.length):0;
+    var pct=nc?Math.round(100*hits/nc):0;
     var ult=dt.length?hace(dt[dt.length-1].f):null;
     var h='<div class="f54h"><b>'+(o.tit?esc(o.tit)+' · últimos ':'Últimos ')+' '+u.length+(sx?' · con el supersub':'')+'</b>';
     if((o.ss?Math.min(s.length,o.ss.length):s.length)>10)h+='<div class="f54t"><button data-n="10"'+(n<=10?' class="on"':'')+'>L10</button><button data-n="20"'+(n>10?' class="on"':'')+'>L20</button></div>';
-    h+='</div><div class="f54s"><div>Línea<b>'+o.lab+'</b></div><div>Acierto<b class="g">'+hits+'/'+u.length+' · '+pct+'%</b></div><div>Media<b>'+(sm/u.length).toFixed(1).replace(".",",")+'</b></div>'+(nm?'<div>Min. medios<b>'+Math.round(mm/nm)+'</b></div>':'')+(ult?'<div'+(ult.largo?' class="a"':'')+'>Último<b>'+ult.t+'</b></div>':'')+'</div>';
-    if(sx)h+='<div class="f54n">Sin el supersub se habría cumplido en <b>'+hits0+' de '+u.length+'</b> partidos.</div>';
+    h+='</div><div class="f54s"><div>Línea<b>'+o.lab+'</b></div><div>Acierto<b class="g">'+(nc?hits+'/'+nc+' · '+pct+'%':'sin datos')+'</b></div><div>Media<b>'+(sm/u.length).toFixed(1).replace(".",",")+'</b></div>'+(nm?'<div>Min. medios<b>'+Math.round(mm/nm)+'</b></div>':'')+(ult?'<div'+(ult.largo?' class="a"':'')+'>Último<b>'+ult.t+'</b></div>':'')+'</div>';
+    if(sx&&nc)h+='<div class="f54n">Sin el supersub se habría cumplido en <b>'+hits0+' de '+nc+'</b> partidos.</div>';
+    if(sx&&nc<u.length)h+='<div class="f54n">Rayadas (?): '+(u.length-nc)+(u.length-nc===1?' partido':' partidos')+' sin dato del suplente. No se cuentan en el acierto.</div>';
     h+='<div class="f54w"><div class="f54c'+(u.length>10?' v20':'')+'">';
     u.forEach(function(v,i){
-      var x=dt[i]||{},add=sx?(sx[i]||0):0,T=v+add,p=v/mx*100,pt=T/mx*100,ok=o.hit(T);
-      h+='<div class="f54k"><div class="f54b"><em style="bottom:calc('+(ok?pt:Math.max(pt,t+2))+'% + 2px)">'+(add>0?T+'<s>+'+add+'</s>':v)+'</em><i class="'+(ok?"h":"")+'" style="height:'+p+'%"></i>'+(add>0?'<u style="bottom:'+p+'%;height:'+Math.max(2,pt-p)+'%"></u>':'')+'</div>';
+      var x=dt[i]||{},add=sx?(sx[i]||0):0,T=v+add,p=v/mx*100,pt=T/mx*100,q=sd(i),ok=!q&&o.hit(T);
+      h+='<div class="f54k"><div class="f54b"><em'+(q?' class="q"':'')+' style="bottom:calc('+(pt>=t?pt:Math.max(pt,t+2))+'% + 2px)">'+(add>0?T+'<s>+'+add+'</s>':v+(q?'<s>?</s>':''))+'</em><i class="'+(q?"q":ok?"h":"")+'" style="height:'+p+'%"></i>'+(add>0?'<u style="bottom:'+p+'%;height:'+Math.max(2,pt-p)+'%"></u>':'')+'</div>';
       if(x.l!=null)h+=(x.l?CASA:AVION);
       if(x.m)h+='<span class="m">'+x.m+"'</span>";
       if(x.i)h+='<img src="'+IMG+'teams/'+x.i+'.png" alt="" title="'+esc(x.r||"")+'" onerror="this.style.visibility=\'hidden\'">';
       else if(x.r)h+='<span class="r">'+esc(String(x.r).slice(0,3).toUpperCase())+'</span>';
-      var f=fecha(x.f);if(f)h+='<span class="d">'+f+'</span>';
+      var f=fecha(x.f);if(f)h+='<span class="d">'+(u.length>10?f.replace(" ","<s>")+'</s>':f)+'</span>';
       h+='</div>';
     });
     h+='<div class="f54l" style="top:calc(96px*'+(1-t/100)+')"></div></div></div>';

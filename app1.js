@@ -43,8 +43,12 @@ function prep(c){
 function jget(u){
   return fetch(u+"?"+Date.now()).then(function(r){return r.json()}).catch(function(){return null});
 }
+// Los datos se preparan cuando ya estan cargadas todas las capas app*.js: si llegan antes, faltaban L20 y supersub.
+var CAPAS=new Promise(function(ok){
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){ok()});else ok();
+});
 function load(){
-  Promise.all([jget("historial.json"),jget("radar-data.json"),jget("salud.json")]).then(function(v){
+  Promise.all([jget("historial.json"),jget("radar-data.json"),jget("salud.json"),CAPAS]).then(function(v){
     var h=v[0],rd=v[1],list=[];
     if(h&&h.sel){list=Object.values(h.sel).filter(function(r){return !r.restr&&esV1(r)}).map(deHist)}
     if(!list.length&&rd&&rd.days&&rd.days.length){

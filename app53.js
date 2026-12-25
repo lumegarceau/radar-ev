@@ -34,18 +34,18 @@
     var mx=Math.max.apply(null,tot.concat([thr,1]))*1.15;
     var t=Math.round(thr/mx*100);
     var h='<div class="k2f" style="margin-top:8px"><b style="color:var(--tx)">Últimos '+u.length+' partidos</b> · con el supersub</div><div class="k2b">';
-    var hits=0,hits0=0;
+    var hits=0,hits0=0,nc=0;
     u.forEach(function(v,i){
-      var x=s[i]||0,T=v+x,pb=Math.round(v/mx*100),pt=Math.round(T/mx*100),hit=T>=c.linea;
-      if(hit)hits++;if(v>=c.linea)hits0++;
+      var q=s[i]==null,x=s[i]||0,T=v+x,pb=Math.round(v/mx*100),pt=Math.round(T/mx*100),hit=!q&&T>=c.linea;   // q: sin dato del suplente, no se cuenta
+      if(!q){nc++;if(hit)hits++;if(v>=c.linea)hits0++}
       var lb=hit?pt:Math.max(pt,t+4);
-      h+='<div class="bc"'+da(det[i])+'><em style="bottom:calc('+(lb+(x>0?0:0))+'% + 2px)">'+(x>0?T+'<s class="sx">+'+x+'</s>':v)+'</em>'
+      h+='<div class="bc"'+da(det[i])+'><em style="bottom:calc('+(lb+(x>0?0:0))+'% + 2px)">'+(x>0?T+'<s class="sx">+'+x+'</s>':v+(q?'<s class="sx">?</s>':''))+'</em>'
         +'<i class="'+(hit?"h":"")+'" style="height:'+pb+'%"></i>'
         +(x>0?'<u class="ss" style="bottom:'+pb+'%;height:'+Math.max(2,pt-pb)+'%"></u>':"")+'</div>';
     });
     h+='<div class="thr" style="bottom:'+t+'%"><span>+'+String(c.linea).replace(".",",")+'</span></div></div>';
     h+='<div class="k2f leg">Toca una barra para ver rival, sede y minutos.</div>';
-    h+='<div class="ssr">Con el supersub se habría cumplido en <b>'+hits+' de '+u.length+'</b> partidos (sin él, '+hits0+').</div>';
+    h+='<div class="ssr">'+(nc?'Con el supersub se habría cumplido en <b>'+hits+' de '+nc+'</b> partidos (sin él, '+hits0+').':'')+(nc<u.length?' Con «?»: '+(u.length-nc)+' sin dato del suplente, no se cuentan.':'')+'</div>';
     return h;
   }
   var b0=barras2;
