@@ -1,0 +1,32 @@
+name: Sonda 65 Primera parte en valueodds
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: manual
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sonda
+        run: python sonda65.py
+      - name: Guardar datos
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add sonda65.json
+          git commit -m "sonda65 valueodds 1a parte" || echo "sin cambios"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort || true
+            sleep 5
+          done
+          exit 1
