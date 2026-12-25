@@ -1,4 +1,4 @@
-"""Lanza las casas que usan el proxy de pago al empezar una pasada del radar y espera a que terminen,
+"""Lanza las casas que usan el proxy de pago (y Betway y Sportium, gratis, a primera hora) al empezar una pasada del radar y espera a que terminen,
 para que esa misma pasada (y la siguiente) use sus cuotas recien leidas.
 Cada casa se lanza UNA sola vez por franja: relanzar el radar a mano no gasta mas proxy.
 Lo ejecuta radar.yml. Sustituye a los horarios (cron) de betsson.yml, eldorado.yml y betinia.yml."""
@@ -11,9 +11,14 @@ from zoneinfo import ZoneInfo
 
 # franjas en hora de Madrid [desde, hasta): la primera pasada del radar de cada franja lanza la casa
 MANANA, TARDE, NOCHE = (9, 13), (16, 19), (21, 24)
+PRIMERA = (6, 9)      # pasada de las 7: solo casas sin proxy
 CASAS = {"betsson": [MANANA, TARDE, NOCHE],
          "eldorado": [MANANA, TARDE],
-         "betinia": [MANANA, TARDE, NOCHE]}
+         "betinia": [MANANA, TARDE, NOCHE],
+         # sin proxy: el resto del dia ya las relanza errores_bucle.py; aqui solo se cubre el hueco de la manana
+         "betway": [PRIMERA, MANANA],
+         "sportium": [PRIMERA]}
+SIN_ESPERA = {"sportium"}    # tarda unos 50 min: se lanza y la aprovecha la pasada siguiente
 ARCH = "casas_pago.json"     # hora del ultimo lanzamiento de cada casa
 ESPERA_MAX = int(os.environ.get("ESPERA_MAX", 15 * 60))   # s; si una casa tarda mas, el radar sigue sin ella
 CADA = int(os.environ.get("ESPERA_CADA", 20))
@@ -61,6 +66,7 @@ def main():
     lanz = leer(ARCH)
     t0 = time.time()
     pend = []
+    lanzadas = False
     for casa in CASAS:
         ini = inicio_franja(casa, ahora)
         if ini is None:
@@ -71,15 +77,19 @@ def main():
             continue
         r = sh("gh", "workflow", "run", casa + ".yml", "--ref", "main")
         if r.returncode == 0:
-            print("casas_pago:", casa, "| lanzada")
+            print("casas_pago:", casa, "| lanzada" + (" (no se espera)" if casa in SIN_ESPERA else ""))
             lanz[casa] = t0
-            pend.append(casa)
+            lanzadas = True
+            if casa not in SIN_ESPERA:
+                pend.append(casa)
         else:
             print("casas_pago:", casa, "| NO se pudo lanzar:", r.stderr.strip()[:150])
-    if not pend:
+    if not lanzadas:
         return
     # se apunta ya: aunque algo falle despues, no se repite el gasto en esta franja
     json.dump(lanz, open(ARCH, "w", encoding="utf-8"))
+    if not pend:
+        return
     while pend and time.time() - t0 < ESPERA_MAX:
         time.sleep(CADA)
         try:
