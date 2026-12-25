@@ -1,11 +1,7 @@
 name: Cuotas Betinia
 on:
   workflow_dispatch:
-  schedule:
-    # 10:30, 14:30 y 19:30 de Madrid, 30 min antes de una pasada del radar
-    - cron: "30 8 * * *"
-    - cron: "30 12 * * *"
-    - cron: "30 17 * * *"
+  # Sin horario propio: lo lanza el radar al empezar su pasada (casas_pago.py)
 permissions:
   contents: write
 concurrency:

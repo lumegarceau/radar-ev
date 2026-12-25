@@ -1,10 +1,7 @@
 name: Cuotas Eldorado
 on:
   workflow_dispatch:
-  schedule:
-    # 10:00 y 19:00 de Madrid, 10 min antes de una pasada del radar
-    - cron: "50 8 * * *"
-    - cron: "50 17 * * *"
+  # Sin horario propio: lo lanza el radar al empezar su pasada (casas_pago.py)
 permissions:
   contents: write
 concurrency:

@@ -39,6 +39,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Casas de pago (se lanzan aqui y se espera a sus cuotas)
+        run: python casas_pago.py
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
       - name: Instalar
         run: pip install "python-socketio[client]" websocket-client
       - name: Calcular radar
