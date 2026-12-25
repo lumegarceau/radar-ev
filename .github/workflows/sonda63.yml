@@ -1,0 +1,36 @@
+name: Sonda 63 Primera parte por liga
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: manual
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sonda
+        run: python sonda63.py
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          LIMITE: "300"
+          TIEMPO: "1200"
+      - name: Guardar datos
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add sonda63.json
+          git commit -m "sonda63 primera parte" || echo "sin cambios"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort || true
+            sleep 5
+          done
+          exit 1
