@@ -5,6 +5,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import urllib.parse
 from datetime import datetime, timedelta, timezone
 
@@ -20,6 +21,8 @@ HORAS = 72            # partidos que empiezan en las proximas 72 h (el radar mir
 MAX_EVENTOS = 70
 PAISES_EXTRA = ["brasil", "belgica", "alemania", "turquia", "dinamarca"]
 LIMITE_S = 25 * 60
+ESPERA_EXTRA = 12     # s de mas que se espera a un pais cuyos partidos no aparecen (esperar no gasta datos)
+DIAS_VISTO = 7        # solo se recarga un pais si trajo partidos hace menos de estos dias (no gastar en ligas paradas)
 # etiqueta exacta del mercado de jugador -> estadistica del radar
 STAT = {"Total de tiros al arco": "sot", "Total de tiros": "shots",
         "Faltas cometidas": "fouls"}
@@ -67,6 +70,30 @@ def eventos_de(json_txt, acum):
             for v in x:
                 busca(v, prof + 1)
     busca(j)
+
+
+def tramos(e):
+    """Tramos del enlace del partido, sin acentos: futbol/belgica/liga/partido -> [futbol, belgica, liga, partido]."""
+    s = urllib.parse.unquote(str(e.get("slug") or "")).lower()
+    s = "".join(c for c in unicodedata.normalize("NFD", s) if not unicodedata.combining(c))
+    return [t for t in s.split("/") if t]
+
+
+def es_futbol(e):
+    return "futbol" in tramos(e)[:2]
+
+
+def n_pais(evs, pais):
+    return sum(1 for e in list(evs.values()) if es_futbol(e) and
+               any(t == pais or t.startswith(pais + "-") for t in tramos(e)[1:-1]))
+
+
+def paises_vistos():
+    """{pais: ultima vez (epoch) que trajo partidos}, guardado en la pasada anterior."""
+    try:
+        return dict(json.load(open(ARCH, encoding="utf-8")).get("paises") or {})
+    except Exception:
+        return {}
 
 
 def id_evento(e):
@@ -200,12 +227,29 @@ def main():
                 pass
         pg.wait_for_timeout(15000)
         # paginas de pais con las ligas que el listado general no trae
-        for pais in PAISES_EXTRA:
+        vistos = paises_vistos()
+
+        def abrir(pais):
             try:
                 pg.goto(LISTADO + "/" + pais, timeout=60000, wait_until="domcontentloaded")
                 pg.wait_for_timeout(8000)
             except Exception as ex:
                 print("betsson: pais", pais, "falla", repr(ex)[:60])
+            t1 = time.time()
+            while not n_pais(evs, pais) and time.time() - t1 < ESPERA_EXTRA:
+                pg.wait_for_timeout(1000)
+
+        for pais in PAISES_EXTRA:
+            abrir(pais)
+            nota = ""
+            if not n_pais(evs, pais) and time.time() - vistos.get(pais, 0) < DIAS_VISTO * 86400:
+                mb = BYTES[0]
+                abrir(pais)
+                nota = " | reintentado (%.1f MB mas)" % ((BYTES[0] - mb) / 1048576.0)
+            n = n_pais(evs, pais)
+            if n:
+                vistos[pais] = time.time()
+            print("betsson: pais", pais, "| partidos en el listado:", n, nota)
         NEV[0] = len(evs)
         print("betsson: eventos tras paginas de pais:", len(evs))
         h = {k: v for k, v in hdr.items()
@@ -229,6 +273,14 @@ def main():
             if e.get("phase") == "Live":
                 continue
             sel.append(e)
+        # solo futbol. Si ningun enlace tiene la forma futbol/..., no se filtra nada (mejor leer de mas que perder partidos)
+        if any(es_futbol(e) for e in evs.values()):
+            n0 = len(sel)
+            sel = [e for e in sel if es_futbol(e)]
+            print("betsson: descartados por no ser futbol:", n0 - len(sel))
+        else:
+            print("betsson: AVISO, no se reconoce el deporte en los enlaces; no se filtra. Ejemplos:",
+                  [str(e.get("slug"))[:70] for e in list(evs.values())[:3]])
         sel = sel[:MAX_EVENTOS]
         print("betsson: partidos a leer:", len(sel))
         partidos = []
@@ -265,11 +317,11 @@ def main():
                                  "jugador": [[k[0], k[1], k[2], c] for k, c in sorted(jug.items())]})
         br.close()
     if partidos:
-        json.dump({"ts": time.time(), "partidos": partidos}, open(ARCH, "w", encoding="utf-8"),
+        json.dump({"ts": time.time(), "partidos": partidos, "paises": vistos}, open(ARCH, "w", encoding="utf-8"),
                   ensure_ascii=False)
     elif NEV[0] > 0:
         # la web responde y lista partidos, pero ninguno tiene cuotas de jugador en la ventana (p. ej. Navidad): no es un fallo
-        json.dump({"ts": time.time(), "partidos": [], "vacio_legit": True}, open(ARCH, "w", encoding="utf-8"),
+        json.dump({"ts": time.time(), "partidos": [], "vacio_legit": True, "paises": vistos}, open(ARCH, "w", encoding="utf-8"),
                   ensure_ascii=False)
         print("betsson: sin partidos con cuotas de jugador en la ventana (la web responde); guardado vacio legitimo")
     print("betsson: partidos con cuotas:", len(partidos),
