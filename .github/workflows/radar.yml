@@ -45,6 +45,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+      - name: Recuperar las cuotas de la pasada anterior (rama cuotas)
+        run: |
+          if git fetch -q --depth 1 origin cuotas; then
+            for f in cuotas_j.json cuotas_e.json; do
+              git show FETCH_HEAD:$f > /tmp/$f 2>/dev/null && mv /tmp/$f $f || echo "sin $f en la rama cuotas"
+            done
+          else
+            echo "todavia no hay rama cuotas"
+          fi
+        continue-on-error: true
       - name: Instalar
         run: pip install "python-socketio[client]" websocket-client
       - name: Calcular radar
@@ -133,13 +143,44 @@ jobs:
         if: always()
         run: python podar_errores.py
         continue-on-error: true
+      - name: Guardar cuotas en su rama (solo la ultima version, para no engordar el repositorio)
+        id: cuotas
+        if: always()
+        run: |
+          rm -rf /tmp/pubc && mkdir /tmp/pubc
+          cp cuotas_j.json cuotas_e.json /tmp/pubc/
+          cd /tmp/pubc
+          git init -q -b cuotas
+          git config user.name "radar-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "cuotas"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for i in 1 2 3; do
+            git push -q -f origin cuotas && echo "cuotas guardadas en su rama" && exit 0
+            sleep 5
+          done
+          exit 1
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Guardar datos
         if: always()
+        env:
+          CUOTAS_OK: ${{ steps.cuotas.outcome }}
         run: |
           git config user.name "radar-bot"
           git config user.email "bot@users.noreply.github.com"
           git rm -r -q --cached __pycache__ || true
           git add -A
+          # las cuotas ya no van en la rama principal (si no se pudieron guardar en la suya, se deja todo como estaba)
+          if [ "$CUOTAS_OK" = "success" ]; then
+            git rm -q -f --ignore-unmatch cuotas_j.json cuotas_e.json
+          else
+            for f in cuotas_j.json cuotas_e.json; do
+              git cat-file -e HEAD:$f 2>/dev/null || git reset -q -- $f || true
+            done
+          fi
           git commit -m "radar" || echo "sin cambios"
           for i in 1 2 3; do
             git pull --rebase -X theirs && git push && exit 0
