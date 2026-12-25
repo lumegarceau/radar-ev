@@ -1,8 +1,6 @@
 {
- "ts": 1798155074.2808475,
- "problemas": [
-  "Props de jugador: la ultima pasada no ha leido cuotas de Winamax."
- ],
+ "ts": 1798180381.7730412,
+ "problemas": [],
  "estado": {
   "sportium": {
    "ceros": 0,
@@ -16,7 +14,7 @@
   },
   "betsson": {
    "ceros": 0,
-   "max": 11,
+   "max": 9,
    "bajos": 0
   },
   "betway": {
@@ -35,7 +33,5 @@
    "bajos": 0
   }
  },
- "avisados": {
-  "props": 1798155074.2808475
- }
+ "avisados": {}
 }
