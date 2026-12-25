@@ -127,7 +127,8 @@ def surebets():
             continue
         m, ca, qa, cb, qb = mej
         mk = {"corners": "córners", "cards": "tarjetas", "shots": "remates", "sot": "remates a puerta",
-              "fouls": "faltas", "offsides": "fueras de juego", "goals": "goles"}.get(r.get("mercado"), r.get("mercado"))
+              "fouls": "faltas", "offsides": "fueras de juego", "goals": "goles", "goals1": "goles 1ª parte",
+              "corners1": "córners 1ª parte", "cards1": "tarjetas 1ª parte"}.get(r.get("mercado"), r.get("mercado"))
         quien = ("%s de %s" % (mk, r.get("equipo"))) if r.get("tipo") == "eq" else ("%s del partido" % mk)
         ln = ("%g" % r.get("linea")).replace(".", ",")
         out.append({

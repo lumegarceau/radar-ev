@@ -5,7 +5,7 @@
   var VENTANA=120*60*1000;           // un reporte solo elimina la cuota si se hace dentro de estos minutos desde la publicación
   var SB={ts:null,rows:null,t:0,carg:false},REP={},CFG={min:1,x1:true,casa:"",imp:100};
   var SBURL="https://raw.githubusercontent.com/lumegarceau/radar-ev/datos/surebets.json";
-  var MK={corners:"córners",cards:"tarjetas",shots:"remates",sot:"remates a puerta",fouls:"faltas",offsides:"fueras de juego",goals:"goles",saves:"paradas",tk:"entradas",drawn:"faltas recibidas"};
+  var MK={corners:"córners",cards:"tarjetas",shots:"remates",sot:"remates a puerta",fouls:"faltas",offsides:"fueras de juego",goals:"goles",goals1:"goles 1ª parte",corners1:"córners 1ª parte",cards1:"tarjetas 1ª parte",saves:"paradas",tk:"entradas",drawn:"faltas recibidas"};
   try{var c0=JSON.parse(localStorage.getItem("rev_sb")||"{}");if(c0.min>=0)CFG.min=c0.min;if(c0.x1===false)CFG.x1=false;if(c0.casa)CFG.casa=String(c0.casa);if(c0.imp>0)CFG.imp=c0.imp}catch(e){}
   function gcfg(){try{localStorage.setItem("rev_sb",JSON.stringify(CFG))}catch(e){}}
   function adm(){return !!(window.CUENTA&&CUENTA.admin)}

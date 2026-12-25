@@ -44,7 +44,8 @@ def frescas(j, ahora, vistas):
     out = {}
     for m in j.get("markets") or []:
         t = m.get("type")
-        if m.get("period") != "full_time" or m.get("settlement_label"):
+        p1 = m.get("period") == "first_half"
+        if (m.get("period") != "full_time" and not p1) or m.get("settlement_label"):
             continue
         try:
             ln = float(m["line"])
@@ -53,13 +54,14 @@ def frescas(j, ahora, vistas):
         if abs(ln % 1 - 0.5) > 0.001:
             continue
         kind = (m.get("participant") or {}).get("kind")
-        if t in rv.STAT and kind == "team":
-            clave = ("eq", rv.STAT[t], (m.get("participant") or {}).get("team_side"))
-        elif t in rv.TOT and kind == "none":
-            clave = ("tot", rv.TOT[t], "total")
+        ST, TO = (rv.STAT_1A, rv.TOT_1A) if p1 else (rv.STAT, rv.TOT)
+        if t in ST and kind == "team":
+            clave = ("eq", ST[t], (m.get("participant") or {}).get("team_side"))
+        elif t in TO and kind == "none":
+            clave = ("tot", TO[t], "total")
         else:
             continue
-        if clave[1] == "cards" and not rv.tarjetas_ok(m):
+        if clave[1] in ("cards", "cards1") and not rv.tarjetas_ok(m):
             continue
         for s in m.get("selections") or []:
             code = s.get("code")

@@ -45,7 +45,7 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
   ].join("");
   document.head.appendChild(st);
   var MKJ={sot:"remates a puerta",shots:"remates",drawn:"faltas recibidas",tk:"entradas",goals:"gol"};
-  var MKE={corners:"córners",cards:"tarjetas",shots:"remates",sot:"remates a puerta",fouls:"faltas",mas_corners:"Más córners que el rival",mas_fouls:"Más faltas que el rival",mas_cards:"Más tarjetas que el rival",mas_offsides:"Más fueras de juego que el rival"};
+  var MKE={goals1:"goles en la 1ª parte",corners:"córners",cards:"tarjetas",shots:"remates",sot:"remates a puerta",fouls:"faltas",mas_corners:"Más córners que el rival",mas_fouls:"Más faltas que el rival",mas_cards:"Más tarjetas que el rival",mas_offsides:"Más fueras de juego que el rival"};
   var NIV=[["dificil","Difíciles"],["medio","Medios"],["facil","Fáciles"]];
   function E(s){return typeof esc==="function"?esc(s):String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   function f2(x){return Number(x).toFixed(2).replace(".",",")}

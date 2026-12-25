@@ -278,3 +278,37 @@ def leer(j):
                 if nom:
                     acumular(jug, (stat, nom, ln), cu)
     return eq, tot, jug
+
+
+STAT_1A = {"team_goals": "goals1", "team_corners": "corners1", "team_cards": "cards1"}
+TOT_1A = {"total_goals": "goals1", "total_corners": "corners1", "total_cards": "cards1"}
+
+
+def leer_1a(j):
+    """Mercados de la PRIMERA PARTE (goles, corners y tarjetas; de equipo y totales), con las mismas claves que
+    usa radar.py: {("eq"|"tot", stat, lado, linea, sentido): {casa: cuota}}."""
+    nombres = {k: v.get("name", k) for k, v in (j.get("bookmakers") or {}).items()}
+    out = {}
+    ahora = time.time()
+    for m in j.get("markets") or []:
+        if m.get("period") != "first_half" or m.get("settlement_label"):
+            continue
+        try:
+            ln = float(m["line"])
+        except Exception:
+            continue
+        if abs(ln % 1 - 0.5) > 0.001:
+            continue
+        t = m.get("type")
+        pt = m.get("participant") or {}
+        if t in STAT_1A and pt.get("kind") == "team" and pt.get("team_side") in ("home", "away"):
+            kind, stat, lado = "eq", STAT_1A[t], pt["team_side"]
+        elif t in TOT_1A and pt.get("kind") == "none":
+            kind, stat, lado = "tot", TOT_1A[t], "total"
+        else:
+            continue
+        if stat == "cards1" and not tarjetas_ok(m):
+            continue
+        for code, cu in cotizar(m, nombres, ahora).items():
+            acumular(out, (kind, stat, lado, ln, code), cu)
+    return out

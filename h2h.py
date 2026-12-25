@@ -22,7 +22,8 @@ MAX_H2H = 10               # ultimos enfrentamientos que se miran
 MAX_ANOS = 6
 STATS_J = ["sot", "shots", "drawn", "fouls", "tk", "goals"]
 STATS_E = ["corners", "cards", "shots", "sot", "fouls"]
-MAXN = {"corners": 16, "cards": 8, "shots": 25, "sot": 12, "fouls": 25}
+MAXN = {"corners": 16, "cards": 8, "shots": 25, "sot": 12, "fouls": 25, "goals1": 4}
+PRUEBAS = ("goals1",)      # mercados en pruebas: en la app solo los ve el administrador
 
 
 def cargar_ligas():
@@ -186,10 +187,13 @@ for f in fixtures:
                            "duda": bj.get(pid) or None})
                 items.append(it)
         # ---- equipo
-        for s in STATS_E:
+        for s in STATS_E + ["goals1"]:
             vals = []
             for x in ok:
-                v = (st.get(x["fixture"]["id"]) or {}).get(str(tid), {}).get(s)
+                if s == "goals1":      # goles al descanso: vienen en el propio partido
+                    v = ((x.get("score") or {}).get("halftime") or {}).get("home" if x["teams"]["home"]["id"] == tid else "away")
+                else:
+                    v = (st.get(x["fixture"]["id"]) or {}).get(str(tid), {}).get(s)
                 if v is not None:
                     vals.append((v, x["teams"]["home"]["id"] == tid, x["fixture"]["date"][:10]))
             r = mejor_escalon([(a, b) for a, b, _ in vals], MAXN[s], es_local)
@@ -208,6 +212,8 @@ for f in fixtures:
                        "mejor": m["c"], "casa": m["b"],
                        "serie": [{"v": v, "l": 1 if fl else 0, "f": fe} for v, fl, fe in reversed(vals)
                                  if alc == "total" or fl == es_local]})
+            if s in PRUEBAS:
+                it["pruebas"] = 1
             items.append(it)
         # ---- MAYOR NUMERO: mas corners/faltas/tarjetas/fueras de juego que el rival en los H2H
         rid = (f["a"] if es_local else f["h"])["id"]
@@ -235,4 +241,5 @@ for f in fixtures:
 items.sort(key=lambda i: (-(i["aciertos"] / i["total"]), -i["total"], i["ts"]))
 json.dump({"updated_at": datetime.now(MAD).strftime("%Y-%m-%d %H:%M"), "n_partidos": len(fixtures),
            "items": items}, open("h2h.json", "w"), ensure_ascii=False, separators=(",", ":"))
+print("h2h: goles 1a parte (en pruebas):", sum(1 for i in items if i["mercado"] == "goals1"))
 print("h2h:", len(items), "peticiones API:", gasto[0])

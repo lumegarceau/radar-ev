@@ -73,7 +73,12 @@ NOM = {
     "offsides": "fueras de juego",
 }
 memo = {}
-G1 = {}   # goles de la 1a parte (total del partido) por partido: solo para el detector de errores, nunca para los picks
+C1 = {}   # cuotas de la 1a PARTE por partido (mismas claves que las normales). Solo Errores, Surebets y H2H: nunca crean picks
+NOM1 = {"goals1": "goles", "corners1": "córners", "cards1": "tarjetas"}
+AF1 = {"Goals Over/Under First Half": ("tot", "goals1", "total"),
+       "Home Team Total Goals(1st Half)": ("eq", "goals1", "home"),
+       "Away Team Total Goals(1st Half)": ("eq", "goals1", "away"),
+       "Total Corners (1st Half)": ("tot", "corners1", "total")}
 
 
 def _pm_eq(kind, hl0, hv0, stat, ln, sent, lado):
@@ -119,8 +124,8 @@ def cuotas_af(fid):
                     kind, lado = "eq", "away"
                 elif b["name"] == "Corners Over Under":
                     kind, lado = "tot", "total"
-                elif b["name"] == "Goals Over/Under First Half":
-                    kind, lado = "g1", "total"
+                elif b["name"] in AF1:
+                    kind, lado = "1a", None
                 else:
                     continue
                 for v in b["values"]:
@@ -134,8 +139,8 @@ def cuotas_af(fid):
                         continue
                     if abs(ln % 1 - 0.5) > 0.001:
                         continue
-                    if kind == "g1":
-                        d = G1.setdefault(fid, {}).setdefault((ln, t[0].lower()), {})
+                    if kind == "1a":
+                        d = C1.setdefault(fid, {}).setdefault(AF1[b["name"]] + (ln, t[0].lower()), {})
                     else:
                         k = (kind, "corners", lado, ln, t[0].lower())
                         d = out.setdefault(k, {})
@@ -258,6 +263,7 @@ for lid, (pais, liga) in LIGAS.items():
         iso = x["fixture"]["date"]
         dt = datetime.fromisoformat(iso).astimezone(MAD)
         cu = {}
+        vo1 = {}
         o = rv.emparejar(loc["name"], vis["name"], dt, vo)
         if o:
             ruta = "/api/v1/fixtures/" + str(rv.idde(o))
@@ -265,10 +271,16 @@ for lid, (pais, liga) in LIGAS.items():
             if j:
                 eqv, totv, _ = rv.leer(j)
                 cu = desde_vo(eqv, totv)
+                try:
+                    vo1 = rv.leer_1a(j)
+                except Exception as e_1a:
+                    print("valueodds 1a parte fallo:", repr(e_1a)[:80])
                 con_vo += 1
         else:
             sin_par.append(loc["name"] + " v " + vis["name"])
         cu = unir(cu, cuotas_af(x["fixture"]["id"]))
+        if vo1 or x["fixture"]["id"] in C1:      # como arriba: manda valueodds y API-Football solo anade las casas que faltan
+            C1[x["fixture"]["id"]] = unir(vo1, C1.get(x["fixture"]["id"], {}))
         w = buscar_wina(loc["name"], vis["name"], dt, wm)
         if w:
             con_wi += 1
@@ -291,7 +303,7 @@ for lid, (pais, liga) in LIGAS.items():
             hl0 = hv0 = []
         try:
             _g = {}
-            for (kind_, stat_, lado_, ln_, sent_), q_ in cu.items():
+            for (kind_, stat_, lado_, ln_, sent_), q_ in list(cu.items()) + list(C1.get(x["fixture"]["id"], {}).items()):
                 if sent_ in ("over", "under") and kind_ in ("eq", "tot") and q_:
                     _g.setdefault((kind_, stat_, lado_, ln_), {})[sent_] = q_
             for (kind_, stat_, lado_, ln_), v_ in _g.items():
@@ -332,7 +344,8 @@ for lid, (pais, liga) in LIGAS.items():
         try:
             ALLE[str(x["fixture"]["id"])] = {
                 "%s|%d|%d" % (k[1], loc["id"] if k[2] == "home" else vis["id"], int(k[3] + 0.5)): dict(q_)
-                for k, q_ in cu.items() if k[0] == "eq" and k[4] == "over"}
+                for k, q_ in list(cu.items()) + list(C1.get(x["fixture"]["id"], {}).items())
+                if k[0] == "eq" and k[4] == "over"}
         except Exception as e_all:
             print("cuotas_e fallo:", repr(e_all)[:80])
         try:
@@ -361,21 +374,25 @@ for lid, (pais, liga) in LIGAS.items():
                     q)
         except Exception as e_det:
             print("detector (equipo) fallo:", repr(e_det)[:100])
-        # ---- GOLES DE LA 1a PARTE (en pruebas): solo registro de errores de cuota; no crea picks ni se publica solo
+        # ---- PRIMERA PARTE (en pruebas): goles, corners y tarjetas; solo registro de errores, no crea picks ni se publica solo
         try:
-            for (ln, sent), q in G1.get(x["fixture"]["id"], {}).items():
-                det.registrar(
-                    "%s|tot|goals1|total|%s|%s" % (x["fixture"]["id"], ln, sent),
-                    {"tipo": "total", "fixture": x["fixture"]["id"], "pais": pais,
-                     "liga": liga, "local": loc["name"], "visitante": vis["name"],
-                     "inicio": dt.isoformat(timespec="minutes"),
-                     "mercado": "goals1", "linea": ln, "sentido": sent, "pruebas": True,
-                     "suceso": "Total del partido" + (" +" if sent == "over" else " menos de ") + fl(ln) + " goles en la 1ª parte",
-                     "hist": {"loc": referencia(hl0, "goals1", ln, sent, True, True),
-                              "vis": referencia(hv0, "goals1", ln, sent, False, True)}},
-                    q)
+            for (kind, stat, lado, ln, sent), q in C1.get(x["fixture"]["id"], {}).items():
+                es_l0 = lado == "home"
+                nombre_e = "Total del partido" if kind == "tot" else (loc if es_l0 else vis)["name"]
+                ctx = {"tipo": "equipo" if kind == "eq" else "total", "fixture": x["fixture"]["id"], "pais": pais,
+                       "liga": liga, "local": loc["name"], "visitante": vis["name"],
+                       "inicio": dt.isoformat(timespec="minutes"),
+                       "mercado": stat, "linea": ln, "sentido": sent, "pruebas": True,
+                       "suceso": nombre_e + (" +" if sent == "over" else " menos de ") + fl(ln) + " " + NOM1[stat] + " en la 1ª parte"}
+                if stat == "goals1":      # de corners y tarjetas aun no hay historial de 1a parte: no se pone referencia
+                    if kind == "eq":
+                        ctx["hist"] = {"eq": referencia(hl0 if es_l0 else hv0, stat, ln, sent, es_l0)}
+                    else:
+                        ctx["hist"] = {"loc": referencia(hl0, stat, ln, sent, True, True),
+                                       "vis": referencia(hv0, stat, ln, sent, False, True)}
+                det.registrar("%s|%s|%s|%s|%s|%s" % (x["fixture"]["id"], kind, stat, lado, ln, sent), ctx, q)
         except Exception as e_g1:
-            print("detector (goles 1a parte) fallo:", repr(e_g1)[:100])
+            print("detector (1a parte) fallo:", repr(e_g1)[:100])
         hl = hist(loc["id"])
         hv = hist(vis["id"])
         if not hl or not hv:
@@ -504,14 +521,17 @@ for lid, (pais, liga) in LIGAS.items():
             })
 
 try:
-    _g1c = {}
-    for _m in G1.values():
-        for _c in {c for q in _m.values() for c in q}:
-            _g1c[_c] = _g1c.get(_c, 0) + 1
-    print("goles 1a parte: partidos con cuota", len(G1), "| por casa", _g1c,
-          "| posibles errores", sum(1 for k in det.PASADA if "|goals1|" in k))
+    for _st in NOM1:
+        _con = [m for m in C1.values() if any(k[1] == _st for k in m)]
+        _cs = {}
+        for _m in _con:
+            for _c in {c for k, q in _m.items() if k[1] == _st for c in q}:
+                _cs[_c] = _cs.get(_c, 0) + 1
+        print("1a parte", NOM1[_st], "| partidos con cuota", len(_con), "| por casa", dict(sorted(_cs.items(), key=lambda t: -t[1])),
+              "| en registro de errores", sum(1 for k in det.PASADA if "|%s|" % _st in k),
+              "| cruces de surebet", sum(1 for s in SURE if s["mercado"] == _st))
 except Exception as e_g1:
-    print("goles 1a parte: resumen fallo", repr(e_g1)[:80])
+    print("1a parte: resumen fallo", repr(e_g1)[:80])
 try:
     det.guardar(("equipo", "total"))
 except Exception as e_det:

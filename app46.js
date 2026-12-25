@@ -7,7 +7,7 @@
   function num(v){v=String(v==null?"":v).replace(",",".").trim();if(v==="")return null;var n=parseFloat(v);return isNaN(n)?null:n}
   function f2(x){return Number(x).toFixed(2).replace(".",",")}
   var MKJ={sot:"remates a puerta",shots:"remates",drawn:"faltas recibidas",tk:"entradas",goals:"goles",fouls:"faltas",saves:"paradas"};
-  var MKE={corners:"córners",cards:"tarjetas",shots:"remates",sot:"remates a puerta",fouls:"faltas"};
+  var MKE={goals1:"goles en la 1ª parte",corners:"córners",cards:"tarjetas",shots:"remates",sot:"remates a puerta",fouls:"faltas"};
   function mkt(x){
     if(x.tipo==="jugador"){
       if(x.mercado==="goals")return x.n>1?x.n+"+ goles":"Marca gol";

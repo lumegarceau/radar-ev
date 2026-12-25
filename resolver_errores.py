@@ -15,6 +15,20 @@ NULAS = ("PST", "CANC", "ABD", "AWD", "WO")
 FIN = ("FT", "AET", "PEN")
 
 
+def stats_1a(fid):
+    """Corners y tarjetas de la 1a parte por equipo. Lo que la API no da no se rellena."""
+    out = {}
+    for t in api("/fixtures/statistics", fixture=fid, half="true") or []:
+        v = {s["type"]: s.get("value") for s in t.get("statistics_1h") or []}
+        d = {}
+        if v.get("Corner Kicks") is not None:
+            d["corners1"] = v["Corner Kicks"]
+        if v.get("Yellow Cards") is not None:
+            d["cards1"] = v["Yellow Cards"] + (v.get("Red Cards") or 0)      # mismo criterio que rmodelo.stats
+        out[str(t["team"]["id"])] = d
+    return out
+
+
 def valor_equipo(r, key, fx, st, th, ta):
     m = r["mercado"]
     if r["tipo"] == "total":
@@ -31,6 +45,8 @@ def valor_equipo(r, key, fx, st, th, ta):
     lado = key.split("|")[3]
     if m == "goals":
         return fx["goals"][lado]
+    if m == "goals1":
+        return ((fx.get("score") or {}).get("halftime") or {}).get(lado)
     return (st.get(str(th if lado == "home" else ta)) or {}).get(m)
 
 
@@ -73,6 +89,9 @@ def main():
         hay_e = any(sel[k]["tipo"] != "jugador" for k in ks)
         hay_j = any(sel[k]["tipo"] == "jugador" for k in ks)
         st = rmodelo.stats(fid, True) if hay_e else {}
+        if any(sel[k]["mercado"] in ("corners1", "cards1") for k in ks):
+            for t_, d_ in stats_1a(fid).items():
+                st[t_] = {**(st.get(t_) or {}), **d_}
         pj = rjug.jugadores_fixture(fid, True) if hay_j else {}
         al = alineacion(fid) if hay_j else None
         for k in ks:
