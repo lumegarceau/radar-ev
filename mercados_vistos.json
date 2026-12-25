@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-25 10:40",
+ "updated_at": "2026-12-25 11:59",
  "mercados": {
   "Corners 1x2": {
    "casas": [
@@ -15,7 +15,7 @@
     "Draw",
     "Away"
    ],
-   "partidos": 1140
+   "partidos": 1158
   },
   "Corners Over Under": {
    "casas": [
@@ -30,7 +30,7 @@
     "Over 8.5",
     "Under 8.5"
    ],
-   "partidos": 1212
+   "partidos": 1230
   },
   "Corners Asian Handicap": {
    "casas": [
@@ -44,7 +44,7 @@
     "Home -0.5",
     "Away -0.5"
    ],
-   "partidos": 1101
+   "partidos": 1116
   },
   "Home Corners Over/Under": {
    "casas": [
@@ -58,7 +58,7 @@
     "Over 4.5",
     "Under 4.5"
    ],
-   "partidos": 1150
+   "partidos": 1165
   },
   "Away Corners Over/Under": {
    "casas": [
@@ -72,7 +72,7 @@
     "Over 4.5",
     "Under 4.5"
    ],
-   "partidos": 1150
+   "partidos": 1165
   },
   "Total Corners (3 way)": {
    "casas": [
@@ -87,7 +87,7 @@
     "Over 2",
     "Under 2"
    ],
-   "partidos": 517
+   "partidos": 523
   },
   "Total Corners (1st Half)": {
    "casas": [
@@ -102,7 +102,7 @@
     "Over 4",
     "Under 4"
    ],
-   "partidos": 1150
+   "partidos": 1165
   },
   "Cards European Handicap": {
    "casas": [
@@ -113,7 +113,7 @@
     "Away +0",
     "Draw +0"
    ],
-   "partidos": 151
+   "partidos": 154
   },
   "Cards Over/Under": {
    "casas": [
@@ -128,7 +128,7 @@
     "Over 5.5",
     "Under 5.5"
    ],
-   "partidos": 510
+   "partidos": 522
   },
   "Cards Asian Handicap": {
    "casas": [
@@ -140,7 +140,7 @@
     "Home +0",
     "Away +0"
    ],
-   "partidos": 356
+   "partidos": 365
   },
   "Home Team Total Cards": {
    "casas": [
@@ -151,7 +151,7 @@
     "Over 2.5",
     "Under 2.5"
    ],
-   "partidos": 246
+   "partidos": 252
   },
   "Away Team Total Cards": {
    "casas": [
@@ -162,7 +162,7 @@
     "Over 2.5",
     "Under 2.5"
    ],
-   "partidos": 246
+   "partidos": 252
   },
   "Corners. European Handicap": {
    "casas": [
@@ -173,7 +173,7 @@
     "Away -1",
     "Draw -1"
    ],
-   "partidos": 273
+   "partidos": 276
   },
   "Player Fouls Committed": {
    "casas": [
@@ -187,7 +187,7 @@
     "Sebastian Caceres - 1",
     "Sebastian Caceres - 2"
    ],
-   "partidos": 207
+   "partidos": 210
   },
   "Corners. Total (Range)": {
    "casas": [
@@ -200,7 +200,7 @@
     "12 - 14",
     "Over 14"
    ],
-   "partidos": 273
+   "partidos": 276
   },
   "Corners Race To": {
    "casas": [
@@ -214,7 +214,7 @@
     "Away 5",
     "Draw 5"
    ],
-   "partidos": 273
+   "partidos": 276
   },
   "Multicorners": {
    "casas": [
@@ -224,7 +224,7 @@
     "Over 16.5",
     "Under 16.5"
    ],
-   "partidos": 273
+   "partidos": 276
   },
   "Corners. total between 0 and 10m": {
    "casas": [
@@ -234,7 +234,7 @@
     "Over 0.5",
     "Under 0.5"
    ],
-   "partidos": 273
+   "partidos": 276
   },
   "First Card Received (3 way)": {
    "casas": [
@@ -245,7 +245,7 @@
     "Draw",
     "Away"
    ],
-   "partidos": 138
+   "partidos": 141
   },
   "Cards over/under between 0 and 10 m": {
    "casas": [
@@ -255,7 +255,7 @@
     "Over",
     "Under"
    ],
-   "partidos": 151
+   "partidos": 154
   },
   "Player Cards (Booked)": {
    "casas": [
@@ -269,7 +269,7 @@
     "Alex Calatrava",
     "Hugo Gonzalez"
    ],
-   "partidos": 153
+   "partidos": 156
   },
   "Corners. Odd/Even": {
    "casas": [
@@ -280,7 +280,7 @@
     "Odd",
     "Even"
    ],
-   "partidos": 353
+   "partidos": 359
   },
   "Corners. Double Chance": {
    "casas": [
@@ -291,7 +291,7 @@
     "Home/Away",
     "Draw/Away"
    ],
-   "partidos": 273
+   "partidos": 276
   },
   "Offsides Total": {
    "casas": [
@@ -301,7 +301,7 @@
     "Over 3.5",
     "Under 3.5"
    ],
-   "partidos": 29
+   "partidos": 30
   },
   "Offsides Home Total": {
    "casas": [
@@ -311,7 +311,7 @@
     "Over 1.5",
     "Under 1.5"
    ],
-   "partidos": 29
+   "partidos": 30
   },
   "Offsides Away Total": {
    "casas": [
@@ -323,7 +323,7 @@
     "Over 2.5",
     "Under 2.5"
    ],
-   "partidos": 29
+   "partidos": 30
   }
  }
 }
