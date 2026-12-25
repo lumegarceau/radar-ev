@@ -1,4 +1,6 @@
 import json
+import os
+import tempfile
 from rcommon import calibrar
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -34,6 +36,45 @@ def inicio_de(hora, ahora):
         return t
     except Exception:
         return None
+
+
+def clave_linea(r):
+    """Clave de la linea del pick en el detector, o None si no se puede saber (p. ej. mas corners que el rival)."""
+    try:
+        f, m = r["fixture"], r["mercado"]
+        if r["tipo"] == "jugador":
+            return "%s|jug|%s|%s|%s" % (f, m, r["pid"], r["linea"]) if r.get("pid") is not None else None
+        if r.get("sentido") not in ("over", "under"):
+            return None
+        if r["tipo"] == "total":
+            return "%s|tot|%s|total|%s|%s" % (f, m, r["linea"], r["sentido"])
+        lado = {r["hid"]: "home", r["aid"]: "away"}.get(r["tid"])
+        return "%s|eq|%s|%s|%s|%s" % (f, m, lado, r["linea"], r["sentido"]) if lado else None
+    except Exception:
+        return None
+
+
+def poner_cierres(sel):
+    """r["cierre"] = mejor cuota de la ultima pasada con cuota antes del partido, aunque el pick ya no salga
+    en el radar. Solo cuotas leidas de verdad: si no hay, no se pone. No toca primera / max / ultima."""
+    pasada = cargar(os.path.join(tempfile.gettempdir(), "cierre_pasada.json"), {})
+    n = pend = 0
+    for r in sel.values():
+        if r.get("estado") != "pendiente":
+            continue
+        pend += 1
+        o = pasada.get(clave_linea(r))
+        if o and datetime.fromisoformat(o["t"]) < datetime.fromisoformat(r["inicio"]):
+            r["cierre"] = o
+            n += 1
+    # una sola vez: cierres de picks antiguos sacados de las copias de cuotas que habia en GitHub ("rec")
+    rec = 0
+    for k, o in cargar("cierres_recuperados.json", {}).items():
+        r = sel.get(k)
+        if r and not r.get("cierre") and o["t"] > r["ultima"]["t"]:
+            r["cierre"] = dict(o, rec=True)
+            rec += 1
+    print("cierre de picks: apuntados", n, "de", pend, "pendientes | lineas leidas", len(pasada), "| antiguos recuperados", rec)
 
 
 def mejor(c):
@@ -190,6 +231,10 @@ if not meta.get("limpieza_kirolbet"):
             r["vigente"] = False
             limpiadas += 1
     meta["limpieza_kirolbet"] = True
+try:
+    poner_cierres(sel)
+except Exception as e:
+    print("cierre de picks: fallo controlado", repr(e)[:100])
 meta["updated_at"] = radar.get("updated_at")
 meta["v"] = 9
 json.dump(H, open(FH, "w"), ensure_ascii=False)

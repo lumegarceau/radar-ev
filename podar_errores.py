@@ -1,5 +1,8 @@
 """Mantiene errores.json por debajo del limite de GitHub (100 MB por archivo) SIN BORRAR NADA.
-- errores.json conserva solo los ultimos CONSERVAR_DIAS dias (registros completos).
+- errores.json conserva los ganados/perdidos de los ultimos CONSERVAR_DIAS dias y los nulos de los ultimos
+  CONSERVAR_NULAS dias (los nulos por falta de datos aun se pueden resolver a mano). Registros completos.
+- Se mueven por tandas (mas o menos una vez al dia) para no reescribir el historico en cada pasada:
+  cada reescritura engorda el repositorio.
 - Los registros resueltos mas antiguos pasan, COMPLETOS, a errores_hist.json.gz (comprimido: pesa ~8 veces menos).
   La app junta los dos archivos (app43.js), asi que las estadisticas cuentan todo el historico.
 - Ademas se anade una fila por cada registro movido a errores_archivo.csv (se abre con Excel) para calibrar.
@@ -15,7 +18,9 @@ from zoneinfo import ZoneInfo
 ARCH = sys.argv[1] if len(sys.argv) > 1 else "errores.json"
 HIST = "errores_hist.json.gz"
 ARCHIVO = "errores_archivo.csv"
-CONSERVAR_DIAS = 7
+CONSERVAR_DIAS = 3
+CONSERVAR_NULAS = 7
+TANDA_DIAS = 1        # se espera a que haya algo con este retraso de mas y entonces se mueve todo lo que toca
 RESUELTOS = ("ganada", "perdida", "nula")
 AVISO_MB = 85
 
@@ -54,8 +59,17 @@ def a_csv(claves, sel):
 
 d = json.load(open(ARCH, encoding="utf-8"))
 sel = d.get("sel", {})
-c7 = (datetime.now(ZoneInfo("Europe/Madrid")) - timedelta(days=CONSERVAR_DIAS)).isoformat(timespec="minutes")
-mover = [k for k, r in sel.items() if str(r.get("inicio") or "9999") < c7 and r.get("estado") in RESUELTOS]
+AHORA = datetime.now(ZoneInfo("Europe/Madrid"))
+
+
+def a_mover(extra):
+    c = (AHORA - timedelta(days=CONSERVAR_DIAS + extra)).isoformat(timespec="minutes")
+    cn = (AHORA - timedelta(days=CONSERVAR_NULAS + extra)).isoformat(timespec="minutes")
+    return [k for k, r in sel.items() if r.get("estado") in RESUELTOS
+            and str(r.get("inicio") or "9999") < (cn if r.get("estado") == "nula" else c)]
+
+
+mover = a_mover(0) if a_mover(TANDA_DIAS) else []
 if mover:
     h = {}
     if os.path.exists(HIST):

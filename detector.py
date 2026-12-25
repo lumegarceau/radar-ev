@@ -4,6 +4,7 @@ registrar() por cada linea con cuotas y al final a guardar().
 Nunca debe romper el radar: todo va con try/except en quien lo llama."""
 import json
 import os
+import tempfile
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -21,6 +22,9 @@ GRUPOS = [
 ]
 PASADA = {}
 CIERRE = {}
+# mejor cuota de cada linea leida en esta pasada, para que guardar.py apunte el cierre de cada pick.
+# Va en la carpeta temporal de la ejecucion: no se guarda en el repositorio y nunca queda de otra pasada.
+CIERRE_PASADA = os.path.join(tempfile.gettempdir(), "cierre_pasada.json")
 
 
 def grupo(nombre):
@@ -165,9 +169,29 @@ def registrar(clave, ctx, q):
     return True
 
 
+def volcar_cierre():
+    """Suma las lineas de este script (radar.py: equipos y totales; props.py: jugadores) a CIERRE_PASADA."""
+    if os.environ.get("ERRORES_ARCH"):      # la pasada rapida no guarda picks
+        return
+    try:
+        d = json.load(open(CIERRE_PASADA, encoding="utf-8"))
+    except Exception:
+        d = {}
+    for clave, (t0, q0) in CIERRE.items():
+        if q0:
+            b = max(q0, key=q0.get)
+            if q0[b] > 1:
+                d[clave] = {"c": q0[b], "b": b, "t": t0}
+    json.dump(d, open(CIERRE_PASADA, "w", encoding="utf-8"), ensure_ascii=False)
+
+
 def guardar(tipos):
     """Mezcla lo visto en esta pasada con errores.json. Solo cierra los
     registros de los tipos indicados (cada script ve unos tipos)."""
+    try:
+        volcar_cierre()
+    except Exception as ex:
+        print("cierre de picks: fallo controlado", repr(ex)[:100])
     try:
         d = json.load(open(ARCH, encoding="utf-8"))
     except Exception:
