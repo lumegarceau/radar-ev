@@ -1,0 +1,728 @@
+{
+ "leido": "2026-12-25T11:40+01:00",
+ "partidos": 86,
+ "periodos": {
+  "full_time": 86,
+  "first_half": 86,
+  "second_half": 86
+ },
+ "mercados": {
+  "first_half | btts | none": {
+   "partidos": 86,
+   "casas": {
+    "Bet365": 85,
+    "Bwin": 82,
+    "Winamax": 81,
+    "TonyBet": 80,
+    "Paf": 76,
+    "Speedybet": 76,
+    "EnRacha": 76,
+    "Yosports": 76,
+    "Betfair": 73,
+    "888 Sports": 58,
+    "Codere": 57,
+    "LeoVegas": 47,
+    "William Hill": 35
+   },
+   "otras": [],
+   "lineas": {
+    "None": 86
+   },
+   "sel": [
+    "no",
+    "yes"
+   ]
+  },
+  "second_half | btts | none": {
+   "partidos": 86,
+   "casas": {
+    "Bet365": 85,
+    "TonyBet": 80,
+    "Bwin": 80,
+    "888 Sports": 58,
+    "Codere": 57,
+    "Paf": 38,
+    "Speedybet": 38,
+    "EnRacha": 38,
+    "Yosports": 38,
+    "William Hill": 35,
+    "LeoVegas": 23
+   },
+   "otras": [],
+   "lineas": {
+    "None": 86
+   },
+   "sel": [
+    "no",
+    "yes"
+   ]
+  },
+  "first_half | double_chance | none": {
+   "partidos": 86,
+   "casas": {
+    "Bet365": 85,
+    "Bwin": 82,
+    "Winamax": 81,
+    "TonyBet": 80,
+    "Paf": 76,
+    "Speedybet": 76,
+    "EnRacha": 76,
+    "Yosports": 76,
+    "Codere": 57,
+    "LeoVegas": 47,
+    "888 Sports": 36,
+    "William Hill": 35
+   },
+   "otras": [],
+   "lineas": {
+    "None": 86
+   },
+   "sel": [
+    "12",
+    "1x",
+    "x2"
+   ]
+  },
+  "first_half | goals_odd_even | none": {
+   "partidos": 86,
+   "casas": {
+    "Bet365": 85,
+    "Bwin": 82,
+    "Winamax": 81,
+    "TonyBet": 80,
+    "Codere": 57
+   },
+   "otras": [],
+   "lineas": {
+    "None": 86
+   },
+   "sel": [
+    "even",
+    "odd"
+   ]
+  },
+  "second_half | goals_odd_even | none": {
+   "partidos": 86,
+   "casas": {
+    "Bet365": 85,
+    "TonyBet": 80
+   },
+   "otras": [],
+   "lineas": {
+    "None": 86
+   },
+   "sel": [
+    "even",
+    "odd"
+   ]
+  },
+  "first_half | half_time_result | none": {
+   "partidos": 86,
+   "casas": {
+    "Bet365": 85,
+    "Bwin": 82,
+    "Winamax": 81,
+    "TonyBet": 80,
+    "Paf": 78,
+    "Speedybet": 78,
+    "EnRacha": 78,
+    "Yosports": 78,
+    "Betfair": 77,
+    "Codere": 59,
+    "888 Sports": 58,
+    "LeoVegas": 47,
+    "William Hill": 35
+   },
+   "otras": [],
+   "lineas": {
+    "None": 86
+   },
+   "sel": [
+    "away",
+    "draw",
+    "home"
+   ]
+  },
+  "second_half | second_half_result | none": {
+   "partidos": 86,
+   "casas": {
+    "Bet365": 85,
+    "Bwin": 82,
+    "TonyBet": 80,
+    "888 Sports": 58,
+    "Codere": 57,
+    "Paf": 54,
+    "Speedybet": 54,
+    "EnRacha": 54,
+    "Yosports": 54,
+    "LeoVegas": 35,
+    "William Hill": 35
+   },
+   "otras": [],
+   "lineas": {
+    "None": 86
+   },
+   "sel": [
+    "away",
+    "draw",
+    "home"
+   ]
+  },
+  "first_half | total_goals | none": {
+   "partidos": 86,
+   "casas": {
+    "Bet365": 85,
+    "Bwin": 82,
+    "Winamax": 81,
+    "TonyBet": 80,
+    "Paf": 78,
+    "Speedybet": 78,
+    "EnRacha": 78,
+    "Yosports": 78,
+    "Betfair": 77,
+    "Codere": 59,
+    "888 Sports": 58,
+    "LeoVegas": 47,
+    "William Hill": 35
+   },
+   "otras": [],
+   "lineas": {
+    "0.5": 86,
+    "1.5": 86,
+    "2.5": 86,
+    "3.5": 86,
+    "1": 85,
+    "2": 85,
+    "3": 85,
+    "4.5": 84
+   },
+   "sel": [
+    "over",
+    "under"
+   ]
+  },
+  "second_half | total_goals | none": {
+   "partidos": 86,
+   "casas": {
+    "Bet365": 85,
+    "Bwin": 82,
+    "TonyBet": 80,
+    "888 Sports": 58,
+    "Codere": 57,
+    "Paf": 54,
+    "Speedybet": 54,
+    "EnRacha": 54,
+    "Yosports": 54,
+    "LeoVegas": 35,
+    "William Hill": 35
+   },
+   "otras": [],
+   "lineas": {
+    "0.5": 86,
+    "1.5": 86,
+    "2.5": 86,
+    "3.5": 86,
+    "1": 80,
+    "2": 80,
+    "3": 80,
+    "4.5": 76
+   },
+   "sel": [
+    "over",
+    "under"
+   ]
+  },
+  "first_half | draw_no_bet | none": {
+   "partidos": 85,
+   "casas": {
+    "Winamax": 81,
+    "TonyBet": 80,
+    "Bwin": 77,
+    "Paf": 76,
+    "Speedybet": 76,
+    "Codere": 57,
+    "LeoVegas": 47
+   },
+   "otras": [],
+   "lineas": {
+    "None": 85
+   },
+   "sel": [
+    "away",
+    "home"
+   ]
+  },
+  "first_half | team_goals | team": {
+   "partidos": 85,
+   "casas": {
+    "Winamax": 81,
+    "TonyBet": 80,
+    "Bwin": 80,
+    "Betfair": 76,
+    "Paf": 76,
+    "Speedybet": 76,
+    "EnRacha": 76,
+    "Yosports": 76,
+    "888 Sports": 58,
+    "Codere": 57,
+    "LeoVegas": 47,
+    "William Hill": 35
+   },
+   "otras": [],
+   "lineas": {
+    "0.5": 85,
+    "1.5": 85,
+    "2.5": 85,
+    "3.5": 76,
+    "4.5": 76
+   },
+   "sel": [
+    "over",
+    "under"
+   ]
+  },
+  "second_half | double_chance | none": {
+   "partidos": 83,
+   "casas": {
+    "Bwin": 82,
+    "TonyBet": 80,
+    "Codere": 57,
+    "Paf": 38,
+    "Speedybet": 38,
+    "EnRacha": 38,
+    "Yosports": 38,
+    "888 Sports": 36,
+    "William Hill": 35,
+    "LeoVegas": 23
+   },
+   "otras": [],
+   "lineas": {
+    "None": 83
+   },
+   "sel": [
+    "12",
+    "1x",
+    "x2"
+   ]
+  },
+  "second_half | team_goals | team": {
+   "partidos": 83,
+   "casas": {
+    "TonyBet": 80,
+    "Bwin": 77,
+    "888 Sports": 58,
+    "Codere": 57,
+    "Paf": 38,
+    "Speedybet": 38,
+    "EnRacha": 38,
+    "Yosports": 38,
+    "William Hill": 35,
+    "LeoVegas": 23
+   },
+   "otras": [],
+   "lineas": {
+    "0.5": 83,
+    "1.5": 80,
+    "2.5": 80,
+    "3.5": 28,
+    "4.5": 2
+   },
+   "sel": [
+    "over",
+    "under"
+   ]
+  },
+  "second_half | draw_no_bet | none": {
+   "partidos": 82,
+   "casas": {
+    "TonyBet": 80,
+    "Codere": 57,
+    "Paf": 38,
+    "Speedybet": 38,
+    "LeoVegas": 23
+   },
+   "otras": [],
+   "lineas": {
+    "None": 82
+   },
+   "sel": [
+    "away",
+    "home"
+   ]
+  },
+  "first_half | total_corners | none": {
+   "partidos": 80,
+   "casas": {
+    "Bwin": 75,
+    "Betfair": 64,
+    "888 Sports": 58,
+    "Winamax": 45,
+    "TonyBet": 41,
+    "William Hill": 35,
+    "Paf": 31,
+    "Speedybet": 31,
+    "EnRacha": 31,
+    "Yosports": 31,
+    "LeoVegas": 21,
+    "Codere": 7
+   },
+   "otras": [],
+   "lineas": {
+    "4.5": 80,
+    "3.5": 79,
+    "5.5": 79,
+    "6.5": 70,
+    "2.5": 67,
+    "1.5": 66,
+    "7.5": 66,
+    "8.5": 66
+   },
+   "sel": [
+    "over",
+    "under"
+   ]
+  },
+  "first_half | first_team_to_score | none": {
+   "partidos": 80,
+   "casas": {
+    "Bwin": 80,
+    "Codere": 57
+   },
+   "otras": [],
+   "lineas": {
+    "None": 80
+   },
+   "sel": [
+    "away",
+    "home",
+    "none"
+   ]
+  },
+  "second_half | first_team_to_score | none": {
+   "partidos": 80,
+   "casas": {
+    "Codere": 57,
+    "Bwin": 56
+   },
+   "otras": [],
+   "lineas": {
+    "None": 80
+   },
+   "sel": [
+    "away",
+    "home",
+    "none"
+   ]
+  },
+  "first_half | corners_odd_even | none": {
+   "partidos": 79,
+   "casas": {
+    "Bwin": 75,
+    "Winamax": 45,
+    "TonyBet": 41
+   },
+   "otras": [],
+   "lineas": {
+    "None": 79
+   },
+   "sel": [
+    "even",
+    "odd"
+   ]
+  },
+  "second_half | total_corners | none": {
+   "partidos": 76,
+   "casas": {
+    "Bwin": 75,
+    "888 Sports": 58,
+    "William Hill": 35,
+    "Paf": 10,
+    "Speedybet": 10,
+    "EnRacha": 10,
+    "Yosports": 10,
+    "LeoVegas": 5
+   },
+   "otras": [],
+   "lineas": {
+    "4.5": 76,
+    "5.5": 76,
+    "6.5": 71,
+    "3.5": 63,
+    "2.5": 58,
+    "7.5": 58,
+    "8.5": 58,
+    "9.5": 56
+   },
+   "sel": [
+    "over",
+    "under"
+   ]
+  },
+  "first_half | team_corners | team": {
+   "partidos": 64,
+   "casas": {
+    "888 Sports": 58,
+    "William Hill": 35,
+    "Paf": 31,
+    "Speedybet": 31,
+    "EnRacha": 31,
+    "Yosports": 31,
+    "LeoVegas": 21
+   },
+   "otras": [],
+   "lineas": {
+    "1.5": 64,
+    "2.5": 64,
+    "3.5": 64,
+    "4.5": 59,
+    "0.5": 58,
+    "5.5": 57,
+    "6.5": 40
+   },
+   "sel": [
+    "over",
+    "under"
+   ]
+  },
+  "second_half | team_corners | team": {
+   "partidos": 60,
+   "casas": {
+    "888 Sports": 58,
+    "William Hill": 35,
+    "Paf": 10,
+    "Speedybet": 10,
+    "EnRacha": 10,
+    "Yosports": 10,
+    "LeoVegas": 5
+   },
+   "otras": [],
+   "lineas": {
+    "2.5": 60,
+    "3.5": 60,
+    "1.5": 59,
+    "0.5": 58,
+    "4.5": 58,
+    "5.5": 58,
+    "6.5": 51
+   },
+   "sel": [
+    "over",
+    "under"
+   ]
+  },
+  "first_half | corners_1x2 | none": {
+   "partidos": 54,
+   "casas": {
+    "Winamax": 45,
+    "Bwin": 42,
+    "Paf": 31,
+    "Speedybet": 31,
+    "EnRacha": 31,
+    "Yosports": 31,
+    "LeoVegas": 21
+   },
+   "otras": [],
+   "lineas": {
+    "None": 54
+   },
+   "sel": [
+    "away",
+    "draw",
+    "home"
+   ]
+  },
+  "first_half | player_goals | player": {
+   "partidos": 45,
+   "casas": {
+    "Winamax": 45
+   },
+   "otras": [],
+   "lineas": {
+    "0.5": 45,
+    "1.5": 45
+   },
+   "sel": [
+    "over"
+   ]
+  },
+  "second_half | player_goals | player": {
+   "partidos": 45,
+   "casas": {
+    "Winamax": 45
+   },
+   "otras": [],
+   "lineas": {
+    "0.5": 45,
+    "1.5": 45
+   },
+   "sel": [
+    "over"
+   ]
+  },
+  "second_half | corners_1x2 | none": {
+   "partidos": 43,
+   "casas": {
+    "Bwin": 42,
+    "Paf": 31,
+    "Speedybet": 31,
+    "EnRacha": 31,
+    "Yosports": 31,
+    "LeoVegas": 21
+   },
+   "otras": [],
+   "lineas": {
+    "None": 43
+   },
+   "sel": [
+    "away",
+    "draw",
+    "home"
+   ]
+  },
+  "second_half | corners_odd_even | none": {
+   "partidos": 42,
+   "casas": {
+    "Bwin": 42
+   },
+   "otras": [],
+   "lineas": {
+    "None": 42
+   },
+   "sel": [
+    "even",
+    "odd"
+   ]
+  },
+  "first_half | total_cards | none": {
+   "partidos": 39,
+   "casas": {
+    "Winamax": 31,
+    "Bwin": 28,
+    "888 Sports": 25,
+    "William Hill": 24
+   },
+   "otras": [],
+   "lineas": {
+    "0.5": 39,
+    "1.5": 39,
+    "3.5": 38,
+    "2.5": 37,
+    "4.5": 22,
+    "5.5": 1
+   },
+   "sel": [
+    "over",
+    "under"
+   ]
+  },
+  "first_half | cards_1x2 | none": {
+   "partidos": 32,
+   "casas": {
+    "Winamax": 32,
+    "Paf": 10,
+    "Speedybet": 10,
+    "EnRacha": 10,
+    "Yosports": 10,
+    "LeoVegas": 5
+   },
+   "otras": [],
+   "lineas": {
+    "None": 32
+   },
+   "sel": [
+    "away",
+    "draw",
+    "home"
+   ]
+  },
+  "first_half | team_cards | team": {
+   "partidos": 25,
+   "casas": {
+    "888 Sports": 25,
+    "William Hill": 24
+   },
+   "otras": [],
+   "lineas": {
+    "0.5": 25,
+    "1.5": 25,
+    "2.5": 24,
+    "3.5": 5
+   },
+   "sel": [
+    "over",
+    "under"
+   ]
+  },
+  "second_half | team_cards | team": {
+   "partidos": 25,
+   "casas": {
+    "888 Sports": 25,
+    "William Hill": 24
+   },
+   "otras": [],
+   "lineas": {
+    "0.5": 25,
+    "1.5": 25,
+    "2.5": 25,
+    "3.5": 25
+   },
+   "sel": [
+    "over",
+    "under"
+   ]
+  },
+  "second_half | total_cards | none": {
+   "partidos": 25,
+   "casas": {
+    "888 Sports": 25,
+    "William Hill": 24
+   },
+   "otras": [],
+   "lineas": {
+    "0.5": 25,
+    "1.5": 25,
+    "2.5": 25,
+    "3.5": 25,
+    "4.5": 25,
+    "5.5": 25
+   },
+   "sel": [
+    "over",
+    "under"
+   ]
+  },
+  "second_half | cards_1x2 | none": {
+   "partidos": 10,
+   "casas": {
+    "Paf": 10,
+    "Speedybet": 10,
+    "EnRacha": 10,
+    "Yosports": 10,
+    "LeoVegas": 5
+   },
+   "otras": [],
+   "lineas": {
+    "None": 10
+   },
+   "sel": [
+    "away",
+    "draw",
+    "home"
+   ]
+  },
+  "first_half | penalty_awarded | none": {
+   "partidos": 7,
+   "casas": {
+    "Codere": 7
+   },
+   "otras": [],
+   "lineas": {
+    "None": 7
+   },
+   "sel": [
+    "no",
+    "yes"
+   ]
+  }
+ }
+}
