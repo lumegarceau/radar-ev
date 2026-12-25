@@ -67,7 +67,7 @@ jobs:
                    ("betway.json", "betway.yml", "Betway", 14),
                    ("betsson.json", "betsson.yml", "Betsson", 16),
                    ("betinia.json", "betinia.yml", "Betinia", 16),
-                   ("eldorado.json", "eldorado.yml", "Eldorado", 16)]
+                   ("eldorado.json", "eldorado.yml", "Eldorado", 20)]
           relanzadas = []
           if not (ev == "workflow_run" and wf == "Radar diario"):
               import time
