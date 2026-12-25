@@ -281,7 +281,7 @@ def errores_cuota():
     out = []
     for k, x in sel.items():
         try:
-            if x.get("estado") != "pendiente" or not x.get("activo") or x.get("aus"):
+            if x.get("estado") != "pendiente" or not x.get("activo") or x.get("aus") or x.get("pruebas"):
                 continue
             ini = datetime.fromisoformat(x["inicio"])
             if ini.tzinfo is None:

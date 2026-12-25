@@ -18,6 +18,10 @@ FIN = ("FT", "AET", "PEN")
 def valor_equipo(r, key, fx, st, th, ta):
     m = r["mercado"]
     if r["tipo"] == "total":
+        if m == "goals1":
+            ht = (fx.get("score") or {}).get("halftime") or {}
+            a, b = ht.get("home"), ht.get("away")
+            return None if a is None or b is None else a + b
         if m == "goals":
             a, b = fx["goals"]["home"], fx["goals"]["away"]
             return None if a is None or b is None else a + b

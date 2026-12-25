@@ -93,6 +93,10 @@ def historial(tid):
                 con.pop(k, None)
         pro["goals"] = gh if es_h else ga
         con["goals"] = ga if es_h else gh
+        ht = (x.get("score") or {}).get("halftime") or {}
+        if ht.get("home") is not None and ht.get("away") is not None:   # goles al descanso (viene en la misma peticion)
+            pro["goals1"] = ht["home"] if es_h else ht["away"]
+            con["goals1"] = ht["away"] if es_h else ht["home"]
         rname = x["teams"]["away" if es_h else "home"].get("name") or ""
         out.append({"local": es_h, "pro": pro, "contra": con, "rv": rname,
                     "fe": x["fixture"]["date"][:10], "ri": rival})

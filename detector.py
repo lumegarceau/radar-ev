@@ -198,6 +198,8 @@ def guardar(tipos):
         r["serie"] = r["serie"][-MAX_SERIE:]
         if "auto" not in r and _ok_error(snap):
             r["auto"] = _decidir(r, snap, t)
+            if r.get("pruebas"):      # mercado en pruebas: lo ve solo el administrador, nunca se publica solo
+                r["auto"].update({"ok": False, "m": "mercado en pruebas"})
     # EV con la formula del radar para los pendientes que aun no han empezado
     try:
         _ah = datetime.now(ZoneInfo("Europe/Madrid"))

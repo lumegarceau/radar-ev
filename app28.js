@@ -13,7 +13,7 @@ var ER={sub:"sel",data:null,cargando:false,f:{mk:"",casa:"",solo:"act",ord:"gap"
   ".erb button.y{background:#0a7a2f;border-color:#0a7a2f;color:#fff}.erb button.n{color:#b42318;border-color:#e4b4b0}.erb .erp{font-size:12px;font-weight:700;color:#0a7a2f}.erb .erp.no{color:#b42318}"+
   ".erf select{display:block;width:100%;margin-top:3px;padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;color:var(--tx);background:#fff}";
   document.head.appendChild(s);
-  var MK={corners:"córners",cards:"tarjetas",fouls:"faltas",shots:"remates",sot:"remates a puerta",goals:"goles",offsides:"fueras de juego",drawn:"faltas recibidas",saves:"paradas",tk:"entradas"};
+  var MK={corners:"córners",cards:"tarjetas",fouls:"faltas",shots:"remates",sot:"remates a puerta",goals:"goles",goals1:"goles 1ª parte",offsides:"fueras de juego",drawn:"faltas recibidas",saves:"paradas",tk:"entradas"};
   
   function f2(x){return Number(x).toFixed(2).replace(".",",")}
   function T(s){var d=Date.parse(s);return isNaN(d)?null:d}
