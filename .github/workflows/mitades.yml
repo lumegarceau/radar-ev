@@ -1,0 +1,43 @@
+name: Historial por mitades
+on:
+  workflow_dispatch:
+  schedule:
+    # 22:20 UTC = 23:20 en Madrid (00:20 en verano): aprovecha las peticiones que sobran antes de que el cupo se renueve
+    - cron: "20 22 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: mitades
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Descargar mitades
+        run: python mitades.py
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          LIMITE: "3000"
+          # peticiones del dia que se dejan sin gastar para el radar
+          RESERVA: ${{ github.event_name == 'schedule' && '1200' || '3500' }}
+          PAUSA: "0.25"
+          TIEMPO: "2700"
+      - name: Guardar datos
+        if: always()
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add mitades.json.gz
+          git commit -m "historial por mitades" || { echo "sin cambios"; exit 0; }
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort || true
+            sleep 5
+          done
+          exit 1
