@@ -14,11 +14,7 @@ def _p(fid, equipos=None):
 
 
 LISTA = [
-    _p(1636297, {"Celta Vigo": {"offsides": 0}}),   # Marseille - Celta
-    _p(1575252, {"SC Freiburg": {"offsides": 0}}),  # Mainz - Friburgo
-    _p(1556735),  # St Johnstone - Rangers (aplazado)
-    _p(1556730),  # Celtic - Hibernian (aplazado)
-    _p(1552257),  # Twente - Sparta (no se jugo)
+    _p(1557492, {"Hull City": {"offsides": 0}, "Nottingham Forest": {"offsides": 0}}),  # Hull - Nottingham Forest (0 y 0)
 ]
 MANUAL = LISTA[0]
 
