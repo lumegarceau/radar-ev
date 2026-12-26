@@ -1,6 +1,8 @@
+import atexit
 import json
 import os
 import sys
+import tempfile
 import time
 import urllib.parse
 import urllib.request
@@ -22,7 +24,57 @@ def agotado():
     return time.time() - t0 > TIEMPO
 
 
+# ---- Memoria de la pasada: varios programas (radar, props, rachas, h2h, masrival) piden lo mismo ----
+# Lo que ya se pidio en esta pasada se lee del disco del servidor en vez de volver a gastar una peticion.
+# Solo dura MEMO_MIN minutos y no se guarda en el repositorio. Los fallos no se guardan nunca.
+MEMO_MIN = int(os.environ.get("MEMO_MIN", "60"))
+MEMO_DIR = os.path.join(tempfile.gettempdir(), "memo_af")
+ahorro = [0]
+
+
+def _memo(ruta, p):
+    """Fichero donde se recuerda esta consulta, o None si es de las que siempre se piden de nuevo."""
+    if MEMO_MIN <= 0:
+        return None
+    if ruta in ("/odds", "/injuries", "/fixtures/headtohead") or (ruta == "/fixtures" and set(p) == {"team", "last"}):
+        clave = ruta + "?" + urllib.parse.urlencode(sorted(p.items()))
+        return os.path.join(MEMO_DIR, urllib.parse.quote(clave, safe="") + ".json")
+    return None
+
+
 def api(ruta, **p):
+    f = _memo(ruta, p)
+    if f:
+        try:
+            if time.time() - os.path.getmtime(f) < MEMO_MIN * 60:
+                with open(f, encoding="utf-8") as h:
+                    r = json.load(h)
+                ahorro[0] += 1
+                return r
+        except (OSError, ValueError):
+            pass
+    r = _pedir(ruta, **p)
+    if f and r is not None and (r or ruta != "/fixtures"):
+        try:
+            os.makedirs(MEMO_DIR, exist_ok=True)
+            tmp = "%s.%d" % (f, os.getpid())
+            with open(tmp, "w", encoding="utf-8") as h:
+                json.dump(r, h)
+            os.replace(tmp, f)
+        except OSError:
+            pass
+    return r
+
+
+def _diag_memo():
+    if gasto[0] or ahorro[0]:
+        print("DIAG consultas: API-Football %d | ahorradas por repetidas %d" % (gasto[0], ahorro[0]))
+
+
+atexit.register(_diag_memo)
+
+
+def _pedir(ruta, **p):
     q = urllib.parse.urlencode(p)
     hd = {"x-apisports-key": KEY}
     req = urllib.request.Request(BASE + ruta + "?" + q, headers=hd)
