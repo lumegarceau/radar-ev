@@ -45,7 +45,7 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
   ].join("");
   document.head.appendChild(st);
   var MKJ={sot:"remates a puerta",shots:"remates",drawn:"faltas recibidas",tk:"entradas",goals:"gol"};
-  var MKE={goals1:"goles en la 1ª parte",corners:"córners",cards:"tarjetas",shots:"remates",sot:"remates a puerta",fouls:"faltas",mas_corners:"Más córners que el rival",mas_fouls:"Más faltas que el rival",mas_cards:"Más tarjetas que el rival",mas_offsides:"Más fueras de juego que el rival"};
+  var MKE={goals1:"goles en la 1ª parte",corners1:"córners en la 1ª parte",cards1:"tarjetas en la 1ª parte",corners:"córners",cards:"tarjetas",shots:"remates",sot:"remates a puerta",fouls:"faltas",mas_corners:"Más córners que el rival",mas_fouls:"Más faltas que el rival",mas_cards:"Más tarjetas que el rival",mas_offsides:"Más fueras de juego que el rival"};
   var NIV=[["dificil","Difíciles"],["medio","Medios"],["facil","Fáciles"]];
   function E(s){return typeof esc==="function"?esc(s):String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   function f2(x){return Number(x).toFixed(2).replace(".",",")}
@@ -56,6 +56,7 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
       .then(function(j){RA.data=j;RA.cargando=false;if(S.tab==="rachas")draw()});
   }
   function mkt(x){
+    if(x.txt)return x.txt;
     if(x.tipo==="jugador"){
       if(x.mercado==="goals")return x.n>1?x.n+"+ goles":"Marca gol";
       return x.n+"+ "+(MKJ[x.mercado]||x.mercado);
@@ -120,12 +121,18 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
     var rt=(x.viva>=big?x.viva+' seguidos':'')+(pt?(x.viva>=big?' · ':'')+pt:'');
     var T=[["Racha",rt||(x.viva+" seguidos")]];
     if(x.h2h)T=[["H2H",x.h2h]];
+    if(x.tb)T=x.tb.slice();
     if(x.mejor!=null)T.push(["Mejor cuota",lk(x.casa,E(f2(x.mejor)+" · "+(x.casa||"")),"ra-a"),1]);
-    if(!x.h2h)T.push(["Dificultad",x.nivel==="dificil"?"Difícil":x.nivel==="medio"?"Media":"Fácil"]);
+    if(!x.h2h&&!x.tb)T.push(["Dificultad",x.nivel==="dificil"?"Difícil":x.nivel==="medio"?"Media":"Fácil"]);
     h+='<div class="k2t">'+T.map(function(p){return '<div><span>'+E(p[0])+'</span><b>'+(p[2]?p[1]:E(p[1]))+'</b></div>'}).join("")+'</div>';
     if(x.hh)h+='<div class="k2t"><div><span>H2H contra este rival</span><b>'+x.hh.a+'/'+x.hh.t+' · '+E(x.hh.alc)+'</b></div></div>';
+    if(x.series)x.series.forEach(function(q){
+      h+='<div class="ra-v">'+E(q.t)+', últimos '+q.vals.length+':</div><div class="ra-d">'+q.hist.map(function(v){return v?'<i>●</i>':'<u>○</u>'}).join("")+'</div><div class="ra-v">'+q.vals.join(' · ')+' (más reciente a la derecha)</div>';
+    });
+    if(!x.series){
     h+='<div class="ra-d">'+x.hist.map(function(v){return v?'<i>●</i>':'<u>○</u>'}).join("")+'</div>';
     h+='<div class="ra-v">'+(x.h2h?'Contra este rival ('+E(x.h2ht||'')+'): ':'Últimos '+x.vals.length+': ')+x.vals.join(' · ')+' (más reciente a la derecha)</div>';
+    }
     if(x.hh)h+='<div class="ra-v">Contra este rival: '+x.hh.vals.join(' · ')+' (más reciente a la derecha)</div>';
     if(x.cuotas&&x.cuotas.length>1){
       var cs=x.cuotas.slice().sort(function(a,b){return b.c-a.c});
@@ -133,6 +140,7 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
     }
     if(x.frio)h+='<div class="ra-fr">Ojo: los 12 partidos anteriores a la racha estaban por debajo del 40 %. Puede ser una racha de suerte.</div>';
     if(x.arb&&x.arb.l&&x.arb.l.length)h+='<div class="k2f" style="margin-top:10px"><b style="color:var(--tx)">Árbitro: '+E(x.arb.nom)+'</b><br>'+x.arb.l.map(E).join('<br>')+'</div>';
+    if(x.pruebas)h+='<div class="ra-fr">En pruebas: solo lo ves tú.</div>';
     return h+'<div class="n-f">Las cuotas pueden cambiar.</div></div>';
   }
   var fila=ficha;
@@ -337,7 +345,7 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
     if(RA.sub==="hoy")return hoyHtml(h);
     if(RA.sub==="ayer")return ayerHtml(h);
     if(RA.sub==="res")return resHtml(h);
-    var L=RA.data.items||[];
+    var L=(RA.data.items||[]).concat(window.raP1?window.raP1("racha"):[]);   // 1ª parte en pruebas (app55.js): solo administrador
     if(!L.length)return h+'<div class="empty">'+(RA.data.vacio?'Todavía no hay datos de rachas. Aparecerán tras la próxima ejecución del radar.':'Ahora mismo no hay rachas que cumplan las reglas.')+'</div>';
     var dias=[],mks={};
     L.forEach(function(x){if(dias.indexOf(x.dia)<0)dias.push(x.dia);mks[x.mercado]=1});

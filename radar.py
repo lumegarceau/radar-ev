@@ -74,6 +74,7 @@ NOM = {
 }
 memo = {}
 C1 = {}   # cuotas de la 1a PARTE por partido (mismas claves que las normales). Solo Errores, Surebets y H2H: nunca crean picks
+F1 = []   # partidos de la pasada, para la 1a parte en pruebas (primera.py)
 NOM1 = {"goals1": "goles", "corners1": "córners", "cards1": "tarjetas"}
 AF1 = {"Goals Over/Under First Half": ("tot", "goals1", "total"),
        "Home Team Total Goals(1st Half)": ("eq", "goals1", "home"),
@@ -262,6 +263,10 @@ for lid, (pais, liga) in LIGAS.items():
         vis = x["teams"]["away"]
         iso = x["fixture"]["date"]
         dt = datetime.fromisoformat(iso).astimezone(MAD)
+        F1.append({"h": loc, "a": vis, "m": {
+            "fixture": x["fixture"]["id"], "hid": loc["id"], "aid": vis["id"], "lid": lid, "pais": pais, "liga": liga,
+            "dia": dt.strftime("%Y-%m-%d"), "hora": dt.strftime("%d/%m %H:%M"), "ts": int(dt.timestamp()),
+            "local": loc["name"], "visitante": vis["name"]}})
         cu = {}
         vo1 = {}
         o = rv.emparejar(loc["name"], vis["name"], dt, vo)
@@ -532,6 +537,11 @@ try:
               "| cruces de surebet", sum(1 for s in SURE if s["mercado"] == _st))
 except Exception as e_g1:
     print("1a parte: resumen fallo", repr(e_g1)[:80])
+try:
+    import primera
+    primera.main(F1, C1)
+except Exception as e_p1:
+    print("1a parte EN PRUEBAS fallo:", repr(e_p1)[:120])
 try:
     det.guardar(("equipo", "total"))
 except Exception as e_det:
