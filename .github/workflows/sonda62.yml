@@ -1,0 +1,37 @@
+name: Sonda 62 Remates completos TheStatsAPI
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: manual
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sonda
+        run: python sonda62.py
+        env:
+          THESTATSAPI_KEY: ${{ secrets.THESTATSAPI_KEY }}
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          LIMITE: "100"
+      - name: Guardar datos
+        if: always()
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add sonda62.json
+          git commit -m "sonda62 remates TheStatsAPI" || echo "sin cambios"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort || true
+            sleep 5
+          done
+          exit 1
