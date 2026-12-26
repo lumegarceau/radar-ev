@@ -1,0 +1,431 @@
+{
+ "Liga MX": {
+  "partidos": [
+   {
+    "jug": 34,
+    "con_total": 34,
+    "con_bloq": 34,
+    "total": 49,
+    "bloq": 10,
+    "af_total": 49,
+    "af_bloq": 10,
+    "partido": "2026-12-14 CD Guadalajara-Cruz Azul"
+   },
+   {
+    "jug": 34,
+    "con_total": 34,
+    "con_bloq": 34,
+    "total": 27,
+    "bloq": 6,
+    "af_total": 27,
+    "af_bloq": 6,
+    "partido": "2026-12-11 Cruz Azul-CD Guadalajara"
+   },
+   {
+    "jug": 32,
+    "con_total": 32,
+    "con_bloq": 32,
+    "total": 22,
+    "bloq": 5,
+    "af_total": 22,
+    "af_bloq": 5,
+    "partido": "2026-12-07 CD Guadalajara-CF Monterrey"
+   }
+  ],
+  "historico": {
+   "2025": "SI",
+   "2024": "SI"
+  },
+  "comp": {
+   "id": "comp_298265",
+   "name": "Liga MX, Apertura"
+  },
+  "cuadran": 3,
+  "veredicto": "con bloqueados en 3 de 3; cuadran con el total (±1) 3 de 3 comparables"
+ },
+ "Primeira Liga": {
+  "partidos": [
+   {
+    "jug": 32,
+    "con_total": 32,
+    "con_bloq": 32,
+    "total": 28,
+    "bloq": 10,
+    "af_total": 28,
+    "af_bloq": 10,
+    "partido": "2026-12-22 Sporting-Estoril Praia"
+   },
+   {
+    "jug": 32,
+    "con_total": 32,
+    "con_bloq": 32,
+    "total": 30,
+    "bloq": 11,
+    "af_total": 30,
+    "af_bloq": 11,
+    "partido": "2026-12-22 Sporting Braga-Académico Viseu FC"
+   },
+   {
+    "jug": 31,
+    "con_total": 31,
+    "con_bloq": 31,
+    "total": 22,
+    "bloq": 5,
+    "af_total": 22,
+    "af_bloq": 5,
+    "partido": "2026-12-21 Famalicão-FC Porto"
+   }
+  ],
+  "historico": {
+   "2025": "SI",
+   "2024": "SI"
+  },
+  "comp": {
+   "id": "comp_8385",
+   "name": "Liga Portugal Betclic"
+  },
+  "cuadran": 3,
+  "veredicto": "con bloqueados en 3 de 3; cuadran con el total (±1) 3 de 3 comparables"
+ },
+ "Segunda División": {
+  "partidos": [
+   {
+    "jug": 32,
+    "con_total": 32,
+    "con_bloq": 32,
+    "total": 28,
+    "bloq": 8,
+    "af_total": 28,
+    "af_bloq": 8,
+    "partido": "2026-12-21 Celta Vigo B-CD Eldense"
+   },
+   {
+    "jug": 32,
+    "con_total": 32,
+    "con_bloq": 32,
+    "total": 26,
+    "bloq": 8,
+    "af_total": 26,
+    "af_bloq": 8,
+    "partido": "2026-12-20 CD Castellón-Granada"
+   },
+   {
+    "jug": 30,
+    "con_total": 30,
+    "con_bloq": 30,
+    "total": 27,
+    "bloq": 10,
+    "af_total": 27,
+    "af_bloq": 10,
+    "partido": "2026-12-20 FC Andorra-Cádiz"
+   }
+  ],
+  "historico": {
+   "2025": "SI",
+   "2024": "SI"
+  },
+  "comp": {
+   "id": "comp_0976",
+   "name": "LaLiga 2"
+  },
+  "cuadran": 3,
+  "veredicto": "con bloqueados en 3 de 3; cuadran con el total (±1) 3 de 3 comparables"
+ },
+ "Brasileirão": {
+  "partidos": [],
+  "historico": {},
+  "veredicto": "NO ENCONTRADA"
+ },
+ "Süper Lig": {
+  "partidos": [
+   {
+    "jug": 31,
+    "con_total": 31,
+    "con_bloq": 31,
+    "total": 19,
+    "bloq": 5,
+    "af_total": 19,
+    "af_bloq": 5,
+    "partido": "2026-12-21 Trabzonspor-Kocaelispor"
+   },
+   {
+    "jug": 32,
+    "con_total": 32,
+    "con_bloq": 32,
+    "total": 32,
+    "bloq": 7,
+    "af_total": 32,
+    "af_bloq": 7,
+    "partido": "2026-12-20 Beşiktaş-Çaykur Rizespor"
+   },
+   {
+    "jug": 31,
+    "con_total": 31,
+    "con_bloq": 31,
+    "total": 20,
+    "bloq": 4,
+    "af_total": 20,
+    "af_bloq": 4,
+    "partido": "2026-12-20 Samsunspor-Gaziantep FK"
+   }
+  ],
+  "historico": {
+   "2025": "SI",
+   "2024": "SI"
+  },
+  "comp": {
+   "id": "comp_9235",
+   "name": "Trendyol Süper Lig"
+  },
+  "cuadran": 3,
+  "veredicto": "con bloqueados en 3 de 3; cuadran con el total (±1) 3 de 3 comparables"
+ },
+ "Super League Grecia": {
+  "partidos": [
+   {
+    "jug": 29,
+    "con_total": 29,
+    "con_bloq": 29,
+    "total": 25,
+    "bloq": 6,
+    "af_total": 25,
+    "af_bloq": 6,
+    "partido": "2026-12-20 Aris Thessaloniki-AEK Athens"
+   },
+   {
+    "jug": 32,
+    "con_total": 32,
+    "con_bloq": 32,
+    "total": 23,
+    "bloq": 6,
+    "af_total": 23,
+    "af_bloq": 6,
+    "partido": "2026-12-20 OFI Crete-PS Kalamata"
+   },
+   {
+    "jug": 32,
+    "con_total": 32,
+    "con_bloq": 32,
+    "total": 23,
+    "bloq": 4,
+    "af_total": 23,
+    "af_bloq": 4,
+    "partido": "2026-12-20 Panathinaikos-Iraklis 1908"
+   }
+  ],
+  "historico": {
+   "2025": "SI",
+   "2024": "SI"
+  },
+  "comp": {
+   "id": "comp_4008",
+   "name": "Stoiximan Super League"
+  },
+  "cuadran": 3,
+  "veredicto": "con bloqueados en 3 de 3; cuadran con el total (±1) 3 de 3 comparables"
+ },
+ "Copa Libertadores": {
+  "partidos": [
+   {
+    "jug": 31,
+    "con_total": 31,
+    "con_bloq": 31,
+    "total": 23,
+    "bloq": 6,
+    "af_total": 23,
+    "af_bloq": 6,
+    "partido": "2026-11-28 Palmeiras-Estudiantes de La Plata"
+   },
+   {
+    "jug": 32,
+    "con_total": 32,
+    "con_bloq": 32,
+    "total": 21,
+    "bloq": 9,
+    "af_total": 21,
+    "af_bloq": 9,
+    "partido": "2026-10-23 Flamengo-Estudiantes de La Plata"
+   },
+   {
+    "jug": 31,
+    "con_total": 31,
+    "con_bloq": 31,
+    "total": 16,
+    "bloq": 6,
+    "af_total": 16,
+    "af_bloq": 6,
+    "partido": "2026-10-22 Palmeiras-Fluminense"
+   }
+  ],
+  "historico": {
+   "2025": "SI",
+   "2024": "SI"
+  },
+  "comp": {
+   "id": "comp_0499",
+   "name": "CONMEBOL Libertadores"
+  },
+  "cuadran": 3,
+  "veredicto": "con bloqueados en 3 de 3; cuadran con el total (±1) 3 de 3 comparables"
+ },
+ "A-League": {
+  "partidos": [
+   {
+    "jug": 30,
+    "con_total": 30,
+    "con_bloq": 30,
+    "total": 41,
+    "bloq": 11,
+    "af_total": 41,
+    "af_bloq": 9,
+    "partido": "2026-12-21 Macarthur FC-Central Coast Mariners"
+   },
+   {
+    "jug": 32,
+    "con_total": 32,
+    "con_bloq": 32,
+    "total": 27,
+    "bloq": 6,
+    "af_total": 27,
+    "af_bloq": 6,
+    "partido": "2026-12-20 Adelaide United-Newcastle Jets"
+   },
+   {
+    "jug": 30,
+    "con_total": 30,
+    "con_bloq": 30,
+    "total": 19,
+    "bloq": 4,
+    "af_total": 19,
+    "af_bloq": 4,
+    "partido": "2026-12-19 Melbourne City-Melbourne Victory"
+   }
+  ],
+  "historico": {
+   "2025": "SI",
+   "2024": "SI"
+  },
+  "comp": {
+   "id": "comp_6151",
+   "name": "A-League Men"
+  },
+  "cuadran": 3,
+  "veredicto": "con bloqueados en 3 de 3; cuadran con el total (±1) 3 de 3 comparables"
+ },
+ "Ekstraklasa": {
+  "partidos": [
+   {
+    "jug": 32,
+    "con_total": 32,
+    "con_bloq": 32,
+    "total": 29,
+    "bloq": 8,
+    "af_total": 29,
+    "af_bloq": 8,
+    "partido": "2026-12-16 Jagiellonia Białystok-Pogoń Szczecin"
+   },
+   {
+    "jug": 33,
+    "con_total": 33,
+    "con_bloq": 33,
+    "total": 26,
+    "bloq": 5,
+    "af_total": 26,
+    "af_bloq": 5,
+    "partido": "2026-12-14 Piast Gliwice-Zagłębie Lubin"
+   },
+   {
+    "jug": 32,
+    "con_total": 32,
+    "con_bloq": 32,
+    "total": 30,
+    "bloq": 10,
+    "af_total": 30,
+    "af_bloq": 11,
+    "partido": "2026-12-13 GKS Katowice-Wisła Kraków"
+   }
+  ],
+  "historico": {
+   "2025": "SI",
+   "2024": "SI"
+  },
+  "comp": {
+   "id": "comp_9711",
+   "name": "Ekstraklasa"
+  },
+  "cuadran": 3,
+  "veredicto": "con bloqueados en 3 de 3; cuadran con el total (±1) 3 de 3 comparables"
+ },
+ "Eliteserien": {
+  "partidos": [
+   {
+    "jug": 28,
+    "con_total": 28,
+    "con_bloq": 28,
+    "total": 30,
+    "bloq": 6,
+    "af_total": 30,
+    "af_bloq": 6,
+    "partido": "2026-12-13 Fredrikstad FK-Molde FK"
+   },
+   {
+    "jug": 31,
+    "con_total": 31,
+    "con_bloq": 31,
+    "total": 28,
+    "bloq": 5,
+    "af_total": 28,
+    "af_bloq": 5,
+    "partido": "2026-12-13 Sandefjord Fotball-Vålerenga IF"
+   },
+   {
+    "jug": 31,
+    "con_total": 31,
+    "con_bloq": 31,
+    "total": 28,
+    "bloq": 5,
+    "af_total": 28,
+    "af_bloq": 5,
+    "partido": "2026-12-13 IK Start-Kristiansund BK"
+   }
+  ],
+  "historico": {
+   "2025": "SI",
+   "2024": "SI"
+  },
+  "comp": {
+   "id": "comp_1992",
+   "name": "Eliteserien"
+  },
+  "cuadran": 3,
+  "veredicto": "con bloqueados en 3 de 3; cuadran con el total (±1) 3 de 3 comparables"
+ },
+ "Premier League": {
+  "veredicto": "(solo historico)",
+  "historico": {
+   "2025": "SI",
+   "2024": "SI"
+  }
+ },
+ "LaLiga": {
+  "veredicto": "(solo historico)",
+  "historico": {
+   "2025": "SI",
+   "2024": "SI"
+  }
+ },
+ "Serie A": {
+  "veredicto": "(solo historico)",
+  "historico": {
+   "2025": "SI",
+   "2024": "SI"
+  }
+ },
+ "Championship": {
+  "veredicto": "(solo historico)",
+  "historico": {
+   "2025": "SI",
+   "2024": "SI"
+  }
+ }
+}
