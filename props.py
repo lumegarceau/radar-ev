@@ -246,7 +246,8 @@ ESP = [("Sportium", rbway.cargar("sportium.json")),
        ("Betfair", BETFAIR),
        ("PokerStars", BETFAIR),
        ("Eldorado", rbway.cargar("eldorado.json", 5)),  # PokerStars = misma plataforma y cuotas que Betfair
-       ("Betinia", rbway.cargar("betinia.json", 8))]
+       ("Betinia", rbway.cargar("betinia.json", 8)),
+       ("Betano", rbway.cargar("betano.json", 10))]  # se lee una vez al dia (12:00) fuera del radar; pasadas 10 h no se usa
 print("sportium:", len(ESP[0][1]), "partidos | marca:", len(ESP[1][1]),
       "partidos | kirolbet:", len(ESP[2][1]), "partidos | betsson:",
       len(ESP[3][1]), "partidos | betfair:", len(ESP[4][1]), "partidos | eldorado:", len(ESP[6][1]), "partidos")
@@ -437,7 +438,8 @@ for lid, (pais, liga) in LIGAS.items():
                      "hist": {"jug": rjug.referencia(
                          (jg_d.get(pid_d) or {}).get("g") or [], stat_d, n_d,
                          lado_d == "home")}},
-                    q_d)
+                    # Betano se lee una sola vez al dia: una cuota de hace horas no puede dar por buena una errata
+                    {b_: c_ for b_, c_ in q_d.items() if b_ != "Betano"})
         except Exception as e_det:
             print("detector (jugador) fallo:", repr(e_det)[:100])
         try:
@@ -612,7 +614,7 @@ print("peticiones API-Football:", gasto[0])
 bwn = [c for c in nuevos if any(q["b"] == "Betway" for q in c["cuotas"])]
 mej = [c for c in bwn if max(c["cuotas"], key=lambda q: q["c"])["b"] == "Betway"]
 print("props con cuota de Betway:", len(bwn), "| Betway mejor cuota:", len(mej))
-for casa_es in ("Sportium", "Marcaapuestas", "Kirolbet", "Betsson", "Betfair", "PokerStars", "Eldorado", "Betinia"):
+for casa_es in ("Sportium", "Marcaapuestas", "Kirolbet", "Betsson", "Betfair", "PokerStars", "Eldorado", "Betinia", "Betano"):
     ces = [c for c in nuevos if any(q["b"] == casa_es for q in c["cuotas"])]
     mes = [c for c in ces if max(c["cuotas"], key=lambda q: q["c"])["b"] == casa_es]
     print("props con cuota de", casa_es + ":", len(ces), "| mejor cuota:", len(mes))
