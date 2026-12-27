@@ -50,11 +50,11 @@ def valor_equipo(r, key, fx, st, th, ta):
     return (st.get(str(th if lado == "home" else ta)) or {}).get(m)
 
 
-def main():
+def main(ARCH=ARCH):
     try:
         d = json.load(open(ARCH, encoding="utf-8"))
     except Exception:
-        print("resolver errores: todavia no hay errores.json")
+        print("resolver errores: todavia no hay", ARCH)
         return
     sel = d.get("sel") or {}
     ahora = datetime.now(MAD)
@@ -154,3 +154,7 @@ if __name__ == "__main__":
         main()
     except Exception as e:
         print("resolver errores: fallo controlado:", repr(e)[:200])
+    try:
+        main("statshub.json")       # diferencias de cuota de StatsHub: mismo formato y mismas reglas
+    except Exception as e:
+        print("resolver StatsHub: fallo controlado:", repr(e)[:200])

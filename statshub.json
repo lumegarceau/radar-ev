@@ -1,0 +1,381 @@
+{
+ "actualizado": "2026-12-27T20:01+01:00",
+ "sel": {
+  "1557546|jug|shots|64003|1": {
+   "tipo": "jugador",
+   "fixture": 1557546,
+   "activo": true,
+   "mercado": "shots",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Pascal Struijk 1+ remates",
+   "local": "Tottenham",
+   "visitante": "Brighton",
+   "liga": "Premier League",
+   "equipo": "Brighton",
+   "inicio": "2026-12-29T20:30+01:00",
+   "primera": {
+    "t": "2026-12-27T20:01+01:00",
+    "c": 2.75,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 2.25,
+    "gap": 0.2222,
+    "n": 9,
+    "media": 1.86,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.75
+     },
+     {
+      "b": "Unibet",
+      "c": 2.25
+     },
+     {
+      "b": "Coral",
+      "c": 1.91
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.91
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.8
+     },
+     {
+      "b": "Betway",
+      "c": 1.73
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.62
+     },
+     {
+      "b": "10bet",
+      "c": 1.571
+     },
+     {
+      "b": "William Hill",
+      "c": 1.55
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.5
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-27T20:01+01:00",
+    "c": 2.75,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 2.25,
+    "gap": 0.2222,
+    "n": 9,
+    "media": 1.86,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.75
+     },
+     {
+      "b": "Unibet",
+      "c": 2.25
+     },
+     {
+      "b": "Coral",
+      "c": 1.91
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.91
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.8
+     },
+     {
+      "b": "Betway",
+      "c": 1.73
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.62
+     },
+     {
+      "b": "10bet",
+      "c": 1.571
+     },
+     {
+      "b": "William Hill",
+      "c": 1.55
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.5
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-27T20:01+01:00",
+    "c": 2.75,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 2.25,
+    "gap": 0.2222,
+    "n": 9,
+    "media": 1.86,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.75
+     },
+     {
+      "b": "Unibet",
+      "c": 2.25
+     },
+     {
+      "b": "Coral",
+      "c": 1.91
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.91
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.8
+     },
+     {
+      "b": "Betway",
+      "c": 1.73
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.62
+     },
+     {
+      "b": "10bet",
+      "c": 1.571
+     },
+     {
+      "b": "William Hill",
+      "c": 1.55
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.5
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-27T20:01+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "13/20",
+     "l10": "6/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "6/10",
+    "l20": "13/20",
+    "l40": "26/40",
+    "titular5": 3,
+    "id": "pascal-struijk.1t3b1bx"
+   }
+  },
+  "1557540|jug|fouls|2936|1": {
+   "tipo": "jugador",
+   "fixture": 1557540,
+   "activo": true,
+   "mercado": "fouls",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "James Tarkowski 1+ faltas cometidas",
+   "local": "Everton",
+   "visitante": "Manchester City",
+   "liga": "Premier League",
+   "equipo": "Everton",
+   "inicio": "2026-12-29T21:15+01:00",
+   "primera": {
+    "t": "2026-12-27T20:01+01:00",
+    "c": 2.15,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 1.65,
+    "gap": 0.303,
+    "n": 9,
+    "media": 1.49,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.15
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.65
+     },
+     {
+      "b": "Bet365",
+      "c": 1.615
+     },
+     {
+      "b": "Betfred",
+      "c": 1.4
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.36
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.33
+     },
+     {
+      "b": "10bet",
+      "c": 1.3
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.3
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.29
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-27T20:01+01:00",
+    "c": 2.15,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 1.65,
+    "gap": 0.303,
+    "n": 9,
+    "media": 1.49,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.15
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.65
+     },
+     {
+      "b": "Bet365",
+      "c": 1.615
+     },
+     {
+      "b": "Betfred",
+      "c": 1.4
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.36
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.33
+     },
+     {
+      "b": "10bet",
+      "c": 1.3
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.3
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.29
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-27T20:01+01:00",
+    "c": 2.15,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 1.65,
+    "gap": 0.303,
+    "n": 9,
+    "media": 1.49,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.15
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.65
+     },
+     {
+      "b": "Bet365",
+      "c": 1.615
+     },
+     {
+      "b": "Betfred",
+      "c": 1.4
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.36
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.33
+     },
+     {
+      "b": "10bet",
+      "c": 1.3
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.3
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.29
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-27T20:01+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "12/20",
+     "l10": "7/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "7/10",
+    "l20": "12/20",
+    "l40": "21/40",
+    "titular5": 4,
+    "id": "james-tarkowski.1jclzwi"
+   }
+  }
+ }
+}
