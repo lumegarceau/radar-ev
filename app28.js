@@ -127,8 +127,15 @@ var ER={sub:"sel",data:null,cargando:false,f:{mk:"",casa:"",solo:"act",ord:"gap"
     h+='<div class="ch">'+chips+'</div>';
     h+='<div class="pt">Mejor cuota <b>'+f2(u.c)+'</b> en '+esc((u.casas||[]).join(", "))+' · la siguiente es '+f2(u.ref)+' · '+Math.round(u.gap*100)+' % más · '+u.n+' casas independientes</div>';
     h+='<div class="pt">Primera vez: '+dm(p.t)+' '+hm(p.t)+' ('+hace(now-tp)+') · visible durante '+dur((tu||tp)-tp)+' · '+(r.vistas||1)+' lecturas'+(r.max&&r.max.gap>u.gap+0.01?' · máximo '+Math.round(r.max.gap*100)+' %':'')+'</div>';
-    h+=refTxt(r);
+    h+=refTxt(r)+avisoTit(r);
     return h+estado+botones(r,modo)+'</div>';
+  }
+  // casas que anulan la apuesta de jugador si no es titular (la misma lista que app41.js)
+  var ANULAN=["bet365","kambi","leovegas","paf","yosports","speedybet","enracha"];
+  function avisoTit(r){
+    if(r.tipo!=="jugador")return '';
+    var no=(r.ultima.casas||[]).filter(function(b){var n=String(b).toLowerCase().replace(/[^a-z0-9]/g,"");return !ANULAN.some(function(a){return n.indexOf(a)>=0})});
+    return no.length?'<div class="pt">⚠️ '+esc(no.join(" y "))+(no.length>1?' no anulan':' no anula')+' si no es titular</div>':'';
   }
   function seg(x){return x?('L20 <b>'+esc(x.l20)+'</b> · L10 <b>'+esc(x.l10)+'</b> · Como '+esc(x.condTxt)+' L10 <b>'+esc(x.cond)+'</b>'):''}
   function refTxt(r){
