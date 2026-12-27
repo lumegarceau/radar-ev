@@ -173,7 +173,7 @@
      }
     ]
    },
-   "vistas": 2,
+   "vistas": 3,
    "estado": "pendiente",
    "auto": {
     "ok": true,
@@ -355,7 +355,7 @@
      }
     ]
    },
-   "vistas": 2,
+   "vistas": 3,
    "estado": "pendiente",
    "auto": {
     "ok": true,
@@ -513,7 +513,7 @@
      }
     ]
    },
-   "vistas": 1,
+   "vistas": 2,
    "estado": "pendiente",
    "auto": {
     "ok": true,
@@ -683,7 +683,7 @@
      }
     ]
    },
-   "vistas": 1,
+   "vistas": 2,
    "estado": "pendiente",
    "auto": {
     "ok": true,
@@ -841,7 +841,7 @@
      }
     ]
    },
-   "vistas": 1,
+   "vistas": 2,
    "estado": "pendiente",
    "auto": {
     "ok": true,
@@ -866,7 +866,7 @@
   "1563365|jug|shots|19970|3": {
    "tipo": "jugador",
    "fixture": 1563365,
-   "activo": true,
+   "activo": false,
    "mercado": "shots",
    "linea": 3,
    "sentido": "over",
@@ -1024,9 +1024,9 @@
     ]
    },
    "vistas": 1,
-   "estado": "pendiente",
+   "estado": "nula",
    "auto": {
-    "ok": true,
+    "ok": false,
     "t": "2026-12-27T20:17+01:00"
    },
    "hist": {
@@ -1043,7 +1043,9 @@
     "l40": "17/40",
     "titular5": 4,
     "id": "matt-godden.0fc0xck"
-   }
+   },
+   "cerrado": "2026-12-27T20:17+01:00",
+   "motivo": "cuota de Bet365 sin confirmar"
   }
  }
 }
