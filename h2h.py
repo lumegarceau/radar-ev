@@ -21,8 +21,9 @@ MIN_CUOTA = 1.20
 MAX_H2H = 10               # ultimos enfrentamientos que se miran
 MAX_ANOS = 6
 STATS_J = ["sot", "shots", "drawn", "fouls", "tk", "goals"]
-STATS_E = ["corners", "cards", "shots", "sot", "fouls"]
-MAXN = {"corners": 16, "cards": 8, "shots": 25, "sot": 12, "fouls": 25, "goals1": 4}
+STATS_G = ["saves"]          # porteros: solo paradas
+STATS_E = ["corners", "cards", "shots", "sot", "fouls", "goals", "offsides"]
+MAXN = {"corners": 16, "cards": 8, "shots": 25, "sot": 12, "fouls": 25, "goals": 6, "offsides": 8, "goals1": 4}
 PRUEBAS = ("goals1",)      # mercados en pruebas: en la app solo los ve el administrador
 
 
@@ -157,7 +158,7 @@ for f in fixtures:
             fid = x["fixture"]["id"]
             fue_local = x["teams"]["home"]["id"] == tid
             for p in pj.get(fid, {}).get(str(tid), []):
-                if not rjug.calif(p) or p.get("pos") == "G":
+                if not rjug.calif(p):
                     continue
                 reg.setdefault(p["id"], {"n": p["n"], "pos": p.get("pos"), "g": []})["g"].append(
                     (x, fue_local, p))
@@ -166,9 +167,9 @@ for f in fixtures:
                 continue
             if "missing" in (bj.get(pid) or "").lower():
                 continue
-            for s in STATS_J:
+            for s in (STATS_G if e["pos"] == "G" else STATS_J):
                 vals = [(p.get(s) or 0, fl) for _, fl, p in e["g"]]
-                r = mejor_escalon(vals, 6, es_local)
+                r = mejor_escalon(vals, 10 if s == "saves" else 6, es_local)
                 if not r:
                     continue
                 n, a, t, alc = r
@@ -192,8 +193,14 @@ for f in fixtures:
             for x in ok:
                 if s == "goals1":      # goles al descanso: vienen en el propio partido
                     v = ((x.get("score") or {}).get("halftime") or {}).get("home" if x["teams"]["home"]["id"] == tid else "away")
+                elif s == "goals":     # goles del partido: tambien vienen en el propio partido
+                    v = (x.get("goals") or {}).get("home" if x["teams"]["home"]["id"] == tid else "away")
                 else:
-                    v = (st.get(x["fixture"]["id"]) or {}).get(str(tid), {}).get(s)
+                    d_ = st.get(x["fixture"]["id"]) or {}
+                    v = d_.get(str(tid), {}).get(s)
+                    # 0 en los dos equipos = la API no trajo el dato (igual que en el radar)
+                    if s == "offsides" and not any(e_.get(s) for e_ in d_.values() if isinstance(e_, dict)):
+                        v = None
                 if v is not None:
                     vals.append((v, x["teams"]["home"]["id"] == tid, x["fixture"]["date"][:10]))
             r = mejor_escalon([(a, b) for a, b, _ in vals], MAXN[s], es_local)

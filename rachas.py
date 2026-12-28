@@ -43,7 +43,7 @@ def calibrar(p, cal):
     return cal[-1][1]
 
 
-def prob(h, base, M):
+def prob(h, base, M, st=None):
     s = 0
     while s < len(h) and h[-1 - s]:
         s += 1
@@ -51,7 +51,9 @@ def prob(h, base, M):
          sum(h[-5:]) / len(h[-5:]), sum(h[-10:]) / len(h[-10:]),
          sum(h[-20:]) / len(h[-20:])]
     z = M["inter"] + sum(a * b for a, b in zip(M["coef"], f))
-    return calibrar(sig(z), M["cal"])
+    p = calibrar(sig(z), M["cal"])
+    aj = (M.get("aj") or {}).get(st)     # correccion propia del mercado, medida con partidos ya jugados
+    return sig(aj[0] + aj[1] * logit(p)) if aj else p
 
 
 def nivel(base):
@@ -150,8 +152,10 @@ for fn_, tp_ in (("cuotas_j.json", "j"), ("cuotas_e.json", "e")):
 
 MJ = MOD["jug"]
 ME = MOD["eq"]
-STATS_J = ["sot", "shots", "drawn", "tk", "goals"]
-STATS_E = ["corners", "cards", "shots", "sot", "fouls"]
+STATS_J = ["sot", "shots", "drawn", "fouls", "tk", "goals"]
+STATS_2 = ["fouls"]          # mercados que tambien ensenan el escalon de debajo
+STATS_G = ["saves"]          # porteros: solo paradas
+STATS_E = ["corners", "cards", "shots", "sot", "fouls", "goals", "offsides"]
 memo_j = {}
 memo_e = {}
 items = []
@@ -265,7 +269,7 @@ for f in fixtures:
             print("fallo jugadores", eq["name"], repr(e)[:80])
             jug, sq = {}, {}
         for pid, e in jug.items():
-            if pid is None or pid < 0 or e.get("pos") == "G":
+            if pid is None or pid < 0:
                 continue
             if sq and str(pid) not in sq:
                 continue
@@ -280,38 +284,41 @@ for f in fixtures:
             if len(val) < 10:
                 continue
             val = val[-20:]
-            for st in STATS_J:
+            for st in (STATS_G if e.get("pos") == "G" else STATS_J):
                 vals = [(x.get(st) or 0) for x in val]
-                mejor_n = None
-                for n in (1, 2, 3, 4):
+                pasan = []
+                for n in (1, 2, 3, 4, 5):
                     b = MJ["base"].get("%s%d" % (st, n))
                     if b is None:
                         continue
                     h = [1 if v >= n else 0 for v in vals]
                     r = evaluar(h, b)
                     if r:
-                        mejor_n = (n, b, h, r)
-                if not mejor_n:
-                    continue
-                n, b, h, (s, patron, lvl) = mejor_n
-                p = prob(h, b, MJ)
-                cs = cuo.get(("j", f["fid"], pid, st, n)) or []
-                m, cm = mejor(cs)
-                # Una sola casa con cuota muy superior a la justa: casi seguro es otro jugador (mismo nombre)
-                if cm and len(cs) == 1 and cm * p > 2.5:
-                    cs, m, cm = [], None, None
-                it = dict(base_f)
-                it.update({
-                    "tipo": "jugador", "tid": tid, "equipo": eq["name"], "pid": pid,
-                    "nombre": e["n"], "pos": e.get("pos"), "num": (sq.get(str(pid)) or {}).get("num"),
-                    "mercado": st, "n": n, "viva": s, "patron": tramo(h, b, patron), "nivel": lvl,
-                    "hist": h[-20:], "vals": vals[-20:], "base": round(b, 3),
-                    "prob": round(p, 3), "justa": round(1 / p, 2),
-                    "cuotas": cs, "mejor": cm, "casa": m["b"] if m else None,
-                    "ev": round(p * cm - 1, 3) if cm else None,
-                    "frio": frio(h, s, patron), "duda": tipo_baja or None,
-                    "local_eq": es_local})
-                items.append(it)
+                        pasan.append((n, b, h, r))
+                # Sale el escalon mas alto. En faltas cometidas, tambien el de debajo si va por racha viva
+                # (si no, un 2+ con 5/6 taparia un 1+ con 10 seguidos).
+                salen = pasan[-1:]
+                if st in STATS_2:
+                    salen = [z for z in pasan[:-1] if z[3][0] >= nivel(z[1])[1]] + salen
+                for n, b, h, (s, patron, lvl) in salen:
+                    p = prob(h, b, MJ, st)
+                    cs = cuo.get(("j", f["fid"], pid, st, n)) or []
+                    m, cm = mejor(cs)
+                    # Una sola casa con cuota muy superior a la justa: casi seguro es otro jugador (mismo nombre)
+                    if cm and len(cs) == 1 and cm * p > 2.5:
+                        cs, m, cm = [], None, None
+                    it = dict(base_f)
+                    it.update({
+                        "tipo": "jugador", "tid": tid, "equipo": eq["name"], "pid": pid,
+                        "nombre": e["n"], "pos": e.get("pos"), "num": (sq.get(str(pid)) or {}).get("num"),
+                        "mercado": st, "n": n, "viva": s, "patron": tramo(h, b, patron), "nivel": lvl,
+                        "hist": h[-20:], "vals": vals[-20:], "base": round(b, 3),
+                        "prob": round(p, 3), "justa": round(1 / p, 2),
+                        "cuotas": cs, "mejor": cm, "casa": m["b"] if m else None,
+                        "ev": round(p * cm - 1, 3) if cm else None,
+                        "frio": frio(h, s, patron), "duda": tipo_baja or None,
+                        "local_eq": es_local})
+                    items.append(it)
         # ---- equipos
         try:
             hs = hist_e(tid)
@@ -337,7 +344,7 @@ for f in fixtures:
                 if not best:
                     continue
                 n, b, h, (s, patron, lvl) = best
-                p = prob(h, b, ME)
+                p = prob(h, b, ME, st)
                 cs = cuo.get(("e", f["fid"], tid, st, n)) or []
                 m, cm = mejor(cs)
                 it = dict(base_f)
