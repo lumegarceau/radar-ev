@@ -1,10 +1,10 @@
 {
- "actualizado": "2026-12-28T11:58+01:00",
+ "actualizado": "2026-12-28T15:16+01:00",
  "sel": {
   "1557546|jug|shots|64003|1": {
    "tipo": "jugador",
    "fixture": 1557546,
-   "activo": true,
+   "activo": false,
    "mercado": "shots",
    "linea": 1,
    "sentido": "over",
@@ -200,12 +200,14 @@
     "puesto": null,
     "titular5": 3,
     "id": "pascal-struijk.1t3b1bx"
-   }
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
   },
   "1557540|jug|fouls|2936|1": {
    "tipo": "jugador",
    "fixture": 1557540,
-   "activo": true,
+   "activo": false,
    "mercado": "fouls",
    "linea": 1,
    "sentido": "over",
@@ -384,7 +386,9 @@
     "puesto": null,
     "titular5": 4,
     "id": "james-tarkowski.1jclzwi"
-   }
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
   },
   "1563370|jug|tk|17685|2": {
    "tipo": "jugador",
@@ -545,12 +549,13 @@
     "titular5": 4,
     "id": "harry-pickering.1ts2lkc"
    },
-   "cerrado": "2026-12-28T11:58+01:00"
+   "cerrado": "2026-12-28T11:58+01:00",
+   "filtro": true
   },
   "1563369|jug|shots|284187|1": {
    "tipo": "jugador",
    "fixture": 1563369,
-   "activo": true,
+   "activo": false,
    "mercado": "shots",
    "linea": 1,
    "sentido": "over",
@@ -717,7 +722,9 @@
     "puesto": null,
     "titular5": 4,
     "id": "stanley-mills.15twbyr"
-   }
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
   },
   "1563364|jug|shots|284441|2": {
    "tipo": "jugador",
@@ -878,7 +885,8 @@
     "titular5": 4,
     "id": "abu-kamara.0v4cybf"
    },
-   "cerrado": "2026-12-28T11:58+01:00"
+   "cerrado": "2026-12-28T11:58+01:00",
+   "filtro": true
   },
   "1563365|jug|shots|19970|3": {
    "tipo": "jugador",
@@ -1144,55 +1152,65 @@
     ]
    },
    "ultima": {
-    "t": "2026-12-28T11:58+01:00",
+    "t": "2026-12-28T15:16+01:00",
     "c": 1.85,
     "casas": [
-     "William Hill"
+     "William Hill",
+     "888sport ES",
+     "1xBet"
     ],
-    "ref": 1.53,
-    "gap": 0.2092,
-    "n": 11,
-    "media": 1.42,
+    "ref": 1.5,
+    "gap": 0.2333,
+    "n": 14,
+    "media": 1.48,
     "cuotas": [
      {
       "b": "William Hill",
       "c": 1.85
      },
      {
+      "b": "888sport ES",
+      "c": 1.85
+     },
+     {
+      "b": "1xBet",
+      "c": 1.85
+     },
+     {
       "b": "BetVictor",
-      "c": 1.53
+      "c": 1.5
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.47
      },
      {
       "b": "Bet365",
-      "c": 1.44
+      "c": 1.444
      },
      {
       "b": "All British Casino",
       "c": 1.417
      },
      {
-      "b": "Betway",
-      "c": 1.4
-     },
-     {
-      "b": "Coral",
-      "c": 1.4
-     },
-     {
-      "b": "Ladbrokes",
-      "c": 1.4
-     },
-     {
       "b": "Unibet",
       "c": 1.4
+     },
+     {
+      "b": "Betway",
+      "c": 1.38
      },
      {
       "b": "10bet",
       "c": 1.363
      },
      {
+      "b": "Coral",
+      "c": 1.35
+     },
+     {
       "b": "Paddy Power",
-      "c": 1.33
+      "c": 1.3
      },
      {
       "b": "Sky Bet",
@@ -1200,60 +1218,70 @@
      },
      {
       "b": "BoyleSports",
-      "c": 1.22
+      "c": 1.18
      }
     ]
    },
    "max": {
-    "t": "2026-12-28T11:58+01:00",
+    "t": "2026-12-28T15:16+01:00",
     "c": 1.85,
     "casas": [
-     "William Hill"
+     "William Hill",
+     "888sport ES",
+     "1xBet"
     ],
-    "ref": 1.53,
-    "gap": 0.2092,
-    "n": 11,
-    "media": 1.42,
+    "ref": 1.5,
+    "gap": 0.2333,
+    "n": 14,
+    "media": 1.48,
     "cuotas": [
      {
       "b": "William Hill",
       "c": 1.85
      },
      {
+      "b": "888sport ES",
+      "c": 1.85
+     },
+     {
+      "b": "1xBet",
+      "c": 1.85
+     },
+     {
       "b": "BetVictor",
-      "c": 1.53
+      "c": 1.5
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.47
      },
      {
       "b": "Bet365",
-      "c": 1.44
+      "c": 1.444
      },
      {
       "b": "All British Casino",
       "c": 1.417
      },
      {
-      "b": "Betway",
-      "c": 1.4
-     },
-     {
-      "b": "Coral",
-      "c": 1.4
-     },
-     {
-      "b": "Ladbrokes",
-      "c": 1.4
-     },
-     {
       "b": "Unibet",
       "c": 1.4
+     },
+     {
+      "b": "Betway",
+      "c": 1.38
      },
      {
       "b": "10bet",
       "c": 1.363
      },
      {
+      "b": "Coral",
+      "c": 1.35
+     },
+     {
       "b": "Paddy Power",
-      "c": 1.33
+      "c": 1.3
      },
      {
       "b": "Sky Bet",
@@ -1261,11 +1289,11 @@
      },
      {
       "b": "BoyleSports",
-      "c": 1.22
+      "c": 1.18
      }
     ]
    },
-   "vistas": 3,
+   "vistas": 4,
    "estado": "pendiente",
    "auto": {
     "ok": true,
@@ -1280,19 +1308,116 @@
     }
    },
    "sh": {
-    "l10": "8/10",
-    "l20": "9/20",
-    "l40": "21/40",
-    "l100": "62/100",
-    "puesto": "33/45",
+    "temp": [
+     "7/8",
+     "8/8"
+    ],
+    "sede": [
+     "4/4",
+     "4/4"
+    ],
+    "donde": "casa",
+    "l10": [
+     "8/10",
+     "9/10"
+    ],
+    "l20": [
+     "9/20",
+     "12/20"
+    ],
+    "l40": [
+     "21/40",
+     "26/40"
+    ],
+    "l100": [
+     "62/100",
+     "70/100"
+    ],
+    "club": [
+     "Tottenham",
+     "39/66",
+     "47/66"
+    ],
+    "clubAntes": [
+     "Leicester",
+     "23/34",
+     "23/34"
+    ],
+    "compe": [
+     "Premier League",
+     "56/87",
+     "63/87"
+    ],
+    "puesto": [
+     "CAM",
+     "33/45",
+     "38/45"
+    ],
+    "sedeTotal": [
+     "casa",
+     "28/47",
+     "31/47"
+    ],
+    "ult": [
+     3,
+     2,
+     3,
+     2,
+     3,
+     4,
+     0,
+     2,
+     2,
+     0
+    ],
+    "ultSS": [
+     3,
+     2,
+     3,
+     2,
+     3,
+     4,
+     2,
+     2,
+     4,
+     1
+    ],
+    "h2h": {
+     "riv": "Brighton",
+     "sede": [
+      2,
+      4,
+      6,
+      4,
+      0
+     ],
+     "todos": [
+      3,
+      2,
+      0,
+      4,
+      1,
+      6,
+      4,
+      3,
+      0,
+      0
+     ]
+    },
     "titular5": 4,
-    "id": "james-maddison.15n89pv"
+    "once": "si",
+    "media": 2.1,
+    "mediaSS": 2.6,
+    "superSubCasa": "",
+    "id": "james-maddison.15n89pv",
+    "ultimo": "2026-12-26",
+    "dif": 0.254
    }
   },
   "1557546|jug|shots|18784|3": {
    "tipo": "jugador",
    "fixture": 1557546,
-   "activo": true,
+   "activo": false,
    "mercado": "shots",
    "linea": 3,
    "sentido": "over",
@@ -1512,12 +1637,14 @@
     "puesto": "16/45",
     "titular5": 4,
     "id": "james-maddison.15n89pv"
-   }
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
   },
   "1563370|jug|shots|194461|2": {
    "tipo": "jugador",
    "fixture": 1563370,
-   "activo": true,
+   "activo": false,
    "mercado": "shots",
    "linea": 2,
    "sentido": "over",
@@ -1708,12 +1835,14 @@
     "puesto": "14/33",
     "titular5": 5,
     "id": "george-thomason.1x067ss"
-   }
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
   },
   "1563360|jug|shots|8794|2": {
    "tipo": "jugador",
    "fixture": 1563360,
-   "activo": true,
+   "activo": false,
    "mercado": "shots",
    "linea": 2,
    "sentido": "over",
@@ -1904,12 +2033,14 @@
     "puesto": "56/86",
     "titular5": 5,
     "id": "george-hirst.0lcbpms"
-   }
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
   },
   "1563360|jug|shots|418851|1": {
    "tipo": "jugador",
    "fixture": 1563360,
-   "activo": true,
+   "activo": false,
    "mercado": "shots",
    "linea": 1,
    "sentido": "over",
@@ -2100,12 +2231,14 @@
     "puesto": "7/10",
     "titular5": 5,
     "id": "luca-bombino.0rkehw3"
-   }
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
   },
   "1563370|jug|tk|284306|3": {
    "tipo": "jugador",
    "fixture": 1563370,
-   "activo": true,
+   "activo": false,
    "mercado": "tk",
    "linea": 3,
    "sentido": "over",
@@ -2248,12 +2381,14 @@
     "puesto": null,
     "titular5": 3,
     "id": "kristi-montgomery.0153skv"
-   }
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
   },
   "1563370|jug|drawn|284306|1": {
    "tipo": "jugador",
    "fixture": 1563370,
-   "activo": true,
+   "activo": false,
    "mercado": "drawn",
    "linea": 1,
    "sentido": "over",
@@ -2396,12 +2531,14 @@
     "puesto": null,
     "titular5": 3,
     "id": "kristi-montgomery.0153skv"
-   }
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
   },
   "1563370|jug|drawn|429613|1": {
    "tipo": "jugador",
    "fixture": 1563370,
-   "activo": true,
+   "activo": false,
    "mercado": "drawn",
    "linea": 1,
    "sentido": "over",
@@ -2544,12 +2681,14 @@
     "puesto": null,
     "titular5": 5,
     "id": "moussa-baradji.1olaltu"
-   }
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
   },
   "1563370|jug|sot|204109|1": {
    "tipo": "jugador",
    "fixture": 1563370,
-   "activo": true,
+   "activo": false,
    "mercado": "sot",
    "linea": 1,
    "sentido": "over",
@@ -2752,12 +2891,14 @@
     "puesto": null,
     "titular5": 3,
     "id": "andri-gudjohnsen.0xwv59s"
-   }
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
   },
   "1557540|jug|fouls|17661|1": {
    "tipo": "jugador",
    "fixture": 1557540,
-   "activo": true,
+   "activo": false,
    "mercado": "fouls",
    "linea": 1,
    "sentido": "over",
@@ -2984,12 +3125,14 @@
     "puesto": null,
     "titular5": 4,
     "id": "jarrad-branthwaite.0ndqs8i"
-   }
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
   },
   "1557540|jug|shots|343684|3": {
    "tipo": "jugador",
    "fixture": 1557540,
-   "activo": true,
+   "activo": false,
    "mercado": "shots",
    "linea": 3,
    "sentido": "over",
@@ -3219,12 +3362,14 @@
     "puesto": null,
     "titular5": 5,
     "id": "thierno-barry.1ej1wwq"
-   }
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
   },
   "1557539|jug|fouls|792|2": {
    "tipo": "jugador",
    "fixture": 1557539,
-   "activo": true,
+   "activo": false,
    "mercado": "fouls",
    "linea": 2,
    "sentido": "over",
@@ -3391,12 +3536,14 @@
     "puesto": "34/71",
     "titular5": 3,
     "id": "justin-kluivert.05fpfrf"
-   }
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
   },
   "1557546|jug|tk|152849|1": {
    "tipo": "jugador",
    "fixture": 1557546,
-   "activo": true,
+   "activo": false,
    "mercado": "tk",
    "linea": 1,
    "sentido": "over",
@@ -3527,12 +3674,14 @@
     "puesto": null,
     "titular5": 5,
     "id": "micky-van-de-ven.1far0e8"
-   }
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
   },
   "1557546|jug|shots|305730|2": {
    "tipo": "jugador",
    "fixture": 1557546,
-   "activo": true,
+   "activo": false,
    "mercado": "shots",
    "linea": 2,
    "sentido": "over",
@@ -3747,12 +3896,14 @@
     "puesto": "14/19",
     "titular5": 4,
     "id": "jack-hinshelwood.1xmsqxu"
-   }
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
   },
   "1557538|jug|sot|20372|1": {
    "tipo": "jugador",
    "fixture": 1557538,
-   "activo": true,
+   "activo": false,
    "mercado": "sot",
    "linea": 1,
    "sentido": "over",
@@ -3919,12 +4070,14 @@
     "puesto": null,
     "titular5": 4,
     "id": "jack-rudoni.1di5gbv"
-   }
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
   },
   "1557537|jug|shots|367636|1": {
    "tipo": "jugador",
    "fixture": 1557537,
-   "activo": true,
+   "activo": false,
    "mercado": "shots",
    "linea": 1,
    "sentido": "over",
@@ -4091,12 +4244,14 @@
     "puesto": null,
     "titular5": 4,
     "id": "jeremy-jacquet.1g4zj2p"
-   }
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
   },
   "1563366|jug|shots|351013|2": {
    "tipo": "jugador",
    "fixture": 1563366,
-   "activo": true,
+   "activo": false,
    "mercado": "shots",
    "linea": 2,
    "sentido": "over",
@@ -4299,12 +4454,14 @@
     "puesto": "16/22",
     "titular5": 3,
     "id": "kuryu-matsuki.0eb54iy"
-   }
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
   },
   "1563363|jug|shots|128365|1": {
    "tipo": "jugador",
    "fixture": 1563363,
-   "activo": true,
+   "activo": false,
    "mercado": "shots",
    "linea": 1,
    "sentido": "over",
@@ -4495,12 +4652,14 @@
     "puesto": "10/15",
     "titular5": 4,
     "id": "gaizka-larrazabal.00j8l6p"
-   }
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
   },
   "1563369|jug|sot|273757|1": {
    "tipo": "jugador",
    "fixture": 1563369,
-   "activo": true,
+   "activo": false,
    "mercado": "sot",
    "linea": 1,
    "sentido": "over",
@@ -4691,12 +4850,14 @@
     "puesto": null,
     "titular5": 5,
     "id": "alfie-devine.0jkcpun"
-   }
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
   },
   "1593731|jug|sot|521102|1": {
    "tipo": "jugador",
    "fixture": 1593731,
-   "activo": true,
+   "activo": false,
    "mercado": "sot",
    "linea": 1,
    "sentido": "over",
@@ -4839,12 +5000,14 @@
     "puesto": null,
     "titular5": 5,
     "id": "sebastian-despotovski.0xvcdbk"
-   }
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
   },
   "1575586|jug|shots|324234|1": {
    "tipo": "jugador",
    "fixture": 1575586,
-   "activo": true,
+   "activo": false,
    "mercado": "shots",
    "linea": 1,
    "sentido": "over",
@@ -4975,12 +5138,14 @@
     "puesto": null,
     "titular5": 4,
     "id": "gabor-szalai.0y7cpaw"
-   }
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
   },
   "1575584|jug|shots|371928|1": {
    "tipo": "jugador",
    "fixture": 1575584,
-   "activo": true,
+   "activo": false,
    "mercado": "shots",
    "linea": 1,
    "sentido": "over",
@@ -5111,12 +5276,14 @@
     "puesto": null,
     "titular5": 5,
     "id": "markus-jensen.1ec3fc2"
-   }
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
   },
   "1556749|jug|shots|284419|1": {
    "tipo": "jugador",
    "fixture": 1556749,
-   "activo": true,
+   "activo": false,
    "mercado": "shots",
    "linea": 1,
    "sentido": "over",
@@ -5247,12 +5414,14 @@
     "puesto": null,
     "titular5": 5,
     "id": "michael-forbes.011s1mt"
-   }
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
   },
   "1556750|jug|shots|19317|1": {
    "tipo": "jugador",
    "fixture": 1556750,
-   "activo": true,
+   "activo": false,
    "mercado": "shots",
    "linea": 1,
    "sentido": "over",
@@ -5395,12 +5564,14 @@
     "puesto": null,
     "titular5": 5,
     "id": "declan-john.1kamzfm"
-   }
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
   },
   "1556752|jug|shots|135529|1": {
    "tipo": "jugador",
    "fixture": 1556752,
-   "activo": true,
+   "activo": false,
    "mercado": "shots",
    "linea": 1,
    "sentido": "over",
@@ -5543,6 +5714,748 @@
     "puesto": null,
     "titular5": 4,
     "id": "charlie-reilly.0gweq3a"
+   },
+   "cerrado": "2026-12-28T15:16+01:00",
+   "filtro": true
+  },
+  "1556749|jug|shots|395878|1": {
+   "tipo": "jugador",
+   "fixture": 1556749,
+   "activo": true,
+   "mercado": "shots",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Kevin Ciubotaru 1+ remates",
+   "local": "Dundee Utd",
+   "visitante": "Celtic",
+   "liga": "Scottish Premiership",
+   "equipo": "Dundee Utd",
+   "inicio": "2026-12-30T20:45+01:00",
+   "primera": {
+    "t": "2026-12-28T15:16+01:00",
+    "c": 2,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.6,
+    "gap": 0.25,
+    "n": 6,
+    "media": 1.58,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2
+     },
+     {
+      "b": "Winamax",
+      "c": 1.6
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.57
+     },
+     {
+      "b": "Betfred",
+      "c": 1.5
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.44
+     },
+     {
+      "b": "Bwin",
+      "c": 1.4
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T15:16+01:00",
+    "c": 2,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.6,
+    "gap": 0.25,
+    "n": 6,
+    "media": 1.58,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2
+     },
+     {
+      "b": "Winamax",
+      "c": 1.6
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.57
+     },
+     {
+      "b": "Betfred",
+      "c": 1.5
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.44
+     },
+     {
+      "b": "Bwin",
+      "c": 1.4
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T15:16+01:00",
+    "c": 2,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.6,
+    "gap": 0.25,
+    "n": 6,
+    "media": 1.58,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2
+     },
+     {
+      "b": "Winamax",
+      "c": 1.6
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.57
+     },
+     {
+      "b": "Betfred",
+      "c": 1.5
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.44
+     },
+     {
+      "b": "Bwin",
+      "c": 1.4
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-28T15:16+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "13/20",
+     "l10": "6/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "temp": [
+     "11/15",
+     "11/15"
+    ],
+    "sede": [
+     "7/8",
+     "7/8"
+    ],
+    "donde": "casa",
+    "l10": [
+     "6/10",
+     "6/10"
+    ],
+    "l20": [
+     "13/20",
+     "13/20"
+    ],
+    "l40": [
+     "18/40",
+     "18/40"
+    ],
+    "l100": [
+     "19/47",
+     "19/47"
+    ],
+    "club": [
+     "Dundee Utd",
+     "11/15",
+     "11/15"
+    ],
+    "clubAntes": [
+     "Hermannstadt",
+     "8/31",
+     "8/31"
+    ],
+    "compe": [
+     "Scottish Premiership",
+     "10/14",
+     "10/14"
+    ],
+    "puesto": [
+     "LB",
+     "15/31",
+     "15/31"
+    ],
+    "sedeTotal": [
+     "casa",
+     "10/25",
+     "10/25"
+    ],
+    "ult": [
+     0,
+     2,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0,
+     2
+    ],
+    "ultSS": [
+     0,
+     2,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0,
+     2
+    ],
+    "h2h": {
+     "riv": "Celtic",
+     "sede": [
+      1
+     ],
+     "todos": [
+      0,
+      1
+     ]
+    },
+    "titular5": 5,
+    "once": "",
+    "media": 0.8,
+    "mediaSS": 0.8,
+    "superSubCasa": "no",
+    "id": "kevin-ciubotaru.036u6dt",
+    "ultimo": "2026-12-26",
+    "dif": 0.2618
+   }
+  },
+  "1593731|jug|sot|216806|1": {
+   "tipo": "jugador",
+   "fixture": 1593731,
+   "activo": true,
+   "mercado": "sot",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Jaiden Kucharski 1+ remates a puerta",
+   "local": "Brisbane Roar",
+   "visitante": "Perth Glory",
+   "liga": "A-League",
+   "equipo": "Perth Glory",
+   "inicio": "2026-12-30T09:40+01:00",
+   "primera": {
+    "t": "2026-12-28T15:16+01:00",
+    "c": 2.5,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.73,
+    "gap": 0.4451,
+    "n": 9,
+    "media": 1.74,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.5
+     },
+     {
+      "b": "Napoleon Sports",
+      "c": 1.73
+     },
+     {
+      "b": "Superbet",
+      "c": 1.73
+     },
+     {
+      "b": "Betway",
+      "c": 1.7
+     },
+     {
+      "b": "Betsson",
+      "c": 1.68
+     },
+     {
+      "b": "Winamax",
+      "c": 1.64
+     },
+     {
+      "b": "Bwin",
+      "c": 1.63
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.52
+     },
+     {
+      "b": "Betfred",
+      "c": 1.5
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T15:16+01:00",
+    "c": 2.5,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.73,
+    "gap": 0.4451,
+    "n": 9,
+    "media": 1.74,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.5
+     },
+     {
+      "b": "Napoleon Sports",
+      "c": 1.73
+     },
+     {
+      "b": "Superbet",
+      "c": 1.73
+     },
+     {
+      "b": "Betway",
+      "c": 1.7
+     },
+     {
+      "b": "Betsson",
+      "c": 1.68
+     },
+     {
+      "b": "Winamax",
+      "c": 1.64
+     },
+     {
+      "b": "Bwin",
+      "c": 1.63
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.52
+     },
+     {
+      "b": "Betfred",
+      "c": 1.5
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T15:16+01:00",
+    "c": 2.5,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.73,
+    "gap": 0.4451,
+    "n": 9,
+    "media": 1.74,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.5
+     },
+     {
+      "b": "Napoleon Sports",
+      "c": 1.73
+     },
+     {
+      "b": "Superbet",
+      "c": 1.73
+     },
+     {
+      "b": "Betway",
+      "c": 1.7
+     },
+     {
+      "b": "Betsson",
+      "c": 1.68
+     },
+     {
+      "b": "Winamax",
+      "c": 1.64
+     },
+     {
+      "b": "Bwin",
+      "c": 1.63
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.52
+     },
+     {
+      "b": "Betfred",
+      "c": 1.5
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-28T15:16+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "8/20",
+     "l10": "7/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "temp": [
+     "5/5",
+     "5/5"
+    ],
+    "sede": [
+     "2/2",
+     "2/2"
+    ],
+    "donde": "fuera",
+    "l10": [
+     "7/10",
+     "8/10"
+    ],
+    "l20": [
+     "8/20",
+     "11/20"
+    ],
+    "l40": [
+     "15/32",
+     "20/32"
+    ],
+    "club": [
+     "Perth Glory",
+     "8/20",
+     "11/20"
+    ],
+    "clubAntes": [
+     "Sydney FC",
+     "7/12",
+     "9/12"
+    ],
+    "compe": [
+     "A-League",
+     "15/32",
+     "20/32"
+    ],
+    "puesto": [
+     "RM",
+     "5/9",
+     "6/9"
+    ],
+    "sedeTotal": [
+     "fuera",
+     "5/18",
+     "9/18"
+    ],
+    "ult": [
+     1,
+     1,
+     2,
+     2,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "ultSS": [
+     2,
+     1,
+     2,
+     2,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0
+    ],
+    "h2h": {
+     "riv": "Brisbane Roar",
+     "sede": [
+      0,
+      1
+     ],
+     "todos": [
+      0,
+      0,
+      1
+     ]
+    },
+    "titular5": 4,
+    "once": "",
+    "media": 0.9,
+    "mediaSS": 1.1,
+    "superSubCasa": "no",
+    "id": "jaiden-kucharski.09m8qe1",
+    "ultimo": "2026-12-11",
+    "dif": 0.4395
+   }
+  },
+  "1593730|jug|shots|20203|1": {
+   "tipo": "jugador",
+   "fixture": 1593730,
+   "activo": true,
+   "mercado": "shots",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Tom Lockyer 1+ remates",
+   "local": "Melbourne Victory",
+   "visitante": "Wellington Phoenix",
+   "liga": "A-League",
+   "equipo": "Melbourne Victory",
+   "inicio": "2026-12-29T09:45+01:00",
+   "primera": {
+    "t": "2026-12-28T15:16+01:00",
+    "c": 2.2,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.62,
+    "gap": 0.358,
+    "n": 7,
+    "media": 1.59,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.2
+     },
+     {
+      "b": "Winamax",
+      "c": 1.62
+     },
+     {
+      "b": "Betfred",
+      "c": 1.53
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.52
+     },
+     {
+      "b": "Napoleon Sports",
+      "c": 1.42
+     },
+     {
+      "b": "Superbet",
+      "c": 1.42
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.4
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T15:16+01:00",
+    "c": 2.2,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.62,
+    "gap": 0.358,
+    "n": 7,
+    "media": 1.59,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.2
+     },
+     {
+      "b": "Winamax",
+      "c": 1.62
+     },
+     {
+      "b": "Betfred",
+      "c": 1.53
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.52
+     },
+     {
+      "b": "Napoleon Sports",
+      "c": 1.42
+     },
+     {
+      "b": "Superbet",
+      "c": 1.42
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.4
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T15:16+01:00",
+    "c": 2.2,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.62,
+    "gap": 0.358,
+    "n": 7,
+    "media": 1.59,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.2
+     },
+     {
+      "b": "Winamax",
+      "c": 1.62
+     },
+     {
+      "b": "Betfred",
+      "c": 1.53
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.52
+     },
+     {
+      "b": "Napoleon Sports",
+      "c": 1.42
+     },
+     {
+      "b": "Superbet",
+      "c": 1.42
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.4
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-28T15:16+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "11/20",
+     "l10": "7/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "temp": [
+     "5/6",
+     "5/6"
+    ],
+    "sede": [
+     "2/2",
+     "2/2"
+    ],
+    "donde": "casa",
+    "l10": [
+     "7/10",
+     "7/10"
+    ],
+    "l20": [
+     "11/20",
+     "14/20"
+    ],
+    "l40": [
+     "19/40",
+     "22/40"
+    ],
+    "l100": [
+     "46/100",
+     "50/100"
+    ],
+    "club": [
+     "Melbourne Victory",
+     "5/6",
+     "5/6"
+    ],
+    "clubAntes": [
+     "Bristol Rovers",
+     "5/11",
+     "7/11"
+    ],
+    "compe": [
+     "A-League",
+     "3/3",
+     "3/3"
+    ],
+    "puesto": [
+     "RB",
+     "3/4",
+     "3/4"
+    ],
+    "sedeTotal": [
+     "casa",
+     "25/47",
+     "26/47"
+    ],
+    "ult": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     3,
+     0
+    ],
+    "ultSS": [
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0,
+     1,
+     3,
+     0
+    ],
+    "h2h": {
+     "riv": "Wellington Phoenix",
+     "sede": [],
+     "todos": []
+    },
+    "titular5": 3,
+    "once": "",
+    "media": 0.9,
+    "mediaSS": 1.0,
+    "superSubCasa": "no",
+    "id": "tom-lockyer.1x8v276",
+    "ultimo": "2026-12-12",
+    "dif": 0.3861
    }
   }
  }
