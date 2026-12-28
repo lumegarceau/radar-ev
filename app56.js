@@ -1,4 +1,4 @@
-// Errores de cuota: las diferencias encontradas en StatsHub salen como un error más, con una S al lado del nombre.
+// Errores de cuota › Cuotas atípicas: las diferencias encontradas en StatsHub, con una S al lado del nombre. En Resultados cuentan como un error más.
 // Datos: statshub.json (se renueva dos veces al día), con el mismo formato que errores.json.
 (function(){
   var B={d:null,carg:false,t:0},RE=/ \[\[S#([^\]]*)\]\]/g;
@@ -13,29 +13,32 @@
     fetch("statshub.json?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return B.d||{sel:{}}})
       .then(function(j){B.d=j;B.t=Date.now();B.carg=false;if(S.tab==="errores"||S.tab==="resultados")draw()});
   }
-  // tarjeta del radar con S: mientras StatsHub la confirme sube a las recientes; fuera de la lista recupera su hora
-  function hora(r,lista){
-    if(!r.auto)return;
-    if(r.auto.tRadar===undefined)r.auto.tRadar=r.auto.t;
-    r.auto.t=lista?B.d.actualizado:r.auto.tRadar;
-  }
-  function junta(lista){
-    carga();
-    var d=ER.data&&ER.data.sel,o=B.d&&B.d.sel;
-    if(!d||!o)return;
-    Object.keys(o).forEach(function(k){
+  function copia(k){var x=B.d.sel[k];return Object.assign({},x,{suceso:x.suceso+marca(k),deSH:true})}
+  // Resultados: las de StatsHub cuentan junto a las del radar; si el radar publicó la misma, cuenta la suya y solo se añade la S
+  function junta(){
+    var d=Object.assign({},ER.data.sel);
+    Object.keys(B.d.sel).forEach(function(k){
       var r=d[k];
-      // ya no cumple el filtro: sale de la lista de Errores, pero sigue contando en Resultados
-      if(lista&&o[k].filtro&&Date.parse(o[k].inicio)>Date.now()){if(r&&r.deSH){if(r.delRadar)d[k]=r.delRadar;else delete d[k]}else if(r&&r.sh){hora(r);delete r.sh;r.suceso=r.suceso.replace(RE,"")}return}
-      // en la lista (enseña los 80 más recientes) cuenta la última lectura; en Resultados, cuándo se publicó
-      if(r&&r.deSH&&r.delRadar&&!lista)r=d[k]=r.delRadar;
-      if(r&&r.deSH){r.auto=Object.assign({},o[k].auto,lista?{t:B.d.actualizado}:{});return}
-      if(r&&r.sh&&(r.activo||!lista)){hora(r,lista);return}
-      // si el radar ya lo tiene publicado se queda su tarjeta y solo se añade la S; si él la ha cerrado y StatsHub
-      // la mantiene, en la lista sale la de StatsHub y en Resultados sigue contando la del radar
-      if(r&&r.auto&&r.auto.ok&&(r.activo||!lista)){r.sh=o[k].sh||true;r.suceso+=marca(k);hora(r,lista);return}
-      d[k]=Object.assign({},o[k],{suceso:o[k].suceso+marca(k),deSH:true,delRadar:r&&r.auto&&r.auto.ok?r:null,auto:Object.assign({},o[k].auto,lista?{t:B.d.actualizado}:{})});
+      d[k]=r&&r.auto&&r.auto.ok?Object.assign({},r,{sh:B.d.sel[k].sh||true,suceso:r.suceso+marca(k)}):copia(k);
     });
+    return d;
+  }
+  // Cuotas atípicas: solo las de StatsHub que siguen cumpliendo el filtro (o que ya han empezado)
+  function atipicas(){
+    var d={};
+    Object.keys(B.d.sel).forEach(function(k){var r=B.d.sel[k];if(!r.filtro||Date.parse(r.inicio)<=Date.now())d[k]=copia(k)});
+    return d;
+  }
+  // Errores fuera radar: sin las que ya están en Cuotas atípicas (con auto vacío no sale ni como publicada ni como descarte)
+  function sinAtipicas(){
+    var d=Object.assign({},ER.data.sel);
+    Object.keys(atipicas()).forEach(function(k){if(d[k])d[k]=Object.assign({},d[k],{auto:null})});
+    return d;
+  }
+  // pinta una pantalla con otra lista de datos y deja todo como estaba
+  function con(sel,f){
+    var a=ER.data;ER.data=Object.assign({},a,{sel:sel});
+    try{return pinta(f())}finally{ER.data=a}
   }
   var POS={GK:"portero",CB:"central",LCB:"central izquierdo",RCB:"central derecho",LB:"lateral izquierdo",RB:"lateral derecho",LWB:"carrilero izquierdo",RWB:"carrilero derecho",CDM:"mediocentro defensivo",LCDM:"mediocentro defensivo izquierdo",RCDM:"mediocentro defensivo derecho",CM:"mediocentro",LCM:"mediocentro izquierdo",RCM:"mediocentro derecho",CAM:"mediapunta",LM:"interior izquierdo",RM:"interior derecho",LW:"extremo izquierdo",RW:"extremo derecho",LF:"delantero izquierdo",RF:"delantero derecho",ST:"delantero centro",CF:"delantero centro"};
   function f2(x){return Number(x).toFixed(2).replace(".",",")}
@@ -75,9 +78,29 @@
     }).join('<div class="erc">');
     return h.replace(RE,ICO);
   }
+  var TXT='<p class="upd">Apuestas de jugador en las que una casa paga al menos un 25 % más que la media de las casas, según StatsHub. Solo salen si la cuota es de 3 o menos, el jugador ha cumplido al menos el 70 % de las veces esta temporada y también en casa o fuera (lo que toque), y ha jugado en el último mes. Se renueva dos veces al día. Una cuota atípica no garantiza ganar dinero: las casas pueden limitar la apuesta, anularla o corregir la cuota.</p>';
   var e0=errores;
-  errores=function(){junta(true);return pinta(e0.apply(this,arguments))};
+  errores=function(){
+    var at=ER.sub==="atip",h;
+    carga();
+    if(!at)h=ER.sub==="fuera"&&ER.data&&ER.data.sel&&B.d&&B.d.sel?con(sinAtipicas(),function(){return e0()}):e0.apply(this,arguments);
+    else{
+      // misma pantalla que Errores fuera radar, con estos datos
+      var lim=ER.limpio;ER.sub="fuera";ER.limpio=true;
+      try{h=con(B.d?atipicas():{},function(){return e0()})}finally{ER.sub="atip";ER.limpio=lim}
+      h=h.replace("<h2>Errores fuera del radar</h2>","<h2>Cuotas atípicas</h2>")
+        .replace(/<div class="erf"><div><label>Reiniciar revisión<\/label>.*?<\/button><\/div><\/div>/,"")
+        .replace(/<p class="upd">Errores de cuota que el radar ha detectado.*?<\/p>/,TXT)
+        .replace('class="on" onclick="erS(\'fuera\')"','class="" onclick="erS(\'fuera\')"');
+      if(!B.d)h=h.replace(/<div class="empty">.*?<\/div>/,'<div class="empty">Cargando...</div>');
+    }
+    return h.replace(">Errores fuera radar</button>",'>Errores fuera radar</button><button class="'+(at?"on":"")+'" onclick="erS(\'atip\')">Cuotas atípicas</button>');
+  };
   var r0=resultados;
-  resultados=function(){junta(false);return pinta(r0.apply(this,arguments))};
+  resultados=function(){
+    carga();var a=arguments,y=this;
+    if(!ER.data||!ER.data.sel||!B.d||!B.d.sel)return r0.apply(y,a);
+    return con(junta(),function(){return r0.apply(y,a)});
+  };
   try{if(S.data&&S.data.length&&S.tab==="errores")draw()}catch(e){}
 })();
