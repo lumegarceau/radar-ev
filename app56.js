@@ -4,7 +4,7 @@
   var B={d:null,carg:false,t:0},RE=/ \[\[S#([^\]]*)\]\]/g;
   var s=document.createElement("style");
   s.textContent=".sh-s{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:#1d4ed8;color:#fff;font-size:11px;font-weight:800;margin-left:4px;vertical-align:middle}"+
-  ".sh-d{font-size:13px;margin:6px 0;line-height:1.55}.sh-d summary{color:var(--mu);font-size:12px;cursor:pointer;padding:4px 0}.sh-d table{border-collapse:collapse;width:100%;font-size:12px}.sh-d th,.sh-d td{text-align:left;padding:3px 6px 3px 0;border-bottom:1px solid var(--line)}.sh-d th{color:var(--mu);font-weight:600}";
+  ".sh-v{color:#16a34a}.sh-r{color:#dc2626}.sh-d{font-size:13px;margin:6px 0;line-height:1.55}.sh-d summary{color:var(--mu);font-size:12px;cursor:pointer;padding:4px 0}.sh-d table{border-collapse:collapse;width:100%;font-size:12px}.sh-d th,.sh-d td{text-align:left;padding:3px 6px 3px 0;border-bottom:1px solid var(--line)}.sh-d th{color:var(--mu);font-weight:600}";
   document.head.appendChild(s);
   var ICO='<span class="sh-s" title="Encontrado en StatsHub" aria-label="Encontrado en StatsHub">S</span>';
   function marca(k){return " [[S#"+k+"]]"}
@@ -46,6 +46,9 @@
     l.push('Temporada: '+uno(h.temp));
     l.push(en+' esta temporada: '+uno(h.sede));
     l.push('Últimos 10: '+uno(h.l10));
+    // aviso (no filtro): acierto en los últimos 15 frente al porcentaje implícito de la cuota de ahora
+    if(h.l15&&r.ultima&&r.ultima.c){var c15=h.l15[0].split("/"),p15=Math.round(100*c15[0]/c15[1]),imp=Math.round(100/r.ultima.c),mg=p15-imp,ant=Math.max(0,c15[1]-h.temp[0].split("/")[1]);
+      l.push('Últimos '+esc(c15[1])+': '+uno(h.l15)+', '+p15+' % · implícito de la cuota '+imp+' % · margen <b class="'+(mg>=15?'sh-v':mg<0&&!ant?'sh-r':'')+'">'+(mg>0?'+':mg<0?'−':'')+Math.abs(mg)+'</b>'+(ant?' ('+ant+(ant===1?' partido es':' partidos son')+' de antes de esta temporada)':''))}
     if(q.riv)l.push('H2H '+esc(q.riv)+': '+(q.sede&&q.sede.length?(h.donde==="casa"?'en casa ':'fuera ')+'<b>'+q.sede.join("-")+'</b>':q.todos&&q.todos.length?'<b>'+q.todos.join("-")+'</b>':'sin partidos de titular'));
     var t=[];
     function fila(n,a){if(a)t.push('<tr><td>'+esc(n)+'</td><td>'+esc(a[0])+'</td><td>'+esc(a[1]||"–")+'</td></tr>')}
