@@ -36,7 +36,7 @@
   function aplicaRepRadar(){
     if(!window.S||!S.data)return;
     S.data.forEach(function(c){try{prep(c)}catch(e){}});
-    S.data=S.data.filter(function(c){return c.best&&c.best.c>=1.4});
+    S.data=S.data.filter(cuotaOk);
   }
   var p0=window.prep;
   if(typeof prep==="function"){

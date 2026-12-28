@@ -315,6 +315,23 @@ def _logit(p):
     return _m.log(p / (1 - p))
 
 
+CUOTA_MIN = 1.40           # cuota minima del radar
+CUOTA_MIN_L20 = 1.30       # de 1,30 a 1,40 solo entra quien ha cumplido el 90 % en sus ultimos 20 partidos
+
+
+def pasa_cuota(cuota, l20):
+    """l20: texto "aciertos/partidos". Por debajo de 1,40 exige el 90 % con 14 partidos o mas."""
+    if cuota >= CUOTA_MIN:
+        return True
+    if cuota < CUOTA_MIN_L20:
+        return False
+    try:
+        a, n = (int(z) for z in str(l20).split("/"))
+    except ValueError:
+        return False
+    return n >= 14 and 10 * a >= 9 * n
+
+
 def calibrar(p_modelo, cuotas):
     """p_modelo: 0-1. cuotas: dict casa->cuota o lista de cuotas. Devuelve prob calibrada."""
     try:

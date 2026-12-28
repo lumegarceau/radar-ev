@@ -24,6 +24,12 @@ function logo(n){
   var k=nk(n);
   return '<span class="lw"><img src="logos/'+k+'.png" alt="" title="'+esc(n)+'" onerror="lgErr(this)"><span class="lt">'+esc(n)+'</span></span>';
 }
+// Cuota minima del radar: 1,40. De 1,30 a 1,40 solo si ha cumplido el 90 % en sus ultimos 20 partidos (igual que rcommon.py).
+function cuotaOk(c){
+  var q=c.best?c.best.c:0,m=/^(\d+)\/(\d+)$/.exec(String(c.l20||""));
+  if(q>=1.4)return true;
+  return q>=1.3&&!!m&&+m[2]>=14&&10*m[1]>=9*m[2];
+}
 function deHist(r){
   var m=r.max||r.ultima||{b:"",c:0};
   var cu=(r.cuotas&&r.cuotas.length)?r.cuotas:[{b:m.b,c:m.c}];
@@ -64,7 +70,7 @@ function load(){
     if(!list.length){
       list=DEMO.map(function(c){return Object.assign({},c,{dia:hoyS(),hm:c.hora,estado:"pendiente"})});
     }
-    S.data=list.map(prep).filter(function(c){return c.best.c>=1.4});
+    S.data=list.map(prep).filter(cuotaOk);
     if(!S.dia)S.dia=hoyS();
     draw();
   });

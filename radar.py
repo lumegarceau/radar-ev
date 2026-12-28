@@ -1,7 +1,7 @@
 import json
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
-from rcommon import api, gasto, calibrar
+from rcommon import api, gasto, calibrar, pasa_cuota, CUOTA_MIN, CUOTA_MIN_L20
 from rmodelo import historial, analizar, analizar_total, tot_vals, referencia
 import rvalue as rv
 import rwina as rw
@@ -436,7 +436,7 @@ for lid, (pais, liga) in LIGAS.items():
             print("mas corners fallo:", repr(e_mas)[:100])
         orden = sorted(cu.items(), key=lambda kv: str(kv[0]))
         for (kind, stat, lado, ln, sent), q in orden:
-            if max(q.values()) < 1.40:
+            if max(q.values()) < CUOTA_MIN_L20:
                 continue
             if kind == "eq":
                 es_local = lado == "home"
@@ -448,7 +448,7 @@ for lid, (pais, liga) in LIGAS.items():
                 h = hl if es_local else hv
                 ho = hv if es_local else hl
                 r = analizar(h, ho, stat, ln, es_local, sent)
-                if r is None:
+                if r is None or not pasa_cuota(max(q.values()), r["l20"]):
                     continue
                 vals = [y["pro"][stat] for y in h if stat in y["pro"]]
                 serie = list(reversed(vals))[:10]
@@ -467,7 +467,7 @@ for lid, (pais, liga) in LIGAS.items():
                 serie_v20 = None
             else:
                 r = analizar_total(hl, hv, stat, ln, sent)
-                if r is None:
+                if r is None or max(q.values()) < CUOTA_MIN:
                     continue
                 serie = []
                 serie20 = None

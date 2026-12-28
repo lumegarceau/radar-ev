@@ -7,7 +7,7 @@ ALLJ = {}  # todas las cuotas de jugador (para la pestaña Racha)
 import time
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
-from rcommon import api, gasto, calibrar
+from rcommon import api, gasto, calibrar, pasa_cuota, CUOTA_MIN_L20
 import rvalue as rv
 import rwina as rw
 import rbway
@@ -455,7 +455,7 @@ for lid, (pais, liga) in LIGAS.items():
             q = cu[key]
             if pid < 0:
                 cuenta("eq_claves")
-            if not q or max(q.values()) < 1.40:
+            if not q or max(q.values()) < CUOTA_MIN_L20:
                 if pid < 0:
                     cuenta("eq_cuota_baja")
                 continue
@@ -492,6 +492,10 @@ for lid, (pais, liga) in LIGAS.items():
             if r is None or r["hits"] < 0.7 * r["N"]:
                 if pid < 0:
                     cuenta("eq_sin_prob" if r is None else "eq_hist_bajo")
+                continue
+            if not pasa_cuota(max(q.values()), "%d/%d" % (r["hits"], r["N"])):
+                if pid < 0:
+                    cuenta("eq_cuota_baja")
                 continue
             # Una sola casa con una cuota mucho mas alta que la justa del modelo: casi seguro es un
             # jugador distinto con nombre parecido (ej. dos "De la Rosa", uno en cada equipo).
