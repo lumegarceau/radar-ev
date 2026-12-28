@@ -1,1 +1,5549 @@
-{"actualizado": "2026-12-27T21:22+01:00", "sel": {"1557546|jug|shots|64003|1": {"tipo": "jugador", "fixture": 1557546, "activo": true, "mercado": "shots", "linea": 1, "sentido": "over", "suceso": "Pascal Struijk 1+ remates", "local": "Tottenham", "visitante": "Brighton", "liga": "Premier League", "equipo": "Brighton", "inicio": "2026-12-29T20:30+01:00", "primera": {"t": "2026-12-27T20:01+01:00", "c": 2.75, "casas": ["Bet365"], "ref": 2.25, "gap": 0.2222, "n": 9, "media": 1.86, "cuotas": [{"b": "Bet365", "c": 2.75}, {"b": "Unibet", "c": 2.25}, {"b": "Coral", "c": 1.91}, {"b": "Ladbrokes", "c": 1.91}, {"b": "BetVictor", "c": 1.8}, {"b": "Betway", "c": 1.73}, {"b": "BoyleSports", "c": 1.62}, {"b": "10bet", "c": 1.571}, {"b": "William Hill", "c": 1.55}, {"b": "Sky Bet", "c": 1.5}]}, "ultima": {"t": "2026-12-27T21:22+01:00", "c": 2.75, "casas": ["Bet365"], "ref": 2.25, "gap": 0.2222, "n": 9, "media": 1.86, "cuotas": [{"b": "Bet365", "c": 2.75}, {"b": "Unibet", "c": 2.25}, {"b": "Coral", "c": 1.91}, {"b": "Ladbrokes", "c": 1.91}, {"b": "BetVictor", "c": 1.8}, {"b": "Betway", "c": 1.73}, {"b": "BoyleSports", "c": 1.62}, {"b": "10bet", "c": 1.571}, {"b": "William Hill", "c": 1.55}, {"b": "Sky Bet", "c": 1.5}]}, "max": {"t": "2026-12-27T21:22+01:00", "c": 2.75, "casas": ["Bet365"], "ref": 2.25, "gap": 0.2222, "n": 9, "media": 1.86, "cuotas": [{"b": "Bet365", "c": 2.75}, {"b": "Unibet", "c": 2.25}, {"b": "Coral", "c": 1.91}, {"b": "Ladbrokes", "c": 1.91}, {"b": "BetVictor", "c": 1.8}, {"b": "Betway", "c": 1.73}, {"b": "BoyleSports", "c": 1.62}, {"b": "10bet", "c": 1.571}, {"b": "William Hill", "c": 1.55}, {"b": "Sky Bet", "c": 1.5}]}, "vistas": 5, "estado": "pendiente", "auto": {"ok": true, "t": "2026-12-27T20:01+01:00"}, "hist": {"jug": {"l20": "13/20", "l10": "6/10", "cond": "", "condTxt": ""}}, "sh": {"l10": "6/10", "l20": "13/20", "l40": "26/40", "l100": null, "puesto": null, "titular5": 3, "id": "pascal-struijk.1t3b1bx"}}, "1557540|jug|fouls|2936|1": {"tipo": "jugador", "fixture": 1557540, "activo": true, "mercado": "fouls", "linea": 1, "sentido": "over", "suceso": "James Tarkowski 1+ faltas cometidas", "local": "Everton", "visitante": "Manchester City", "liga": "Premier League", "equipo": "Everton", "inicio": "2026-12-29T21:15+01:00", "primera": {"t": "2026-12-27T20:01+01:00", "c": 2.15, "casas": ["Betano"], "ref": 1.65, "gap": 0.303, "n": 9, "media": 1.49, "cuotas": [{"b": "Betano", "c": 2.15}, {"b": "BetVictor", "c": 1.65}, {"b": "Bet365", "c": 1.615}, {"b": "Betfred", "c": 1.4}, {"b": "BoyleSports", "c": 1.36}, {"b": "Paddy Power", "c": 1.33}, {"b": "10bet", "c": 1.3}, {"b": "Sky Bet", "c": 1.3}, {"b": "BetMGM UK", "c": 1.29}]}, "ultima": {"t": "2026-12-27T21:22+01:00", "c": 2.15, "casas": ["Betano"], "ref": 1.65, "gap": 0.303, "n": 9, "media": 1.49, "cuotas": [{"b": "Betano", "c": 2.15}, {"b": "BetVictor", "c": 1.65}, {"b": "Bet365", "c": 1.615}, {"b": "Betfred", "c": 1.4}, {"b": "BoyleSports", "c": 1.36}, {"b": "Paddy Power", "c": 1.33}, {"b": "10bet", "c": 1.3}, {"b": "Sky Bet", "c": 1.3}, {"b": "BetMGM UK", "c": 1.29}]}, "max": {"t": "2026-12-27T21:22+01:00", "c": 2.15, "casas": ["Betano"], "ref": 1.65, "gap": 0.303, "n": 9, "media": 1.49, "cuotas": [{"b": "Betano", "c": 2.15}, {"b": "BetVictor", "c": 1.65}, {"b": "Bet365", "c": 1.615}, {"b": "Betfred", "c": 1.4}, {"b": "BoyleSports", "c": 1.36}, {"b": "Paddy Power", "c": 1.33}, {"b": "10bet", "c": 1.3}, {"b": "Sky Bet", "c": 1.3}, {"b": "BetMGM UK", "c": 1.29}]}, "vistas": 5, "estado": "pendiente", "auto": {"ok": true, "t": "2026-12-27T20:01+01:00"}, "hist": {"jug": {"l20": "12/20", "l10": "7/10", "cond": "", "condTxt": ""}}, "sh": {"l10": "7/10", "l20": "12/20", "l40": "21/40", "l100": null, "puesto": null, "titular5": 4, "id": "james-tarkowski.1jclzwi"}}, "1563370|jug|tk|17685|2": {"tipo": "jugador", "fixture": 1563370, "activo": true, "mercado": "tk", "linea": 2, "sentido": "over", "suceso": "Harry Pickering 2+ entradas", "local": "Wrexham", "visitante": "Blackburn", "liga": "Championship", "equipo": "Blackburn", "inicio": "2026-12-29T19:00+01:00", "primera": {"t": "2026-12-27T20:17+01:00", "c": 3, "casas": ["Bet365"], "ref": 1.95, "gap": 0.5385, "n": 7, "media": 2.02, "cuotas": [{"b": "Bet365", "c": 3}, {"b": "BetVictor", "c": 1.95}, {"b": "William Hill", "c": 1.95}, {"b": "BoyleSports", "c": 1.87}, {"b": "Betway", "c": 1.85}, {"b": "10bet", "c": 1.75}, {"b": "BetMGM UK", "c": 1.75}]}, "ultima": {"t": "2026-12-27T21:22+01:00", "c": 3, "casas": ["Bet365"], "ref": 1.95, "gap": 0.5385, "n": 7, "media": 2.02, "cuotas": [{"b": "Bet365", "c": 3}, {"b": "BetVictor", "c": 1.95}, {"b": "William Hill", "c": 1.95}, {"b": "BoyleSports", "c": 1.87}, {"b": "Betway", "c": 1.85}, {"b": "10bet", "c": 1.75}, {"b": "BetMGM UK", "c": 1.75}]}, "max": {"t": "2026-12-27T21:22+01:00", "c": 3, "casas": ["Bet365"], "ref": 1.95, "gap": 0.5385, "n": 7, "media": 2.02, "cuotas": [{"b": "Bet365", "c": 3}, {"b": "BetVictor", "c": 1.95}, {"b": "William Hill", "c": 1.95}, {"b": "BoyleSports", "c": 1.87}, {"b": "Betway", "c": 1.85}, {"b": "10bet", "c": 1.75}, {"b": "BetMGM UK", "c": 1.75}]}, "vistas": 4, "estado": "pendiente", "auto": {"ok": true, "t": "2026-12-27T20:17+01:00"}, "hist": {"jug": {"l20": "9/20", "l10": "4/10", "cond": "", "condTxt": ""}}, "sh": {"l10": "4/10", "l20": "9/20", "l40": "14/40", "l100": null, "puesto": null, "titular5": 4, "id": "harry-pickering.1ts2lkc"}}, "1563369|jug|shots|284187|1": {"tipo": "jugador", "fixture": 1563369, "activo": true, "mercado": "shots", "linea": 1, "sentido": "over", "suceso": "Stanley Mills 1+ remates", "local": "West Brom", "visitante": "Preston", "liga": "Championship", "equipo": "Preston", "inicio": "2026-12-29T20:45+01:00", "primera": {"t": "2026-12-27T20:17+01:00", "c": 2, "casas": ["Bet365"], "ref": 1.45, "gap": 0.3793, "n": 7, "media": 1.37, "cuotas": [{"b": "Bet365", "c": 2}, {"b": "BetVictor", "c": 1.45}, {"b": "Ladbrokes", "c": 1.33}, {"b": "Coral", "c": 1.3}, {"b": "Betfred", "c": 1.25}, {"b": "10bet", "c": 1.2}, {"b": "BoyleSports", "c": 1.2}, {"b": "BetMGM UK", "c": 1.2}]}, "ultima": {"t": "2026-12-27T21:22+01:00", "c": 2, "casas": ["Bet365"], "ref": 1.45, "gap": 0.3793, "n": 7, "media": 1.37, "cuotas": [{"b": "Bet365", "c": 2}, {"b": "BetVictor", "c": 1.45}, {"b": "Ladbrokes", "c": 1.33}, {"b": "Coral", "c": 1.3}, {"b": "Betfred", "c": 1.25}, {"b": "10bet", "c": 1.2}, {"b": "BoyleSports", "c": 1.2}, {"b": "BetMGM UK", "c": 1.2}]}, "max": {"t": "2026-12-27T21:22+01:00", "c": 2, "casas": ["Bet365"], "ref": 1.45, "gap": 0.3793, "n": 7, "media": 1.37, "cuotas": [{"b": "Bet365", "c": 2}, {"b": "BetVictor", "c": 1.45}, {"b": "Ladbrokes", "c": 1.33}, {"b": "Coral", "c": 1.3}, {"b": "Betfred", "c": 1.25}, {"b": "10bet", "c": 1.2}, {"b": "BoyleSports", "c": 1.2}, {"b": "BetMGM UK", "c": 1.2}]}, "vistas": 4, "estado": "pendiente", "auto": {"ok": true, "t": "2026-12-27T20:17+01:00"}, "hist": {"jug": {"l20": "14/20", "l10": "7/10", "cond": "", "condTxt": ""}}, "sh": {"l10": "7/10", "l20": "14/20", "l40": "30/40", "l100": null, "puesto": null, "titular5": 4, "id": "stanley-mills.15twbyr"}}, "1563364|jug|shots|284441|2": {"tipo": "jugador", "fixture": 1563364, "activo": true, "mercado": "shots", "linea": 2, "sentido": "over", "suceso": "Abu Kamara 2+ remates", "local": "Millwall", "visitante": "Portsmouth", "liga": "Championship", "equipo": "Portsmouth", "inicio": "2026-12-29T20:45+01:00", "primera": {"t": "2026-12-27T20:17+01:00", "c": 3, "casas": ["Bet365"], "ref": 2.05, "gap": 0.4634, "n": 6, "media": 2.0, "cuotas": [{"b": "Bet365", "c": 3}, {"b": "Coral", "c": 2.05}, {"b": "Ladbrokes", "c": 2.05}, {"b": "10bet", "c": 1.8}, {"b": "BetMGM UK", "c": 1.8}, {"b": "Betfred", "c": 1.7}, {"b": "BoyleSports", "c": 1.62}]}, "ultima": {"t": "2026-12-27T21:22+01:00", "c": 3, "casas": ["Bet365"], "ref": 2.05, "gap": 0.4634, "n": 6, "media": 2.0, "cuotas": [{"b": "Bet365", "c": 3}, {"b": "Coral", "c": 2.05}, {"b": "Ladbrokes", "c": 2.05}, {"b": "10bet", "c": 1.8}, {"b": "BetMGM UK", "c": 1.8}, {"b": "Betfred", "c": 1.7}, {"b": "BoyleSports", "c": 1.62}]}, "max": {"t": "2026-12-27T21:22+01:00", "c": 3, "casas": ["Bet365"], "ref": 2.05, "gap": 0.4634, "n": 6, "media": 2.0, "cuotas": [{"b": "Bet365", "c": 3}, {"b": "Coral", "c": 2.05}, {"b": "Ladbrokes", "c": 2.05}, {"b": "10bet", "c": 1.8}, {"b": "BetMGM UK", "c": 1.8}, {"b": "Betfred", "c": 1.7}, {"b": "BoyleSports", "c": 1.62}]}, "vistas": 4, "estado": "pendiente", "auto": {"ok": true, "t": "2026-12-27T20:17+01:00"}, "hist": {"jug": {"l20": "8/20", "l10": "2/10", "cond": "", "condTxt": ""}}, "sh": {"l10": "2/10", "l20": "8/20", "l40": "14/40", "l100": null, "puesto": null, "titular5": 4, "id": "abu-kamara.0v4cybf"}}, "1563365|jug|shots|19970|3": {"tipo": "jugador", "fixture": 1563365, "activo": false, "mercado": "shots", "linea": 3, "sentido": "over", "suceso": "Matt Godden 3+ remates", "local": "Norwich", "visitante": "Charlton", "liga": "Championship", "equipo": "Charlton", "inicio": "2026-12-29T20:45+01:00", "primera": {"t": "2026-12-27T20:17+01:00", "c": 3, "casas": ["Bet365"], "ref": 2.3, "gap": 0.3043, "n": 8, "media": 2.13, "cuotas": [{"b": "Bet365", "c": 3}, {"b": "10bet", "c": 2.3}, {"b": "BetMGM UK", "c": 2.3}, {"b": "BetVictor", "c": 2.25}, {"b": "Betway", "c": 2.1}, {"b": "Coral", "c": 2}, {"b": "Ladbrokes", "c": 2}, {"b": "Betfred", "c": 1.7}, {"b": "BoyleSports", "c": 1.55}]}, "ultima": {"t": "2026-12-27T20:17+01:00", "c": 3, "casas": ["Bet365"], "ref": 2.3, "gap": 0.3043, "n": 8, "media": 2.13, "cuotas": [{"b": "Bet365", "c": 3}, {"b": "10bet", "c": 2.3}, {"b": "BetMGM UK", "c": 2.3}, {"b": "BetVictor", "c": 2.25}, {"b": "Betway", "c": 2.1}, {"b": "Coral", "c": 2}, {"b": "Ladbrokes", "c": 2}, {"b": "Betfred", "c": 1.7}, {"b": "BoyleSports", "c": 1.55}]}, "max": {"t": "2026-12-27T20:17+01:00", "c": 3, "casas": ["Bet365"], "ref": 2.3, "gap": 0.3043, "n": 8, "media": 2.13, "cuotas": [{"b": "Bet365", "c": 3}, {"b": "10bet", "c": 2.3}, {"b": "BetMGM UK", "c": 2.3}, {"b": "BetVictor", "c": 2.25}, {"b": "Betway", "c": 2.1}, {"b": "Coral", "c": 2}, {"b": "Ladbrokes", "c": 2}, {"b": "Betfred", "c": 1.7}, {"b": "BoyleSports", "c": 1.55}]}, "vistas": 1, "estado": "nula", "auto": {"ok": false, "t": "2026-12-27T20:17+01:00"}, "hist": {"jug": {"l20": "8/20", "l10": "5/10", "cond": "", "condTxt": ""}}, "sh": {"l10": "5/10", "l20": "8/20", "l40": "17/40", "titular5": 4, "id": "matt-godden.0fc0xck"}, "cerrado": "2026-12-27T20:17+01:00", "motivo": "cuota de Bet365 sin confirmar"}, "1557546|jug|shots|18784|2": {"tipo": "jugador", "fixture": 1557546, "activo": true, "mercado": "shots", "linea": 2, "sentido": "over", "suceso": "James Maddison 2+ remates", "local": "Tottenham", "visitante": "Brighton", "liga": "Premier League", "equipo": "Tottenham", "inicio": "2026-12-29T20:30+01:00", "primera": {"t": "2026-12-27T20:24+01:00", "c": 1.85, "casas": ["William Hill", "888 Sports"], "ref": 1.5, "gap": 0.2333, "n": 12, "media": 1.43, "cuotas": [{"b": "William Hill", "c": 1.85}, {"b": "888 Sports", "c": 1.85}, {"b": "BetVictor", "c": 1.5}, {"b": "Bet365", "c": 1.44}, {"b": "All British Casino", "c": 1.417}, {"b": "Unibet", "c": 1.4}, {"b": "Betway", "c": 1.38}, {"b": "10bet", "c": 1.363}, {"b": "Ladbrokes", "c": 1.36}, {"b": "Coral", "c": 1.35}, {"b": "Paddy Power", "c": 1.3}, {"b": "Sky Bet", "c": 1.25}, {"b": "BoyleSports", "c": 1.18}]}, "ultima": {"t": "2026-12-27T21:22+01:00", "c": 1.85, "casas": ["William Hill", "888 Sports"], "ref": 1.5, "gap": 0.2333, "n": 12, "media": 1.43, "cuotas": [{"b": "William Hill", "c": 1.85}, {"b": "888 Sports", "c": 1.85}, {"b": "BetVictor", "c": 1.5}, {"b": "Bet365", "c": 1.44}, {"b": "All British Casino", "c": 1.417}, {"b": "Unibet", "c": 1.4}, {"b": "Betway", "c": 1.38}, {"b": "10bet", "c": 1.363}, {"b": "Ladbrokes", "c": 1.36}, {"b": "Coral", "c": 1.35}, {"b": "Paddy Power", "c": 1.3}, {"b": "Sky Bet", "c": 1.25}, {"b": "BoyleSports", "c": 1.18}]}, "max": {"t": "2026-12-27T21:22+01:00", "c": 1.85, "casas": ["William Hill", "888 Sports"], "ref": 1.5, "gap": 0.2333, "n": 12, "media": 1.43, "cuotas": [{"b": "William Hill", "c": 1.85}, {"b": "888 Sports", "c": 1.85}, {"b": "BetVictor", "c": 1.5}, {"b": "Bet365", "c": 1.44}, {"b": "All British Casino", "c": 1.417}, {"b": "Unibet", "c": 1.4}, {"b": "Betway", "c": 1.38}, {"b": "10bet", "c": 1.363}, {"b": "Ladbrokes", "c": 1.36}, {"b": "Coral", "c": 1.35}, {"b": "Paddy Power", "c": 1.3}, {"b": "Sky Bet", "c": 1.25}, {"b": "BoyleSports", "c": 1.18}]}, "vistas": 2, "estado": "pendiente", "auto": {"ok": true, "t": "2026-12-27T20:24+01:00"}, "hist": {"jug": {"l20": "9/20", "l10": "8/10", "cond": "", "condTxt": ""}}, "sh": {"l10": "8/10", "l20": "9/20", "l40": "21/40", "l100": "62/100", "puesto": "33/45", "titular5": 4, "id": "james-maddison.15n89pv"}}, "1557546|jug|shots|18784|3": {"tipo": "jugador", "fixture": 1557546, "activo": true, "mercado": "shots", "linea": 3, "sentido": "over", "suceso": "James Maddison 3+ remates", "local": "Tottenham", "visitante": "Brighton", "liga": "Premier League", "equipo": "Tottenham", "inicio": "2026-12-29T20:30+01:00", "primera": {"t": "2026-12-27T20:24+01:00", "c": 3.6, "casas": ["William Hill", "888 Sports"], "ref": 2.38, "gap": 0.5126, "n": 12, "media": 2.31, "cuotas": [{"b": "William Hill", "c": 3.6}, {"b": "888 Sports", "c": 3.6}, {"b": "BetVictor", "c": 2.38}, {"b": "All British Casino", "c": 2.364}, {"b": "Bet365", "c": 2.25}, {"b": "10bet", "c": 2.2}, {"b": "Betway", "c": 2.15}, {"b": "Unibet", "c": 2.15}, {"b": "Coral", "c": 2.1}, {"b": "Ladbrokes", "c": 2.1}, {"b": "Sky Bet", "c": 1.83}, {"b": "Paddy Power", "c": 1.73}, {"b": "BoyleSports", "c": 1.62}]}, "ultima": {"t": "2026-12-27T21:22+01:00", "c": 3.6, "casas": ["William Hill", "888 Sports"], "ref": 2.38, "gap": 0.5126, "n": 12, "media": 2.31, "cuotas": [{"b": "William Hill", "c": 3.6}, {"b": "888 Sports", "c": 3.6}, {"b": "BetVictor", "c": 2.38}, {"b": "All British Casino", "c": 2.364}, {"b": "Bet365", "c": 2.25}, {"b": "10bet", "c": 2.2}, {"b": "Betway", "c": 2.15}, {"b": "Unibet", "c": 2.15}, {"b": "Coral", "c": 2.1}, {"b": "Ladbrokes", "c": 2.1}, {"b": "Sky Bet", "c": 1.83}, {"b": "Paddy Power", "c": 1.73}, {"b": "BoyleSports", "c": 1.62}]}, "max": {"t": "2026-12-27T21:22+01:00", "c": 3.6, "casas": ["William Hill", "888 Sports"], "ref": 2.38, "gap": 0.5126, "n": 12, "media": 2.31, "cuotas": [{"b": "William Hill", "c": 3.6}, {"b": "888 Sports", "c": 3.6}, {"b": "BetVictor", "c": 2.38}, {"b": "All British Casino", "c": 2.364}, {"b": "Bet365", "c": 2.25}, {"b": "10bet", "c": 2.2}, {"b": "Betway", "c": 2.15}, {"b": "Unibet", "c": 2.15}, {"b": "Coral", "c": 2.1}, {"b": "Ladbrokes", "c": 2.1}, {"b": "Sky Bet", "c": 1.83}, {"b": "Paddy Power", "c": 1.73}, {"b": "BoyleSports", "c": 1.62}]}, "vistas": 2, "estado": "pendiente", "auto": {"ok": true, "t": "2026-12-27T20:24+01:00"}, "hist": {"jug": {"l20": "5/20", "l10": "4/10", "cond": "", "condTxt": ""}}, "sh": {"l10": "4/10", "l20": "5/20", "l40": "11/40", "l100": "33/100", "puesto": "16/45", "titular5": 4, "id": "james-maddison.15n89pv"}}, "1563370|jug|shots|194461|2": {"tipo": "jugador", "fixture": 1563370, "activo": true, "mercado": "shots", "linea": 2, "sentido": "over", "suceso": "George Thomason 2+ remates", "local": "Wrexham", "visitante": "Blackburn", "liga": "Championship", "equipo": "Wrexham", "inicio": "2026-12-29T19:00+01:00", "primera": {"t": "2026-12-27T20:24+01:00", "c": 3, "casas": ["Bet365"], "ref": 2.3, "gap": 0.3043, "n": 9, "media": 1.86, "cuotas": [{"b": "Bet365", "c": 3}, {"b": "William Hill", "c": 2.3}, {"b": "Coral", "c": 1.83}, {"b": "Ladbrokes", "c": 1.83}, {"b": "BetVictor", "c": 1.75}, {"b": "All British Casino", "c": 1.714}, {"b": "Betfred", "c": 1.57}, {"b": "10bet", "c": 1.533}, {"b": "BetMGM UK", "c": 1.53}, {"b": "BoyleSports", "c": 1.5}]}, "ultima": {"t": "2026-12-27T21:22+01:00", "c": 3, "casas": ["Bet365"], "ref": 2.3, "gap": 0.3043, "n": 9, "media": 1.86, "cuotas": [{"b": "Bet365", "c": 3}, {"b": "William Hill", "c": 2.3}, {"b": "Coral", "c": 1.83}, {"b": "Ladbrokes", "c": 1.83}, {"b": "BetVictor", "c": 1.75}, {"b": "All British Casino", "c": 1.714}, {"b": "Betfred", "c": 1.57}, {"b": "10bet", "c": 1.533}, {"b": "BetMGM UK", "c": 1.53}, {"b": "BoyleSports", "c": 1.5}]}, "max": {"t": "2026-12-27T21:22+01:00", "c": 3, "casas": ["Bet365"], "ref": 2.3, "gap": 0.3043, "n": 9, "media": 1.86, "cuotas": [{"b": "Bet365", "c": 3}, {"b": "William Hill", "c": 2.3}, {"b": "Coral", "c": 1.83}, {"b": "Ladbrokes", "c": 1.83}, {"b": "BetVictor", "c": 1.75}, {"b": "All British Casino", "c": 1.714}, {"b": "Betfred", "c": 1.57}, {"b": "10bet", "c": 1.533}, {"b": "BetMGM UK", "c": 1.53}, {"b": "BoyleSports", "c": 1.5}]}, "vistas": 2, "estado": "pendiente", "auto": {"ok": true, "t": "2026-12-27T20:24+01:00"}, "hist": {"jug": {"l20": "7/20", "l10": "5/10", "cond": "", "condTxt": ""}}, "sh": {"l10": "5/10", "l20": "7/20", "l40": "12/40", "l100": "35/100", "puesto": "14/33", "titular5": 5, "id": "george-thomason.1x067ss"}}, "1563360|jug|shots|8794|2": {"tipo": "jugador", "fixture": 1563360, "activo": true, "mercado": "shots", "linea": 2, "sentido": "over", "suceso": "George Hirst 2+ remates", "local": "Bristol City", "visitante": "Stoke City", "liga": "Championship", "equipo": "Stoke City", "inicio": "2026-12-29T20:45+01:00", "primera": {"t": "2026-12-27T21:22+01:00", "c": 1.61, "casas": ["Bet365"], "ref": 1.36, "gap": 0.1838, "n": 9, "media": 1.32, "cuotas": [{"b": "Bet365", "c": 1.61}, {"b": "Coral", "c": 1.36}, {"b": "Ladbrokes", "c": 1.36}, {"b": "Betway", "c": 1.35}, {"b": "10bet", "c": 1.333}, {"b": "BetMGM UK", "c": 1.33}, {"b": "Betfred", "c": 1.25}, {"b": "BetVictor", "c": 1.22}, {"b": "BoyleSports", "c": 1.2}, {"b": "All British Casino", "c": 1.167}]}, "ultima": {"t": "2026-12-27T21:22+01:00", "c": 1.61, "casas": ["Bet365"], "ref": 1.36, "gap": 0.1838, "n": 9, "media": 1.32, "cuotas": [{"b": "Bet365", "c": 1.61}, {"b": "Coral", "c": 1.36}, {"b": "Ladbrokes", "c": 1.36}, {"b": "Betway", "c": 1.35}, {"b": "10bet", "c": 1.333}, {"b": "BetMGM UK", "c": 1.33}, {"b": "Betfred", "c": 1.25}, {"b": "BetVictor", "c": 1.22}, {"b": "BoyleSports", "c": 1.2}, {"b": "All British Casino", "c": 1.167}]}, "max": {"t": "2026-12-27T21:22+01:00", "c": 1.61, "casas": ["Bet365"], "ref": 1.36, "gap": 0.1838, "n": 9, "media": 1.32, "cuotas": [{"b": "Bet365", "c": 1.61}, {"b": "Coral", "c": 1.36}, {"b": "Ladbrokes", "c": 1.36}, {"b": "Betway", "c": 1.35}, {"b": "10bet", "c": 1.333}, {"b": "BetMGM UK", "c": 1.33}, {"b": "Betfred", "c": 1.25}, {"b": "BetVictor", "c": 1.22}, {"b": "BoyleSports", "c": 1.2}, {"b": "All British Casino", "c": 1.167}]}, "vistas": 1, "estado": "pendiente", "auto": {"ok": true, "t": "2026-12-27T21:22+01:00"}, "hist": {"jug": {"l20": "16/20", "l10": "9/10", "cond": "", "condTxt": ""}}, "sh": {"l10": "9/10", "l20": "16/20", "l40": "27/40", "l100": "69/100", "puesto": "56/86", "titular5": 5, "id": "george-hirst.0lcbpms"}}, "1563360|jug|shots|418851|1": {"tipo": "jugador", "fixture": 1563360, "activo": true, "mercado": "shots", "linea": 1, "sentido": "over", "suceso": "Luca Bombino 1+ remates", "local": "Bristol City", "visitante": "Stoke City", "liga": "Championship", "equipo": "Stoke City", "inicio": "2026-12-29T20:45+01:00", "primera": {"t": "2026-12-27T21:22+01:00", "c": 2.1, "casas": ["Bet365"], "ref": 1.61, "gap": 0.3043, "n": 9, "media": 1.52, "cuotas": [{"b": "Bet365", "c": 2.1}, {"b": "BetVictor", "c": 1.61}, {"b": "All British Casino", "c": 1.583}, {"b": "Coral", "c": 1.48}, {"b": "Ladbrokes", "c": 1.48}, {"b": "Betway", "c": 1.45}, {"b": "10bet", "c": 1.444}, {"b": "BetMGM UK", "c": 1.44}, {"b": "Betfred", "c": 1.36}, {"b": "BoyleSports", "c": 1.3}]}, "ultima": {"t": "2026-12-27T21:22+01:00", "c": 2.1, "casas": ["Bet365"], "ref": 1.61, "gap": 0.3043, "n": 9, "media": 1.52, "cuotas": [{"b": "Bet365", "c": 2.1}, {"b": "BetVictor", "c": 1.61}, {"b": "All British Casino", "c": 1.583}, {"b": "Coral", "c": 1.48}, {"b": "Ladbrokes", "c": 1.48}, {"b": "Betway", "c": 1.45}, {"b": "10bet", "c": 1.444}, {"b": "BetMGM UK", "c": 1.44}, {"b": "Betfred", "c": 1.36}, {"b": "BoyleSports", "c": 1.3}]}, "max": {"t": "2026-12-27T21:22+01:00", "c": 2.1, "casas": ["Bet365"], "ref": 1.61, "gap": 0.3043, "n": 9, "media": 1.52, "cuotas": [{"b": "Bet365", "c": 2.1}, {"b": "BetVictor", "c": 1.61}, {"b": "All British Casino", "c": 1.583}, {"b": "Coral", "c": 1.48}, {"b": "Ladbrokes", "c": 1.48}, {"b": "Betway", "c": 1.45}, {"b": "10bet", "c": 1.444}, {"b": "BetMGM UK", "c": 1.44}, {"b": "Betfred", "c": 1.36}, {"b": "BoyleSports", "c": 1.3}]}, "vistas": 1, "estado": "pendiente", "auto": {"ok": true, "t": "2026-12-27T21:22+01:00"}, "hist": {"jug": {"l20": "12/20", "l10": "7/10", "cond": "", "condTxt": ""}}, "sh": {"l10": "7/10", "l20": "12/20", "l40": "21/40", "l100": null, "puesto": "7/10", "titular5": 5, "id": "luca-bombino.0rkehw3"}}}}
+{
+ "actualizado": "2026-12-28T11:58+01:00",
+ "sel": {
+  "1557546|jug|shots|64003|1": {
+   "tipo": "jugador",
+   "fixture": 1557546,
+   "activo": true,
+   "mercado": "shots",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Pascal Struijk 1+ remates",
+   "local": "Tottenham",
+   "visitante": "Brighton",
+   "liga": "Premier League",
+   "equipo": "Brighton",
+   "inicio": "2026-12-29T20:30+01:00",
+   "primera": {
+    "t": "2026-12-27T20:01+01:00",
+    "c": 2.75,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 2.25,
+    "gap": 0.2222,
+    "n": 9,
+    "media": 1.86,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.75
+     },
+     {
+      "b": "Unibet",
+      "c": 2.25
+     },
+     {
+      "b": "Coral",
+      "c": 1.91
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.91
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.8
+     },
+     {
+      "b": "Betway",
+      "c": 1.73
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.62
+     },
+     {
+      "b": "10bet",
+      "c": 1.571
+     },
+     {
+      "b": "William Hill",
+      "c": 1.55
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.5
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.25,
+    "casas": [
+     "Bet365",
+     "Unibet"
+    ],
+    "ref": 1.91,
+    "gap": 0.178,
+    "n": 10,
+    "media": 1.81,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.25
+     },
+     {
+      "b": "Unibet",
+      "c": 2.25
+     },
+     {
+      "b": "Coral",
+      "c": 1.91
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.91
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.778
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.77
+     },
+     {
+      "b": "Betway",
+      "c": 1.77
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.67
+     },
+     {
+      "b": "10bet",
+      "c": 1.571
+     },
+     {
+      "b": "William Hill",
+      "c": 1.55
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.5
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-27T21:22+01:00",
+    "c": 2.75,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 2.25,
+    "gap": 0.2222,
+    "n": 9,
+    "media": 1.86,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.75
+     },
+     {
+      "b": "Unibet",
+      "c": 2.25
+     },
+     {
+      "b": "Coral",
+      "c": 1.91
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.91
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.8
+     },
+     {
+      "b": "Betway",
+      "c": 1.73
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.62
+     },
+     {
+      "b": "10bet",
+      "c": 1.571
+     },
+     {
+      "b": "William Hill",
+      "c": 1.55
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.5
+     }
+    ]
+   },
+   "vistas": 6,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-27T20:01+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "13/20",
+     "l10": "6/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "6/10",
+    "l20": "13/20",
+    "l40": "26/40",
+    "l100": null,
+    "puesto": null,
+    "titular5": 3,
+    "id": "pascal-struijk.1t3b1bx"
+   }
+  },
+  "1557540|jug|fouls|2936|1": {
+   "tipo": "jugador",
+   "fixture": 1557540,
+   "activo": true,
+   "mercado": "fouls",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "James Tarkowski 1+ faltas cometidas",
+   "local": "Everton",
+   "visitante": "Manchester City",
+   "liga": "Premier League",
+   "equipo": "Everton",
+   "inicio": "2026-12-29T21:15+01:00",
+   "primera": {
+    "t": "2026-12-27T20:01+01:00",
+    "c": 2.15,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 1.65,
+    "gap": 0.303,
+    "n": 9,
+    "media": 1.49,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.15
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.65
+     },
+     {
+      "b": "Bet365",
+      "c": 1.615
+     },
+     {
+      "b": "Betfred",
+      "c": 1.4
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.36
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.33
+     },
+     {
+      "b": "10bet",
+      "c": 1.3
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.3
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.29
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.15,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 1.65,
+    "gap": 0.303,
+    "n": 9,
+    "media": 1.49,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.15
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.65
+     },
+     {
+      "b": "Bet365",
+      "c": 1.615
+     },
+     {
+      "b": "Betfred",
+      "c": 1.4
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.36
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.33
+     },
+     {
+      "b": "10bet",
+      "c": 1.3
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.3
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.29
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.15,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 1.65,
+    "gap": 0.303,
+    "n": 9,
+    "media": 1.49,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.15
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.65
+     },
+     {
+      "b": "Bet365",
+      "c": 1.615
+     },
+     {
+      "b": "Betfred",
+      "c": 1.4
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.36
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.33
+     },
+     {
+      "b": "10bet",
+      "c": 1.3
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.3
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.29
+     }
+    ]
+   },
+   "vistas": 6,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-27T20:01+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "12/20",
+     "l10": "7/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "7/10",
+    "l20": "12/20",
+    "l40": "21/40",
+    "l100": null,
+    "puesto": null,
+    "titular5": 4,
+    "id": "james-tarkowski.1jclzwi"
+   }
+  },
+  "1563370|jug|tk|17685|2": {
+   "tipo": "jugador",
+   "fixture": 1563370,
+   "activo": false,
+   "mercado": "tk",
+   "linea": 2,
+   "sentido": "over",
+   "suceso": "Harry Pickering 2+ entradas",
+   "local": "Wrexham",
+   "visitante": "Blackburn",
+   "liga": "Championship",
+   "equipo": "Blackburn",
+   "inicio": "2026-12-29T19:00+01:00",
+   "primera": {
+    "t": "2026-12-27T20:17+01:00",
+    "c": 3,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.95,
+    "gap": 0.5385,
+    "n": 7,
+    "media": 2.02,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 3
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.95
+     },
+     {
+      "b": "William Hill",
+      "c": 1.95
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.87
+     },
+     {
+      "b": "Betway",
+      "c": 1.85
+     },
+     {
+      "b": "10bet",
+      "c": 1.75
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.75
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-27T21:22+01:00",
+    "c": 3,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.95,
+    "gap": 0.5385,
+    "n": 7,
+    "media": 2.02,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 3
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.95
+     },
+     {
+      "b": "William Hill",
+      "c": 1.95
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.87
+     },
+     {
+      "b": "Betway",
+      "c": 1.85
+     },
+     {
+      "b": "10bet",
+      "c": 1.75
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.75
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-27T21:22+01:00",
+    "c": 3,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.95,
+    "gap": 0.5385,
+    "n": 7,
+    "media": 2.02,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 3
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.95
+     },
+     {
+      "b": "William Hill",
+      "c": 1.95
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.87
+     },
+     {
+      "b": "Betway",
+      "c": 1.85
+     },
+     {
+      "b": "10bet",
+      "c": 1.75
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.75
+     }
+    ]
+   },
+   "vistas": 4,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-27T20:17+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "9/20",
+     "l10": "4/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "4/10",
+    "l20": "9/20",
+    "l40": "14/40",
+    "l100": null,
+    "puesto": null,
+    "titular5": 4,
+    "id": "harry-pickering.1ts2lkc"
+   },
+   "cerrado": "2026-12-28T11:58+01:00"
+  },
+  "1563369|jug|shots|284187|1": {
+   "tipo": "jugador",
+   "fixture": 1563369,
+   "activo": true,
+   "mercado": "shots",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Stanley Mills 1+ remates",
+   "local": "West Brom",
+   "visitante": "Preston",
+   "liga": "Championship",
+   "equipo": "Preston",
+   "inicio": "2026-12-29T20:45+01:00",
+   "primera": {
+    "t": "2026-12-27T20:17+01:00",
+    "c": 2,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.45,
+    "gap": 0.3793,
+    "n": 7,
+    "media": 1.37,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.45
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.33
+     },
+     {
+      "b": "Coral",
+      "c": 1.3
+     },
+     {
+      "b": "Betfred",
+      "c": 1.25
+     },
+     {
+      "b": "10bet",
+      "c": 1.2
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.2
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.2
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.83,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.45,
+    "gap": 0.2621,
+    "n": 7,
+    "media": 1.34,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.83
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.45
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.33
+     },
+     {
+      "b": "Coral",
+      "c": 1.3
+     },
+     {
+      "b": "Betfred",
+      "c": 1.25
+     },
+     {
+      "b": "10bet",
+      "c": 1.2
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.2
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.2
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-27T21:22+01:00",
+    "c": 2,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.45,
+    "gap": 0.3793,
+    "n": 7,
+    "media": 1.37,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.45
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.33
+     },
+     {
+      "b": "Coral",
+      "c": 1.3
+     },
+     {
+      "b": "Betfred",
+      "c": 1.25
+     },
+     {
+      "b": "10bet",
+      "c": 1.2
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.2
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.2
+     }
+    ]
+   },
+   "vistas": 5,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-27T20:17+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "14/20",
+     "l10": "7/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "7/10",
+    "l20": "14/20",
+    "l40": "30/40",
+    "l100": null,
+    "puesto": null,
+    "titular5": 4,
+    "id": "stanley-mills.15twbyr"
+   }
+  },
+  "1563364|jug|shots|284441|2": {
+   "tipo": "jugador",
+   "fixture": 1563364,
+   "activo": false,
+   "mercado": "shots",
+   "linea": 2,
+   "sentido": "over",
+   "suceso": "Abu Kamara 2+ remates",
+   "local": "Millwall",
+   "visitante": "Portsmouth",
+   "liga": "Championship",
+   "equipo": "Portsmouth",
+   "inicio": "2026-12-29T20:45+01:00",
+   "primera": {
+    "t": "2026-12-27T20:17+01:00",
+    "c": 3,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 2.05,
+    "gap": 0.4634,
+    "n": 6,
+    "media": 2.0,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 3
+     },
+     {
+      "b": "Coral",
+      "c": 2.05
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 2.05
+     },
+     {
+      "b": "10bet",
+      "c": 1.8
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.8
+     },
+     {
+      "b": "Betfred",
+      "c": 1.7
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.62
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-27T21:22+01:00",
+    "c": 3,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 2.05,
+    "gap": 0.4634,
+    "n": 6,
+    "media": 2.0,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 3
+     },
+     {
+      "b": "Coral",
+      "c": 2.05
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 2.05
+     },
+     {
+      "b": "10bet",
+      "c": 1.8
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.8
+     },
+     {
+      "b": "Betfred",
+      "c": 1.7
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.62
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-27T21:22+01:00",
+    "c": 3,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 2.05,
+    "gap": 0.4634,
+    "n": 6,
+    "media": 2.0,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 3
+     },
+     {
+      "b": "Coral",
+      "c": 2.05
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 2.05
+     },
+     {
+      "b": "10bet",
+      "c": 1.8
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.8
+     },
+     {
+      "b": "Betfred",
+      "c": 1.7
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.62
+     }
+    ]
+   },
+   "vistas": 4,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-27T20:17+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "8/20",
+     "l10": "2/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "2/10",
+    "l20": "8/20",
+    "l40": "14/40",
+    "l100": null,
+    "puesto": null,
+    "titular5": 4,
+    "id": "abu-kamara.0v4cybf"
+   },
+   "cerrado": "2026-12-28T11:58+01:00"
+  },
+  "1563365|jug|shots|19970|3": {
+   "tipo": "jugador",
+   "fixture": 1563365,
+   "activo": false,
+   "mercado": "shots",
+   "linea": 3,
+   "sentido": "over",
+   "suceso": "Matt Godden 3+ remates",
+   "local": "Norwich",
+   "visitante": "Charlton",
+   "liga": "Championship",
+   "equipo": "Charlton",
+   "inicio": "2026-12-29T20:45+01:00",
+   "primera": {
+    "t": "2026-12-27T20:17+01:00",
+    "c": 3,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 2.3,
+    "gap": 0.3043,
+    "n": 8,
+    "media": 2.13,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 3
+     },
+     {
+      "b": "10bet",
+      "c": 2.3
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 2.3
+     },
+     {
+      "b": "BetVictor",
+      "c": 2.25
+     },
+     {
+      "b": "Betway",
+      "c": 2.1
+     },
+     {
+      "b": "Coral",
+      "c": 2
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 2
+     },
+     {
+      "b": "Betfred",
+      "c": 1.7
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.55
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-27T20:17+01:00",
+    "c": 3,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 2.3,
+    "gap": 0.3043,
+    "n": 8,
+    "media": 2.13,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 3
+     },
+     {
+      "b": "10bet",
+      "c": 2.3
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 2.3
+     },
+     {
+      "b": "BetVictor",
+      "c": 2.25
+     },
+     {
+      "b": "Betway",
+      "c": 2.1
+     },
+     {
+      "b": "Coral",
+      "c": 2
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 2
+     },
+     {
+      "b": "Betfred",
+      "c": 1.7
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.55
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-27T20:17+01:00",
+    "c": 3,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 2.3,
+    "gap": 0.3043,
+    "n": 8,
+    "media": 2.13,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 3
+     },
+     {
+      "b": "10bet",
+      "c": 2.3
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 2.3
+     },
+     {
+      "b": "BetVictor",
+      "c": 2.25
+     },
+     {
+      "b": "Betway",
+      "c": 2.1
+     },
+     {
+      "b": "Coral",
+      "c": 2
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 2
+     },
+     {
+      "b": "Betfred",
+      "c": 1.7
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.55
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "nula",
+   "auto": {
+    "ok": false,
+    "t": "2026-12-27T20:17+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "8/20",
+     "l10": "5/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "5/10",
+    "l20": "8/20",
+    "l40": "17/40",
+    "titular5": 4,
+    "id": "matt-godden.0fc0xck"
+   },
+   "cerrado": "2026-12-27T20:17+01:00",
+   "motivo": "cuota de Bet365 sin confirmar"
+  },
+  "1557546|jug|shots|18784|2": {
+   "tipo": "jugador",
+   "fixture": 1557546,
+   "activo": true,
+   "mercado": "shots",
+   "linea": 2,
+   "sentido": "over",
+   "suceso": "James Maddison 2+ remates",
+   "local": "Tottenham",
+   "visitante": "Brighton",
+   "liga": "Premier League",
+   "equipo": "Tottenham",
+   "inicio": "2026-12-29T20:30+01:00",
+   "primera": {
+    "t": "2026-12-27T20:24+01:00",
+    "c": 1.85,
+    "casas": [
+     "William Hill",
+     "888 Sports"
+    ],
+    "ref": 1.5,
+    "gap": 0.2333,
+    "n": 12,
+    "media": 1.43,
+    "cuotas": [
+     {
+      "b": "William Hill",
+      "c": 1.85
+     },
+     {
+      "b": "888 Sports",
+      "c": 1.85
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.5
+     },
+     {
+      "b": "Bet365",
+      "c": 1.44
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.417
+     },
+     {
+      "b": "Unibet",
+      "c": 1.4
+     },
+     {
+      "b": "Betway",
+      "c": 1.38
+     },
+     {
+      "b": "10bet",
+      "c": 1.363
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.36
+     },
+     {
+      "b": "Coral",
+      "c": 1.35
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.3
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.25
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.18
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.85,
+    "casas": [
+     "William Hill"
+    ],
+    "ref": 1.53,
+    "gap": 0.2092,
+    "n": 11,
+    "media": 1.42,
+    "cuotas": [
+     {
+      "b": "William Hill",
+      "c": 1.85
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.53
+     },
+     {
+      "b": "Bet365",
+      "c": 1.44
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.417
+     },
+     {
+      "b": "Betway",
+      "c": 1.4
+     },
+     {
+      "b": "Coral",
+      "c": 1.4
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.4
+     },
+     {
+      "b": "Unibet",
+      "c": 1.4
+     },
+     {
+      "b": "10bet",
+      "c": 1.363
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.33
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.3
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.22
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.85,
+    "casas": [
+     "William Hill"
+    ],
+    "ref": 1.53,
+    "gap": 0.2092,
+    "n": 11,
+    "media": 1.42,
+    "cuotas": [
+     {
+      "b": "William Hill",
+      "c": 1.85
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.53
+     },
+     {
+      "b": "Bet365",
+      "c": 1.44
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.417
+     },
+     {
+      "b": "Betway",
+      "c": 1.4
+     },
+     {
+      "b": "Coral",
+      "c": 1.4
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.4
+     },
+     {
+      "b": "Unibet",
+      "c": 1.4
+     },
+     {
+      "b": "10bet",
+      "c": 1.363
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.33
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.3
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.22
+     }
+    ]
+   },
+   "vistas": 3,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-27T20:24+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "9/20",
+     "l10": "8/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "8/10",
+    "l20": "9/20",
+    "l40": "21/40",
+    "l100": "62/100",
+    "puesto": "33/45",
+    "titular5": 4,
+    "id": "james-maddison.15n89pv"
+   }
+  },
+  "1557546|jug|shots|18784|3": {
+   "tipo": "jugador",
+   "fixture": 1557546,
+   "activo": true,
+   "mercado": "shots",
+   "linea": 3,
+   "sentido": "over",
+   "suceso": "James Maddison 3+ remates",
+   "local": "Tottenham",
+   "visitante": "Brighton",
+   "liga": "Premier League",
+   "equipo": "Tottenham",
+   "inicio": "2026-12-29T20:30+01:00",
+   "primera": {
+    "t": "2026-12-27T20:24+01:00",
+    "c": 3.6,
+    "casas": [
+     "William Hill",
+     "888 Sports"
+    ],
+    "ref": 2.38,
+    "gap": 0.5126,
+    "n": 12,
+    "media": 2.31,
+    "cuotas": [
+     {
+      "b": "William Hill",
+      "c": 3.6
+     },
+     {
+      "b": "888 Sports",
+      "c": 3.6
+     },
+     {
+      "b": "BetVictor",
+      "c": 2.38
+     },
+     {
+      "b": "All British Casino",
+      "c": 2.364
+     },
+     {
+      "b": "Bet365",
+      "c": 2.25
+     },
+     {
+      "b": "10bet",
+      "c": 2.2
+     },
+     {
+      "b": "Betway",
+      "c": 2.15
+     },
+     {
+      "b": "Unibet",
+      "c": 2.15
+     },
+     {
+      "b": "Coral",
+      "c": 2.1
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 2.1
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.83
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.73
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.62
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 3.6,
+    "casas": [
+     "William Hill"
+    ],
+    "ref": 2.45,
+    "gap": 0.4694,
+    "n": 11,
+    "media": 2.26,
+    "cuotas": [
+     {
+      "b": "William Hill",
+      "c": 3.6
+     },
+     {
+      "b": "BetVictor",
+      "c": 2.45
+     },
+     {
+      "b": "All British Casino",
+      "c": 2.364
+     },
+     {
+      "b": "Bet365",
+      "c": 2.25
+     },
+     {
+      "b": "Betway",
+      "c": 2.25
+     },
+     {
+      "b": "10bet",
+      "c": 2.2
+     },
+     {
+      "b": "Coral",
+      "c": 2.2
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 2.2
+     },
+     {
+      "b": "Unibet",
+      "c": 2.15
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.91
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.83
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.7
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 3.6,
+    "casas": [
+     "William Hill"
+    ],
+    "ref": 2.45,
+    "gap": 0.4694,
+    "n": 11,
+    "media": 2.26,
+    "cuotas": [
+     {
+      "b": "William Hill",
+      "c": 3.6
+     },
+     {
+      "b": "BetVictor",
+      "c": 2.45
+     },
+     {
+      "b": "All British Casino",
+      "c": 2.364
+     },
+     {
+      "b": "Bet365",
+      "c": 2.25
+     },
+     {
+      "b": "Betway",
+      "c": 2.25
+     },
+     {
+      "b": "10bet",
+      "c": 2.2
+     },
+     {
+      "b": "Coral",
+      "c": 2.2
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 2.2
+     },
+     {
+      "b": "Unibet",
+      "c": 2.15
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.91
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.83
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.7
+     }
+    ]
+   },
+   "vistas": 3,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-27T20:24+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "5/20",
+     "l10": "4/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "4/10",
+    "l20": "5/20",
+    "l40": "11/40",
+    "l100": "33/100",
+    "puesto": "16/45",
+    "titular5": 4,
+    "id": "james-maddison.15n89pv"
+   }
+  },
+  "1563370|jug|shots|194461|2": {
+   "tipo": "jugador",
+   "fixture": 1563370,
+   "activo": true,
+   "mercado": "shots",
+   "linea": 2,
+   "sentido": "over",
+   "suceso": "George Thomason 2+ remates",
+   "local": "Wrexham",
+   "visitante": "Blackburn",
+   "liga": "Championship",
+   "equipo": "Wrexham",
+   "inicio": "2026-12-29T19:00+01:00",
+   "primera": {
+    "t": "2026-12-27T20:24+01:00",
+    "c": 3,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 2.3,
+    "gap": 0.3043,
+    "n": 9,
+    "media": 1.86,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 3
+     },
+     {
+      "b": "William Hill",
+      "c": 2.3
+     },
+     {
+      "b": "Coral",
+      "c": 1.83
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.83
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.75
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.714
+     },
+     {
+      "b": "Betfred",
+      "c": 1.57
+     },
+     {
+      "b": "10bet",
+      "c": 1.533
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.53
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.5
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 3,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 2.3,
+    "gap": 0.3043,
+    "n": 9,
+    "media": 1.86,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 3
+     },
+     {
+      "b": "William Hill",
+      "c": 2.3
+     },
+     {
+      "b": "Coral",
+      "c": 1.83
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.83
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.75
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.714
+     },
+     {
+      "b": "Betfred",
+      "c": 1.57
+     },
+     {
+      "b": "10bet",
+      "c": 1.533
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.53
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.5
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 3,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 2.3,
+    "gap": 0.3043,
+    "n": 9,
+    "media": 1.86,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 3
+     },
+     {
+      "b": "William Hill",
+      "c": 2.3
+     },
+     {
+      "b": "Coral",
+      "c": 1.83
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.83
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.75
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.714
+     },
+     {
+      "b": "Betfred",
+      "c": 1.57
+     },
+     {
+      "b": "10bet",
+      "c": 1.533
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.53
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.5
+     }
+    ]
+   },
+   "vistas": 3,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-27T20:24+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "7/20",
+     "l10": "5/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "5/10",
+    "l20": "7/20",
+    "l40": "12/40",
+    "l100": "35/100",
+    "puesto": "14/33",
+    "titular5": 5,
+    "id": "george-thomason.1x067ss"
+   }
+  },
+  "1563360|jug|shots|8794|2": {
+   "tipo": "jugador",
+   "fixture": 1563360,
+   "activo": true,
+   "mercado": "shots",
+   "linea": 2,
+   "sentido": "over",
+   "suceso": "George Hirst 2+ remates",
+   "local": "Bristol City",
+   "visitante": "Stoke City",
+   "liga": "Championship",
+   "equipo": "Stoke City",
+   "inicio": "2026-12-29T20:45+01:00",
+   "primera": {
+    "t": "2026-12-27T21:22+01:00",
+    "c": 1.61,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.36,
+    "gap": 0.1838,
+    "n": 9,
+    "media": 1.32,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.61
+     },
+     {
+      "b": "Coral",
+      "c": 1.36
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.36
+     },
+     {
+      "b": "Betway",
+      "c": 1.35
+     },
+     {
+      "b": "10bet",
+      "c": 1.333
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.33
+     },
+     {
+      "b": "Betfred",
+      "c": 1.25
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.22
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.2
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.167
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.61,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.36,
+    "gap": 0.1838,
+    "n": 9,
+    "media": 1.32,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.61
+     },
+     {
+      "b": "Coral",
+      "c": 1.36
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.36
+     },
+     {
+      "b": "Betway",
+      "c": 1.35
+     },
+     {
+      "b": "10bet",
+      "c": 1.333
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.33
+     },
+     {
+      "b": "Betfred",
+      "c": 1.25
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.22
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.2
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.167
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.61,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.36,
+    "gap": 0.1838,
+    "n": 9,
+    "media": 1.32,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.61
+     },
+     {
+      "b": "Coral",
+      "c": 1.36
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.36
+     },
+     {
+      "b": "Betway",
+      "c": 1.35
+     },
+     {
+      "b": "10bet",
+      "c": 1.333
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.33
+     },
+     {
+      "b": "Betfred",
+      "c": 1.25
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.22
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.2
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.167
+     }
+    ]
+   },
+   "vistas": 2,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-27T21:22+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "16/20",
+     "l10": "9/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "9/10",
+    "l20": "16/20",
+    "l40": "27/40",
+    "l100": "69/100",
+    "puesto": "56/86",
+    "titular5": 5,
+    "id": "george-hirst.0lcbpms"
+   }
+  },
+  "1563360|jug|shots|418851|1": {
+   "tipo": "jugador",
+   "fixture": 1563360,
+   "activo": true,
+   "mercado": "shots",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Luca Bombino 1+ remates",
+   "local": "Bristol City",
+   "visitante": "Stoke City",
+   "liga": "Championship",
+   "equipo": "Stoke City",
+   "inicio": "2026-12-29T20:45+01:00",
+   "primera": {
+    "t": "2026-12-27T21:22+01:00",
+    "c": 2.1,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.61,
+    "gap": 0.3043,
+    "n": 9,
+    "media": 1.52,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.1
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.61
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.583
+     },
+     {
+      "b": "Coral",
+      "c": 1.48
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.48
+     },
+     {
+      "b": "Betway",
+      "c": 1.45
+     },
+     {
+      "b": "10bet",
+      "c": 1.444
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.44
+     },
+     {
+      "b": "Betfred",
+      "c": 1.36
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.3
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.1,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.61,
+    "gap": 0.3043,
+    "n": 9,
+    "media": 1.52,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.1
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.61
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.583
+     },
+     {
+      "b": "Coral",
+      "c": 1.48
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.48
+     },
+     {
+      "b": "Betway",
+      "c": 1.45
+     },
+     {
+      "b": "10bet",
+      "c": 1.444
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.44
+     },
+     {
+      "b": "Betfred",
+      "c": 1.36
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.3
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.1,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.61,
+    "gap": 0.3043,
+    "n": 9,
+    "media": 1.52,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.1
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.61
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.583
+     },
+     {
+      "b": "Coral",
+      "c": 1.48
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.48
+     },
+     {
+      "b": "Betway",
+      "c": 1.45
+     },
+     {
+      "b": "10bet",
+      "c": 1.444
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.44
+     },
+     {
+      "b": "Betfred",
+      "c": 1.36
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.3
+     }
+    ]
+   },
+   "vistas": 2,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-27T21:22+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "12/20",
+     "l10": "7/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "7/10",
+    "l20": "12/20",
+    "l40": "21/40",
+    "l100": null,
+    "puesto": "7/10",
+    "titular5": 5,
+    "id": "luca-bombino.0rkehw3"
+   }
+  },
+  "1563370|jug|tk|284306|3": {
+   "tipo": "jugador",
+   "fixture": 1563370,
+   "activo": true,
+   "mercado": "tk",
+   "linea": 3,
+   "sentido": "over",
+   "suceso": "Kristi Montgomery 3+ entradas",
+   "local": "Wrexham",
+   "visitante": "Blackburn",
+   "liga": "Championship",
+   "equipo": "Blackburn",
+   "inicio": "2026-12-29T19:00+01:00",
+   "primera": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.5,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.83,
+    "gap": 0.3661,
+    "n": 6,
+    "media": 1.82,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.5
+     },
+     {
+      "b": "Betway",
+      "c": 1.83
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.73
+     },
+     {
+      "b": "10bet",
+      "c": 1.727
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.6
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.53
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.5,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.83,
+    "gap": 0.3661,
+    "n": 6,
+    "media": 1.82,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.5
+     },
+     {
+      "b": "Betway",
+      "c": 1.83
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.73
+     },
+     {
+      "b": "10bet",
+      "c": 1.727
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.6
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.53
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.5,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.83,
+    "gap": 0.3661,
+    "n": 6,
+    "media": 1.82,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.5
+     },
+     {
+      "b": "Betway",
+      "c": 1.83
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.73
+     },
+     {
+      "b": "10bet",
+      "c": 1.727
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.6
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.53
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-28T11:58+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "12/20",
+     "l10": "6/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "6/10",
+    "l20": "12/20",
+    "l40": "16/30",
+    "l100": null,
+    "puesto": null,
+    "titular5": 3,
+    "id": "kristi-montgomery.0153skv"
+   }
+  },
+  "1563370|jug|drawn|284306|1": {
+   "tipo": "jugador",
+   "fixture": 1563370,
+   "activo": true,
+   "mercado": "drawn",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Kristi Montgomery 1+ faltas recibidas",
+   "local": "Wrexham",
+   "visitante": "Blackburn",
+   "liga": "Championship",
+   "equipo": "Blackburn",
+   "inicio": "2026-12-29T19:00+01:00",
+   "primera": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.72,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.5,
+    "gap": 0.1467,
+    "n": 6,
+    "media": 1.33,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.72
+     },
+     {
+      "b": "William Hill",
+      "c": 1.5
+     },
+     {
+      "b": "Winamax",
+      "c": 1.29
+     },
+     {
+      "b": "Betfred",
+      "c": 1.25
+     },
+     {
+      "b": "10bet",
+      "c": 1.125
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.12
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.72,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.5,
+    "gap": 0.1467,
+    "n": 6,
+    "media": 1.33,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.72
+     },
+     {
+      "b": "William Hill",
+      "c": 1.5
+     },
+     {
+      "b": "Winamax",
+      "c": 1.29
+     },
+     {
+      "b": "Betfred",
+      "c": 1.25
+     },
+     {
+      "b": "10bet",
+      "c": 1.125
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.12
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.72,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.5,
+    "gap": 0.1467,
+    "n": 6,
+    "media": 1.33,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.72
+     },
+     {
+      "b": "William Hill",
+      "c": 1.5
+     },
+     {
+      "b": "Winamax",
+      "c": 1.29
+     },
+     {
+      "b": "Betfred",
+      "c": 1.25
+     },
+     {
+      "b": "10bet",
+      "c": 1.125
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.12
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-28T11:58+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "12/20",
+     "l10": "7/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "7/10",
+    "l20": "12/20",
+    "l40": "19/30",
+    "l100": null,
+    "puesto": null,
+    "titular5": 3,
+    "id": "kristi-montgomery.0153skv"
+   }
+  },
+  "1563370|jug|drawn|429613|1": {
+   "tipo": "jugador",
+   "fixture": 1563370,
+   "activo": true,
+   "mercado": "drawn",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Moussa Baradji 1+ faltas recibidas",
+   "local": "Wrexham",
+   "visitante": "Blackburn",
+   "liga": "Championship",
+   "equipo": "Blackburn",
+   "inicio": "2026-12-29T19:00+01:00",
+   "primera": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.53,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.4,
+    "gap": 0.0929,
+    "n": 6,
+    "media": 1.3,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.53
+     },
+     {
+      "b": "William Hill",
+      "c": 1.4
+     },
+     {
+      "b": "Winamax",
+      "c": 1.26
+     },
+     {
+      "b": "Betfred",
+      "c": 1.22
+     },
+     {
+      "b": "10bet",
+      "c": 1.181
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.18
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.53,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.4,
+    "gap": 0.0929,
+    "n": 6,
+    "media": 1.3,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.53
+     },
+     {
+      "b": "William Hill",
+      "c": 1.4
+     },
+     {
+      "b": "Winamax",
+      "c": 1.26
+     },
+     {
+      "b": "Betfred",
+      "c": 1.22
+     },
+     {
+      "b": "10bet",
+      "c": 1.181
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.18
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.53,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.4,
+    "gap": 0.0929,
+    "n": 6,
+    "media": 1.3,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.53
+     },
+     {
+      "b": "William Hill",
+      "c": 1.4
+     },
+     {
+      "b": "Winamax",
+      "c": 1.26
+     },
+     {
+      "b": "Betfred",
+      "c": 1.22
+     },
+     {
+      "b": "10bet",
+      "c": 1.181
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.18
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-28T11:58+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "15/20",
+     "l10": "8/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "8/10",
+    "l20": "15/20",
+    "l40": "29/40",
+    "l100": "37/52",
+    "puesto": null,
+    "titular5": 5,
+    "id": "moussa-baradji.1olaltu"
+   }
+  },
+  "1563370|jug|sot|204109|1": {
+   "tipo": "jugador",
+   "fixture": 1563370,
+   "activo": true,
+   "mercado": "sot",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Andri Guðjohnsen 1+ remates a puerta",
+   "local": "Wrexham",
+   "visitante": "Blackburn",
+   "liga": "Championship",
+   "equipo": "Blackburn",
+   "inicio": "2026-12-29T19:00+01:00",
+   "primera": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.1,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 2.0,
+    "gap": 0.05,
+    "n": 10,
+    "media": 1.78,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.1
+     },
+     {
+      "b": "William Hill",
+      "c": 2.0
+     },
+     {
+      "b": "Coral",
+      "c": 1.83
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.83
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.77
+     },
+     {
+      "b": "Betway",
+      "c": 1.77
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.75
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.67
+     },
+     {
+      "b": "10bet",
+      "c": 1.666
+     },
+     {
+      "b": "Betfred",
+      "c": 1.62
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.62
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.1,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 2.0,
+    "gap": 0.05,
+    "n": 10,
+    "media": 1.78,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.1
+     },
+     {
+      "b": "William Hill",
+      "c": 2.0
+     },
+     {
+      "b": "Coral",
+      "c": 1.83
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.83
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.77
+     },
+     {
+      "b": "Betway",
+      "c": 1.77
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.75
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.67
+     },
+     {
+      "b": "10bet",
+      "c": 1.666
+     },
+     {
+      "b": "Betfred",
+      "c": 1.62
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.62
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.1,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 2.0,
+    "gap": 0.05,
+    "n": 10,
+    "media": 1.78,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.1
+     },
+     {
+      "b": "William Hill",
+      "c": 2.0
+     },
+     {
+      "b": "Coral",
+      "c": 1.83
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.83
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.77
+     },
+     {
+      "b": "Betway",
+      "c": 1.77
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.75
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.67
+     },
+     {
+      "b": "10bet",
+      "c": 1.666
+     },
+     {
+      "b": "Betfred",
+      "c": 1.62
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.62
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-28T11:58+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "10/20",
+     "l10": "5/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "5/10",
+    "l20": "10/20",
+    "l40": "20/40",
+    "l100": null,
+    "puesto": null,
+    "titular5": 3,
+    "id": "andri-gudjohnsen.0xwv59s"
+   }
+  },
+  "1557540|jug|fouls|17661|1": {
+   "tipo": "jugador",
+   "fixture": 1557540,
+   "activo": true,
+   "mercado": "fouls",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Jarrad Branthwaite 1+ faltas cometidas",
+   "local": "Everton",
+   "visitante": "Manchester City",
+   "liga": "Premier League",
+   "equipo": "Everton",
+   "inicio": "2026-12-29T21:15+01:00",
+   "primera": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.12,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 1.87,
+    "gap": 0.1337,
+    "n": 12,
+    "media": 1.52,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.12
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.87
+     },
+     {
+      "b": "Bet365",
+      "c": 1.8
+     },
+     {
+      "b": "William Hill",
+      "c": 1.65
+     },
+     {
+      "b": "Betfred",
+      "c": 1.44
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.44
+     },
+     {
+      "b": "Coral",
+      "c": 1.4
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.4
+     },
+     {
+      "b": "Betway",
+      "c": 1.36
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.36
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.36
+     },
+     {
+      "b": "10bet",
+      "c": 1.333
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.23
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.12,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 1.87,
+    "gap": 0.1337,
+    "n": 12,
+    "media": 1.52,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.12
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.87
+     },
+     {
+      "b": "Bet365",
+      "c": 1.8
+     },
+     {
+      "b": "William Hill",
+      "c": 1.65
+     },
+     {
+      "b": "Betfred",
+      "c": 1.44
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.44
+     },
+     {
+      "b": "Coral",
+      "c": 1.4
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.4
+     },
+     {
+      "b": "Betway",
+      "c": 1.36
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.36
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.36
+     },
+     {
+      "b": "10bet",
+      "c": 1.333
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.23
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.12,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 1.87,
+    "gap": 0.1337,
+    "n": 12,
+    "media": 1.52,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.12
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.87
+     },
+     {
+      "b": "Bet365",
+      "c": 1.8
+     },
+     {
+      "b": "William Hill",
+      "c": 1.65
+     },
+     {
+      "b": "Betfred",
+      "c": 1.44
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.44
+     },
+     {
+      "b": "Coral",
+      "c": 1.4
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.4
+     },
+     {
+      "b": "Betway",
+      "c": 1.36
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.36
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.36
+     },
+     {
+      "b": "10bet",
+      "c": 1.333
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.23
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-28T11:58+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "10/20",
+     "l10": "6/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "6/10",
+    "l20": "10/20",
+    "l40": "20/40",
+    "l100": "44/100",
+    "puesto": null,
+    "titular5": 4,
+    "id": "jarrad-branthwaite.0ndqs8i"
+   }
+  },
+  "1557540|jug|shots|343684|3": {
+   "tipo": "jugador",
+   "fixture": 1557540,
+   "activo": true,
+   "mercado": "shots",
+   "linea": 3,
+   "sentido": "over",
+   "suceso": "Thierno Barry 3+ remates",
+   "local": "Everton",
+   "visitante": "Manchester City",
+   "liga": "Premier League",
+   "equipo": "Everton",
+   "inicio": "2026-12-29T21:15+01:00",
+   "primera": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.5,
+    "casas": [
+     "Bet365",
+     "William Hill"
+    ],
+    "ref": 2.25,
+    "gap": 0.1111,
+    "n": 12,
+    "media": 2.05,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.5
+     },
+     {
+      "b": "William Hill",
+      "c": 2.5
+     },
+     {
+      "b": "BetVictor",
+      "c": 2.25
+     },
+     {
+      "b": "Betway",
+      "c": 2.15
+     },
+     {
+      "b": "Coral",
+      "c": 2.15
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 2.15
+     },
+     {
+      "b": "Unibet",
+      "c": 2.1
+     },
+     {
+      "b": "10bet",
+      "c": 2
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.91
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.83
+     },
+     {
+      "b": "Betfred",
+      "c": 1.8
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.68
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.67
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.5,
+    "casas": [
+     "Bet365",
+     "William Hill"
+    ],
+    "ref": 2.25,
+    "gap": 0.1111,
+    "n": 12,
+    "media": 2.05,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.5
+     },
+     {
+      "b": "William Hill",
+      "c": 2.5
+     },
+     {
+      "b": "BetVictor",
+      "c": 2.25
+     },
+     {
+      "b": "Betway",
+      "c": 2.15
+     },
+     {
+      "b": "Coral",
+      "c": 2.15
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 2.15
+     },
+     {
+      "b": "Unibet",
+      "c": 2.1
+     },
+     {
+      "b": "10bet",
+      "c": 2
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.91
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.83
+     },
+     {
+      "b": "Betfred",
+      "c": 1.8
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.68
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.67
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.5,
+    "casas": [
+     "Bet365",
+     "William Hill"
+    ],
+    "ref": 2.25,
+    "gap": 0.1111,
+    "n": 12,
+    "media": 2.05,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.5
+     },
+     {
+      "b": "William Hill",
+      "c": 2.5
+     },
+     {
+      "b": "BetVictor",
+      "c": 2.25
+     },
+     {
+      "b": "Betway",
+      "c": 2.15
+     },
+     {
+      "b": "Coral",
+      "c": 2.15
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 2.15
+     },
+     {
+      "b": "Unibet",
+      "c": 2.1
+     },
+     {
+      "b": "10bet",
+      "c": 2
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.91
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.83
+     },
+     {
+      "b": "Betfred",
+      "c": 1.8
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.68
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.67
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-28T11:58+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "13/20",
+     "l10": "6/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "6/10",
+    "l20": "13/20",
+    "l40": "17/40",
+    "l100": "48/100",
+    "puesto": null,
+    "titular5": 5,
+    "id": "thierno-barry.1ej1wwq"
+   }
+  },
+  "1557539|jug|fouls|792|2": {
+   "tipo": "jugador",
+   "fixture": 1557539,
+   "activo": true,
+   "mercado": "fouls",
+   "linea": 2,
+   "sentido": "over",
+   "suceso": "Justin Kluivert 2+ faltas cometidas",
+   "local": "Crystal Palace",
+   "visitante": "Bournemouth",
+   "liga": "Premier League",
+   "equipo": "Bournemouth",
+   "inicio": "2026-12-30T20:30+01:00",
+   "primera": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.4,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 1.833,
+    "gap": 0.3093,
+    "n": 7,
+    "media": 1.74,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.4
+     },
+     {
+      "b": "Bet365",
+      "c": 1.833
+     },
+     {
+      "b": "Betfred",
+      "c": 1.83
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.7
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.6
+     },
+     {
+      "b": "Coral",
+      "c": 1.55
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.55
+     },
+     {
+      "b": "Betway",
+      "c": 1.45
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.4,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 1.833,
+    "gap": 0.3093,
+    "n": 7,
+    "media": 1.74,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.4
+     },
+     {
+      "b": "Bet365",
+      "c": 1.833
+     },
+     {
+      "b": "Betfred",
+      "c": 1.83
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.7
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.6
+     },
+     {
+      "b": "Coral",
+      "c": 1.55
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.55
+     },
+     {
+      "b": "Betway",
+      "c": 1.45
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.4,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 1.833,
+    "gap": 0.3093,
+    "n": 7,
+    "media": 1.74,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.4
+     },
+     {
+      "b": "Bet365",
+      "c": 1.833
+     },
+     {
+      "b": "Betfred",
+      "c": 1.83
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.7
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.6
+     },
+     {
+      "b": "Coral",
+      "c": 1.55
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.55
+     },
+     {
+      "b": "Betway",
+      "c": 1.45
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-28T11:58+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "9/20",
+     "l10": "6/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "6/10",
+    "l20": "9/20",
+    "l40": "19/40",
+    "l100": "49/100",
+    "puesto": "34/71",
+    "titular5": 3,
+    "id": "justin-kluivert.05fpfrf"
+   }
+  },
+  "1557546|jug|tk|152849|1": {
+   "tipo": "jugador",
+   "fixture": 1557546,
+   "activo": true,
+   "mercado": "tk",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Micky van de Ven 1+ entradas",
+   "local": "Tottenham",
+   "visitante": "Brighton",
+   "liga": "Premier League",
+   "equipo": "Tottenham",
+   "inicio": "2026-12-29T20:30+01:00",
+   "primera": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.4,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.33,
+    "gap": 0.0526,
+    "n": 5,
+    "media": 1.19,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.4
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.33
+     },
+     {
+      "b": "Betway",
+      "c": 1.09
+     },
+     {
+      "b": "10bet",
+      "c": 1.062
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.06
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.4,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.33,
+    "gap": 0.0526,
+    "n": 5,
+    "media": 1.19,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.4
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.33
+     },
+     {
+      "b": "Betway",
+      "c": 1.09
+     },
+     {
+      "b": "10bet",
+      "c": 1.062
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.06
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.4,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.33,
+    "gap": 0.0526,
+    "n": 5,
+    "media": 1.19,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.4
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.33
+     },
+     {
+      "b": "Betway",
+      "c": 1.09
+     },
+     {
+      "b": "10bet",
+      "c": 1.062
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.06
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-28T11:58+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "15/20",
+     "l10": "7/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "7/10",
+    "l20": "15/20",
+    "l40": "29/40",
+    "l100": "76/100",
+    "puesto": null,
+    "titular5": 5,
+    "id": "micky-van-de-ven.1far0e8"
+   }
+  },
+  "1557546|jug|shots|305730|2": {
+   "tipo": "jugador",
+   "fixture": 1557546,
+   "activo": true,
+   "mercado": "shots",
+   "linea": 2,
+   "sentido": "over",
+   "suceso": "Jack Hinshelwood 2+ remates",
+   "local": "Tottenham",
+   "visitante": "Brighton",
+   "liga": "Premier League",
+   "equipo": "Brighton",
+   "inicio": "2026-12-29T20:30+01:00",
+   "primera": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.65,
+    "casas": [
+     "William Hill"
+    ],
+    "ref": 1.55,
+    "gap": 0.0645,
+    "n": 11,
+    "media": 1.41,
+    "cuotas": [
+     {
+      "b": "William Hill",
+      "c": 1.65
+     },
+     {
+      "b": "Coral",
+      "c": 1.55
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.55
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.53
+     },
+     {
+      "b": "Betway",
+      "c": 1.48
+     },
+     {
+      "b": "Bet365",
+      "c": 1.4
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.385
+     },
+     {
+      "b": "Unibet",
+      "c": 1.33
+     },
+     {
+      "b": "10bet",
+      "c": 1.3
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.3
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.25
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.22
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.65,
+    "casas": [
+     "William Hill"
+    ],
+    "ref": 1.55,
+    "gap": 0.0645,
+    "n": 11,
+    "media": 1.41,
+    "cuotas": [
+     {
+      "b": "William Hill",
+      "c": 1.65
+     },
+     {
+      "b": "Coral",
+      "c": 1.55
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.55
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.53
+     },
+     {
+      "b": "Betway",
+      "c": 1.48
+     },
+     {
+      "b": "Bet365",
+      "c": 1.4
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.385
+     },
+     {
+      "b": "Unibet",
+      "c": 1.33
+     },
+     {
+      "b": "10bet",
+      "c": 1.3
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.3
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.25
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.22
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.65,
+    "casas": [
+     "William Hill"
+    ],
+    "ref": 1.55,
+    "gap": 0.0645,
+    "n": 11,
+    "media": 1.41,
+    "cuotas": [
+     {
+      "b": "William Hill",
+      "c": 1.65
+     },
+     {
+      "b": "Coral",
+      "c": 1.55
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.55
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.53
+     },
+     {
+      "b": "Betway",
+      "c": 1.48
+     },
+     {
+      "b": "Bet365",
+      "c": 1.4
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.385
+     },
+     {
+      "b": "Unibet",
+      "c": 1.33
+     },
+     {
+      "b": "10bet",
+      "c": 1.3
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.3
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.25
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.22
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-28T11:58+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "15/20",
+     "l10": "8/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "8/10",
+    "l20": "15/20",
+    "l40": "22/40",
+    "l100": "28/78",
+    "puesto": "14/19",
+    "titular5": 4,
+    "id": "jack-hinshelwood.1xmsqxu"
+   }
+  },
+  "1557538|jug|sot|20372|1": {
+   "tipo": "jugador",
+   "fixture": 1557538,
+   "activo": true,
+   "mercado": "sot",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Jack Rudoni 1+ remates a puerta",
+   "local": "Coventry",
+   "visitante": "Brentford",
+   "liga": "Premier League",
+   "equipo": "Coventry",
+   "inicio": "2026-12-30T20:30+01:00",
+   "primera": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.2,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.8,
+    "gap": 0.2222,
+    "n": 7,
+    "media": 1.78,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.2
+     },
+     {
+      "b": "Coral",
+      "c": 1.8
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.8
+     },
+     {
+      "b": "Betway",
+      "c": 1.77
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.73
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.73
+     },
+     {
+      "b": "Betfred",
+      "c": 1.6
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.6
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.2,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.8,
+    "gap": 0.2222,
+    "n": 7,
+    "media": 1.78,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.2
+     },
+     {
+      "b": "Coral",
+      "c": 1.8
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.8
+     },
+     {
+      "b": "Betway",
+      "c": 1.77
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.73
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.73
+     },
+     {
+      "b": "Betfred",
+      "c": 1.6
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.6
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.2,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.8,
+    "gap": 0.2222,
+    "n": 7,
+    "media": 1.78,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.2
+     },
+     {
+      "b": "Coral",
+      "c": 1.8
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.8
+     },
+     {
+      "b": "Betway",
+      "c": 1.77
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.73
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.73
+     },
+     {
+      "b": "Betfred",
+      "c": 1.6
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.6
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-28T11:58+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "11/20",
+     "l10": "5/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "5/10",
+    "l20": "11/20",
+    "l40": "19/40",
+    "l100": "52/100",
+    "puesto": null,
+    "titular5": 4,
+    "id": "jack-rudoni.1di5gbv"
+   }
+  },
+  "1557537|jug|shots|367636|1": {
+   "tipo": "jugador",
+   "fixture": 1557537,
+   "activo": true,
+   "mercado": "shots",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Jérémy Jacquet 1+ remates",
+   "local": "Aston Villa",
+   "visitante": "Liverpool",
+   "liga": "Premier League",
+   "equipo": "Liverpool",
+   "inicio": "2026-12-30T21:15+01:00",
+   "primera": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 3,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 2.6,
+    "gap": 0.1538,
+    "n": 7,
+    "media": 2.18,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 3
+     },
+     {
+      "b": "Unibet",
+      "c": 2.6
+     },
+     {
+      "b": "Coral",
+      "c": 2.15
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 2.15
+     },
+     {
+      "b": "Betway",
+      "c": 2
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.93
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.83
+     },
+     {
+      "b": "Betfred",
+      "c": 1.8
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 3,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 2.6,
+    "gap": 0.1538,
+    "n": 7,
+    "media": 2.18,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 3
+     },
+     {
+      "b": "Unibet",
+      "c": 2.6
+     },
+     {
+      "b": "Coral",
+      "c": 2.15
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 2.15
+     },
+     {
+      "b": "Betway",
+      "c": 2
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.93
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.83
+     },
+     {
+      "b": "Betfred",
+      "c": 1.8
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 3,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 2.6,
+    "gap": 0.1538,
+    "n": 7,
+    "media": 2.18,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 3
+     },
+     {
+      "b": "Unibet",
+      "c": 2.6
+     },
+     {
+      "b": "Coral",
+      "c": 2.15
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 2.15
+     },
+     {
+      "b": "Betway",
+      "c": 2
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.93
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.83
+     },
+     {
+      "b": "Betfred",
+      "c": 1.8
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-28T11:58+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "10/20",
+     "l10": "6/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "6/10",
+    "l20": "10/20",
+    "l40": "19/40",
+    "l100": "33/74",
+    "puesto": null,
+    "titular5": 4,
+    "id": "jeremy-jacquet.1g4zj2p"
+   }
+  },
+  "1563366|jug|shots|351013|2": {
+   "tipo": "jugador",
+   "fixture": 1563366,
+   "activo": true,
+   "mercado": "shots",
+   "linea": 2,
+   "sentido": "over",
+   "suceso": "Kuryu Matsuki 2+ remates",
+   "local": "Southampton",
+   "visitante": "West Ham",
+   "liga": "Championship",
+   "equipo": "Southampton",
+   "inicio": "2026-12-29T21:15+01:00",
+   "primera": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.9,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.7,
+    "gap": 0.1176,
+    "n": 10,
+    "media": 1.59,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.9
+     },
+     {
+      "b": "10bet",
+      "c": 1.7
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.7
+     },
+     {
+      "b": "Betway",
+      "c": 1.65
+     },
+     {
+      "b": "William Hill",
+      "c": 1.62
+     },
+     {
+      "b": "Coral",
+      "c": 1.61
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.61
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.45
+     },
+     {
+      "b": "Betfred",
+      "c": 1.44
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.417
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.36
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.9,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.7,
+    "gap": 0.1176,
+    "n": 10,
+    "media": 1.59,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.9
+     },
+     {
+      "b": "10bet",
+      "c": 1.7
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.7
+     },
+     {
+      "b": "Betway",
+      "c": 1.65
+     },
+     {
+      "b": "William Hill",
+      "c": 1.62
+     },
+     {
+      "b": "Coral",
+      "c": 1.61
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.61
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.45
+     },
+     {
+      "b": "Betfred",
+      "c": 1.44
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.417
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.36
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.9,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.7,
+    "gap": 0.1176,
+    "n": 10,
+    "media": 1.59,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.9
+     },
+     {
+      "b": "10bet",
+      "c": 1.7
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.7
+     },
+     {
+      "b": "Betway",
+      "c": 1.65
+     },
+     {
+      "b": "William Hill",
+      "c": 1.62
+     },
+     {
+      "b": "Coral",
+      "c": 1.61
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.61
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.45
+     },
+     {
+      "b": "Betfred",
+      "c": 1.44
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.417
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.36
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-28T11:58+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "13/20",
+     "l10": "7/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "7/10",
+    "l20": "13/20",
+    "l40": "23/40",
+    "l100": "47/100",
+    "puesto": "16/22",
+    "titular5": 3,
+    "id": "kuryu-matsuki.0eb54iy"
+   }
+  },
+  "1563363|jug|shots|128365|1": {
+   "tipo": "jugador",
+   "fixture": 1563363,
+   "activo": true,
+   "mercado": "shots",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Gaizka Larrazabal 1+ remates",
+   "local": "Middlesbrough",
+   "visitante": "Bolton",
+   "liga": "Championship",
+   "equipo": "Bolton",
+   "inicio": "2026-12-29T20:45+01:00",
+   "primera": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.5,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.3,
+    "gap": 0.1538,
+    "n": 9,
+    "media": 1.26,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.5
+     },
+     {
+      "b": "Coral",
+      "c": 1.3
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.3
+     },
+     {
+      "b": "Betway",
+      "c": 1.25
+     },
+     {
+      "b": "Betfred",
+      "c": 1.22
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.22
+     },
+     {
+      "b": "10bet",
+      "c": 1.2
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.2
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.182
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.18
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.5,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.3,
+    "gap": 0.1538,
+    "n": 9,
+    "media": 1.26,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.5
+     },
+     {
+      "b": "Coral",
+      "c": 1.3
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.3
+     },
+     {
+      "b": "Betway",
+      "c": 1.25
+     },
+     {
+      "b": "Betfred",
+      "c": 1.22
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.22
+     },
+     {
+      "b": "10bet",
+      "c": 1.2
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.2
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.182
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.18
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.5,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.3,
+    "gap": 0.1538,
+    "n": 9,
+    "media": 1.26,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.5
+     },
+     {
+      "b": "Coral",
+      "c": 1.3
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 1.3
+     },
+     {
+      "b": "Betway",
+      "c": 1.25
+     },
+     {
+      "b": "Betfred",
+      "c": 1.22
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.22
+     },
+     {
+      "b": "10bet",
+      "c": 1.2
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.2
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.182
+     },
+     {
+      "b": "BoyleSports",
+      "c": 1.18
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-28T11:58+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "11/20",
+     "l10": "7/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "7/10",
+    "l20": "11/20",
+    "l40": "25/40",
+    "l100": "68/100",
+    "puesto": "10/15",
+    "titular5": 4,
+    "id": "gaizka-larrazabal.00j8l6p"
+   }
+  },
+  "1563369|jug|sot|273757|1": {
+   "tipo": "jugador",
+   "fixture": 1563369,
+   "activo": true,
+   "mercado": "sot",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Alfie Devine 1+ remates a puerta",
+   "local": "West Brom",
+   "visitante": "Preston",
+   "liga": "Championship",
+   "equipo": "Preston",
+   "inicio": "2026-12-29T20:45+01:00",
+   "primera": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.62,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 2.4,
+    "gap": 0.0917,
+    "n": 9,
+    "media": 2.24,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.62
+     },
+     {
+      "b": "All British Casino",
+      "c": 2.4
+     },
+     {
+      "b": "BetVictor",
+      "c": 2.38
+     },
+     {
+      "b": "Coral",
+      "c": 2.3
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 2.3
+     },
+     {
+      "b": "Betway",
+      "c": 2.25
+     },
+     {
+      "b": "10bet",
+      "c": 2.1
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 2.05
+     },
+     {
+      "b": "Betfred",
+      "c": 2
+     },
+     {
+      "b": "BoyleSports",
+      "c": 2
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.62,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 2.4,
+    "gap": 0.0917,
+    "n": 9,
+    "media": 2.24,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.62
+     },
+     {
+      "b": "All British Casino",
+      "c": 2.4
+     },
+     {
+      "b": "BetVictor",
+      "c": 2.38
+     },
+     {
+      "b": "Coral",
+      "c": 2.3
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 2.3
+     },
+     {
+      "b": "Betway",
+      "c": 2.25
+     },
+     {
+      "b": "10bet",
+      "c": 2.1
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 2.05
+     },
+     {
+      "b": "Betfred",
+      "c": 2
+     },
+     {
+      "b": "BoyleSports",
+      "c": 2
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.62,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 2.4,
+    "gap": 0.0917,
+    "n": 9,
+    "media": 2.24,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.62
+     },
+     {
+      "b": "All British Casino",
+      "c": 2.4
+     },
+     {
+      "b": "BetVictor",
+      "c": 2.38
+     },
+     {
+      "b": "Coral",
+      "c": 2.3
+     },
+     {
+      "b": "Ladbrokes",
+      "c": 2.3
+     },
+     {
+      "b": "Betway",
+      "c": 2.25
+     },
+     {
+      "b": "10bet",
+      "c": 2.1
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 2.05
+     },
+     {
+      "b": "Betfred",
+      "c": 2
+     },
+     {
+      "b": "BoyleSports",
+      "c": 2
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-28T11:58+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "8/20",
+     "l10": "6/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "6/10",
+    "l20": "8/20",
+    "l40": "17/40",
+    "l100": "45/100",
+    "puesto": null,
+    "titular5": 5,
+    "id": "alfie-devine.0jkcpun"
+   }
+  },
+  "1593731|jug|sot|521102|1": {
+   "tipo": "jugador",
+   "fixture": 1593731,
+   "activo": true,
+   "mercado": "sot",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Sebastian Despotovski 1+ remates a puerta",
+   "local": "Brisbane Roar",
+   "visitante": "Perth Glory",
+   "liga": "A-League",
+   "equipo": "Perth Glory",
+   "inicio": "2026-12-30T09:40+01:00",
+   "primera": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.2,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.72,
+    "gap": 0.2791,
+    "n": 6,
+    "media": 1.74,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.2
+     },
+     {
+      "b": "Winamax",
+      "c": 1.72
+     },
+     {
+      "b": "Bwin",
+      "c": 1.68
+     },
+     {
+      "b": "Betsson",
+      "c": 1.62
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.62
+     },
+     {
+      "b": "Betfred",
+      "c": 1.62
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.2,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.72,
+    "gap": 0.2791,
+    "n": 6,
+    "media": 1.74,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.2
+     },
+     {
+      "b": "Winamax",
+      "c": 1.72
+     },
+     {
+      "b": "Bwin",
+      "c": 1.68
+     },
+     {
+      "b": "Betsson",
+      "c": 1.62
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.62
+     },
+     {
+      "b": "Betfred",
+      "c": 1.62
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.2,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.72,
+    "gap": 0.2791,
+    "n": 6,
+    "media": 1.74,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.2
+     },
+     {
+      "b": "Winamax",
+      "c": 1.72
+     },
+     {
+      "b": "Bwin",
+      "c": 1.68
+     },
+     {
+      "b": "Betsson",
+      "c": 1.62
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.62
+     },
+     {
+      "b": "Betfred",
+      "c": 1.62
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-28T11:58+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "11/20",
+     "l10": "6/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "6/10",
+    "l20": "11/20",
+    "l40": "11/20",
+    "l100": null,
+    "puesto": null,
+    "titular5": 5,
+    "id": "sebastian-despotovski.0xvcdbk"
+   }
+  },
+  "1575586|jug|shots|324234|1": {
+   "tipo": "jugador",
+   "fixture": 1575586,
+   "activo": true,
+   "mercado": "shots",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Gábor Szalai 1+ remates",
+   "local": "Maritimo",
+   "visitante": "SC Braga",
+   "liga": "Primeira Liga",
+   "equipo": "Maritimo",
+   "inicio": "2026-12-28T19:00+01:00",
+   "primera": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.1,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.78,
+    "gap": 0.1798,
+    "n": 5,
+    "media": 1.76,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.1
+     },
+     {
+      "b": "Winamax",
+      "c": 1.78
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.68
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.63
+     },
+     {
+      "b": "Betfred",
+      "c": 1.62
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.1,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.78,
+    "gap": 0.1798,
+    "n": 5,
+    "media": 1.76,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.1
+     },
+     {
+      "b": "Winamax",
+      "c": 1.78
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.68
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.63
+     },
+     {
+      "b": "Betfred",
+      "c": 1.62
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.1,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.78,
+    "gap": 0.1798,
+    "n": 5,
+    "media": 1.76,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.1
+     },
+     {
+      "b": "Winamax",
+      "c": 1.78
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.68
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.63
+     },
+     {
+      "b": "Betfred",
+      "c": 1.62
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-28T11:58+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "14/20",
+     "l10": "6/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "6/10",
+    "l20": "14/20",
+    "l40": "24/40",
+    "l100": "40/76",
+    "puesto": null,
+    "titular5": 4,
+    "id": "gabor-szalai.0y7cpaw"
+   }
+  },
+  "1575584|jug|shots|371928|1": {
+   "tipo": "jugador",
+   "fixture": 1575584,
+   "activo": true,
+   "mercado": "shots",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Markus Jensen 1+ remates",
+   "local": "FC Porto",
+   "visitante": "Nacional",
+   "liga": "Primeira Liga",
+   "equipo": "Nacional",
+   "inicio": "2026-12-28T21:45+01:00",
+   "primera": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.8,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.54,
+    "gap": 0.1688,
+    "n": 5,
+    "media": 1.52,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.8
+     },
+     {
+      "b": "Winamax",
+      "c": 1.54
+     },
+     {
+      "b": "Betfred",
+      "c": 1.44
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.44
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.385
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.8,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.54,
+    "gap": 0.1688,
+    "n": 5,
+    "media": 1.52,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.8
+     },
+     {
+      "b": "Winamax",
+      "c": 1.54
+     },
+     {
+      "b": "Betfred",
+      "c": 1.44
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.44
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.385
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.8,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.54,
+    "gap": 0.1688,
+    "n": 5,
+    "media": 1.52,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.8
+     },
+     {
+      "b": "Winamax",
+      "c": 1.54
+     },
+     {
+      "b": "Betfred",
+      "c": 1.44
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.44
+     },
+     {
+      "b": "All British Casino",
+      "c": 1.385
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-28T11:58+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "14/20",
+     "l10": "6/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "6/10",
+    "l20": "14/20",
+    "l40": "25/40",
+    "l100": "25/42",
+    "puesto": null,
+    "titular5": 5,
+    "id": "markus-jensen.1ec3fc2"
+   }
+  },
+  "1556749|jug|shots|284419|1": {
+   "tipo": "jugador",
+   "fixture": 1556749,
+   "activo": true,
+   "mercado": "shots",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Michael Forbes 1+ remates",
+   "local": "Dundee Utd",
+   "visitante": "Celtic",
+   "liga": "Scottish Premiership",
+   "equipo": "Dundee Utd",
+   "inicio": "2026-12-30T20:45+01:00",
+   "primera": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.37,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.7,
+    "gap": 0.3941,
+    "n": 5,
+    "media": 1.79,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.37
+     },
+     {
+      "b": "Winamax",
+      "c": 1.7
+     },
+     {
+      "b": "Bwin",
+      "c": 1.68
+     },
+     {
+      "b": "Betfred",
+      "c": 1.6
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.59
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.37,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.7,
+    "gap": 0.3941,
+    "n": 5,
+    "media": 1.79,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.37
+     },
+     {
+      "b": "Winamax",
+      "c": 1.7
+     },
+     {
+      "b": "Bwin",
+      "c": 1.68
+     },
+     {
+      "b": "Betfred",
+      "c": 1.6
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.59
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.37,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.7,
+    "gap": 0.3941,
+    "n": 5,
+    "media": 1.79,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.37
+     },
+     {
+      "b": "Winamax",
+      "c": 1.7
+     },
+     {
+      "b": "Bwin",
+      "c": 1.68
+     },
+     {
+      "b": "Betfred",
+      "c": 1.6
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.59
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-28T11:58+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "11/20",
+     "l10": "7/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "7/10",
+    "l20": "11/20",
+    "l40": "18/40",
+    "l100": "20/50",
+    "puesto": null,
+    "titular5": 5,
+    "id": "michael-forbes.011s1mt"
+   }
+  },
+  "1556750|jug|shots|19317|1": {
+   "tipo": "jugador",
+   "fixture": 1556750,
+   "activo": true,
+   "mercado": "shots",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Declan John 1+ remates",
+   "local": "Hibernian",
+   "visitante": "ST Mirren",
+   "liga": "Scottish Premiership",
+   "equipo": "ST Mirren",
+   "inicio": "2026-12-30T20:45+01:00",
+   "primera": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.37,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.875,
+    "gap": 0.264,
+    "n": 6,
+    "media": 1.87,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.37
+     },
+     {
+      "b": "Betway",
+      "c": 1.875
+     },
+     {
+      "b": "Bwin",
+      "c": 1.85
+     },
+     {
+      "b": "Winamax",
+      "c": 1.82
+     },
+     {
+      "b": "Betfred",
+      "c": 1.67
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.65
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.37,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.875,
+    "gap": 0.264,
+    "n": 6,
+    "media": 1.87,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.37
+     },
+     {
+      "b": "Betway",
+      "c": 1.875
+     },
+     {
+      "b": "Bwin",
+      "c": 1.85
+     },
+     {
+      "b": "Winamax",
+      "c": 1.82
+     },
+     {
+      "b": "Betfred",
+      "c": 1.67
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.65
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 2.37,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.875,
+    "gap": 0.264,
+    "n": 6,
+    "media": 1.87,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2.37
+     },
+     {
+      "b": "Betway",
+      "c": 1.875
+     },
+     {
+      "b": "Bwin",
+      "c": 1.85
+     },
+     {
+      "b": "Winamax",
+      "c": 1.82
+     },
+     {
+      "b": "Betfred",
+      "c": 1.67
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.65
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-28T11:58+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "13/20",
+     "l10": "5/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "5/10",
+    "l20": "13/20",
+    "l40": "19/40",
+    "l100": "40/100",
+    "puesto": null,
+    "titular5": 5,
+    "id": "declan-john.1kamzfm"
+   }
+  },
+  "1556752|jug|shots|135529|1": {
+   "tipo": "jugador",
+   "fixture": 1556752,
+   "activo": true,
+   "mercado": "shots",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Charlie Reilly 1+ remates",
+   "local": "Rangers",
+   "visitante": "Dundee",
+   "liga": "Scottish Premiership",
+   "equipo": "Dundee",
+   "inicio": "2026-12-30T20:45+01:00",
+   "primera": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.72,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.4,
+    "gap": 0.2286,
+    "n": 6,
+    "media": 1.34,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.72
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.4
+     },
+     {
+      "b": "Winamax",
+      "c": 1.26
+     },
+     {
+      "b": "Bwin",
+      "c": 1.23
+     },
+     {
+      "b": "Betway",
+      "c": 1.222
+     },
+     {
+      "b": "Betfred",
+      "c": 1.22
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.72,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.4,
+    "gap": 0.2286,
+    "n": 6,
+    "media": 1.34,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.72
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.4
+     },
+     {
+      "b": "Winamax",
+      "c": 1.26
+     },
+     {
+      "b": "Bwin",
+      "c": 1.23
+     },
+     {
+      "b": "Betway",
+      "c": 1.222
+     },
+     {
+      "b": "Betfred",
+      "c": 1.22
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-28T11:58+01:00",
+    "c": 1.72,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.4,
+    "gap": 0.2286,
+    "n": 6,
+    "media": 1.34,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.72
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.4
+     },
+     {
+      "b": "Winamax",
+      "c": 1.26
+     },
+     {
+      "b": "Bwin",
+      "c": 1.23
+     },
+     {
+      "b": "Betway",
+      "c": 1.222
+     },
+     {
+      "b": "Betfred",
+      "c": 1.22
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-28T11:58+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "11/16",
+     "l10": "7/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "l10": "7/10",
+    "l20": "11/16",
+    "l40": "11/16",
+    "l100": null,
+    "puesto": null,
+    "titular5": 4,
+    "id": "charlie-reilly.0gweq3a"
+   }
+  }
+ }
+}
