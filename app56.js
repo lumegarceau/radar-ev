@@ -13,6 +13,12 @@
     fetch("statshub.json?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return B.d||{sel:{}}})
       .then(function(j){B.d=j;B.t=Date.now();B.carg=false;if(S.tab==="errores"||S.tab==="resultados")draw()});
   }
+  // tarjeta del radar con S: mientras StatsHub la confirme sube a las recientes; fuera de la lista recupera su hora
+  function hora(r,lista){
+    if(!r.auto)return;
+    if(r.auto.tRadar===undefined)r.auto.tRadar=r.auto.t;
+    r.auto.t=lista?B.d.actualizado:r.auto.tRadar;
+  }
   function junta(lista){
     carga();
     var d=ER.data&&ER.data.sel,o=B.d&&B.d.sel;
@@ -20,13 +26,15 @@
     Object.keys(o).forEach(function(k){
       var r=d[k];
       // ya no cumple el filtro: sale de la lista de Errores, pero sigue contando en Resultados
-      if(lista&&o[k].filtro&&Date.parse(o[k].inicio)>Date.now()){if(r&&r.deSH)delete d[k];else if(r&&r.sh){delete r.sh;r.suceso=r.suceso.replace(RE,"")}return}
+      if(lista&&o[k].filtro&&Date.parse(o[k].inicio)>Date.now()){if(r&&r.deSH){if(r.delRadar)d[k]=r.delRadar;else delete d[k]}else if(r&&r.sh){hora(r);delete r.sh;r.suceso=r.suceso.replace(RE,"")}return}
       // en la lista (enseña los 80 más recientes) cuenta la última lectura; en Resultados, cuándo se publicó
+      if(r&&r.deSH&&r.delRadar&&!lista)r=d[k]=r.delRadar;
       if(r&&r.deSH){r.auto=Object.assign({},o[k].auto,lista?{t:B.d.actualizado}:{});return}
-      if(r&&r.sh)return;
-      // si el radar ya lo tiene publicado se queda su tarjeta y solo se añade la S
-      if(r&&r.auto&&r.auto.ok){r.sh=o[k].sh||true;r.suceso+=marca(k);return}
-      d[k]=Object.assign({},o[k],{suceso:o[k].suceso+marca(k),deSH:true,auto:Object.assign({},o[k].auto,lista?{t:B.d.actualizado}:{})});
+      if(r&&r.sh&&(r.activo||!lista)){hora(r,lista);return}
+      // si el radar ya lo tiene publicado se queda su tarjeta y solo se añade la S; si él la ha cerrado y StatsHub
+      // la mantiene, en la lista sale la de StatsHub y en Resultados sigue contando la del radar
+      if(r&&r.auto&&r.auto.ok&&(r.activo||!lista)){r.sh=o[k].sh||true;r.suceso+=marca(k);hora(r,lista);return}
+      d[k]=Object.assign({},o[k],{suceso:o[k].suceso+marca(k),deSH:true,delRadar:r&&r.auto&&r.auto.ok?r:null,auto:Object.assign({},o[k].auto,lista?{t:B.d.actualizado}:{})});
     });
   }
   var POS={GK:"portero",CB:"central",LCB:"central izquierdo",RCB:"central derecho",LB:"lateral izquierdo",RB:"lateral derecho",LWB:"carrilero izquierdo",RWB:"carrilero derecho",CDM:"mediocentro defensivo",LCDM:"mediocentro defensivo izquierdo",RCDM:"mediocentro defensivo derecho",CM:"mediocentro",LCM:"mediocentro izquierdo",RCM:"mediocentro derecho",CAM:"mediapunta",LM:"interior izquierdo",RM:"interior derecho",LW:"extremo izquierdo",RW:"extremo derecho",LF:"delantero izquierdo",RF:"delantero derecho",ST:"delantero centro",CF:"delantero centro"};
