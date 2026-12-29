@@ -1,0 +1,39 @@
+name: Remates completos (TheStatsAPI)
+on:
+  workflow_dispatch:
+  schedule:
+    # 04:40 UTC = 05:40 en Madrid (06:40 en verano): antes de la primera pasada del radar
+    - cron: "40 4 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: remates
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Descargar remates completos
+        run: python remates.py
+        env:
+          THESTATSAPI_KEY: ${{ secrets.THESTATSAPI_KEY }}
+      - name: Guardar datos
+        if: always()
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A cache
+          git add remates_estado.json || true
+          git commit -m "remates completos" || { echo "sin cambios"; exit 0; }
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort || true
+            sleep 5
+          done
+          exit 1
