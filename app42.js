@@ -22,7 +22,7 @@
     var E=x.alcance==="local"?"Local":x.alcance==="visitante"?"Visitante":"Total";
     o.h2h=x.aciertos+"/"+x.total+" "+E;
     o.h2ht=x.alcance==="local"?"jugando como local":x.alcance==="visitante"?"jugando como visitante":"todos los partidos";
-    return o;
+    return window.evIgual?evIgual(o):o;
   }
   function vistaH2H(h){
     var X=window.RAX;
@@ -30,7 +30,7 @@
     if(!H.d)return h+'<div class="empty">Cargando…</div>';
     var ahora=Date.now()/1000,L=(H.d.items||[]).filter(function(x){return x.ts>ahora&&(x.mejor||x.mas)&&(!x.pruebas||adm())}).map(item);
     h+=X.chips([["ligas","Por ligas"],["buscar","Buscador"]],RA.sub==="buscar"?"buscar":"ligas","raSet.bind(null,'sub')");
-    h+='<p class="ra-nt">H2H: cómo se ha comportado cada jugador o equipo contra el rival de hoy. Mínimo 4 partidos y 75 % de acierto, en total o como local/visitante; solo sale el escalón más alto. La probabilidad es prudente: (aciertos + 1) / (partidos + 2). Muestras pequeñas: sirve como contexto.'+(H.d.updated_at?' Actualizado '+X.E(H.d.updated_at)+'.':'')+'</p>';
+    h+='<p class="ra-nt">H2H: cómo se ha comportado cada jugador o equipo contra el rival de hoy. Mínimo 4 partidos y 75 % de acierto, en total o como local/visitante; solo sale el escalón más alto. En los H2H con cuota, la probabilidad se calcula igual que en el Radar. Si no hay cuota o faltan partidos, sale una estimación prudente del H2H, sin EV.'+(H.d.updated_at?' Actualizado '+X.E(H.d.updated_at)+'.':'')+'</p>';
     if(!L.length)return h+'<div class="empty">'+(H.d.vacio?'Todavía no hay datos de H2H. Aparecerán tras la próxima ejecución del radar.':'Ahora mismo no hay sucesos que cumplan las condiciones.')+'</div>';
     var dias=[],mks={};
     L.forEach(function(x){if(dias.indexOf(x.dia)<0)dias.push(x.dia);mks[x.mercado]=1});

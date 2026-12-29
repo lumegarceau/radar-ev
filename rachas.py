@@ -9,6 +9,7 @@ import time
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
+import probradar
 import rjug
 import rmodelo
 from rcommon import api, agotado, gasto
@@ -150,6 +151,10 @@ for fn_, tp_ in (("cuotas_j.json", "j"), ("cuotas_e.json", "e")):
     except Exception as e_:
         print("sin", fn_, repr(e_)[:60])
 
+CUO_F = {}
+for k_ in cuo:
+    CUO_F.setdefault(k_[1], []).append(k_)
+
 MJ = MOD["jug"]
 ME = MOD["eq"]
 STATS_J = ["sot", "shots", "drawn", "fouls", "tk", "goals"]
@@ -160,6 +165,7 @@ memo_j = {}
 memo_e = {}
 items = []
 procesados = []
+PRAD = {}     # probabilidad del modelo del radar de cada apuesta con cuota (la usa h2h.py)
 
 
 def mejor(cs):
@@ -318,6 +324,10 @@ for f in fixtures:
                         "ev": round(p * cm - 1, 3) if cm else None,
                         "frio": frio(h, s, patron), "duda": tipo_baja or None,
                         "local_eq": es_local})
+                    try:
+                        probradar.pon(it, probradar.jug(g, st, n, es_local))
+                    except Exception as e_pr:
+                        print("prob radar fallo", repr(e_pr)[:60])
                     items.append(it)
         # ---- equipos
         try:
@@ -357,6 +367,11 @@ for f in fixtures:
                     "casa": m["b"] if m else None,
                     "ev": round(p * cm - 1, 3) if cm else None,
                     "frio": frio(h, s, patron), "local_eq": es_local})
+                try:
+                    hr = hist_e((f["a"] if es_local else f["h"])["id"])
+                    probradar.pon(it, probradar.eq(hs, hr, st, n, es_local))
+                except Exception as e_pr:
+                    print("prob radar fallo", repr(e_pr)[:60])
                 items.append(it)
 
             # ---- MAYOR NUMERO: mas corners/faltas/tarjetas/fueras de juego que el rival
@@ -382,8 +397,31 @@ for f in fixtures:
                     "hist": h, "vals": pv, "rival": cv, "base": MAS_BASE, "prob": round(p, 3), "justa": round(1 / p, 2),
                     "cuotas": cs, "mejor": cm, "casa": m["b"] if m else None,
                     "ev": round(p * cm - 1, 3) if cm else None, "frio": False, "local_eq": es_local})
+                if cs:
+                    it["pr"] = p        # el radar usa esta misma probabilidad
                 items.append(it)
 
+    # ---- probabilidad del radar de todas las apuestas con cuota de este partido (para H2H)
+    try:
+        for tp_, fid_, idx_, st_, n_ in CUO_F.get(f["fid"], []):
+            for es_l_, eq_, ri_ in ((True, f["h"], f["a"]), (False, f["a"], f["h"])):
+                if tp_ == "j":
+                    e_ = hist_j(eq_["id"]).get(idx_)
+                    r_ = probradar.jug(e_["g"], st_, n_, es_l_) if e_ else None
+                    k_ = "j|%d|%d|%s|%s|%d" % (fid_, eq_["id"], idx_, st_, n_)
+                elif idx_ == eq_["id"]:
+                    r_ = probradar.eq(hist_e(idx_), hist_e(ri_["id"]), st_, n_, es_l_)
+                    k_ = "e|%d|%d|%s|%s|%d" % (fid_, idx_, idx_, st_, n_)
+                else:
+                    continue
+                if r_:
+                    PRAD[k_] = r_
+        for es_l_, eq_ in ((True, f["h"]), (False, f["a"])):
+            r_ = probradar.mas(hist_e(eq_["id"]), "corners", es_l_)
+            if r_:
+                PRAD["m|%d|%d|corners" % (f["fid"], eq_["id"])] = r_
+    except Exception as e_pr:
+        print("tabla prob radar fallo", repr(e_pr)[:80])
 
 
 def alineacion(fid):
@@ -406,6 +444,10 @@ def alineacion(fid):
         return None
     json.dump(d, open(f, "w"))
     return d
+
+probradar.guardar(PRAD)
+print("prob radar: rachas con dato %d de %d | tabla para H2H: %d apuestas" % (
+    sum(1 for i_ in items if i_.get("pr") is not None), sum(1 for i_ in items if not i_.get("mas")), len(PRAD)))
 
 # ---------------- archivo y correccion de las rachas ya jugadas
 ARCH = {}

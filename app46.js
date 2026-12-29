@@ -23,7 +23,7 @@
     o.prob=p;o.justa=1/p;o.ev=x.mejor?p*x.mejor-1:null;
     o.hist=ser.map(function(s){return x.mas?s.g:(s.v>=x.n?1:0)});
     o.viva=viva(o.hist);o.dia=dayStr(x.ts);o.h2hx=x.aciertos+"/"+x.total;
-    return o;
+    return window.evIgual?evIgual(o):o;
   }
   function cargaH(){
     if(INF.h2h||INF.carg)return;INF.carg=true;

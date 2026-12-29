@@ -8,6 +8,7 @@ import time
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
+import probradar
 import rjug
 import rmodelo
 from rcommon import api, agotado, gasto
@@ -117,6 +118,7 @@ fixtures = [f for f in fixtures if f["fid"] in con_cuota]
 print("partidos con cuotas:", len(fixtures))
 
 items = []
+PRAD = probradar.leer()     # probabilidad del modelo del radar (la acaba de calcular rachas.py)
 corte = str(date.today() - timedelta(days=365 * MAX_ANOS))
 for f in fixtures:
     if agotado():
@@ -186,6 +188,7 @@ for f in fixtures:
                            "serie": [{"v": p.get(s) or 0, "l": 1 if fl else 0, "f": x["fixture"]["date"][:10]}
                                      for x, fl, p in reversed(e["g"]) if alc == "total" or fl == es_local],
                            "duda": bj.get(pid) or None})
+                probradar.pon(it, PRAD.get("j|%d|%d|%s|%s|%d" % (f["fid"], tid, pid, s, n)))
                 items.append(it)
         # ---- equipo
         for s in STATS_E + ["goals1"]:
@@ -221,6 +224,8 @@ for f in fixtures:
                                  if alc == "total" or fl == es_local]})
             if s in PRUEBAS:
                 it["pruebas"] = 1
+            else:
+                probradar.pon(it, PRAD.get("e|%d|%d|%s|%s|%d" % (f["fid"], tid, tid, s, n)))
             items.append(it)
         # ---- MAYOR NUMERO: mas corners/faltas/tarjetas/fueras de juego que el rival en los H2H
         rid = (f["a"] if es_local else f["h"])["id"]
@@ -243,10 +248,13 @@ for f in fixtures:
                        "cuotas": cs, "mejor": m["c"] if m else None, "casa": m["b"] if m else None,
                        "serie": [{"v": "%s-%s" % (a_, b_), "g": 1 if a_ > b_ else 0, "l": 1 if fl else 0, "f": fe}
                                  for a_, b_, fl, fe in reversed(vals) if alc == "total" or fl == es_local]})
+            if cs:
+                probradar.pon(it, PRAD.get("m|%d|%d|%s" % (f["fid"], tid, s)))
             items.append(it)
 
 items.sort(key=lambda i: (-(i["aciertos"] / i["total"]), -i["total"], i["ts"]))
 json.dump({"updated_at": datetime.now(MAD).strftime("%Y-%m-%d %H:%M"), "n_partidos": len(fixtures),
            "items": items}, open("h2h.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print("h2h: goles 1a parte (en pruebas):", sum(1 for i in items if i["mercado"] == "goals1"))
+print("h2h: con probabilidad del radar", sum(1 for i in items if i.get("pr") is not None), "de", sum(1 for i in items if "pr" in i))
 print("h2h:", len(items), "peticiones API:", gasto[0])

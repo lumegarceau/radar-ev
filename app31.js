@@ -112,8 +112,9 @@ var RA={sub:"ligas",res:null,carg3:false,rn:{dificil:1,medio:1,facil:1},cmin:"",
       h+=e==="acierto"?'<div class="ra-res ok">✅ Acertada · salió '+v+'</div>':e==="fallo"?'<div class="ra-res ko">❌ Fallada · salió '+v+'</div>':'<div class="ra-res no">'+(e==="no jugó"?(((x.res||{}).motivo==="suplente")?"Salió de suplente · nula":"No jugó · nula"):e==="aplazado"?"Partido aplazado":"Pendiente de resultado")+'</div>';
     }
     var evc=x.ev!=null&&x.ev>=0?"pos":"neg";
-    h+='<div class="n-big"><div class="n-a"><b>'+E(mkt(x))+'</b><i>'+Math.round(x.prob*100)+'%</i><span>'+(x.h2h?"Probabilidad estimada (H2H)":"Probabilidad estimada")+'</span></div>';
-    if(x.mejor!=null)h+='<div class="n-e"><u>EV</u><i class="'+evc+'">'+(x.ev>=0?'+':'')+Math.round(x.ev*100)+'%</i><span>Cuota estimada '+f2(x.justa)+'</span></div></div>';
+    h+='<div class="n-big"><div class="n-a"><b>'+E(mkt(x))+'</b><i>'+Math.round(x.prob*100)+'%</i><span>'+(x.h2h&&!x.deRadar?"Probabilidad estimada (H2H)":"Probabilidad estimada")+'</span></div>';
+    if(x.mejor!=null&&x.ev==null)h+='<div class="n-e"><u>Cuota</u><i>'+f2(x.justa)+'</i><span>Justa · sin EV: faltan partidos</span></div></div>';
+    else if(x.mejor!=null)h+='<div class="n-e"><u>EV</u><i class="'+evc+'">'+(x.ev>=0?'+':'')+Math.round(x.ev*100)+'%</i><span>Cuota estimada '+f2(x.justa)+'</span></div></div>';
     else h+='<div class="n-e"><u>Cuota</u><i>'+f2(x.justa)+'</i><span>Justa · sin cuota aún</span></div></div>';
     h+='<div class="bar"><u style="width:'+Math.round(x.prob*100)+'%"></u></div>';
     var big=x.nivel==="dificil"?5:x.nivel==="medio"?6:8;
