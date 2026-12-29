@@ -1,4 +1,5 @@
 import json
+import math
 import os
 import tempfile
 from rcommon import calibrar
@@ -14,7 +15,8 @@ FR = "radar-data.json"
 CAMPOS = ["tid", "hid", "aid", "lid", "pid", "num", "pos", "serie",
           "media", "minmed", "por90", "tit", "sentido", "duda",
           "serieL", "serieV", "nota", "arb", "serieD", "serieDL",
-          "serieDV", "corta", "serieS", "serie20", "serieL20", "serieV20"]
+          "serieDV", "corta", "serieS", "serie20", "serieL20", "serieV20",
+          "prob_arb3", "riv", "prob_riv"]
 
 
 def cargar(f, vacio):
@@ -77,6 +79,36 @@ def poner_cierres(sel):
     print("cierre de picks: apuntados", n, "de", pend, "pendientes | lineas leidas", len(pasada), "| antiguos recuperados", rec)
 
 
+def recalcular_arbitro(sel):
+    """29/12/2026: el ajuste del arbitro pasa de fuerza 3 a 1 y se aplica igual a los picks ya guardados.
+    Solo donde la cuenta es exacta: calibrar(prob_modelo, cuotas) + arbitro da la probabilidad guardada; el resto no se toca.
+    La probabilidad publicada se conserva en prob_arb3. Cada pick se recalcula una sola vez (arb.b = 1)."""
+    n = otros = 0
+    for r in sel.values():
+        a = r.get("arb") or {}
+        f = a.get("f")
+        if not f or "b" in a or r.get("regla") != "v1":
+            continue
+        cs = [q["c"] for q in r.get("cuotas") or [] if q.get("c")]
+        if not cs or not r.get("prob_modelo") or not 0 < r["prob"] < 1:
+            otros += 1
+            continue
+        d = (-1 if r.get("sentido") == "under" else 1) * math.log(f)
+        lg = lambda p: math.log(p / (1 - p))
+        if abs(lg(calibrar(r["prob_modelo"], cs)) + 3 * d - lg(r["prob"])) > 0.02:
+            otros += 1
+            continue
+        r["prob_arb3"] = r["prob"]
+        r["prob"] = round(1 / (1 + math.exp(-(lg(r["prob"]) - 2 * d))), 4)
+        a["b"] = 1.0
+        if "restr" in r:
+            r["restr_arb3"] = r["restr"]
+            r["restr"] = bool((r.get("mercado") == "drawn" or r.get("liga") == "Championship")
+                              and r["prob"] * r["max"]["c"] - 1 < RESTR_EV)
+        n += 1
+    print("arbitro suavizado en picks guardados:", n, "| sin tocar por no poder recalcularlos exactos:", otros)
+
+
 def mejor(c):
     q = max(c["cuotas"], key=lambda o: o["c"])
     return q["c"], q["b"]
@@ -89,6 +121,7 @@ if not radar or not radar.get("days"):
 H = cargar(FH, {"meta": {}, "sel": {}})
 meta = H.setdefault("meta", {})
 sel = H.setdefault("sel", {})
+recalcular_arbitro(sel)
 BORRAR = (
     "1550194|Edoardo Corvi 2+ paradas",
     "1550187|Arijanet Muric 3+ paradas",

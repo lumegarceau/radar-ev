@@ -12,7 +12,13 @@ RECIENTES = 20
 NUEVAS_MAX = 300
 MIN_ARB = 5          # minimo de partidos del arbitro para ajustar la probabilidad
 MEDIA_LIGA_N = 40    # partidos recientes de la liga para la media de referencia
-BETA = 3.0           # sensibilidad de la probabilidad a la media esperada
+BETA = 1.0           # sensibilidad de la probabilidad a la media esperada (29/12/2026: antes 3; ver BETA_ANT)
+BETA_ANT = 3.0       # fuerza anterior: se sigue calculando aparte (prob_arb3) solo para poder comparar
+# Rival "por detras" (29/12/2026): prob_riv NO se usa en la app ni en el EV. Se guarda para medir en la revision del 22/01/2027.
+# Coeficientes ajustados con partidos hasta el 30/09/2026 y comprobados con los de octubre a diciembre.
+RIV_COEF = {("drawn", 1): 0.88, ("drawn", 2): 1.54, ("fouls", 1): 1.17, ("fouls", 2): 1.27}
+RIV_N, RIV_MIN, RIV_K = 20, 5, 6.0
+RIV_LIGA_N, RIV_LIGA_MIN = 150, 30
 F_MIN, F_MAX = 0.85, 1.15
 UNID = {"fouls": "faltas", "cards": "tarjetas", "drawn": "faltas"}
 OK = ("FT", "AET", "PEN")
@@ -170,8 +176,55 @@ def ajustar_prob(c, ps, lm):
     f = 1 + (sum(tot) / n / lm[k] - 1) * (n / (n + 10.0))
     f = min(max(f, F_MIN), F_MAX)
     sg = -1 if (c.get("sentido") or "over") == "under" else 1
-    z = _logit(c["prob"]) + sg * BETA * math.log(f)
-    return round(f, 3), round(1 / (1 + math.exp(-z)), 4)
+    z0 = _logit(c["prob"])
+    p, p_ant = (round(1 / (1 + math.exp(-(z0 + sg * b * math.log(f)))), 4) for b in (BETA, BETA_ANT))
+    return round(f, 3), p, p_ant
+
+
+def faltas_guardadas(lst, memo):
+    """[(fecha, local, visitante, faltas local, faltas visitante)] de los partidos jugados de la liga, del mas
+    reciente al mas antiguo. Solo estadisticas ya guardadas en cache: no pide nada a la API."""
+    out = []
+    for x in sorted(lst, key=lambda y: y["fixture"]["date"], reverse=True):
+        if x["fixture"]["status"]["short"] not in OK:
+            continue
+        fid = x["fixture"]["id"]
+        if fid not in memo:
+            try:
+                with open("cache/s" + str(fid) + ".json") as fh:
+                    memo[fid] = json.load(fh)
+            except (OSError, ValueError):
+                memo[fid] = {}
+        h, a = x["teams"]["home"]["id"], x["teams"]["away"]["id"]
+        fh_, fa = ((memo[fid].get(str(t)) or {}).get("fouls") for t in (h, a))
+        if fh_ is not None and fa is not None and fh_ + fa >= 8:
+            out.append((x["fixture"]["date"], h, a, fh_, fa))
+    return out
+
+
+def rival_jugador(c, partidos):
+    """Faltas que hace el rival (faltas recibidas) o que recibe (faltas cometidas) frente a la media de la liga.
+    Devuelve (datos, probabilidad con rival) o None si faltan partidos."""
+    if c.get("tipo") != "jugador" or c["mercado"] not in ("drawn", "fouls") or c.get("linea") is None:
+        return None
+    rid = c["aid"] if c.get("tid") == c.get("hid") else c.get("hid")
+    liga = partidos[:RIV_LIGA_N]
+    v = []
+    for _, h, a, fh_, fa in partidos:
+        if rid in (h, a):
+            hace, recibe = (fh_, fa) if rid == h else (fa, fh_)
+            v.append(hace if c["mercado"] == "drawn" else recibe)
+            if len(v) == RIV_N:
+                break
+    if rid is None or len(liga) < RIV_LIGA_MIN or len(v) < RIV_MIN:
+        return None
+    lm = sum(x[3] + x[4] for x in liga) / len(liga) / 2
+    m, n = sum(v) / len(v), len(v)
+    f = 1 + (m / lm - 1) * n / (n + RIV_K)
+    b = RIV_COEF[(c["mercado"], min(2, max(1, int(c["linea"]))))]
+    z = _logit(c["prob"]) + b * math.log(f)
+    return ({"f": round(f, 3), "m": round(m, 2), "lm": round(lm, 2), "n": n},
+            round(1 / (1 + math.exp(-z)), 4))
 
 
 def main():
@@ -182,7 +235,8 @@ def main():
         c.pop("arb", None)
         if "prob_sin_arb" in c:
             c["prob"] = c.pop("prob_sin_arb")
-        c.pop("arb_pend", None)
+        for k in ("arb_pend", "prob_arb3", "riv", "prob_riv"):
+            c.pop(k, None)
     obj = [c for c in cs if c.get("mercado") in UNID]
     ligas = sorted(set(c["lid"] for c in obj if c.get("lid") is not None))
     listas = {}
@@ -236,8 +290,26 @@ def main():
             if r_aj:
                 c["prob_sin_arb"] = c["prob"]
                 c["prob"] = r_aj[1]
+                c["prob_arb3"] = r_aj[2]
                 c["arb"]["f"] = r_aj[0]
+                c["arb"]["b"] = BETA
                 ajust += 1
+    # rival por detras: un fallo aqui no puede afectar a lo demas
+    con_riv = 0
+    try:
+        memo, guard = {}, {}
+        for c in obj:
+            if c.get("tipo") != "jugador" or c["lid"] not in listas:
+                continue
+            if c["lid"] not in guard:
+                guard[c["lid"]] = faltas_guardadas(listas[c["lid"]], memo)
+            rv = rival_jugador(c, guard[c["lid"]])
+            if rv:
+                c["riv"], c["prob_riv"] = rv
+                con_riv += 1
+    except Exception as e:
+        print("arbitros: rival por detras fallo", repr(e)[:150])
+    print("arbitros: rival por detras (no se usa en el EV):", con_riv, "picks de jugador")
     json.dump(data, open(fn, "w"), ensure_ascii=False)
     print("arbitros: candidatos de faltas/tarjetas:", len(obj),
           "| con datos de arbitro:", con, "| sin arbitro asignado:", sin_ref, "| prob ajustada:", ajust)
