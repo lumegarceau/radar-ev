@@ -1,0 +1,370 @@
+{
+ "actualizado": "2026-12-29T09:01+00:00",
+ "consultas": 95,
+ "quedan_mes": 5,
+ "limite_mes": 200,
+ "parada": "quedan 5 consultas del mes; se guardan de reserva",
+ "partidos_nuestros": 8625,
+ "estados": {
+  "ok": 80,
+  "nc": 11
+ },
+ "jugadores_esta_vez": {
+  "jug": 2768,
+  "exactos": 2533,
+  "corregidos": 368,
+  "sin_pareja": 34,
+  "distintos": 235
+ },
+ "picks": {
+  "perdida": 102,
+  "perdida_sin_comprobar": 84,
+  "ganada": 152,
+  "ganada_sin_comprobar": 130,
+  "perdida_que_cumplio": 4
+ },
+ "ligas": {
+  "Championship (England)": {
+   "falta": 364,
+   "ok": 41,
+   "nc": 8
+  },
+  "Major League Soccer (USA)": {
+   "falta": 387,
+   "ok": 7,
+   "nc": 1
+  },
+  "Segunda División (Spain)": {
+   "ok": 32,
+   "falta": 295,
+   "nc": 2
+  },
+  "Pro League (Saudi-Arabia)": {
+   "falta": 313
+  },
+  "Serie A (Italy)": {
+   "falta": 308
+  },
+  "Primeira Liga (Portugal)": {
+   "falta": 290
+  },
+  "La Liga (Spain)": {
+   "falta": 290
+  },
+  "Premier League (England)": {
+   "falta": 278
+  },
+  "Jupiler Pro League (Belgium)": {
+   "falta": 266
+  },
+  "Ligue 1 (France)": {
+   "falta": 260
+  },
+  "Serie A (Brazil)": {
+   "falta": 246
+  },
+  "A-League (Australia)": {
+   "falta": 237
+  },
+  "Bundesliga (Germany)": {
+   "falta": 236
+  },
+  "Eredivisie (Netherlands)": {
+   "falta": 231
+  },
+  "2. Bundesliga (Germany)": {
+   "falta": 197
+  },
+  "Premiership (Scotland)": {
+   "falta": 187
+  },
+  "UEFA Europa Conference League (World)": {
+   "falta": 182
+  },
+  "Süper Lig (Turkey)": {
+   "falta": 173
+  },
+  "UEFA Europa League (World)": {
+   "falta": 162
+  },
+  "UEFA Champions League (World)": {
+   "falta": 159
+  },
+  "Superliga (Denmark)": {
+   "falta": 149
+  },
+  "Division 1 (Saudi-Arabia)": {
+   "falta": 139
+  },
+  "Ligue 2 (France)": {
+   "falta": 112
+  },
+  "Super League (Switzerland)": {
+   "falta": 111
+  },
+  "Bundesliga (Austria)": {
+   "falta": 110
+  },
+  "Ekstraklasa (Poland)": {
+   "falta": 102
+  },
+  "League One (England)": {
+   "falta": 102
+  },
+  "Super League 1 (Greece)": {
+   "falta": 87
+  },
+  "Liga Profesional Argentina (Argentina)": {
+   "falta": 80
+  },
+  "Segunda Liga (Portugal)": {
+   "falta": 79
+  },
+  "Challenger Pro League (Belgium)": {
+   "falta": 77
+  },
+  "Serie B (Italy)": {
+   "falta": 77
+  },
+  "Copa del Rey (Spain)": {
+   "falta": 73
+  },
+  "League Cup (England)": {
+   "falta": 71
+  },
+  "Eliteserien (Norway)": {
+   "falta": 63
+  },
+  "Liga I (Romania)": {
+   "falta": 61
+  },
+  "New South Wales NPL (Australia)": {
+   "falta": 59
+  },
+  "CONMEBOL Sudamericana (World)": {
+   "falta": 56
+  },
+  "Allsvenskan (Sweden)": {
+   "falta": 55
+  },
+  "AFC Champions League Elite (World)": {
+   "falta": 50
+  },
+  "DFB Pokal (Germany)": {
+   "falta": 48
+  },
+  "K League 1 (South-Korea)": {
+   "falta": 46
+  },
+  "League Cup (Scotland)": {
+   "falta": 45
+  },
+  "Czech Liga (Czech-Republic)": {
+   "falta": 44
+  },
+  "League Two (England)": {
+   "falta": 44
+  },
+  "HNL (Croatia)": {
+   "falta": 42
+  },
+  "Copa Do Brasil (Brazil)": {
+   "falta": 41
+  },
+  "Eerste Divisie (Netherlands)": {
+   "falta": 40
+  },
+  "Liga MX (Mexico)": {
+   "falta": 36
+  },
+  "CONMEBOL Libertadores (World)": {
+   "falta": 35
+  },
+  "J1 League (Japan)": {
+   "falta": 34
+  },
+  "Leagues Cup (World)": {
+   "falta": 33
+  },
+  "Serie B (Brazil)": {
+   "falta": 33
+  },
+  "Championship (Scotland)": {
+   "falta": 32
+  },
+  "Coppa Italia (Italy)": {
+   "falta": 30
+  },
+  "Western Australia NPL (Australia)": {
+   "falta": 30
+  },
+  "Taça de Portugal (Portugal)": {
+   "falta": 28
+  },
+  "Cup (Belgium)": {
+   "falta": 28
+  },
+  "AFC Champions League Two (World)": {
+   "falta": 27
+  },
+  "Queensland NPL (Australia)": {
+   "falta": 27
+  }
+ },
+ "no_cuadran": [
+  [
+   "1563320",
+   "mt_200175893",
+   [
+    [
+     15,
+     15
+    ],
+    [
+     12,
+     11
+    ]
+   ]
+  ],
+  [
+   "1563313",
+   "mt_200175788",
+   [
+    [
+     7,
+     7
+    ],
+    [
+     16,
+     15
+    ]
+   ]
+  ],
+  [
+   "1563357",
+   "mt_644092008",
+   [
+    [
+     23,
+     22
+    ],
+    [
+     12,
+     13
+    ]
+   ]
+  ],
+  [
+   "1570074",
+   "mt_466496564",
+   [
+    [
+     12,
+     12
+    ],
+    [
+     16,
+     15
+    ]
+   ]
+  ],
+  [
+   "1563326",
+   "mt_377416273",
+   [
+    [
+     13,
+     14
+    ],
+    [
+     21,
+     21
+    ]
+   ]
+  ],
+  [
+   "1563332",
+   "mt_988327444",
+   [
+    [
+     7,
+     6
+    ],
+    [
+     21,
+     21
+    ]
+   ]
+  ],
+  [
+   "1570010",
+   "mt_461910010",
+   [
+    [
+     20,
+     20
+    ],
+    [
+     15,
+     13
+    ]
+   ]
+  ],
+  [
+   "1563321",
+   "mt_466280157",
+   [
+    [
+     7,
+     6
+    ],
+    [
+     17,
+     17
+    ]
+   ]
+  ],
+  [
+   "1563315",
+   "mt_155869687",
+   [
+    [
+     15,
+     14
+    ],
+    [
+     14,
+     14
+    ]
+   ]
+  ],
+  [
+   "1653975",
+   "mt_208359661",
+   [
+    [
+     10,
+     11
+    ],
+    [
+     12,
+     11
+    ]
+   ]
+  ],
+  [
+   "1563301",
+   "mt_899703027",
+   [
+    [
+     22,
+     22
+    ],
+    [
+     12,
+     13
+    ]
+   ]
+  ]
+ ]
+}
