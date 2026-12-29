@@ -2,6 +2,7 @@
 cuyo EV ha subido (el servidor decide a quién avisar segun el umbral de cada usuario).
 Necesita los secretos PUSH_URL y PUSH_SECRETO. Sin ellos no hace nada."""
 import json
+import math
 import os
 import re
 import sys
@@ -65,6 +66,48 @@ def grupo(c):
 def mejor(c):
     q = max((o for o in c.get("cuotas") or [] if o.get("c")), key=lambda o: o["c"], default=None)
     return (q["c"], q["b"]) if q else (0, "")
+
+
+# Mismo EV que ensena el Radar (app49.js). Si alli cambian EV_AJUSTE, P2_COEF o P2_MK, hay que cambiarlos tambien aqui.
+EV_AJUSTE = 0.08
+P2_COEF = (-0.4130, 1.0317, 0.2374)
+P2_MK = {"equipo|shots", "equipo|corners", "equipo|sot", "jugador|fouls", "jugador|tk"}
+
+
+def acota(p):
+    return min(0.98, max(0.02, p))
+
+
+def lgt(p):
+    p = acota(p)
+    return math.log(p / (1 - p))
+
+
+def p2de(c):
+    """Segunda estimacion (Poisson) del Radar, o None si en ese mercado no se aplica."""
+    if "%s|%s" % (c.get("tipo") or "equipo", c.get("mercado")) not in P2_MK or c.get("sentido") == "under" or c.get("mas"):
+        return None
+    ln, m, sr = c.get("linea"), c.get("media"), c.get("serie")
+    if ln is None or not m or m <= 0 or not sr or len(sr) < 5:
+        return None
+    lam = (m + sum(sr) / len(sr)) / 2
+    if lam <= 0:
+        pp = 0.02
+    else:
+        t, ac = math.exp(-lam), 0.0
+        for i in range(math.ceil(ln)):
+            ac += t
+            t = t * lam / (i + 1)
+        pp = 1 - ac
+    return acota(1 / (1 + math.exp(-(P2_COEF[0] + P2_COEF[1] * lgt(c["prob"]) + P2_COEF[2] * lgt(pp)))))
+
+
+def ev_radar(c, cu):
+    """(EV, probabilidad) tal como salen en la tarjeta del Radar con esa cuota."""
+    p2 = p2de(c)
+    ev = p2 * cu - 1 if p2 is not None else c["prob"] * cu - 1 - EV_AJUSTE
+    p = acota((1 + ev) / cu)
+    return p * cu - 1, p
 
 
 def post(ruta, cuerpo):
@@ -163,7 +206,7 @@ for c in cands:
     if ini is None or ahora >= ini:
         continue
     cu, casa = mejor(c)
-    if cu < CUOTA_MIN or not c.get("prob") or c["prob"] * cu - 1 < ALTO_EV:
+    if cu < CUOTA_MIN or not c.get("prob") or ev_radar(c, cu)[0] < ALTO_EV:
         continue
     kk = grupo(c) + "|L" + str(c.get("linea"))
     lineas.setdefault(kk, (0, c, cu, casa, ini))
@@ -196,10 +239,22 @@ def guarda():
     json.dump(estado, open(FE, "w"), ensure_ascii=False)
 
 
+if cands and not primera_vez and estado.get("calc") != "radar":
+    # primera pasada con el EV del Radar: los EV guardados eran sin ajustar y no se pueden comparar con los nuevos.
+    # Lo ya avisado que sigue en el Radar se apunta con su EV nuevo, sin volver a avisar.
+    ahora_ev = {"%s|%s" % (c["fixture"], c["suceso"]): ev_radar(c, cu)[0] for _d, c, cu, _b, _i in lineas.values()}
+    for clave in [x for x in evs if not x.startswith(("err|", "sb|"))]:
+        if clave in ahora_ev:
+            evs[clave]["ev"] = ahora_ev[clave]
+        else:
+            del evs[clave]
+if cands:
+    estado["calc"] = "radar"
+
 alertas = []
 claves_vistas = set()
 for k, (d, c, cu, casa, ini) in lineas.items():
-    ev = c["prob"] * cu - 1
+    ev, p_radar = ev_radar(c, cu)
     if ev < MIN_EV:
         continue
     clave = "%s|%s" % (c["fixture"], c["suceso"])
@@ -219,7 +274,7 @@ for k, (d, c, cu, casa, ini) in lineas.items():
             "suceso": c["suceso"] + (" · posible error de cuota" if sospechosa else ""),
             "partido": "%s v %s" % (c.get("local", ""), c.get("visitante", "")),
             "hora": c.get("hora", ""),
-            "prob": round(c["prob"] * 100),
+            "prob": round(p_radar * 100),
             "liga": c.get("liga", ""),
         })
         alertas[-1]["_ev"] = max(ev, previo or 0)
