@@ -1,10 +1,11 @@
 """Remates de jugador COMPLETOS (con los bloqueados), de TheStatsAPI.
-API-Football no cuenta los bloqueados de cada jugador. Este programa baja los remates completos de los partidos que ya
+API-Football dejo de contar los bloqueados de cada jugador en los partidos desde el 10/12/2026 (antes los contaba en
+muchos partidos, no en todos). Este programa baja los remates completos de los partidos que ya
 tenemos en cache/p<partido>.json y los guarda aparte, en nuestra base. NO cambia picks, resultados ni calibracion.
 
   cache/rb<año-mes>.json.gz  {"<partido>": {"e": estado, "mid": id en TheStatsAPI, "t": dia en que se miro,
                                             "j": {jugador: remates}, "f": [jugadores sin emparejar],
-                                            "d": [jugadores en los que total menos bloqueados no da lo nuestro]}}
+                                            "d": [jugadores en los que lo nuestro no es ni el total ni el total menos bloqueados]}}
       e = "ok"   la suma de cada equipo coincide con el total del equipo en API-Football (que si incluye bloqueados)
           "nc"   comparado y NO coincide
           "st"   no tenemos el total del equipo para comparar
@@ -276,10 +277,10 @@ def indexar(ix, corto):
 # ---------------------------------------------------------------- emparejar jugadores
 def cruzar(nos, ell):
     """nos: jugadores de API-Football que jugaron. ell: los de TheStatsAPI. Devuelve {id nuestro: jugador de ellos}.
-    Solo por el nombre; los minutos y los remates (total - bloqueados = los nuestros) sirven para confirmar o desempatar."""
+    Solo por el nombre; los minutos y los remates (los nuestros = total, con o sin bloqueados) sirven para confirmar o desempatar."""
     def igual(a, b):
         s = b["shooting"]
-        return s.get("blocked_shots") is not None and s["total_shots"] - s["blocked_shots"] == a["shots"]
+        return a["shots"] in (s["total_shots"], s["total_shots"] - (s.get("blocked_shots") or 0))
 
     def cerca(a, b, margen):
         return abs((a["min"] or 0) - (b.get("minutes_played") or 0)) <= margen
@@ -341,11 +342,10 @@ def partido(m, mid, cuenta):
             continue
         s = b["shooting"]
         cuenta["jug"] += 1
-        if s.get("blocked_shots") is not None:
-            igual = s["total_shots"] - s["blocked_shots"] == p["shots"]
-            cuenta["exactos" if igual else "distintos"] += 1
-            if not igual:
-                dist.append(p["id"])
+        igual = p["shots"] in (s["total_shots"], s["total_shots"] - (s.get("blocked_shots") or 0))
+        cuenta["exactos" if igual else "distintos"] += 1
+        if not igual:
+            dist.append(p["id"])
         if s["total_shots"] != p["shots"]:
             j[str(p["id"])] = s["total_shots"]
             cuenta["corregidos"] += 1
@@ -395,7 +395,7 @@ def resumen(base, ms, cuenta):
     print("DIAG remates: consultas %d (quedan %s de %s este mes) | parada: %s" % (G["n"], G["quedan"], G["limite"], G["para"] or "no"))
     print("DIAG remates: partidos nuestros %d | completos %d | sin total para comparar %d | no cuadran %d | pendientes %d | "
           "no lo tienen %d | no encontrados %d" % (len(ms), ok, est["st"], nc, est["pend"], est["nd"], est["nf"]))
-    print("DIAG remates: jugadores de esta vez %d | total menos bloqueados = lo nuestro en %d, distinto en %d | corregidos %d | sin pareja %d" % (
+    print("DIAG remates: jugadores de esta vez %d | cuadran con lo nuestro (con o sin bloqueados) %d, distintos %d | corregidos %d | sin pareja %d" % (
         cuenta["jug"], cuenta["exactos"], cuenta["distintos"], cuenta["corregidos"], cuenta["sin_pareja"]))
     print("DIAG remates: picks de remates perdidos %d | de ellos cumplieron con los bloqueados %d | sin comprobar %d (no se ha cambiado ninguno)" % (
         pk["perdida"], pk["perdida_que_cumplio"], pk["perdida_sin_comprobar"]))
