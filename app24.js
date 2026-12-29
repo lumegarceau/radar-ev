@@ -187,7 +187,7 @@ var RV={f:{ev:"",evmin:"",evmax:"",p:"",c:"",liga:"",mk:"",tipo:"",ver:""},t5:5,
     h+='</div>';
     if(hayF())h+='<div class="chips"><button onclick="r24x()">Quitar filtros</button></div>';
     h+='<div class="upd">Solo se mide la regla v1 (desde el 23/11). Lo anterior (v0) está guardado aparte y no cuenta.</div>';
-    h+='<div class="upd">Los filtros cambian el resumen, ligas, valor, errores de cuota y días. Se cuentan las líneas publicadas en los partidos (la más cercana a 1,83) y las que salieron en los Top 5.</div>';
+    h+='<div class="upd">Los filtros cambian el resumen, ligas, valor y días. Se cuentan las líneas publicadas en los partidos (la más cercana a 1,83) y las que salieron en los Top 5.</div>';
     var A=acc();
     L.forEach(function(r){suma(A,r)});
     var res=A.g+A.p;
@@ -213,12 +213,7 @@ var RV={f:{ev:"",evmin:"",evmax:"",p:"",c:"",liga:"",mk:"",tipo:"",ver:""},t5:5,
     h+=tabla(cab,grupo(L,function(r){return tramo(cuo(r),[1.5,1.7,2],N2)},N2));
     h+='<h3 class="h3r">Por tipo</h3>'+tabla(cab,grupo(L,function(r){return TN[tkey(r)]||tkey(r)}));
     h+='<h3 class="h3r">Por mercado</h3>'+tabla(cab,grupo(L,function(r){return (TN[tkey(r)]||"")+" · "+(MK[r.mercado]||r.mercado)}));
-    var e=acc(),o=acc();
-    L.forEach(function(r){suma(esErr(r)?e:o,r)});
-    function f2(n,a){var rs=a.g+a.p;return [n,a.g,a.p,a.n,pct(a.g,rs),bn(a.b),rs?Math.round(a.b*100/rs)+"%":"-"]}
-    h+='<h2>Errores de cuota</h2><div class="upd">Selecciones donde la mejor cuota superó en más de un 25 % a la segunda.</div>';
-    h+=tabla(["Grupo","G","P","N","Acierto","Benef.","ROI"],[f2("Con error de cuota",e),f2("Resto",o)]);
-    h+='<div class="upd">'+e.pen+' pendientes con error de cuota. Con pocas resueltas, el dato aún no es fiable.</div>';
+    // la tabla "Con error de cuota / Resto" esta ahora en Errores > Radar > Resultados (app57)
     var D={};
     L.forEach(function(r){var f=fmd(r);suma(D[f]=D[f]||acc(),r)});
     var kd=Object.keys(D).sort().reverse();

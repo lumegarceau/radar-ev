@@ -244,10 +244,12 @@ var ER={sub:"sel",data:null,cargando:false,f:{mk:"",casa:"",solo:"act",ord:"gap"
     draw();
   };
   window.erSS=function(s){ER.fs=s;draw()};
+  // en cada subpestana solo se tocan sus propios errores (app57)
+  function amb(k){return !window.erAmbito||window.erAmbito(k)}
   window.erReset=function(){
     if(!adm())return;
     var c=cur(),d=(ER.data&&ER.data.sel)||{},now=Date.now();
-    var ks=Object.keys(c.ok).concat(Object.keys(c.no)).filter(function(k,i,a){return a.indexOf(k)===i&&(!d[k]||T(d[k].inicio)>now)});
+    var ks=Object.keys(c.ok).concat(Object.keys(c.no)).filter(function(k,i,a){return a.indexOf(k)===i&&amb(k)&&(!d[k]||T(d[k].inicio)>now)});
     if(!ks.length){alert("No hay nada que reiniciar.");return}
     if(!confirm("Se van a quitar "+ks.length+" errores de Publicados y Descartes (solo de partidos sin empezar) para que vuelvas a revisarlos desde cero. Los de partidos ya jugados no se tocan. ¿Seguro?"))return;
     CUENTA.curVaciar(ks).then(function(){alert("Hecho. Vuelven a salir en Todos los mercados, pendientes de revisar.");draw()}).catch(function(){alert("No se ha podido guardar. Inténtalo otra vez.");draw()});
@@ -259,17 +261,12 @@ var ER={sub:"sel",data:null,cargando:false,f:{mk:"",casa:"",solo:"act",ord:"gap"
     if(g!=="d"){ER[g][k]=v;draw();return}
     if(!v||!adm())return;
     var c=cur(),d=(ER.data&&ER.data.sel)||{},lim=Date.now()-Number(v)*60000,now=Date.now();
-    var ks=Object.keys(c.no).filter(function(k){return d[k]&&T(d[k].inicio)>now&&c.no[k]>=lim});
+    var ks=Object.keys(c.no).filter(function(k){return d[k]&&amb(k)&&T(d[k].inicio)>now&&c.no[k]>=lim});
     if(!ks.length){alert("No hay descartados en ese periodo.");draw();return}
     if(!confirm("Se van a devolver "+ks.length+" errores a Publicados. ¿Seguro?")){draw();return}
     var p=Promise.resolve();
     ks.forEach(function(k){p=p.then(function(){return CUENTA.curSet(k,"ok")})});
     p.then(function(){alert("Hecho: "+ks.length+" errores devueltos a Publicados.");draw()}).catch(function(){alert("No se ha podido guardar todo. Vuelve a intentarlo.");draw()});
   };
-  var e0=errores;
-  errores=function(){
-    if(ER.sub==="todos"&&!adm())ER.sub="sel";
-    var h='<div class="chips"><button class="'+(ER.sub==="sel"?"on":"")+'" onclick="erS(\'sel\')">Selecciones</button>'+(adm()?'<button class="'+(ER.sub==="todos"?"on":"")+'" onclick="erS(\'todos\')">Todos los mercados</button>':'')+'<button class="'+(ER.sub==="fuera"?"on":"")+'" onclick="erS(\'fuera\')">Errores fuera radar</button></div>';
-    return h+(ER.sub==="todos"?todos():ER.sub==="fuera"?fuera():selec());
-  };
+  window.ERX={selec:selec,todos:todos,fuera:fuera,cargar:cargarER,curLista:curLista};   // las subpestanas las pinta app57
 })();

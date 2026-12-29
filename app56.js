@@ -1,4 +1,4 @@
-// Errores de cuota › Cuotas atípicas: las diferencias encontradas en StatsHub, con una S al lado del nombre. En Resultados cuentan como un error más.
+// Errores › Atípicas: las diferencias encontradas en StatsHub, con una S al lado del nombre. En Resultados cuentan como un error más.
 // Datos: statshub.json (se renueva dos veces al día), con el mismo formato que errores.json.
 (function(){
   var B={d:null,carg:false,t:0},RE=/ \[\[S#([^\]]*)\]\]/g;
@@ -11,7 +11,7 @@
   function carga(){
     if(B.carg||(B.d&&Date.now()-B.t<300000))return;B.carg=true;
     fetch("statshub.json?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return B.d||{sel:{}}})
-      .then(function(j){B.d=j;B.t=Date.now();B.carg=false;if(S.tab==="errores"||S.tab==="resultados")draw()});
+      .then(function(j){B.d=j;B.t=Date.now();B.carg=false;if(S.tab==="errores")draw()});
   }
   function copia(k){var x=B.d.sel[k];return Object.assign({},x,{suceso:x.suceso+marca(k),deSH:true})}
   // Resultados: las de StatsHub cuentan junto a las del radar; si el radar publicó la misma, cuenta la suya y solo se añade la S
@@ -27,12 +27,6 @@
   function atipicas(){
     var d={};
     Object.keys(B.d.sel).forEach(function(k){var r=B.d.sel[k];if(!r.filtro||Date.parse(r.inicio)<=Date.now())d[k]=copia(k)});
-    return d;
-  }
-  // Errores fuera radar: sin las que ya están en Cuotas atípicas (con auto vacío no sale ni como publicada ni como descarte)
-  function sinAtipicas(){
-    var d=Object.assign({},ER.data.sel);
-    Object.keys(atipicas()).forEach(function(k){if(d[k])d[k]=Object.assign({},d[k],{auto:null})});
     return d;
   }
   // pinta una pantalla con otra lista de datos y deja todo como estaba
@@ -78,29 +72,6 @@
     }).join('<div class="erc">');
     return h.replace(RE,ICO);
   }
-  var TXT='<p class="upd">Apuestas de jugador en las que una casa paga al menos un 25 % más que la media de las casas, según StatsHub. Solo salen si la cuota es de 3 o menos, el jugador ha cumplido al menos el 70 % de las veces esta temporada y también en casa o fuera (lo que toque), y ha jugado en el último mes. Se renueva dos veces al día. Una cuota atípica no garantiza ganar dinero: las casas pueden limitar la apuesta, anularla o corregir la cuota.</p>';
-  var e0=errores;
-  errores=function(){
-    var at=ER.sub==="atip",h;
-    carga();
-    if(!at)h=ER.sub==="fuera"&&ER.data&&ER.data.sel&&B.d&&B.d.sel?con(sinAtipicas(),function(){return e0()}):e0.apply(this,arguments);
-    else{
-      // misma pantalla que Errores fuera radar, con estos datos
-      var lim=ER.limpio;ER.sub="fuera";ER.limpio=true;
-      try{h=con(B.d?atipicas():{},function(){return e0()})}finally{ER.sub="atip";ER.limpio=lim}
-      h=h.replace("<h2>Errores fuera del radar</h2>","<h2>Cuotas atípicas</h2>")
-        .replace(/<div class="erf"><div><label>Reiniciar revisión<\/label>.*?<\/button><\/div><\/div>/,"")
-        .replace(/<p class="upd">Errores de cuota que el radar ha detectado.*?<\/p>/,TXT)
-        .replace('class="on" onclick="erS(\'fuera\')"','class="" onclick="erS(\'fuera\')"');
-      if(!B.d)h=h.replace(/<div class="empty">.*?<\/div>/,'<div class="empty">Cargando...</div>');
-    }
-    return h.replace(">Errores fuera radar</button>",'>Errores fuera radar</button><button class="'+(at?"on":"")+'" onclick="erS(\'atip\')">Cuotas atípicas</button>');
-  };
-  var r0=resultados;
-  resultados=function(){
-    carga();var a=arguments,y=this;
-    if(!ER.data||!ER.data.sel||!B.d||!B.d.sel)return r0.apply(y,a);
-    return con(junta(),function(){return r0.apply(y,a)});
-  };
+  window.SHX={carga:carga,con:con,listo:function(){return !!(B.d&&B.d.sel)},atipicas:atipicas,junta:junta};   // lo usa app57
   try{if(S.data&&S.data.length&&S.tab==="errores")draw()}catch(e){}
 })();

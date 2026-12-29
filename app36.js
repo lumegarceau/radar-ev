@@ -4,7 +4,7 @@
   var ORD="Toca el título de una columna para ordenar.";
   var CUOTA="Cuota usada: Máxima es la mejor cuota que llegó a haber, Primera es la primera que vio el radar y Última es la última lectura.";
   var M={
-    "sel|Resultados":"Resumen de las selecciones del radar que ya se han jugado, con el periodo y la cuota que elijas arriba.\nSolo se mide la regla v1 (desde el 23/11). Lo anterior (v0) está guardado aparte y no cuenta.\nLos filtros cambian el resumen, las ligas, el valor, los errores de cuota y los días. Se cuentan las líneas publicadas en los partidos (la más cercana a 1,83) y las que salieron en los Top 5 del día.\nAcierto = ganadas / (ganadas + perdidas); las nulas no cuentan. El beneficio se mide en unidades (1 por selección a la cuota elegida) y el ROI es el beneficio entre las selecciones resueltas.\n"+CUOTA+"\nCon «Ver lista» puedes ver una a una las selecciones que se cuentan.",
+    "sel|Resultados":"Resumen de las selecciones del radar que ya se han jugado, con el periodo y la cuota que elijas arriba.\nSolo se mide la regla v1 (desde el 23/11). Lo anterior (v0) está guardado aparte y no cuenta.\nLos filtros cambian el resumen, las ligas, el valor y los días. Se cuentan las líneas publicadas en los partidos (la más cercana a 1,83) y las que salieron en los Top 5 del día.\nAcierto = ganadas / (ganadas + perdidas); las nulas no cuentan. El beneficio se mide en unidades (1 por selección a la cuota elegida) y el ROI es el beneficio entre las selecciones resueltas.\n"+CUOTA+"\nCon «Ver lista» puedes ver una a una las selecciones que se cuentan.",
     "sel|Rendimiento de los Top 5":"Resultados de las dos listas diarias de cinco selecciones: el Top 5 por probabilidad y el Top 5 por EV.\nGlobal = las dos listas juntas: 10 selecciones por día. Pte. = pendientes de jugar o a revisar.\nEl día de hoy es provisional: el Top 5 se recalcula con cada pasada del radar.\nEstos datos no dependen de los filtros de más abajo.",
     "sel|Top 5 por día":"Beneficio de cada lista, el Top 5 por probabilidad y el Top 5 por EV, en cada día.",
     "sel|Calibración (todas las resueltas)":"Compara la probabilidad que estima el modelo con lo que ocurre de verdad.\nEstimado = probabilidad media estimada en ese tramo. Real = ganadas / (ganadas + perdidas).\nSi Estimado y Real se parecen, el modelo está bien calibrado. Con menos de 10 resueltas en un tramo el dato aún no es fiable (sale en gris).\nIncluye todas las resueltas, sin los filtros de arriba.",
@@ -15,16 +15,13 @@
     "sel|Por tramo de cuota":"Agrupa las selecciones según la cuota usada en el balance.",
     "sel|Por tipo":"Agrupa por tipo de selección: equipo más o menos, total del partido más o menos, o jugador.",
     "sel|Por mercado":"Agrupa por tipo de selección y mercado (córners, tarjetas, remates, etc.).",
-    "sel|Errores de cuota":"Compara las selecciones donde la mejor cuota superó en más de un 25 % a la segunda con el resto.\nCon pocas resueltas el dato aún no es fiable.",
     "sel|Por día":"Resultado de cada día. Solo aparece con periodos largos (semana, mes, año y todo).",
     "sel|Clasificación por casas":"Casa que daba la mejor cuota en cada selección publicada. Sigue el periodo y la cuota elegidos arriba.\n"+GRIS+"\n"+ORD,
-    "err|Errores de cuota":"Estadísticas de los errores publicados en Errores de cuota › Errores fuera del radar (selección automática). Se cuentan solo desde el 21/11, cuando empezó la revisión actual.\nSon aparte de las estadísticas de selecciones y de los Top 5.\nSe cuenta 1 unidad por error a la cuota elegida.\n"+CUOTA,
     "err|Clasificación por casas (quién da la cuota más alta)":"Casa que daba la cuota más alta en cada error de cuota.\n"+GRIS+"\n"+ORD,
     "err|Por tramo de cuota":"Agrupa los errores según su cuota.",
     "err|Por mercado":"Agrupa los errores por tipo de selección y mercado.",
     "err|Por tipo":"Agrupa los errores en jugador, equipo y total del partido.",
     "err|Últimos errores":"Los últimos errores de cuota publicados, con su cuota, EV, casa y resultado.",
-    "rem|Remates":"Errores de cuota de remates (los remates a puerta no entran) publicados en Errores › fuera del radar.\nSe cuenta 1 unidad por error a la cuota elegida.\nSirve para ver si son reales y se pueden seguir antes de publicarlos.\n"+CUOTA,
     "rem|¿Y si hubieras cogido otra cuota?":"Las mismas apuestas con la cuota máxima, la primera que vio el radar, la última antes de corregirse y la última que se vio antes del partido (solo las que tienen dato de cierre).\n"+ORD,
     "rem|¿Son seguibles?":"Si el error seguía a la misma cuota casi siempre, es más fácil apostarlo.\nUn CLV positivo (tu cuota por encima del cierre del resto) indica ventaja real aunque este periodo haya salido peor.",
     "rem|Por EV":"Agrupa los errores de remates según su EV.\n"+ORD,
@@ -39,22 +36,33 @@
     "ra|hoy":"Rachas de los partidos de hoy que ya han empezado. Se corrigen unas 3 horas después del inicio.",
     "ra|ayer":"Rachas que se publicaron para el día de ayer, con lo que pasó de verdad.",
     "ra|res":"Resultados de las rachas.\nSolo se guardan las rachas con EV positivo en el momento de publicarse y se cuentan con la mejor cuota que había antes del partido.\nBeneficio en unidades: 1 unidad apostada a cada una (acertada = cuota − 1, fallada = −1; si el jugador no juega o se aplaza, se anula).",
-    "er|sel":"Selecciones donde la mejor cuota supera en más de un 25 % a la segunda. Puede que una casa haya calculado mal la probabilidad.\nLa diferencia es sobre la segunda cuota; el EV es el del modelo con la mejor cuota.",
-    "er|todos":"Aquí entran todos los mercados del radar, no solo los seleccionados.\nSolo salen los que cumplen: cuota hasta 3,00 y al menos un 30 % por encima de la segunda, o cuota mayor de 3,00 y al menos un 70 % (si pasa de 5,00, la segunda cuota tiene que ser menor de 2,50).\nPrimero van las de cuota hasta 3,00 y luego las de más de 3,00, cada grupo de mayor a menor diferencia.",
-    "er|fuera":"Errores de cuota que el radar ha detectado y que pasan un filtro automático: se descartan los que pagan claramente menos de lo que ocurre según los últimos partidos (solo se publican los de EV positivo; si el EV es negativo se descartan) y los de jugadores o equipos con menos de 10 partidos de titular.\nSon los que cuentan en las estadísticas."
+    "er|rad":"Diferencias de cuotas entre bookies detectadas dentro del filtro del radar.\nSalen las selecciones donde la mejor cuota supera en más de un 25 % a la segunda. El EV es el del modelo con la mejor cuota.",
+    "er|rad|res":"Diferencias de cuotas entre bookies detectadas dentro del filtro del radar.\nSe cuentan las selecciones publicadas en el Radar desde el 23/11, las mismas que en Estadística. El EV es el mismo que se ve en el Radar, con la cuota elegida.\nSe cuenta 1 unidad por error a la cuota elegida.\n"+CUOTA,
+    "er|atip":"Diferencias de cuotas entre bookies detectadas usando otros filtros.\nSon apuestas de jugador en las que una casa paga al menos un 25 % más que la media de las casas, según StatsHub. Solo salen si la cuota es de 3 o menos, el jugador ha cumplido al menos el 70 % de las veces esta temporada y también en casa o fuera (lo que toque), y ha jugado en el último mes.\nSe renueva dos veces al día.",
+    "er|atip|res":"Diferencias de cuotas entre bookies detectadas usando otros filtros.\nSe cuenta 1 unidad por error a la cuota elegida.\n"+CUOTA,
+    "er|rem":"Diferencias de cuotas entre bookies para remates de jugadores y de equipos fuera de los filtros del radar y atípico.\nLos remates a puerta están en FEO.\nPasan un filtro automático: solo se publican los de EV positivo, y se descartan los de jugadores o equipos con menos de 10 partidos de titular.",
+    "er|rem|res":"Diferencias de cuotas entre bookies para remates de jugadores y de equipos fuera de los filtros del radar y atípico.\nLos remates a puerta se cuentan en FEO.\nSe cuenta 1 unidad por error a la cuota elegida.\n"+CUOTA,
+    "er|feo":"Diferencias de cuotas entre bookies para faltas, entradas y otras estadísticas fuera de los filtros del radar y atípico.\nAquí entran también los remates a puerta, las faltas recibidas, las tarjetas y los córners.\nPasan un filtro automático: solo se publican los de EV positivo, y se descartan los de jugadores o equipos con menos de 10 partidos de titular.",
+    "er|feo|res":"Diferencias de cuotas entre bookies para faltas, entradas y otras estadísticas fuera de los filtros del radar y atípico.\nSe cuenta 1 unidad por error a la cuota elegida.\n"+CUOTA,
+    "err|Rentabilidad por EV":"Resultado según el EV, en tramos de 10 puntos.\n"+GRIS+"\n"+ORD,
+    "rem|Rentabilidad por EV":"Resultado según el EV, en tramos de 10 puntos.\n"+GRIS+"\n"+ORD,
+    "err|Con error de cuota y resto":"Compara las selecciones del radar donde la mejor cuota superó en más de un 25 % a la segunda con el resto del radar, en el mismo periodo.\nNo cambia con los filtros de casa y de EV.",
+    "er|todos":"Aquí entran todos los mercados del radar, no solo los seleccionados.\nSolo salen los que cumplen: cuota hasta 3,00 y al menos un 30 % por encima de la segunda, o cuota mayor de 3,00 y al menos un 70 % (si pasa de 5,00, la segunda cuota tiene que ser menor de 2,50).\nPrimero van las de cuota hasta 3,00 y luego las de más de 3,00, cada grupo de mayor a menor diferencia."
   };
   var QUITAR=["Solo se mide la regla v1","Los filtros cambian el resumen","Global = las dos listas","Real = ganadas","En gris, menos de 30 resueltas","Solo selecciones resueltas","Selecciones donde la mejor cuota superó","Casa que daba la mejor cuota","Estadísticas de los errores publicados","Errores de cuota de remates (los remates a puerta","Mismas apuestas con la cuota máxima","Si el error seguía a la misma cuota","En cada partido solo se muestra la línea","Selecciones donde la mejor cuota supera","Aquí entran todos los mercados"];
   var ABIERTOS={};
   var st=document.createElement("style");
   st.textContent=".inf{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-left:8px;border-radius:50%;border:1.5px solid var(--mu,#6b7280);background:transparent;color:var(--mu,#6b7280);font:700 12px/1 Georgia,serif;font-style:italic;cursor:pointer;vertical-align:middle;padding:0}.inf.on{background:var(--mu,#6b7280);color:#fff}.infp{background:var(--card,#fff);border:1px solid var(--line,#dde3ea);border-radius:10px;padding:10px 12px;margin:6px 0 10px;font-size:13px;font-weight:400;line-height:1.45;color:var(--tx,#111)}.infp p{margin:0 0 6px}.infp p:last-child{margin:0}";
   document.head.appendChild(st);
-  function sec(){var s=(typeof ES!=="undefined"&&ES.sec)||"sel";return s==="err"||s==="rem"?s:"sel"}
   function clave(h){
     var t=h.textContent.trim();
-    if(S.tab==="resultados")return sec()+"|"+t;
+    if(S.tab==="resultados")return "sel|"+t;
     if(S.tab==="radar")return h.tagName==="H2"?"radar|dia":"radar|"+t;
     if(S.tab==="rachas")return h.tagName==="H2"&&t==="Rachas"?"ra|"+RA.sub:null;
-    if(S.tab==="errores")return h.tagName==="H2"?"er|"+(ER.sub||"sel"):null;
+    if(S.tab==="errores"){
+      if(h.tagName==="H2")return "er|"+ER.sub+(ER.vi==="res"&&ER.sub!=="todos"?"|res":"");
+      return ER.vi==="res"?(ER.sub==="rem"?"rem|":"err|")+t:null;
+    }
     return null;
   }
   function limpia(root){

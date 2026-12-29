@@ -45,7 +45,7 @@
     });
     orig.sort(function(a,b){
       if(a.gris!==b.gris&&s.c!==0)return a.gris?1:-1;
-      if(s.c===0)return s.d*a.t.localeCompare(b.t,"es");
+      if(s.c===0)return s.d*a.t.localeCompare(b.t,"es",{numeric:true});
       if(a.n==null&&b.n==null)return a.i-b.i;
       if(a.n==null)return 1;
       if(b.n==null)return -1;
@@ -54,7 +54,7 @@
     orig.forEach(function(o){tb.appendChild(o.r)});
   }
   function post(){
-    if(S.tab!=="resultados")return;
+    if(S.tab!=="resultados"&&S.tab!=="errores")return;
     var tbs=document.querySelectorAll("table.tbl");
     Array.prototype.forEach.call(tbs,function(tb,i){if(sortable(tb))aplica(tb,i)});
   }

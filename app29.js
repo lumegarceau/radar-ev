@@ -1,4 +1,4 @@
-// Estadísticas: sección independiente de errores de cuota (con clasificación y subpestaña por casa)
+// Resultados de errores de cuota (los pinta app57 dentro de Errores)
 // y clasificación por casas de las selecciones. No cambia ninguna cifra existente.
 var ES={sec:"sel",casa:""};
 (function(){
@@ -6,7 +6,7 @@ var ES={sec:"sel",casa:""};
   var TPE={jugador:"Jugador",equipo:"Equipo",total:"Total del partido"};
   function okE(x){if(x.c>5&&x.ref>=2.5)return false;return x.c<=3?x.gap>=0.30:x.gap>=0.70}
   function credE(r){return (r.serie||[]).some(okE)||okE(r.primera)}
-  function casaDe(r,fb){var s=r[R.base]||r.primera||{};return (s.casas&&s.casas[0])||"—"}
+  function casaDe(r,fb){var s=r[R.base]||r.primera||{};return (s.casas&&s.casas[0])||s.b||"—"}
   function fila(n,a,extra){
     var res=a.g+a.p;
     var cls=res<30?' style="color:var(--mu)"':"";
@@ -23,19 +23,41 @@ var ES={sec:"sel",casa:""};
   function cargaE(){
     if(ER.data||ER.cargando)return;
     ER.cargando=true;
-    fetch("errores.json?t="+Date.now()).then(function(r){return r.json()}).catch(function(){return {sel:{}}}).then(function(j){ER.data=j;ER.cargando=false;if(S.tab==="resultados")draw()});
+    fetch("errores.json?t="+Date.now()).then(function(r){return r.json()}).catch(function(){return {sel:{}}}).then(function(j){ER.data=j;ER.cargando=false;if(S.tab==="errores")draw()});
   }
   function esNum(v){v=String(v==null?"":v).replace(",",".").trim();if(v==="")return null;var n=parseFloat(v);return isNaN(n)?null:n}
   window.esN=function(k,v){ES[k]=v;draw()};
-  function errStats(){
-    var h='<h2>Errores de cuota</h2><p class="upd">Estadísticas de los errores publicados en la pestaña Errores de cuota › Errores fuera radar (selección automática; se cuentan solo desde el 21/11, cuando empezó la revisión actual). Aparte de las estadísticas de selecciones y de los Top 5. Se cuenta 1 unidad por error a la cuota elegida abajo.</p>';
+  // rentabilidad por EV en tramos de 10 puntos; ev(r) = fraccion o null
+  window.evDiez=function(L,ev){
+    var G={},sin=0;
+    L.forEach(function(r){
+      if(r.estado!=="ganada"&&r.estado!=="perdida")return;
+      var e=ev(r);if(e==null){sin++;return}
+      var k=e<0?-1:Math.min(10,Math.floor(e*10+1e-9));
+      suma(G[k]=G[k]||acc(),r);
+    });
+    var ks=Object.keys(G).map(Number).sort(function(a,b){return a-b});
+    var h='<h3 class="h3r">Rentabilidad por EV</h3>';
+    if(!ks.length)return h+'<div class="empty">Todavía no hay ninguno resuelto con estos filtros.</div>';
+    h+=tabla(["EV","G","P","Acierto","Benef.","ROI"],ks.map(function(k){
+      var a=G[k],n=a.g+a.p,t=k<0?"negativo":k===10?"100 % o más":k*10+" a "+(k+1)*10+" %";
+      return ['<span'+(n<30?' style="color:var(--mu)"':'')+'>'+t+'</span>',a.g,a.p,pct(a.g,n),bn(a.b),Math.round(a.b*100/n)+"%"];
+    }));
+    return h+(sin?'<div class="upd">'+sin+' sin EV calculado: no salen en esta tabla.</div>':'');
+  };
+  // o: {tit, base: lista ya filtrada (radar) o nada (usa ER.data), ev(r), txtEv, extra(L)}
+  window.errStats=function(o){
+    var evDe=o.ev||function(r){return (r.auto||{}).ev};
+    var h='<h2>'+esc(o.tit)+'</h2>';
     h+=chips(PERS,R.per,"rP");
     h+='<div class="upd">Cuota usada en el balance</div>'+chips(BASES,R.base,"rB");
+    if(!o.base){
     if(!ER.data){cargaE();return h+'<div class="empty">Cargando...</div>'}
     var CU=window.CUENTA;
     if(CU&&CU.ok&&!(CU.cur&&CU.cur.cargado)){CU.curCargar();return h+'<div class="empty">Cargando...</div>'}
-    var all=Object.keys(ER.data.sel||{}).map(function(k){var r=ER.data.sel[k];r._k=k;return r});
-    var base=all.filter(function(r){return window.efPub&&efPub(r)&&pubTs(r)>=window.DESDE_MANUAL&&enPer(fmd(r))&&cuo(r)>0});
+    }
+    var all=o.base||Object.keys(ER.data.sel||{}).map(function(k){var r=ER.data.sel[k];r._k=k;return r});
+    var base=all.filter(function(r){return (o.base||(window.efPub&&efPub(r)&&pubTs(r)>=window.DESDE_MANUAL))&&enPer(fmd(r))&&cuo(r)>0});
     var casas={};base.forEach(function(r){casas[casaDe(r)]=1});
     var lc=[["","Todas"]].concat(Object.keys(casas).sort().map(function(c){return [c,c]}));
     if(ES.casa&&!casas[ES.casa])ES.casa="";
@@ -44,13 +66,14 @@ var ES={sec:"sel",casa:""};
     var emin=esNum(ES.emin),emax=esNum(ES.emax);
     h+='<div class="rs-i"><label>EV mín. (%)<input type="text" inputmode="decimal" placeholder="—" value="'+esc(ES.emin||"")+'" onchange="esN(\'emin\',this.value)"></label><label>EV máx. (%)<input type="text" inputmode="decimal" placeholder="—" value="'+esc(ES.emax||"")+'" onchange="esN(\'emax\',this.value)"></label></div>';
     if(emin!=null||emax!=null){
-      L=L.filter(function(r){var e=(r.auto||{}).ev;if(e==null)return false;e=e*100;return (emin==null||e>=emin)&&(emax==null||e<=emax)});
-      h+='<div class="upd">Filtrado por EV'+(emin!=null?' desde '+String(emin).replace(".",",")+' %':'')+(emax!=null?' hasta '+String(emax).replace(".",",")+' %':'')+'. El EV es el que calculó el radar al detectar el error.</div>';
+      L=L.filter(function(r){var e=evDe(r);if(e==null)return false;e=e*100;return (emin==null||e>=emin)&&(emax==null||e<=emax)});
+      h+='<div class="upd">Filtrado por EV'+(emin!=null?' desde '+String(emin).replace(".",",")+' %':'')+(emax!=null?' hasta '+String(emax).replace(".",",")+' %':'')+'. '+(o.txtEv||'El EV es el que calculó el radar al detectar el error.')+'</div>';
     }
     var A=acc();L.forEach(function(r){suma(A,r)});
     var res=A.g+A.p;
     h+='<div class="sum"><div><span>Acierto</span><b>'+pct(A.g,res)+'</b></div><div><span>Beneficio</span>'+bn(A.b)+'</div><div><span>ROI</span><b>'+(res?Math.round(A.b*100/res)+"%":"-")+'</b></div></div>';
     h+='<div class="upd">'+L.length+' detectados · '+A.g+' ganados · '+A.p+' perdidos · '+A.n+' nulos (suplente o suspendido) · '+(A.pen+A.rev)+' pendientes. Se resuelven unas 3 horas después del partido.</div>';
+    h+=evDiez(L,evDe);
     if(!ES.casa){
       h+='<h3 class="h3r">Clasificación por casas (quién da la cuota más alta)</h3><div class="upd">En gris, menos de 30 resueltas: aún no es fiable.</div>';
       h+=tabla(CAB,grupos(L,function(r){return casaDe(r)}));
@@ -65,9 +88,10 @@ var ES={sec:"sel",casa:""};
       var ic={ganada:"✓ ganada",perdida:"✗ perdida",nula:"nula",pendiente:"pendiente",revisar:"a revisar"};
       h+='<h3 class="h3r">Últimos errores'+(ES.casa?' de '+esc(ES.casa):'')+'</h3>';
       h+=tabla(["Día","Suceso","Cuota","EV","Casa","Resultado"],D.map(function(r){
-        var ev=(r.auto||{}).ev;return [String(r.inicio).slice(8,10)+"/"+String(r.inicio).slice(5,7),esc(r.suceso),String(cuo(r).toFixed(2)).replace(".",","),ev==null?"-":Math.round(ev*100)+"%",esc(casaDe(r)),ic[r.estado]||r.estado];
+        var ev=evDe(r);return [String(r.inicio).slice(8,10)+"/"+String(r.inicio).slice(5,7),esc(r.suceso),String(cuo(r).toFixed(2)).replace(".",","),ev==null?"-":Math.round(ev*100)+"%",esc(casaDe(r)),ic[r.estado]||r.estado];
       }));
     }
+    if(o.extra)h+=o.extra();
     h+='<p class="upd">Ojo: con pocos datos no se puede sacar conclusiones. Un error de cuota no garantiza ganar dinero: las casas pueden limitar la apuesta, anularla o corregir la cuota.</p>';
     return h;
   }
@@ -84,12 +108,9 @@ var ES={sec:"sel",casa:""};
   window.esC=function(c){ES.casa=c;draw()};
   var r1=resultados;
   resultados=function(){
-    var sw='<div class="chips"><button class="'+(ES.sec==="sel"?"on":"")+'" onclick="esS(\'sel\')">Selecciones</button><button class="'+(ES.sec==="err"?"on":"")+'" onclick="esS(\'err\')">Errores de cuota</button><button class="'+(ES.sec==="rem"?"on":"")+'" onclick="esS(\'rem\')">Remates</button></div>';
-    if(ES.sec==="rem"&&window.remStats)return sw+remStats();
-    if(ES.sec==="err")return sw+errStats();
     var h=r1();
     var rk="";
     try{rk=rankSel()}catch(e){}
-    return sw+h+rk;
+    return h+rk;
   };
 })();

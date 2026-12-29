@@ -1,4 +1,4 @@
-// Estadística > Remates: errores de cuota de remates (no remates a puerta) con yield, CLV y "seguibilidad".
+// Errores > Remates > Resultados: errores de cuota de remates (no remates a puerta) con yield, CLV y "seguibilidad".
 var RM={ev:0,tipo:""};
 (function(){
   var CAB=["","Total","G","P","N","Pte.","Acierto","Benef.","ROI"];
@@ -13,7 +13,7 @@ var RM={ev:0,tipo:""};
   window.rmE=function(v){RM.ev=Number(v);draw()};
   window.rmT=function(v){RM.tipo=v;draw()};
   window.remStats=function(){
-    var h='<h2>Remates</h2><p class="upd">Errores de cuota de <b>remates</b> (los remates a puerta no entran) publicados en Errores › fuera del radar. Se cuenta 1 unidad por error a la cuota elegida. Sirve para ver si son reales y se pueden seguir antes de publicarlos.</p>';
+    var h='<h2>Remates · Resultados</h2>';
     h+=chips(PERS,R.per,"rP");
     h+='<div class="upd">Cuota usada en el balance</div>'+chips(BASES,R.base,"rB");
     h+='<div class="upd">EV mínimo</div>'+chips([["0","Todos"],["10","10 % o más"],["25","25 % o más"],["50","50 % o más"]],String(RM.ev),"rmE");
@@ -33,6 +33,7 @@ var RM={ev:0,tipo:""};
     var A=calc(L,R.base),res=A.g+A.p;
     h+='<div class="sum"><div><span>Acierto</span><b>'+pct(A.g,res)+'</b></div><div><span>Beneficio</span>'+bn(A.b)+'</div><div><span>ROI</span><b>'+(res?Math.round(A.b*100/res)+"%":"-")+'</b></div></div>';
     h+='<div class="upd">'+L.length+' errores · '+A.g+' ganados · '+A.p+' perdidos · '+A.n+' nulos · '+(A.pen+A.rev)+' pendientes. Se resuelven unas 3 horas después del partido.</div>';
+    h+=evDiez(L,function(r){return (r.auto||{}).ev});
     // yield segun la cuota que hubieras cogido
     var Lc=L.filter(function(r){return r.cierre&&r.cierre.c});
     h+='<h3 class="h3r">¿Y si hubieras cogido otra cuota?</h3><div class="upd">Mismas apuestas con la cuota máxima, la primera que vio el radar, la última antes de corregirse y la última que se vio antes del partido (solo las que tienen dato de cierre).</div>';
