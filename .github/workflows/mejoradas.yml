@@ -1,0 +1,101 @@
+name: Cuotas mejoradas Yaass y Versus
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: mejoradas
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar
+        run: |
+          pip install playwright
+          playwright install chromium
+          timeout 120 playwright install-deps chromium || echo "se sigue sin ellas"
+      - name: Leer cuotas (solo lectura, sin proxy)
+        run: |
+          cat > /tmp/mejoradas.py <<'PY'
+          import json, os, re, time
+          from playwright.sync_api import sync_playwright
+
+          CASAS = json.loads(os.environ.get("CASAS_PRUEBA") or "null") or {
+              "Yaass": "https://www.yaasscasino.es/apuestas/top-odds",
+              "Versus": "https://www.versus.es/apuestas/price-boost",
+          }
+          ESPERA = int(os.environ.get("ESPERA", "15000"))
+          NUM = re.compile(r"^\d{1,4}[.,]\d{1,3}$")
+
+          def cuotas(lineas):
+              """Cada 'Antes' seguido de dos cifras: anterior y nueva."""
+              out = []
+              for i, l in enumerate(lineas):
+                  if l.lower() != "antes":
+                      continue
+                  n = []
+                  for x in lineas[i + 1:i + 5]:
+                      if x.lower() == "antes":
+                          break
+                      if NUM.match(x):
+                          n.append(float(x.replace(",", ".")))
+                  if len(n) >= 2 and n[0] > 1:
+                      out.append({"linea": i, "antes": n[0], "nueva": n[1],
+                                  "subida": round(n[1] / n[0] - 1, 4)})
+              return out
+
+          def leer(br, url):
+              r = {"url": url, "ok": False, "http": None, "cuotas": [], "texto": []}
+              pg = br.new_page(locale="es-ES", timezone_id="Europe/Madrid",
+                               viewport={"width": 1366, "height": 900})
+              try:
+                  resp = pg.goto(url, timeout=60000, wait_until="domcontentloaded")
+                  r["http"] = resp.status if resp else None
+                  pg.wait_for_timeout(ESPERA)
+                  for _ in range(12):
+                      pg.mouse.wheel(0, 1500)
+                      pg.wait_for_timeout(500)
+                  t = pg.inner_text("body")
+                  r["texto"] = [x.strip() for x in t.splitlines() if x.strip()][:3000]
+                  r["cuotas"] = cuotas(r["texto"])
+                  r["ok"] = r["http"] == 200 and bool(r["cuotas"])
+              except Exception as e:
+                  r["error"] = str(e)[:300]
+              finally:
+                  pg.close()
+              return r
+
+          with sync_playwright() as pw:
+              br = pw.chromium.launch()
+              casas = {}
+              for nombre, url in CASAS.items():
+                  casas[nombre] = r = leer(br, url)
+                  print(nombre, "| http", r["http"], "| cuotas", len(r["cuotas"]),
+                        "| +20%:", sum(c["subida"] > 0.2 for c in r["cuotas"]),
+                        "|", r.get("error", ""))
+                  if not r["ok"]:
+                      print("   primeras lineas:", r["texto"][:15])
+              br.close()
+          with open("mejoradas.json", "w", encoding="utf-8") as f:
+              json.dump({"ts": time.time(), "casas": casas}, f, ensure_ascii=False, indent=1)
+          PY
+          python /tmp/mejoradas.py
+      - name: Guardar datos
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add mejoradas.json
+          git commit -m "mejoradas" || echo "sin cambios"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort || true
+            sleep 5
+          done
+          exit 1
