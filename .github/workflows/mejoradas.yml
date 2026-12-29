@@ -1,6 +1,9 @@
-name: Cuotas mejoradas Yaass y Versus
+name: Cuotas mejoradas Versus
 on:
   workflow_dispatch:
+  schedule:
+    # dos veces por hora, antes del aviso de cada hora en punto; sin proxy
+    - cron: "22,42 6-21 * * *"
 permissions:
   contents: write
 concurrency:
@@ -28,7 +31,6 @@ jobs:
           from playwright.sync_api import sync_playwright
 
           CASAS = json.loads(os.environ.get("CASAS_PRUEBA") or "null") or {
-              "Yaass": "https://www.yaasscasino.es/apuestas/top-odds",
               "Versus": "https://www.versus.es/apuestas/price-boost",
           }
           ESPERA = int(os.environ.get("ESPERA", "15000"))
