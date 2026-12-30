@@ -1,5 +1,5 @@
 {
- "ts": 1798615476.7342956,
+ "ts": 1798616631.3950622,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -62,9 +62,9 @@
     },
     {
      "linea": 137,
-     "antes": 3.6,
-     "nueva": 3.85,
-     "subida": 0.0694
+     "antes": 3.55,
+     "nueva": 3.8,
+     "subida": 0.0704
     },
     {
      "linea": 142,
@@ -140,7 +140,7 @@
     }
    ],
    "texto": [
-    "La ludopatía es un riesgo del juego",
+    "La probabilidad de ser un jugador que pierde dinero es del 75%",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "APUESTAS",
     "CASINO",
@@ -278,8 +278,8 @@
     "Liverpool / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "3.60",
-    "3.85",
+    "3.55",
+    "3.80",
     "Alexander Isak",
     "Marca en cualquier momento",
     "Antes",
