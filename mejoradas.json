@@ -1,5 +1,5 @@
 {
- "ts": 1798623880.4301314,
+ "ts": 1798626290.8159344,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -20,9 +20,9 @@
     },
     {
      "linea": 90,
-     "antes": 3.45,
-     "nueva": 3.7,
-     "subida": 0.0725
+     "antes": 3.5,
+     "nueva": 3.75,
+     "subida": 0.0714
     },
     {
      "linea": 95,
@@ -44,9 +44,9 @@
     },
     {
      "linea": 114,
-     "antes": 3.1,
-     "nueva": 3.4,
-     "subida": 0.0968
+     "antes": 3.2,
+     "nueva": 3.45,
+     "subida": 0.0781
     },
     {
      "linea": 119,
@@ -92,9 +92,9 @@
     },
     {
      "linea": 166,
-     "antes": 2.85,
-     "nueva": 3.1,
-     "subida": 0.0877
+     "antes": 2.95,
+     "nueva": 3.3,
+     "subida": 0.1186
     },
     {
      "linea": 175,
@@ -122,25 +122,49 @@
     },
     {
      "linea": 204,
+     "antes": 2.42,
+     "nueva": 2.6,
+     "subida": 0.0744
+    },
+    {
+     "linea": 209,
+     "antes": 2.94,
+     "nueva": 3.1,
+     "subida": 0.0544
+    },
+    {
+     "linea": 218,
+     "antes": 2.12,
+     "nueva": 2.3,
+     "subida": 0.0849
+    },
+    {
+     "linea": 223,
+     "antes": 2.05,
+     "nueva": 2.25,
+     "subida": 0.0976
+    },
+    {
+     "linea": 233,
      "antes": 2.0,
      "nueva": 2.25,
      "subida": 0.125
     },
     {
-     "linea": 209,
+     "linea": 238,
      "antes": 5.5,
      "nueva": 7.0,
      "subida": 0.2727
     },
     {
-     "linea": 214,
+     "linea": 243,
      "antes": 2.1,
      "nueva": 2.35,
      "subida": 0.119
     }
    ],
    "texto": [
-    "La ludopatía es un riesgo del juego",
+    "La probabilidad de ser un jugador que pierde dinero es del 75%",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "APUESTAS",
     "CASINO",
@@ -231,8 +255,8 @@
     "Arsenal / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "3.45",
-    "3.70",
+    "3.50",
+    "3.75",
     "Viktor Gyokeres",
     "Tiros a puerta (Tiros a puerta 2)",
     "Antes",
@@ -255,8 +279,8 @@
     "Manchester United / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "3.10",
-    "3.40",
+    "3.20",
+    "3.45",
     "Marcus Rashford",
     "Marca en cualquier momento",
     "Antes",
@@ -307,8 +331,8 @@
     "Cole Palmer",
     "Marca en cualquier momento",
     "Antes",
-    "2.85",
-    "3.10",
+    "2.95",
+    "3.30",
     "Central Coast Mariners FC",
     "v",
     "Melbourne City",
@@ -337,6 +361,35 @@
     "Antes",
     "2.30",
     "2.50",
+    "BALONCESTO",
+    "Boston Celtics",
+    "@",
+    "Chicago Bulls",
+    "Mañana, 2:00",
+    "Sí",
+    "Jayson Tatum Double-Double",
+    "Antes",
+    "2.42",
+    "2.60",
+    "Chicago Bulls",
+    "1º Cuarto - Ganador",
+    "Antes",
+    "2.94",
+    "3.10",
+    "Philadelphia 76ers",
+    "@",
+    "Phoenix Suns",
+    "Mañana, 3:00",
+    "Philadelphia 76ers",
+    "1º Cuarto - Ganador",
+    "Antes",
+    "2.12",
+    "2.30",
+    "Phoenix Suns/Phoenix Suns",
+    "Descanso/Final",
+    "Antes",
+    "2.05",
+    "2.25",
     "FÚTBOL AMERICANO",
     "Baltimore Ravens",
     "@",
@@ -421,9 +474,9 @@
    "cuotas": [
     {
      "linea": 68,
-     "antes": 3.45,
-     "nueva": 3.65,
-     "subida": 0.058
+     "antes": 3.5,
+     "nueva": 3.7,
+     "subida": 0.0571
     },
     {
      "linea": 73,
@@ -433,15 +486,15 @@
     },
     {
      "linea": 78,
-     "antes": 2.95,
-     "nueva": 3.2,
-     "subida": 0.0847
+     "antes": 2.9,
+     "nueva": 3.1,
+     "subida": 0.069
     },
     {
      "linea": 85,
-     "antes": 4.33,
+     "antes": 4.2,
      "nueva": 5.0,
-     "subida": 0.1547
+     "subida": 0.1905
     },
     {
      "linea": 92,
@@ -451,9 +504,9 @@
     },
     {
      "linea": 99,
-     "antes": 4.33,
+     "antes": 4.2,
      "nueva": 4.5,
-     "subida": 0.0393
+     "subida": 0.0714
     },
     {
      "linea": 108,
@@ -469,9 +522,9 @@
     },
     {
      "linea": 118,
-     "antes": 2.85,
-     "nueva": 3.1,
-     "subida": 0.0877
+     "antes": 2.8,
+     "nueva": 3.0,
+     "subida": 0.0714
     },
     {
      "linea": 125,
@@ -652,8 +705,8 @@
     "Arsenal / Sí",
     "Resultado/Ambos Equipos Marcan",
     "Antes",
-    "3.45",
-    "3.65",
+    "3.50",
+    "3.70",
     "Viktor Gyokeres",
     "Jugador Decisivo: (Goles + Asistencias = 2)",
     "Antes",
@@ -662,14 +715,14 @@
     "Fulham",
     "Gana Cualquier Mitad",
     "Antes",
-    "2.95",
-    "3.20",
+    "2.90",
+    "3.10",
     "Arsenal - Resultado Final",
     "Viktor Gyokeres - Goleador en cualquier momento",
     "Kai Havertz - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "4.33",
+    "4.20",
     "5.00",
     "Fulham/Empate - Doble Oportunidad",
     "Gonzalo Garcia Torres - (1 o +) Tiros a Puerta Totales",
@@ -683,7 +736,7 @@
     "Viktor Gyokeres - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "4.33",
+    "4.20",
     "4.50",
     "Man. United",
     "v",
@@ -702,8 +755,8 @@
     "Man. United",
     "Victoria Sin Encajar Gol",
     "Antes",
-    "2.85",
-    "3.10",
+    "2.80",
+    "3.00",
     "Man. United - Resultado Final",
     "Bryan Mbeumo - Goleador en cualquier momento",
     "Bruno Fernandes - (1 o +) Tiros a Puerta Totales",
@@ -889,9 +942,9 @@
     },
     {
      "linea": 90,
-     "antes": 8.0,
-     "nueva": 9.0,
-     "subida": 0.125
+     "antes": 8.5,
+     "nueva": 9.5,
+     "subida": 0.1176
     },
     {
      "linea": 97,
@@ -991,9 +1044,9 @@
     },
     {
      "linea": 205,
-     "antes": 2.75,
-     "nueva": 2.95,
-     "subida": 0.0727
+     "antes": 2.8,
+     "nueva": 3.0,
+     "subida": 0.0714
     },
     {
      "linea": 210,
@@ -1003,9 +1056,9 @@
     },
     {
      "linea": 215,
-     "antes": 6.0,
-     "nueva": 6.5,
-     "subida": 0.0833
+     "antes": 5.75,
+     "nueva": 6.25,
+     "subida": 0.087
     },
     {
      "linea": 220,
@@ -1232,8 +1285,8 @@
     "Bukayo Saka - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "8.00",
-    "9.00",
+    "8.50",
+    "9.50",
     "Arsenal FC - Ganador (1X2)",
     "Viktor Gyokeres - Goleador Cualquier Momento",
     "Kai Havertz - Goleador Cualquier Momento",
@@ -1347,8 +1400,8 @@
     "Cole Palmer",
     "Goleador Cualquier Momento",
     "Antes",
-    "2.75",
-    "2.95",
+    "2.80",
+    "3.00",
     "X / 2",
     "Mitad/Final del partido",
     "Antes",
@@ -1357,8 +1410,8 @@
     "1 - 0",
     "1ª Mitad - Marcador Exacto",
     "Antes",
-    "6.00",
-    "6.50",
+    "5.75",
+    "6.25",
     "Joao Pedro",
     "Tiros a Puerta (Tiros a Puerta 3)",
     "Antes",
