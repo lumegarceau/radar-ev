@@ -1,5 +1,5 @@
 {
- "ts": 1798626290.8159344,
+ "ts": 1798627480.4080212,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -14,9 +14,9 @@
     },
     {
      "linea": 81,
-     "antes": 3.6,
-     "nueva": 3.85,
-     "subida": 0.0694
+     "antes": 3.7,
+     "nueva": 3.95,
+     "subida": 0.0676
     },
     {
      "linea": 90,
@@ -62,9 +62,9 @@
     },
     {
      "linea": 137,
-     "antes": 3.45,
-     "nueva": 3.7,
-     "subida": 0.0725
+     "antes": 3.35,
+     "nueva": 3.6,
+     "subida": 0.0746
     },
     {
      "linea": 142,
@@ -134,30 +134,42 @@
     },
     {
      "linea": 218,
+     "antes": 2.4,
+     "nueva": 2.6,
+     "subida": 0.0833
+    },
+    {
+     "linea": 227,
+     "antes": 3.75,
+     "nueva": 3.95,
+     "subida": 0.0533
+    },
+    {
+     "linea": 232,
      "antes": 2.12,
      "nueva": 2.3,
      "subida": 0.0849
     },
     {
-     "linea": 223,
+     "linea": 237,
      "antes": 2.05,
      "nueva": 2.25,
      "subida": 0.0976
     },
     {
-     "linea": 233,
+     "linea": 247,
      "antes": 2.0,
      "nueva": 2.25,
      "subida": 0.125
     },
     {
-     "linea": 238,
+     "linea": 252,
      "antes": 5.5,
      "nueva": 7.0,
      "subida": 0.2727
     },
     {
-     "linea": 243,
+     "linea": 257,
      "antes": 2.1,
      "nueva": 2.35,
      "subida": 0.119
@@ -246,8 +258,8 @@
     "Bournemouth / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "3.60",
-    "3.85",
+    "3.70",
+    "3.95",
     "Fulham",
     "v",
     "Arsenal",
@@ -302,8 +314,8 @@
     "Liverpool / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "3.45",
-    "3.70",
+    "3.35",
+    "3.60",
     "Alexander Isak",
     "Marca en cualquier momento",
     "Antes",
@@ -376,10 +388,24 @@
     "Antes",
     "2.94",
     "3.10",
+    "New York Knicks",
+    "@",
+    "Utah Jazz",
+    "Mañana, 3:00",
+    "Utah Jazz",
+    "1ª Mitad - Ganador",
+    "Antes",
+    "2.40",
+    "2.60",
     "Philadelphia 76ers",
     "@",
     "Phoenix Suns",
     "Mañana, 3:00",
+    "Sí",
+    "LeBron James Double-Double",
+    "Antes",
+    "3.75",
+    "3.95",
     "Philadelphia 76ers",
     "1º Cuarto - Ganador",
     "Antes",
@@ -564,9 +590,9 @@
     },
     {
      "linea": 165,
-     "antes": 3.5,
-     "nueva": 3.75,
-     "subida": 0.0714
+     "antes": 3.55,
+     "nueva": 3.8,
+     "subida": 0.0704
     },
     {
      "linea": 172,
@@ -802,8 +828,8 @@
     "Bradley Barcola - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "3.50",
-    "3.75",
+    "3.55",
+    "3.80",
     "Aston Villa/Empate - Doble Oportunidad",
     "Nicolas Jackson - (1 o +) Tiros a Puerta Totales",
     "Ibrahim Mbaye - (1 o +) Tiros a Puerta Totales",
@@ -1026,9 +1052,9 @@
     },
     {
      "linea": 181,
-     "antes": 5.0,
-     "nueva": 5.75,
-     "subida": 0.15
+     "antes": 4.75,
+     "nueva": 5.5,
+     "subida": 0.1579
     },
     {
      "linea": 188,
@@ -1164,9 +1190,9 @@
     },
     {
      "linea": 336,
-     "antes": 2.45,
-     "nueva": 2.68,
-     "subida": 0.0939
+     "antes": 2.4,
+     "nueva": 2.65,
+     "subida": 0.1042
     },
     {
      "linea": 341,
@@ -1376,8 +1402,8 @@
     "Alexander Isak - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "5.00",
-    "5.75",
+    "4.75",
+    "5.50",
     "Liverpool - Ganador (1X2)",
     "Alexander Isak - Goleador Cualquier Momento",
     "Lewis Koumas - Goleador Cualquier Momento",
@@ -1531,8 +1557,8 @@
     "Lukas Nmecha",
     "Goleador Cualquier Momento",
     "Antes",
-    "2.45",
-    "2.68",
+    "2.40",
+    "2.65",
     "1 - 0",
     "1ª Mitad - Marcador Exacto",
     "Antes",
