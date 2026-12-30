@@ -1,9 +1,8 @@
 name: Cuotas mejoradas Versus
 on:
   workflow_dispatch:
-  schedule:
-    # dos veces por hora, antes del aviso de cada hora en punto; sin proxy
-    - cron: "22,42 6-21 * * *"
+  # Sin horario propio: lo lanza el Worker de Cloudflare "radar-lanzador" a los minutos 22 y 42,
+  # de 8 a 21 h de Madrid (antes del aviso de cada hora en punto; sin proxy)
 permissions:
   contents: write
 concurrency:
