@@ -31,6 +31,8 @@ jobs:
 
           CASAS = json.loads(os.environ.get("CASAS_PRUEBA") or "null") or {
               "Versus": "https://www.versus.es/apuestas/price-boost",
+              "Marca": "https://www.marcaapuestas.es/apuestas/price-boost",
+              "Sportium": "https://www.sportium.es/apuestas/cuotas-mejoradas",
           }
           ESPERA = int(os.environ.get("ESPERA", "15000"))
           NUM = re.compile(r"^\d{1,4}[.,]\d{1,3}$")
