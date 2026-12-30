@@ -1,5 +1,5 @@
 {
- "ts": 1798620309.0756128,
+ "ts": 1798622688.672695,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -7,147 +7,148 @@
    "http": 200,
    "cuotas": [
     {
-     "linea": 71,
+     "linea": 72,
      "antes": 2.375,
      "nueva": 2.6,
      "subida": 0.0947
     },
     {
-     "linea": 80,
+     "linea": 81,
      "antes": 3.55,
      "nueva": 3.8,
      "subida": 0.0704
     },
     {
-     "linea": 89,
+     "linea": 90,
      "antes": 3.4,
      "nueva": 3.65,
      "subida": 0.0735
     },
     {
-     "linea": 94,
+     "linea": 95,
      "antes": 2.3,
      "nueva": 2.5,
      "subida": 0.087
     },
     {
-     "linea": 99,
+     "linea": 100,
      "antes": 2.625,
      "nueva": 2.85,
      "subida": 0.0857
     },
     {
-     "linea": 104,
+     "linea": 105,
      "antes": 3.75,
      "nueva": 4.0,
      "subida": 0.0667
     },
     {
-     "linea": 113,
+     "linea": 114,
      "antes": 3.1,
      "nueva": 3.4,
      "subida": 0.0968
     },
     {
-     "linea": 118,
+     "linea": 119,
      "antes": 2.6,
      "nueva": 2.8,
      "subida": 0.0769
     },
     {
-     "linea": 127,
-     "antes": 3.85,
-     "nueva": 4.333,
-     "subida": 0.1255
+     "linea": 128,
+     "antes": 3.8,
+     "nueva": 4.2,
+     "subida": 0.1053
     },
     {
-     "linea": 136,
+     "linea": 137,
      "antes": 3.45,
      "nueva": 3.7,
      "subida": 0.0725
     },
     {
-     "linea": 141,
+     "linea": 142,
      "antes": 2.0,
      "nueva": 2.25,
      "subida": 0.125
     },
     {
-     "linea": 146,
+     "linea": 147,
      "antes": 2.375,
      "nueva": 2.6,
      "subida": 0.0947
     },
     {
-     "linea": 151,
+     "linea": 152,
      "antes": 3.5,
      "nueva": 3.75,
      "subida": 0.0714
     },
     {
-     "linea": 160,
+     "linea": 161,
      "antes": 4.2,
      "nueva": 5.25,
      "subida": 0.25
     },
     {
-     "linea": 165,
+     "linea": 166,
      "antes": 2.85,
      "nueva": 3.1,
      "subida": 0.0877
     },
     {
-     "linea": 174,
+     "linea": 175,
      "antes": 3.0,
      "nueva": 3.35,
      "subida": 0.1167
     },
     {
-     "linea": 179,
+     "linea": 180,
      "antes": 2.8,
      "nueva": 3.0,
      "subida": 0.0714
     },
     {
-     "linea": 188,
+     "linea": 189,
      "antes": 3.25,
      "nueva": 3.5,
      "subida": 0.0769
     },
     {
-     "linea": 193,
+     "linea": 194,
      "antes": 2.3,
      "nueva": 2.5,
      "subida": 0.087
     },
     {
-     "linea": 203,
+     "linea": 204,
      "antes": 2.0,
      "nueva": 2.25,
      "subida": 0.125
     },
     {
-     "linea": 208,
+     "linea": 209,
      "antes": 5.5,
      "nueva": 7.0,
      "subida": 0.2727
     },
     {
-     "linea": 213,
+     "linea": 214,
      "antes": 2.1,
      "nueva": 2.35,
      "subida": 0.119
     }
    ],
    "texto": [
-    "La ludopatía es un riesgo del juego",
+    "La probabilidad de ser un jugador que pierde dinero es del 75%",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "APUESTAS",
     "CASINO",
     "PROMOS",
     "VERSUS CLUB",
     "LOCALES",
-    "Entrar Regístrate",
+    "ENTRAR",
+    "REGÍSTRATE",
     "Apuestas deportivas",
     "En Vivo",
     "Fútbol",
@@ -268,8 +269,8 @@
     "Newcastle / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "3.85",
-    "4.333",
+    "3.80",
+    "4.20",
     "Aston Villa",
     "v",
     "Liverpool",
@@ -356,36 +357,60 @@
     "Antes",
     "2.10",
     "2.35",
-    "Volver al inicio",
     "Boleto de Apuesta (0)",
     "Mis apuestas (0)",
     "Su boleto de apuesta está vacío",
-    "Encuentra tu local",
-    "más cercano Deposita y retira",
+    "ENCUENTRA TU LOCAL",
+    "MÁS CERCANO",
+    "Deposita y retira",
     "en efectivo con",
     "Más de 1.500 puntos",
     "de venta en toda",
     "España",
-    "Ver locales",
-    "Métodos de pago",
-    "Descarga la app",
-    "Márcate un follow",
+    "VER LOCALES",
+    "MÉTODOS DE PAGO",
+    "DESCARGA LA APP",
+    "MÁRCATE UN FOLLOW",
     "VERSUS opera en España bajo Versus Online, S.A., sociedad homologada por la Dirección General de la Ordenación del Juego y con licencia singular para apuestas deportivas de contrapartida, apuestas hípicas de contrapartida, otras apuestas de contrapartida, máquinas de azar, ruleta y blackjack; y con domicilio en Marqués de Montemar, 17 Edificio \"Jazmín\" 52006 Melilla, España. Juego autorizado por la regulación española.",
-    "Sobre VERSUS",
-    "Apuestas Deportivas Apuestas en Live Casino Ruleta en vivo Blackjack Slots Jackpots",
-    "Reglas de apuestas",
-    "Reglas de Apuestas Deportivas Reglas de Apuestas Locales Físicos Reglas de Máquinas de Azar Reglas de Ruletas Reglas de BlackJack Apuestas de fútbol Streaming fútbol",
-    "Legal",
-    "Terminos y Condiciones Generales T&C Bonificaciones Aviso legal Privacidad y Confidencialidad Política y Configuración de Cookies Juego más seguro Juego autorizado",
-    "Ayuda",
-    "Centro de ayuda Métodos de depósito Métodos de retirada Afiliados Contacto RTP Máquinas de Azar Accesibilidad",
-    "La probabilidad de ser un jugador que pierde dinero es del 75 %",
+    "SOBRE VERSUS",
+    "Apuestas Deportivas",
+    "Apuestas en Live",
+    "Casino",
+    "Ruleta en vivo",
+    "Blackjack",
+    "Slots",
+    "Jackpots",
+    "REGLAS DE APUESTAS",
+    "Reglas de Apuestas Deportivas",
+    "Reglas de Apuestas Locales Físicos",
+    "Reglas de Máquinas de Azar",
+    "Reglas de Ruletas",
+    "Reglas de BlackJack",
+    "Apuestas de fútbol",
+    "Streaming fútbol",
+    "LEGAL",
+    "Terminos y Condiciones Generales",
+    "T&C Bonificaciones",
+    "Aviso legal",
+    "Privacidad y Confidencialidad",
+    "Política y Configuración de Cookies",
+    "Juego más seguro",
+    "Juego autorizado",
+    "AYUDA",
+    "Centro de ayuda",
+    "Métodos de depósito",
+    "Métodos de retirada",
+    "Afiliados",
+    "Contacto",
+    "RTP Máquinas de Azar",
+    "Accesibilidad",
+    "La ludopatía es un riesgo del juego",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "© 2026 VERSUS — Todos los derechos reservados",
     "Utilizamos cookies propias y de terceros para garantizar el funcionamiento básico del sitio, medir la audiencia, mejorar la experiencia de usuario y mostrar publicidad personalizada, en función de tu consentimiento. Puedes aceptar todas las cookies, rechazarlas todas excepto las necesarias para el funcionamiento básico del sitio, o configurar y guardar tu selección por categorías en cualquier momento. Las cookies funcionales son siempre necesarias y no pueden desactivarse. Para más información consulta nuestra política de cookies.",
-    "Aceptar todo",
-    "Rechazar todo",
-    "Configurar",
+    "ACEPTAR TODO",
+    "RECHAZAR TODO",
+    "CONFIGURAR",
     "+"
    ]
   },
@@ -414,9 +439,9 @@
     },
     {
      "linea": 85,
-     "antes": 4.2,
+     "antes": 4.33,
      "nueva": 5.0,
-     "subida": 0.1905
+     "subida": 0.1547
     },
     {
      "linea": 92,
@@ -468,9 +493,9 @@
     },
     {
      "linea": 148,
-     "antes": 3.1,
-     "nueva": 3.45,
-     "subida": 0.1129
+     "antes": 3.0,
+     "nueva": 3.4,
+     "subida": 0.1333
     },
     {
      "linea": 153,
@@ -644,7 +669,7 @@
     "Kai Havertz - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "4.20",
+    "4.33",
     "5.00",
     "Fulham/Empate - Doble Oportunidad",
     "Gonzalo Garcia Torres - (1 o +) Tiros a Puerta Totales",
@@ -707,8 +732,8 @@
     "Aston Villa y Más de 2.5",
     "Resultado Final y Goles Totales Más/Menos",
     "Antes",
-    "3.10",
-    "3.45",
+    "3.00",
+    "3.40",
     "Alexander Isak",
     "Próximo Jugador en Marcar (Gol 1)",
     "Antes",
@@ -924,9 +949,9 @@
     },
     {
      "linea": 159,
-     "antes": 3.5,
-     "nueva": 4.0,
-     "subida": 0.1429
+     "antes": 3.4,
+     "nueva": 3.9,
+     "subida": 0.1471
     },
     {
      "linea": 164,
@@ -936,9 +961,9 @@
     },
     {
      "linea": 169,
-     "antes": 2.15,
-     "nueva": 2.35,
-     "subida": 0.093
+     "antes": 2.1,
+     "nueva": 2.3,
+     "subida": 0.0952
     },
     {
      "linea": 174,
@@ -954,9 +979,9 @@
     },
     {
      "linea": 188,
-     "antes": 7.5,
-     "nueva": 8.5,
-     "subida": 0.1333
+     "antes": 7.0,
+     "nueva": 8.0,
+     "subida": 0.1429
     },
     {
      "linea": 196,
@@ -966,9 +991,9 @@
     },
     {
      "linea": 205,
-     "antes": 2.75,
-     "nueva": 2.95,
-     "subida": 0.0727
+     "antes": 2.8,
+     "nueva": 3.0,
+     "subida": 0.0714
     },
     {
      "linea": 210,
@@ -978,9 +1003,9 @@
     },
     {
      "linea": 215,
-     "antes": 6.0,
-     "nueva": 6.5,
-     "subida": 0.0833
+     "antes": 5.75,
+     "nueva": 6.25,
+     "subida": 0.087
     },
     {
      "linea": 220,
@@ -1005,6 +1030,114 @@
      "antes": 3.2,
      "nueva": 3.5,
      "subida": 0.0938
+    },
+    {
+     "linea": 251,
+     "antes": 8.25,
+     "nueva": 9.0,
+     "subida": 0.0909
+    },
+    {
+     "linea": 256,
+     "antes": 1.9,
+     "nueva": 2.1,
+     "subida": 0.1053
+    },
+    {
+     "linea": 261,
+     "antes": 7.0,
+     "nueva": 7.5,
+     "subida": 0.0714
+    },
+    {
+     "linea": 268,
+     "antes": 2.8,
+     "nueva": 3.25,
+     "subida": 0.1607
+    },
+    {
+     "linea": 275,
+     "antes": 2.85,
+     "nueva": 3.3,
+     "subida": 0.1579
+    },
+    {
+     "linea": 282,
+     "antes": 3.75,
+     "nueva": 4.2,
+     "subida": 0.12
+    },
+    {
+     "linea": 291,
+     "antes": 4.2,
+     "nueva": 4.5,
+     "subida": 0.0714
+    },
+    {
+     "linea": 296,
+     "antes": 8.75,
+     "nueva": 9.5,
+     "subida": 0.0857
+    },
+    {
+     "linea": 301,
+     "antes": 4.2,
+     "nueva": 4.5,
+     "subida": 0.0714
+    },
+    {
+     "linea": 308,
+     "antes": 8.5,
+     "nueva": 9.5,
+     "subida": 0.1176
+    },
+    {
+     "linea": 315,
+     "antes": 7.0,
+     "nueva": 8.0,
+     "subida": 0.1429
+    },
+    {
+     "linea": 322,
+     "antes": 5.5,
+     "nueva": 6.25,
+     "subida": 0.1364
+    },
+    {
+     "linea": 331,
+     "antes": 3.3,
+     "nueva": 3.5,
+     "subida": 0.0606
+    },
+    {
+     "linea": 336,
+     "antes": 2.5,
+     "nueva": 2.7,
+     "subida": 0.08
+    },
+    {
+     "linea": 341,
+     "antes": 3.4,
+     "nueva": 3.6,
+     "subida": 0.0588
+    },
+    {
+     "linea": 348,
+     "antes": 5.25,
+     "nueva": 6.0,
+     "subida": 0.1429
+    },
+    {
+     "linea": 355,
+     "antes": 8.0,
+     "nueva": 9.0,
+     "subida": 0.125
+    },
+    {
+     "linea": 362,
+     "antes": 6.25,
+     "nueva": 7.0,
+     "subida": 0.12
     }
    ],
    "texto": [
@@ -1168,8 +1301,8 @@
     "Bradley Barcola",
     "Goleador Cualquier Momento",
     "Antes",
-    "3.50",
-    "4.00",
+    "3.40",
+    "3.90",
     "Alexander Isak",
     "Tiros a Puerta (Tiros a Puerta 3)",
     "Antes",
@@ -1178,8 +1311,8 @@
     "Cody Gakpo",
     "Jugador Decisivo : Goles + Asistencias = 1 o más",
     "Antes",
-    "2.15",
-    "2.35",
+    "2.10",
+    "2.30",
     "Aston Villa",
     "Ganará Ambas Mitades",
     "Antes",
@@ -1197,8 +1330,8 @@
     "Lewis Koumas - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "7.50",
-    "8.50",
+    "7.00",
+    "8.00",
     "Bradley Barcola - (1 o +) Tiros a Puerta Totales",
     "Cody Gakpo - (1 o +) Tiros a Puerta Totales",
     "Alexander Isak - (1 o +) Tiros a Puerta Totales",
@@ -1214,8 +1347,8 @@
     "Cole Palmer",
     "Goleador Cualquier Momento",
     "Antes",
-    "2.75",
-    "2.95",
+    "2.80",
+    "3.00",
     "X / 2",
     "Mitad/Final del partido",
     "Antes",
@@ -1224,8 +1357,8 @@
     "1 - 0",
     "1ª Mitad - Marcador Exacto",
     "Antes",
-    "6.00",
-    "6.50",
+    "5.75",
+    "6.25",
     "Joao Pedro",
     "Tiros a Puerta (Tiros a Puerta 3)",
     "Antes",
@@ -1253,6 +1386,126 @@
     "Antes",
     "3.20",
     "3.50",
+    "Al Ittihad Jeddah",
+    "v",
+    "Al-Taawoun FC",
+    "Mañana, 18:00",
+    "2 - 1",
+    "Marcador Exacto",
+    "Antes",
+    "8.25",
+    "9.00",
+    "Youssef En-Nesyri",
+    "Goleador Cualquier Momento",
+    "Antes",
+    "1.90",
+    "2.10",
+    "Si",
+    "Dejará su portería a cero - Al-Taawoun FC",
+    "Antes",
+    "7.00",
+    "7.50",
+    "Si - Ambos Marcan",
+    "+de 1.5 - 1ª Mitad - Más/Menos Goles Totales",
+    "+de 2.5 - Goles Totales - Más/Menos",
+    "Cuota Mejorada",
+    "Antes",
+    "2.80",
+    "3.25",
+    "Al Ittihad Jeddah - Ganador (1X2)",
+    "+de 2.5 - Goles Totales - Más/Menos",
+    "Youssef En-Nesyri - Goleador Cualquier Momento",
+    "Cuota Mejorada",
+    "Antes",
+    "2.85",
+    "3.30",
+    "+de 1.5 - 1ª Mitad - Más/Menos Goles Totales",
+    "Al Ittihad Jeddah - 1ª Mitad - Ganador",
+    "Al Ittihad Jeddah - Ganador (1X2)",
+    "Cuota Mejorada",
+    "Antes",
+    "3.75",
+    "4.20",
+    "Al-Nassr Riyadh",
+    "v",
+    "Al Hilal SFC",
+    "1 ene, 17:30",
+    "Al-Nassr Riyadh y Más de 2.5",
+    "Ganador y Goles Totales",
+    "Antes",
+    "4.20",
+    "4.50",
+    "Cristiano Ronaldo",
+    "Marcará 2 o Más Goles",
+    "Antes",
+    "8.75",
+    "9.50",
+    "Si",
+    "Al Hilal SFC Ganará dejando su Portería a Cero",
+    "Antes",
+    "4.20",
+    "4.50",
+    "Al-Nassr Riyadh - Ganador (1X2)",
+    "+de 3.5 - Goles Totales - Más/Menos",
+    "Cristiano Ronaldo - Goleador Cualquier Momento",
+    "Cuota Mejorada",
+    "Antes",
+    "8.50",
+    "9.50",
+    "Al Hilal SFC - Ganador (1X2)",
+    "Ollie Watkins - Goleador Cualquier Momento",
+    "Gabriel Martinelli - Goleador Cualquier Momento",
+    "Cuota Mejorada",
+    "Antes",
+    "7.00",
+    "8.00",
+    "Al Hilal SFC - Ganador (1X2)",
+    "+de 3.5 - Goles Totales - Más/Menos",
+    "Ollie Watkins - Goleador Cualquier Momento",
+    "Cuota Mejorada",
+    "Antes",
+    "5.50",
+    "6.25",
+    "Leeds United",
+    "v",
+    "Everton FC",
+    "1 ene, 21:00",
+    "Everton FC o Empate y Si",
+    "Doble Oportunidad y Ambos Marcan",
+    "Antes",
+    "3.30",
+    "3.50",
+    "Lukas Nmecha",
+    "Goleador Cualquier Momento",
+    "Antes",
+    "2.50",
+    "2.70",
+    "1 - 0",
+    "1ª Mitad - Marcador Exacto",
+    "Antes",
+    "3.40",
+    "3.60",
+    "Leeds United - Ganador (1X2)",
+    "Dominic Calvert-Lewin - Goleador Cualquier Momento",
+    "Lukas Nmecha - Goleador Cualquier Momento",
+    "Cuota Mejorada",
+    "Antes",
+    "5.25",
+    "6.00",
+    "Leeds United - 1ª Mitad - Ganador",
+    "+de 4.5 - 1ª Mitad - Corners - Más/Menos",
+    "Noah Okafor - Goleador Cualquier Momento",
+    "Cuota Mejorada",
+    "Antes",
+    "8.00",
+    "9.00",
+    "Si - Ambos Marcan",
+    "+de 5.5 - Leeds United Corners - Más/Menos",
+    "+de 3.5 - Everton FC Corners - Más/Menos",
+    "Cuota Mejorada",
+    "Antes",
+    "6.25",
+    "7.00",
     "Volver al inicio",
     "Boleto (0)",
     "Mis Apuestas (0)",
