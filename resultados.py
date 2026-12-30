@@ -196,8 +196,9 @@ for fid, ks in pend.items():
         r.pop("motivo", None)
         r["estado"] = "ganada" if gana else "perdida"
         r["resuelta"] = ahora.isoformat(timespec="minutes")
-# Picks de remates ya resueltos sin los bloqueados: el resultado con el dato completo se apunta APARTE. El original no se toca.
-corr = {"revisados": 0, "distintos": 0}
+# Picks de remates ya resueltos sin contar los bloqueados: se corrigen con el dato completo de TheStatsAPI (pedido por el
+# usuario el 30/12/2026). Lo que habia antes se conserva en valorAF y estadoAF.
+corr = {"revisados": 0, "valor": 0, "estado": 0}
 for r in sel.values():
     if r.get("tipo") != "jugador" or r.get("mercado") != "shots" or r["estado"] not in ("ganada", "perdida") or r.get("pid") is None:
         continue
@@ -208,10 +209,16 @@ for r in sel.values():
     real = x["j"].get(str(r["pid"]))
     if real is None or real == r["valor"]:
         continue
-    r["valorReal"] = real
-    r["estadoReal"] = "ganada" if real >= r["linea"] else "perdida"
-    corr["distintos"] += r["estadoReal"] != r["estado"]
-print("DIAG remates picks: comprobados con el dato completo %(revisados)d | cambiarian de resultado %(distintos)d (solo apuntado aparte)" % corr)
+    r.setdefault("valorAF", r["valor"])
+    r["valor"] = real
+    corr["valor"] += 1
+    bueno = "ganada" if real >= r["linea"] else "perdida"
+    if bueno != r["estado"]:
+        r.setdefault("estadoAF", r["estado"])
+        print("CORREGIDO:", r["inicio"][:10], r["suceso"], "|", r["estado"], "->", bueno, "| remates", r["valorAF"], "->", real)
+        r["estado"] = bueno
+        corr["estado"] += 1
+print("DIAG remates picks: comprobados con el dato completo %(revisados)d | remates corregidos %(valor)d | cambian de resultado %(estado)d" % corr)
 json.dump(H, open(FH, "w"), ensure_ascii=False)
 cuenta = {}
 for r in sel.values():
