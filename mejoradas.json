@@ -1,5 +1,5 @@
 {
- "ts": 1798647881.842982,
+ "ts": 1798649081.0115566,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -98,9 +98,9 @@
     },
     {
      "linea": 175,
-     "antes": 3.1,
-     "nueva": 3.4,
-     "subida": 0.0968
+     "antes": 3.0,
+     "nueva": 3.35,
+     "subida": 0.1167
     },
     {
      "linea": 180,
@@ -176,9 +176,9 @@
     },
     {
      "linea": 261,
-     "antes": 2.78,
-     "nueva": 2.95,
-     "subida": 0.0612
+     "antes": 2.82,
+     "nueva": 3.0,
+     "subida": 0.0638
     },
     {
      "linea": 271,
@@ -200,7 +200,7 @@
     }
    ],
    "texto": [
-    "La ludopatía es un riesgo del juego",
+    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "APUESTAS",
     "CASINO",
@@ -376,8 +376,8 @@
     "Melbourne City / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "3.10",
-    "3.40",
+    "3.00",
+    "3.35",
     "Emiliano Marcondes Camargo Hansen",
     "Marca en cualquier momento",
     "Antes",
@@ -462,8 +462,8 @@
     "Golden State Warriors",
     "1ª Mitad - Ganador",
     "Antes",
-    "2.78",
-    "2.95",
+    "2.82",
+    "3.00",
     "FÚTBOL AMERICANO",
     "Baltimore Ravens",
     "@",
@@ -1123,9 +1123,9 @@
     },
     {
      "linea": 124,
-     "antes": 2.85,
-     "nueva": 3.05,
-     "subida": 0.0702
+     "antes": 2.95,
+     "nueva": 3.2,
+     "subida": 0.0847
     },
     {
      "linea": 131,
@@ -1470,8 +1470,8 @@
     "Sunderland",
     "Ganará Alguna de las Dos Mitades",
     "Antes",
-    "2.85",
-    "3.05",
+    "2.95",
+    "3.20",
     "Man. United - 1ª Mitad - Ganador",
     "+de 4.5 - 1ª Mitad - Corners - Más/Menos",
     "Bruno Fernandes - Goleador Cualquier Momento",
