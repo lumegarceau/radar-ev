@@ -1,5 +1,5 @@
 {
- "ts": 1798633484.295223,
+ "ts": 1798634715.0574725,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -7,193 +7,193 @@
    "http": 200,
    "cuotas": [
     {
-     "linea": 72,
+     "linea": 71,
      "antes": 2.375,
      "nueva": 2.6,
      "subida": 0.0947
     },
     {
-     "linea": 81,
+     "linea": 80,
      "antes": 3.7,
      "nueva": 3.95,
      "subida": 0.0676
     },
     {
-     "linea": 90,
+     "linea": 89,
      "antes": 3.5,
      "nueva": 3.75,
      "subida": 0.0714
     },
     {
-     "linea": 95,
+     "linea": 94,
      "antes": 2.3,
      "nueva": 2.5,
      "subida": 0.087
     },
     {
-     "linea": 100,
+     "linea": 99,
      "antes": 2.625,
      "nueva": 2.85,
      "subida": 0.0857
     },
     {
-     "linea": 105,
+     "linea": 104,
      "antes": 3.75,
      "nueva": 4.0,
      "subida": 0.0667
     },
     {
-     "linea": 114,
+     "linea": 113,
      "antes": 3.2,
      "nueva": 3.45,
      "subida": 0.0781
     },
     {
-     "linea": 119,
+     "linea": 118,
      "antes": 2.6,
      "nueva": 2.8,
      "subida": 0.0769
     },
     {
-     "linea": 128,
+     "linea": 127,
      "antes": 3.65,
      "nueva": 3.9,
      "subida": 0.0685
     },
     {
-     "linea": 137,
-     "antes": 3.5,
-     "nueva": 3.75,
-     "subida": 0.0714
+     "linea": 136,
+     "antes": 3.45,
+     "nueva": 3.7,
+     "subida": 0.0725
     },
     {
-     "linea": 142,
+     "linea": 141,
      "antes": 2.0,
      "nueva": 2.25,
      "subida": 0.125
     },
     {
-     "linea": 147,
+     "linea": 146,
      "antes": 2.375,
      "nueva": 2.6,
      "subida": 0.0947
     },
     {
-     "linea": 152,
+     "linea": 151,
      "antes": 3.5,
      "nueva": 3.75,
      "subida": 0.0714
     },
     {
-     "linea": 161,
+     "linea": 160,
      "antes": 4.2,
      "nueva": 5.25,
      "subida": 0.25
     },
     {
-     "linea": 166,
+     "linea": 165,
      "antes": 2.95,
      "nueva": 3.3,
      "subida": 0.1186
     },
     {
-     "linea": 175,
+     "linea": 174,
      "antes": 3.0,
      "nueva": 3.35,
      "subida": 0.1167
     },
     {
-     "linea": 180,
+     "linea": 179,
      "antes": 2.8,
      "nueva": 3.0,
      "subida": 0.0714
     },
     {
-     "linea": 189,
+     "linea": 188,
      "antes": 3.3,
      "nueva": 3.55,
      "subida": 0.0758
     },
     {
-     "linea": 194,
+     "linea": 193,
      "antes": 2.3,
      "nueva": 2.5,
      "subida": 0.087
     },
     {
-     "linea": 204,
+     "linea": 203,
      "antes": 2.42,
      "nueva": 2.6,
      "subida": 0.0744
     },
     {
-     "linea": 209,
+     "linea": 208,
      "antes": 2.94,
      "nueva": 3.1,
      "subida": 0.0544
     },
     {
-     "linea": 218,
+     "linea": 217,
      "antes": 2.15,
      "nueva": 2.35,
      "subida": 0.093
     },
     {
-     "linea": 223,
+     "linea": 222,
      "antes": 2.44,
      "nueva": 2.6,
      "subida": 0.0656
     },
     {
-     "linea": 232,
-     "antes": 3.8,
-     "nueva": 4.0,
-     "subida": 0.0526
+     "linea": 231,
+     "antes": 3.7,
+     "nueva": 3.9,
+     "subida": 0.0541
     },
     {
-     "linea": 237,
+     "linea": 236,
      "antes": 2.12,
      "nueva": 2.3,
      "subida": 0.0849
     },
     {
-     "linea": 242,
+     "linea": 241,
      "antes": 2.1,
      "nueva": 2.3,
      "subida": 0.0952
     },
     {
-     "linea": 251,
+     "linea": 250,
      "antes": 1.95,
      "nueva": 2.15,
      "subida": 0.1026
     },
     {
-     "linea": 256,
+     "linea": 255,
      "antes": 6.6,
      "nueva": 7.0,
      "subida": 0.0606
     },
     {
-     "linea": 261,
-     "antes": 2.7,
-     "nueva": 2.9,
-     "subida": 0.0741
+     "linea": 260,
+     "antes": 2.68,
+     "nueva": 2.875,
+     "subida": 0.0728
     },
     {
-     "linea": 271,
+     "linea": 270,
      "antes": 2.0,
      "nueva": 2.25,
      "subida": 0.125
     },
     {
-     "linea": 276,
+     "linea": 275,
      "antes": 5.5,
      "nueva": 7.0,
      "subida": 0.2727
     },
     {
-     "linea": 281,
+     "linea": 280,
      "antes": 2.1,
      "nueva": 2.35,
      "subida": 0.119
@@ -207,8 +207,7 @@
     "PROMOS",
     "VERSUS CLUB",
     "LOCALES",
-    "ENTRAR",
-    "REGÍSTRATE",
+    "Entrar Regístrate",
     "Apuestas deportivas",
     "En Vivo",
     "Fútbol",
@@ -338,8 +337,8 @@
     "Liverpool / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "3.50",
-    "3.75",
+    "3.45",
+    "3.70",
     "Alexander Isak",
     "Marca en cualquier momento",
     "Antes",
@@ -433,8 +432,8 @@
     "Sí",
     "LeBron James Double-Double",
     "Antes",
-    "3.80",
-    "4.00",
+    "3.70",
+    "3.90",
     "Philadelphia 76ers",
     "1º Cuarto - Ganador",
     "Antes",
@@ -462,8 +461,8 @@
     "Golden State Warriors",
     "1ª Mitad - Ganador",
     "Antes",
-    "2.70",
-    "2.90",
+    "2.68",
+    "2.875",
     "FÚTBOL AMERICANO",
     "Baltimore Ravens",
     "@",
@@ -484,60 +483,36 @@
     "Antes",
     "2.10",
     "2.35",
+    "Volver al inicio",
     "Boleto de Apuesta (0)",
     "Mis apuestas (0)",
     "Su boleto de apuesta está vacío",
-    "ENCUENTRA TU LOCAL",
-    "MÁS CERCANO",
-    "Deposita y retira",
+    "Encuentra tu local",
+    "más cercano Deposita y retira",
     "en efectivo con",
     "Más de 1.500 puntos",
     "de venta en toda",
     "España",
-    "VER LOCALES",
-    "MÉTODOS DE PAGO",
-    "DESCARGA LA APP",
-    "MÁRCATE UN FOLLOW",
+    "Ver locales",
+    "Métodos de pago",
+    "Descarga la app",
+    "Márcate un follow",
     "VERSUS opera en España bajo Versus Online, S.A., sociedad homologada por la Dirección General de la Ordenación del Juego y con licencia singular para apuestas deportivas de contrapartida, apuestas hípicas de contrapartida, otras apuestas de contrapartida, máquinas de azar, ruleta y blackjack; y con domicilio en Marqués de Montemar, 17 Edificio \"Jazmín\" 52006 Melilla, España. Juego autorizado por la regulación española.",
-    "SOBRE VERSUS",
-    "Apuestas Deportivas",
-    "Apuestas en Live",
-    "Casino",
-    "Ruleta en vivo",
-    "Blackjack",
-    "Slots",
-    "Jackpots",
-    "REGLAS DE APUESTAS",
-    "Reglas de Apuestas Deportivas",
-    "Reglas de Apuestas Locales Físicos",
-    "Reglas de Máquinas de Azar",
-    "Reglas de Ruletas",
-    "Reglas de BlackJack",
-    "Apuestas de fútbol",
-    "Streaming fútbol",
-    "LEGAL",
-    "Terminos y Condiciones Generales",
-    "T&C Bonificaciones",
-    "Aviso legal",
-    "Privacidad y Confidencialidad",
-    "Política y Configuración de Cookies",
-    "Juego más seguro",
-    "Juego autorizado",
-    "AYUDA",
-    "Centro de ayuda",
-    "Métodos de depósito",
-    "Métodos de retirada",
-    "Afiliados",
-    "Contacto",
-    "RTP Máquinas de Azar",
-    "Accesibilidad",
-    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
+    "Sobre VERSUS",
+    "Apuestas Deportivas Apuestas en Live Casino Ruleta en vivo Blackjack Slots Jackpots",
+    "Reglas de apuestas",
+    "Reglas de Apuestas Deportivas Reglas de Apuestas Locales Físicos Reglas de Máquinas de Azar Reglas de Ruletas Reglas de BlackJack Apuestas de fútbol Streaming fútbol",
+    "Legal",
+    "Terminos y Condiciones Generales T&C Bonificaciones Aviso legal Privacidad y Confidencialidad Política y Configuración de Cookies Juego más seguro Juego autorizado",
+    "Ayuda",
+    "Centro de ayuda Métodos de depósito Métodos de retirada Afiliados Contacto RTP Máquinas de Azar Accesibilidad",
+    "La probabilidad de ser un jugador que pierde dinero es del 75 %",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "© 2026 VERSUS — Todos los derechos reservados",
     "Utilizamos cookies propias y de terceros para garantizar el funcionamiento básico del sitio, medir la audiencia, mejorar la experiencia de usuario y mostrar publicidad personalizada, en función de tu consentimiento. Puedes aceptar todas las cookies, rechazarlas todas excepto las necesarias para el funcionamiento básico del sitio, o configurar y guardar tu selección por categorías en cualquier momento. Las cookies funcionales son siempre necesarias y no pueden desactivarse. Para más información consulta nuestra política de cookies.",
-    "ACEPTAR TODO",
-    "RECHAZAR TODO",
-    "CONFIGURAR",
+    "Aceptar todo",
+    "Rechazar todo",
+    "Configurar",
     "+"
    ]
   },
@@ -560,9 +535,9 @@
     },
     {
      "linea": 78,
-     "antes": 2.95,
-     "nueva": 3.2,
-     "subida": 0.0847
+     "antes": 2.9,
+     "nueva": 3.1,
+     "subida": 0.069
     },
     {
      "linea": 85,
@@ -584,21 +559,21 @@
     },
     {
      "linea": 108,
-     "antes": 3.2,
-     "nueva": 3.5,
-     "subida": 0.0938
+     "antes": 3.25,
+     "nueva": 3.55,
+     "subida": 0.0923
     },
     {
      "linea": 113,
-     "antes": 2.3,
-     "nueva": 2.55,
-     "subida": 0.1087
+     "antes": 2.25,
+     "nueva": 2.5,
+     "subida": 0.1111
     },
     {
      "linea": 118,
-     "antes": 2.75,
-     "nueva": 2.95,
-     "subida": 0.0727
+     "antes": 2.7,
+     "nueva": 2.9,
+     "subida": 0.0741
     },
     {
      "linea": 125,
@@ -608,15 +583,15 @@
     },
     {
      "linea": 132,
-     "antes": 5.5,
+     "antes": 5.75,
      "nueva": 6.0,
-     "subida": 0.0909
+     "subida": 0.0435
     },
     {
      "linea": 139,
-     "antes": 5.75,
+     "antes": 5.5,
      "nueva": 6.25,
-     "subida": 0.087
+     "subida": 0.1364
     },
     {
      "linea": 148,
@@ -789,8 +764,8 @@
     "Fulham",
     "Gana Cualquier Mitad",
     "Antes",
-    "2.95",
-    "3.20",
+    "2.90",
+    "3.10",
     "Arsenal - Resultado Final",
     "Viktor Gyokeres - Goleador en cualquier momento",
     "Kai Havertz - (1 o +) Tiros a Puerta Totales",
@@ -819,18 +794,18 @@
     "Sunderland / Empate y Más de 1.5",
     "Doble Oportunidad y Goles Totales Más/Menos",
     "Antes",
-    "3.20",
-    "3.50",
+    "3.25",
+    "3.55",
     "Bruno Fernandes",
     "Goleador en cualquier momento",
     "Antes",
-    "2.30",
-    "2.55",
+    "2.25",
+    "2.50",
     "Man. United",
     "Victoria Sin Encajar Gol",
     "Antes",
-    "2.75",
-    "2.95",
+    "2.70",
+    "2.90",
     "Man. United - Resultado Final",
     "Bryan Mbeumo - Goleador en cualquier momento",
     "Bruno Fernandes - (1 o +) Tiros a Puerta Totales",
@@ -843,14 +818,14 @@
     "Enzo Le Fee - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "5.50",
+    "5.75",
     "6.00",
     "Man. United - Gana Ambas Mitades",
     "Marcus Rashford - (1 o +) Tiros a Puerta Totales",
     "Bruno Fernandes - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "5.75",
+    "5.50",
     "6.25",
     "Aston Villa",
     "v",
@@ -1022,9 +997,9 @@
     },
     {
      "linea": 97,
-     "antes": 6.25,
-     "nueva": 7.25,
-     "subida": 0.16
+     "antes": 6.5,
+     "nueva": 7.5,
+     "subida": 0.1538
     },
     {
      "linea": 105,
@@ -1046,21 +1021,21 @@
     },
     {
      "linea": 124,
-     "antes": 2.8,
-     "nueva": 3.0,
-     "subida": 0.0714
+     "antes": 2.85,
+     "nueva": 3.05,
+     "subida": 0.0702
     },
     {
      "linea": 131,
-     "antes": 7.0,
-     "nueva": 8.0,
-     "subida": 0.1429
-    },
-    {
-     "linea": 138,
      "antes": 6.5,
      "nueva": 7.5,
      "subida": 0.1538
+    },
+    {
+     "linea": 138,
+     "antes": 7.0,
+     "nueva": 8.0,
+     "subida": 0.1429
     },
     {
      "linea": 145,
@@ -1118,9 +1093,9 @@
     },
     {
      "linea": 205,
-     "antes": 2.75,
-     "nueva": 2.95,
-     "subida": 0.0727
+     "antes": 2.7,
+     "nueva": 2.9,
+     "subida": 0.0741
     },
     {
      "linea": 210,
@@ -1366,8 +1341,8 @@
     "Kai Havertz - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "6.25",
-    "7.25",
+    "6.50",
+    "7.50",
     "Kai Havertz - (1 o +) Tiros a Puerta Totales",
     "Viktor Gyokeres - (1 o +) Tiros a Puerta Totales",
     "Mikel Merino - (1 o +) Tiros a Puerta Totales",
@@ -1393,22 +1368,22 @@
     "Sunderland",
     "Ganará Alguna de las Dos Mitades",
     "Antes",
-    "2.80",
-    "3.00",
+    "2.85",
+    "3.05",
     "Man. United - 1ª Mitad - Ganador",
     "+de 4.5 - 1ª Mitad - Corners - Más/Menos",
     "Bruno Fernandes - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "7.00",
-    "8.00",
+    "6.50",
+    "7.50",
     "Man. United - Ganador (1X2)",
     "Joshua Zirkzee - Goleador Cualquier Momento",
     "Bryan Mbeumo - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "6.50",
-    "7.50",
+    "7.00",
+    "8.00",
     "Bruno Fernandes - (1 o +) Tiros a Puerta Totales",
     "Bryan Mbeumo - (1 o +) Tiros a Puerta Totales",
     "Wilson Isidor - (1 o +) Tiros a Puerta Totales",
@@ -1474,8 +1449,8 @@
     "Cole Palmer",
     "Goleador Cualquier Momento",
     "Antes",
-    "2.75",
-    "2.95",
+    "2.70",
+    "2.90",
     "X / 2",
     "Mitad/Final del partido",
     "Antes",
