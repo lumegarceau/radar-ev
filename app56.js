@@ -23,10 +23,18 @@
     });
     return d;
   }
-  // Cuotas atípicas: solo las de StatsHub que siguen cumpliendo el filtro (o que ya han empezado)
+  // ¿Entró cumpliendo el filtro de Luis? 70 % de acierto esta temporada (7 partidos o más) y en casa o fuera (3 o más).
+  // Desde el 28/12 a las 15:31 solo se publican las que lo cumplen; de las anteriores se mira con sus datos guardados.
+  var DESDE=Date.parse("2026-12-28T15:31:00+01:00");
+  function llega(a,min){var x=String((a||[])[0]||"").split("/");return +x[1]>=min&&x[0]/x[1]>=0.7}
+  function paso(r){
+    var h=r.sh||{},t=Date.parse((r.primera||{}).t);
+    return t>=DESDE||(llega(h.temp,7)&&llega(h.sede,3));
+  }
+  // Atípicas: las que entraron con el filtro y lo siguen cumpliendo (o ya han empezado)
   function atipicas(){
     var d={};
-    Object.keys(B.d.sel).forEach(function(k){var r=B.d.sel[k];if(!r.filtro||Date.parse(r.inicio)<=Date.now())d[k]=copia(k)});
+    Object.keys(B.d.sel).forEach(function(k){var r=B.d.sel[k];if(paso(r)&&(!r.filtro||Date.parse(r.inicio)<=Date.now()))d[k]=copia(k)});
     return d;
   }
   // pinta una pantalla con otra lista de datos y deja todo como estaba
