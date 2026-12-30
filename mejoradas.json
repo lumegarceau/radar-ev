@@ -1,5 +1,5 @@
 {
- "ts": 1798644275.5091352,
+ "ts": 1798645476.6376543,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -122,9 +122,9 @@
     },
     {
      "linea": 204,
-     "antes": 2.4,
-     "nueva": 2.6,
-     "subida": 0.0833
+     "antes": 2.36,
+     "nueva": 2.5,
+     "subida": 0.0593
     },
     {
      "linea": 209,
@@ -146,9 +146,9 @@
     },
     {
      "linea": 232,
-     "antes": 3.55,
-     "nueva": 3.75,
-     "subida": 0.0563
+     "antes": 3.5,
+     "nueva": 3.7,
+     "subida": 0.0571
     },
     {
      "linea": 237,
@@ -170,9 +170,9 @@
     },
     {
      "linea": 256,
-     "antes": 6.25,
-     "nueva": 6.5,
-     "subida": 0.04
+     "antes": 6.2,
+     "nueva": 6.25,
+     "subida": 0.0081
     },
     {
      "linea": 261,
@@ -405,8 +405,8 @@
     "Sí",
     "Jayson Tatum Double-Double",
     "Antes",
-    "2.40",
-    "2.60",
+    "2.36",
+    "2.50",
     "Chicago Bulls",
     "1º Cuarto - Ganador",
     "Antes",
@@ -433,8 +433,8 @@
     "Sí",
     "LeBron James Double-Double",
     "Antes",
-    "3.55",
-    "3.75",
+    "3.50",
+    "3.70",
     "Philadelphia 76ers",
     "1º Cuarto - Ganador",
     "Antes",
@@ -457,8 +457,8 @@
     "Sí",
     "Alperen Sengun Triple-Double",
     "Antes",
+    "6.20",
     "6.25",
-    "6.50",
     "Golden State Warriors",
     "1ª Mitad - Ganador",
     "Antes",
@@ -1315,9 +1315,9 @@
     },
     {
      "linea": 336,
-     "antes": 2.5,
-     "nueva": 2.7,
-     "subida": 0.08
+     "antes": 2.55,
+     "nueva": 2.75,
+     "subida": 0.0784
     },
     {
      "linea": 341,
@@ -1333,9 +1333,9 @@
     },
     {
      "linea": 355,
-     "antes": 8.0,
-     "nueva": 9.0,
-     "subida": 0.125
+     "antes": 8.5,
+     "nueva": 9.5,
+     "subida": 0.1176
     },
     {
      "linea": 362,
@@ -1682,8 +1682,8 @@
     "Lukas Nmecha",
     "Goleador Cualquier Momento",
     "Antes",
-    "2.50",
-    "2.70",
+    "2.55",
+    "2.75",
     "1 - 0",
     "1ª Mitad - Marcador Exacto",
     "Antes",
@@ -1701,8 +1701,8 @@
     "Noah Okafor - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "8.00",
-    "9.00",
+    "8.50",
+    "9.50",
     "Si - Ambos Marcan",
     "+de 5.5 - Leeds United Corners - Más/Menos",
     "+de 3.5 - Everton FC Corners - Más/Menos",
