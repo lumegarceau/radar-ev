@@ -1,5 +1,5 @@
 {
- "ts": 1798629879.47535,
+ "ts": 1798631079.63224,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -44,9 +44,9 @@
     },
     {
      "linea": 114,
-     "antes": 3.1,
-     "nueva": 3.4,
-     "subida": 0.0968
+     "antes": 3.2,
+     "nueva": 3.45,
+     "subida": 0.0781
     },
     {
      "linea": 119,
@@ -62,9 +62,9 @@
     },
     {
      "linea": 137,
-     "antes": 3.45,
-     "nueva": 3.7,
-     "subida": 0.0725
+     "antes": 3.5,
+     "nueva": 3.75,
+     "subida": 0.0714
     },
     {
      "linea": 142,
@@ -164,24 +164,36 @@
     },
     {
      "linea": 251,
+     "antes": 1.95,
+     "nueva": 2.15,
+     "subida": 0.1026
+    },
+    {
+     "linea": 256,
+     "antes": 6.75,
+     "nueva": 7.0,
+     "subida": 0.037
+    },
+    {
+     "linea": 261,
      "antes": 2.7,
      "nueva": 2.9,
      "subida": 0.0741
     },
     {
-     "linea": 261,
+     "linea": 271,
      "antes": 2.0,
      "nueva": 2.25,
      "subida": 0.125
     },
     {
-     "linea": 266,
+     "linea": 276,
      "antes": 5.5,
      "nueva": 7.0,
      "subida": 0.2727
     },
     {
-     "linea": 271,
+     "linea": 281,
      "antes": 2.1,
      "nueva": 2.35,
      "subida": 0.119
@@ -303,8 +315,8 @@
     "Manchester United / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "3.10",
-    "3.40",
+    "3.20",
+    "3.45",
     "Marcus Rashford",
     "Marca en cualquier momento",
     "Antes",
@@ -326,8 +338,8 @@
     "Liverpool / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "3.45",
-    "3.70",
+    "3.50",
+    "3.75",
     "Alexander Isak",
     "Marca en cualquier momento",
     "Antes",
@@ -437,6 +449,16 @@
     "@",
     "Golden State Warriors",
     "Mañana, 4:00",
+    "Más de 4.5",
+    "Kevin Durant Total Asistencias 4.5",
+    "Antes",
+    "1.95",
+    "2.15",
+    "Sí",
+    "Alperen Sengun Triple-Double",
+    "Antes",
+    "6.75",
+    "7.00",
     "Golden State Warriors",
     "1ª Mitad - Ganador",
     "Antes",
@@ -509,7 +531,7 @@
     "Contacto",
     "RTP Máquinas de Azar",
     "Accesibilidad",
-    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
+    "La probabilidad de ser un jugador que pierde dinero es del 75 %",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "© 2026 VERSUS — Todos los derechos reservados",
     "Utilizamos cookies propias y de terceros para garantizar el funcionamiento básico del sitio, medir la audiencia, mejorar la experiencia de usuario y mostrar publicidad personalizada, en función de tu consentimiento. Puedes aceptar todas las cookies, rechazarlas todas excepto las necesarias para el funcionamiento básico del sitio, o configurar y guardar tu selección por categorías en cualquier momento. Las cookies funcionales son siempre necesarias y no pueden desactivarse. Para más información consulta nuestra política de cookies.",
@@ -538,9 +560,9 @@
     },
     {
      "linea": 78,
-     "antes": 2.9,
-     "nueva": 3.1,
-     "subida": 0.069
+     "antes": 2.95,
+     "nueva": 3.2,
+     "subida": 0.0847
     },
     {
      "linea": 85,
@@ -562,9 +584,9 @@
     },
     {
      "linea": 108,
-     "antes": 3.1,
-     "nueva": 3.45,
-     "subida": 0.1129
+     "antes": 3.2,
+     "nueva": 3.5,
+     "subida": 0.0938
     },
     {
      "linea": 113,
@@ -574,9 +596,9 @@
     },
     {
      "linea": 118,
-     "antes": 2.8,
-     "nueva": 3.0,
-     "subida": 0.0714
+     "antes": 2.75,
+     "nueva": 2.95,
+     "subida": 0.0727
     },
     {
      "linea": 125,
@@ -598,9 +620,9 @@
     },
     {
      "linea": 148,
-     "antes": 3.0,
-     "nueva": 3.4,
-     "subida": 0.1333
+     "antes": 3.1,
+     "nueva": 3.45,
+     "subida": 0.1129
     },
     {
      "linea": 153,
@@ -767,8 +789,8 @@
     "Fulham",
     "Gana Cualquier Mitad",
     "Antes",
-    "2.90",
-    "3.10",
+    "2.95",
+    "3.20",
     "Arsenal - Resultado Final",
     "Viktor Gyokeres - Goleador en cualquier momento",
     "Kai Havertz - (1 o +) Tiros a Puerta Totales",
@@ -797,8 +819,8 @@
     "Sunderland / Empate y Más de 1.5",
     "Doble Oportunidad y Goles Totales Más/Menos",
     "Antes",
-    "3.10",
-    "3.45",
+    "3.20",
+    "3.50",
     "Bruno Fernandes",
     "Goleador en cualquier momento",
     "Antes",
@@ -807,8 +829,8 @@
     "Man. United",
     "Victoria Sin Encajar Gol",
     "Antes",
-    "2.80",
-    "3.00",
+    "2.75",
+    "2.95",
     "Man. United - Resultado Final",
     "Bryan Mbeumo - Goleador en cualquier momento",
     "Bruno Fernandes - (1 o +) Tiros a Puerta Totales",
@@ -837,8 +859,8 @@
     "Aston Villa y Más de 2.5",
     "Resultado Final y Goles Totales Más/Menos",
     "Antes",
-    "3.00",
-    "3.40",
+    "3.10",
+    "3.45",
     "Alexander Isak",
     "Próximo Jugador en Marcar (Gol 1)",
     "Antes",
@@ -994,9 +1016,9 @@
     },
     {
      "linea": 90,
-     "antes": 8.5,
-     "nueva": 9.5,
-     "subida": 0.1176
+     "antes": 8.0,
+     "nueva": 9.0,
+     "subida": 0.125
     },
     {
      "linea": 97,
@@ -1024,9 +1046,9 @@
     },
     {
      "linea": 124,
-     "antes": 2.75,
-     "nueva": 2.95,
-     "subida": 0.0727
+     "antes": 2.8,
+     "nueva": 3.0,
+     "subida": 0.0714
     },
     {
      "linea": 131,
@@ -1036,9 +1058,9 @@
     },
     {
      "linea": 138,
-     "antes": 7.0,
-     "nueva": 8.0,
-     "subida": 0.1429
+     "antes": 6.5,
+     "nueva": 7.5,
+     "subida": 0.1538
     },
     {
      "linea": 145,
@@ -1054,9 +1076,9 @@
     },
     {
      "linea": 159,
-     "antes": 3.4,
-     "nueva": 3.9,
-     "subida": 0.1471
+     "antes": 3.5,
+     "nueva": 4.0,
+     "subida": 0.1429
     },
     {
      "linea": 164,
@@ -1078,9 +1100,9 @@
     },
     {
      "linea": 181,
-     "antes": 5.0,
-     "nueva": 5.75,
-     "subida": 0.15
+     "antes": 4.75,
+     "nueva": 5.5,
+     "subida": 0.1579
     },
     {
      "linea": 188,
@@ -1126,9 +1148,9 @@
     },
     {
      "linea": 234,
-     "antes": 5.75,
-     "nueva": 6.5,
-     "subida": 0.1304
+     "antes": 6.0,
+     "nueva": 6.75,
+     "subida": 0.125
     },
     {
      "linea": 242,
@@ -1198,9 +1220,9 @@
     },
     {
      "linea": 315,
-     "antes": 7.0,
-     "nueva": 8.0,
-     "subida": 0.1429
+     "antes": 7.5,
+     "nueva": 8.5,
+     "subida": 0.1333
     },
     {
      "linea": 322,
@@ -1337,8 +1359,8 @@
     "Bukayo Saka - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "8.50",
-    "9.50",
+    "8.00",
+    "9.00",
     "Arsenal FC - Ganador (1X2)",
     "Viktor Gyokeres - Goleador Cualquier Momento",
     "Kai Havertz - Goleador Cualquier Momento",
@@ -1371,8 +1393,8 @@
     "Sunderland",
     "Ganará Alguna de las Dos Mitades",
     "Antes",
-    "2.75",
-    "2.95",
+    "2.80",
+    "3.00",
     "Man. United - 1ª Mitad - Ganador",
     "+de 4.5 - 1ª Mitad - Corners - Más/Menos",
     "Bruno Fernandes - Goleador Cualquier Momento",
@@ -1385,8 +1407,8 @@
     "Bryan Mbeumo - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "7.00",
-    "8.00",
+    "6.50",
+    "7.50",
     "Bruno Fernandes - (1 o +) Tiros a Puerta Totales",
     "Bryan Mbeumo - (1 o +) Tiros a Puerta Totales",
     "Wilson Isidor - (1 o +) Tiros a Puerta Totales",
@@ -1406,8 +1428,8 @@
     "Bradley Barcola",
     "Goleador Cualquier Momento",
     "Antes",
-    "3.40",
-    "3.90",
+    "3.50",
+    "4.00",
     "Alexander Isak",
     "Tiros a Puerta (Tiros a Puerta 3)",
     "Antes",
@@ -1428,8 +1450,8 @@
     "Alexander Isak - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "5.00",
-    "5.75",
+    "4.75",
+    "5.50",
     "Liverpool - Ganador (1X2)",
     "Alexander Isak - Goleador Cualquier Momento",
     "Lewis Koumas - Goleador Cualquier Momento",
@@ -1481,8 +1503,8 @@
     "Cole Palmer - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "5.75",
-    "6.50",
+    "6.00",
+    "6.75",
     "Christian Walton - (2 o +) Paradas Totales",
     "Emiliano Martinez - (2 o +) Paradas Totales",
     "Pedro Neto - (1 o +) Tiros a Puerta Totales",
@@ -1562,8 +1584,8 @@
     "Gabriel Martinelli - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "7.00",
-    "8.00",
+    "7.50",
+    "8.50",
     "Al Hilal SFC - Ganador (1X2)",
     "+de 3.5 - Goles Totales - Más/Menos",
     "Ollie Watkins - Goleador Cualquier Momento",
