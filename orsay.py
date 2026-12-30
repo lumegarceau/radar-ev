@@ -26,6 +26,15 @@ def prom(h, campo):
     return (sum(v) / len(v), len(v)) if v else (None, 0)
 
 
+def veces(h, campo, n, side, local):
+    """Veces que se cumplio la linea: [ult. 20, ult. 10 en ese campo (casa o fuera)], como "aciertos/partidos".
+    campo: "pro" = los que hace el equipo; "contra" = los que le hacen. Solo partidos con el dato."""
+    v = [(x["local"], x[campo]["offsides"]) for x in h if "offsides" in x[campo]]
+    ok = lambda u: (u >= n) == (side == "over")
+    tot, sede = [u for _, u in v][-20:], [u for l, u in v if l == local][-10:]
+    return ["%d/%d" % (sum(map(ok, w)), len(w)) for w in (tot, sede)]
+
+
 def main(hist=None):
     hist = hist or rmodelo.historial
     cu = cargar("orsay_cuotas.json", None)
@@ -72,6 +81,8 @@ def main(hist=None):
                     "fixture": int(fx), "lid": m["lid"], "liga": m["liga"], "hora": m["hora"], "ts": m["ts"],
                     "local": m["local"], "visitante": m["visitante"], "hid": m["hid"], "aid": m["aid"],
                     "tid": tid, "equipo": nom, "lado": lado, "n": n, "sentido": side,
+                    "vp": veces(H(tid), "pro", n, side, lado == "local"),
+                    "vr": veces(H(rival), "contra", n, side, lado != "local"),
                     "propio": round(own, 2), "concede": round(conc, 2), "lam": round(lam, 2),
                     "prob": round(p, 4), "justa": round(1 / p, 2) if p > 0 else None,
                     "cuota": cuota, "casa": casa, "ev": round(p * cuota - 1, 4),

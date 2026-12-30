@@ -1,7 +1,7 @@
 // Ajustes › Alertas: avisos en el móvil cuando una selección alcanza el EV que elijas.
 (function(){
   var API="https://radar-push.lumegarceau.workers.dev";   // dirección del servidor de avisos (se rellena al desplegarlo)
-  var INFO="Recibe un aviso en este dispositivo cuando aparezca una selección con el EV, la cuota y la probabilidad que elijas.\nSolo avisa cuando una selección alcanza o supera tu EV por primera vez.\nSe comprueba al terminar cada pasada del radar, es decir, varias veces al día, no al instante. Las cuotas pueden cambiar.\nEs información, no una recomendación de apuesta. Solo para mayores de 18 años.";
+  var INFO="Recibe un aviso en este dispositivo cuando aparezca una selección con el EV, la cuota y la probabilidad que elijas.\nSolo avisa cuando una selección alcanza o supera tu EV por primera vez.\nTambién puedes recibir los errores de cuota y las atípicas de la pestaña Errores, cada uno con su casilla.\nSe comprueba al terminar cada pasada del radar, es decir, varias veces al día, no al instante. Las cuotas pueden cambiar.\nEs información, no una recomendación de apuesta. Solo para mayores de 18 años.";
   var abierto=false;
   function bd(){
     return new Promise(function(ok,ko){
@@ -56,6 +56,18 @@
       '<label>Cuota mínima<input id="al-c" inputmode="decimal" value="'+v(c.c)+'"></label>'+
       '<label>Prob. mínima (%)<input id="al-p" inputmode="decimal" value="'+v(c.p)+'"></label></div>';
   }
+  // Errores de cuota y atípicas: cada una con su interruptor (y, en los errores, la diferencia mínima con el resto de casas)
+  function erCampos(c){
+    var er=c&&c.er!==undefined?c.er:100,at=!!(c&&c.at);   // quien no lo ha tocado ya recibía los errores desde el 100 %
+    return '<div class="al-sb"><h4>Errores</h4><label class="al-ck"><input type="checkbox" id="al-eron"'+(er!==null?' checked':'')+'> Errores de cuota</label>'+
+      '<div class="al-f" style="margin:8px 0"><label style="grid-column:1/4">Que una casa pague más que el resto, como mínimo (%)<input id="al-er" inputmode="decimal" value="'+String(er===null?100:er).replace(".",",")+'"></label></div>'+
+      '<label class="al-ck"><input type="checkbox" id="al-aton"'+(at?' checked':'')+'> Atípicas</label>'+
+      '<p class="al-m">Un 100 % es el doble que el resto. Lo mínimo es 25 %: cuanto más bajo, más avisos. El EV, la cuota y la probabilidad de arriba no se aplican a estos avisos.</p></div>';
+  }
+  function erLeer(){
+    var on=document.getElementById("al-eron"),at=document.getElementById("al-aton");
+    return {er:on&&on.checked?Math.max(25,num("al-er",100)):null,at:!!(at&&at.checked)};
+  }
   // Surebets (pruebas, solo administrador): margen minimo y casas que se excluyen
   var SBX_DEF="";
   function sbAdmin(){return !!(window.CUENTA&&CUENTA.admin)}
@@ -88,7 +100,7 @@
     navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription()}).then(function(sub){
       return leer("cfg").then(function(cfg){
         var on=!!sub&&!!cfg&&Notification.permission==="granted";
-        cont.innerHTML=campos(on?cfg:null)+(sbAdmin()?sbCampos(on?cfg:null):'')+
+        cont.innerHTML=campos(on?cfg:null)+erCampos(on?cfg:null)+(sbAdmin()?sbCampos(on?cfg:null):'')+
           '<div class="al-b">'+
           (on?'<button type="button" class="ajp" onclick="AL37.guardar()">Guardar cambios</button><button type="button" onclick="AL37.probar()">Probar</button><button type="button" onclick="AL37.quitar()">Desactivar</button>'
              :'<button type="button" class="ajp" onclick="AL37.activar()">Activar alertas</button>')+
@@ -109,13 +121,13 @@
               return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(v.pub)});
             });
           }).then(function(sub){
-            var q=sbLeer();return post("/api/suscribir",{endpoint:sub.endpoint,ev:ev,c:c,p:p,s:q.s,x:q.x}).then(function(r){
+            var q=sbLeer(),z=erLeer();return post("/api/suscribir",{endpoint:sub.endpoint,ev:ev,c:c,p:p,s:q.s,x:q.x,r:z.er,a:z.at}).then(function(r){
               if(!r.ok)throw new Error("servidor");
               return fetch(API+"/api/alertas").then(function(x){return x.json()}).catch(function(){return {alertas:[]}});
             });
           }).then(function(d){
             var visto=(d.alertas||[]).reduce(function(m,a){return Math.max(m,a.ts||0)},0);
-            var q=sbLeer();return guardar("cfg",{api:API,ev:ev,c:c,p:p,sb:q.s==null?null:q.s,sx:q.x||"",visto:visto});
+            var q=sbLeer(),z=erLeer();return guardar("cfg",{api:API,ev:ev,c:c,p:p,er:z.er,at:z.at,sb:q.s==null?null:q.s,sx:q.x||"",visto:visto});
           }).then(function(){pinta()});
         });
       }).catch(function(){msg("No se han podido activar las alertas. Inténtalo de nuevo.")});
@@ -125,14 +137,15 @@
       if(ev<5){msg("El EV mínimo es 5 %.");return}
       navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription()}).then(function(sub){
         if(!sub)throw new Error("sin suscripción");
-        var q=sbLeer();
-        return post("/api/suscribir",{endpoint:sub.endpoint,ev:ev,c:c,p:p,s:q.s,x:q.x});
+        var q=sbLeer(),z=erLeer();
+        return post("/api/suscribir",{endpoint:sub.endpoint,ev:ev,c:c,p:p,s:q.s,x:q.x,r:z.er,a:z.at});
       }).then(function(r){
         if(!r.ok)throw new Error("servidor");
         return leer("cfg");
       }).then(function(cfg){
         cfg=cfg||{api:API};
         cfg.ev=ev;cfg.c=c;cfg.p=p;
+        var z=erLeer();cfg.er=z.er;cfg.at=z.at;
         if(sbAdmin()){var q=sbLeer();cfg.sb=q.s==null?null:q.s;cfg.sx=q.x||""}
         return guardar("cfg",cfg);
       }).then(function(){msg("Cambios guardados.");toast("✓ Cambios guardados correctamente")}).catch(function(){msg("No se han podido guardar los cambios.");toast("No se han podido guardar los cambios",1)});

@@ -95,7 +95,7 @@
   function faltan(){
     for(var i=0;i<B.length;i++){
       var ini=inicioDe(B[i]);
-      if((!ini||Date.now()<ini)&&!enRadar(B[i]))return true;
+      if((!ini||Date.now()<ini)&&!B[i].tipo&&!enRadar(B[i]))return true;
     }
     return false;
   }
@@ -110,12 +110,14 @@
   function tarjeta(a){
     var ini=inicioDe(a),cad=ini&&Date.now()>=ini,r=enRadar(a);
     var h='<div class="al8'+(a.leida?'':' no')+(cad?' cd':'')+'" data-k="'+esc(a.k)+'">';
-    h+='<div class="t"><span class="pt"></span><b>+'+coma(a.ev,1)+' % · '+esc(a.suceso)+'</b><em>'+hace(a.rec)+'</em></div>';
+    h+='<div class="t"><span class="pt"></span><b>'+(a.tipo==="at"?'Atípica':a.tipo==="err"?'Error de cuota +'+coma(a.dif,0)+' %':'+'+coma(a.ev,1)+' %')+' · '+esc(a.suceso)+'</b><em>'+hace(a.rec)+'</em></div>';
     h+='<small>'+esc(a.partido)+(a.hora?' · '+esc(a.hora):'')+'</small>';
     if(a.sb!=null)h+='<small>'+esc(a.casa)+(a.prev!=null?' · Antes +'+coma(a.prev,1)+' %':'')+'</small>';
+    else if(a.tipo)h+='<small>Cuota '+coma(a.cuota,2)+(a.casa?' en '+esc(a.casa):'')+'</small>';
     else h+='<small>Cuota '+coma(a.cuota,2)+(a.casa?' en '+esc(a.casa):'')+' · Prob. '+Math.round(a.prob)+' %'+(a.prev!=null?' · Antes +'+coma(a.prev,1)+' %':'')+'</small>';
     if(cad)h+='<span class="cad">Partido empezado</span>';
-    if(!cad&&!r)h+='<span class="cad">No aparece ahora en el Radar</span>';
+    if(!cad&&a.tipo)h+='<span class="cad">'+(a.tipo==="at"?'Está en Errores › Atípicas':'Está en la pestaña Errores')+'</span>';
+    else if(!cad&&!r)h+='<span class="cad">No aparece ahora en el Radar</span>';
     h+='<div class="ac">'+(r&&!cad?'<button type="button" class="p" data-a="ver">Ver en el Radar</button>':'')+'<button type="button" data-a="t">'+(a.leida?'Marcar como no leída':'Marcar como leída')+'</button></div></div>';
     return h;
   }
@@ -125,7 +127,7 @@
     var h='<h2 class="h2f">Alertas<button type="button" class="inf'+(INFO_ON?' on':'')+'" data-a="i" aria-label="Qué es esto: Alertas">i</button></h2>';
     if(INFO_ON)h+='<div class="infp">'+INFO.split("\n").map(function(p){return '<p>'+esc(p)+'</p>'}).join("")+'</div>';
     if(!B.length){
-      return h+'<div class="al8e">Aún no has recibido alertas en este dispositivo.<br>Actívalas en Ajustes y elige el EV mínimo que quieras.<br><button type="button" data-a="aj">Ir a Ajustes</button></div>';
+      return h+'<div class="al8e">Aún no has recibido alertas en este dispositivo.<br>Actívalas en Ajustes y elige qué avisos quieres recibir.<br><button type="button" data-a="aj">Ir a Ajustes</button></div>';
     }
     h+='<div class="al8f"><button type="button" class="'+(FILT==="todas"?'on':'')+'" data-a="f" data-f="todas">Todas</button><button type="button" class="'+(FILT==="no"?'on':'')+'" data-a="f" data-f="no">No leídas'+(n?' ('+n+')':'')+'</button>'+(n?'<button type="button" class="mt" data-a="todas">Marcar todas como leídas</button>':'')+'</div>';
     if(!L.length)h+='<div class="al8e">No tienes alertas sin leer.</div>';

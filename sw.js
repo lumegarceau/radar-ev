@@ -31,19 +31,25 @@ function coincide(a,c){
     var x=String(c.sx||"").split(",").filter(Boolean);
     return !(a.cs||[]).some(function(k){return x.indexOf(k)>=0});
   }
+  if(a.tipo==="at")return !!c.at;
+  if(a.tipo==="err"&&c.er!==undefined)return c.er!==null&&a.dif>=c.er&&(a.difa==null||a.difa<c.er);
   return a.ev>=c.ev&&a.cuota>=c.c&&a.prob>=c.p&&(a.prev===null||a.prev===undefined||a.prev<c.ev);
 }
 function esperar(ms){return new Promise(function(ok){setTimeout(ok,ms)})}
 function coma(x,d){return Number(x).toFixed(d).replace(".",",")}
+function quees(a){return a.sb!=null?"Surebet +"+coma(a.sb,1)+" %":a.tipo==="at"?"Atípica":a.tipo==="err"?"Error de cuota +"+coma(a.dif,0)+" %":"EV +"+coma(a.ev,1)+" %"}
 var LEGAL="Solo +18. Juega con responsabilidad.";
 function mensaje(m){
   if(m.length===1){
     var a=m[0];
     if(a.sb!=null)return {title:"Surebet +"+coma(a.sb,1)+" %",body:a.suceso.replace("Surebet · ","")+"\n"+a.partido+" · "+a.hora+"\n"+a.casa+"\nCompruebe las cuotas antes de apostar.\n"+LEGAL};
+    if(a.tipo)return {title:quees(a)+" · "+a.suceso.split(" · ")[0],
+      body:a.partido+" · "+a.hora+"\nCuota "+coma(a.cuota,2)+(a.casa?" en "+a.casa:"")+"\n"+a.suceso.split(" · ").slice(1).join(" · ")+"\n"+LEGAL};
     return {title:"EV +"+coma(a.ev,1)+" % · "+a.suceso,
       body:a.partido+" · "+a.hora+"\nCuota "+coma(a.cuota,2)+(a.casa?" en "+a.casa:"")+" · prob. "+a.prob+" %\n"+LEGAL};
   }
   if(m.every(function(a){return a.sb!=null}))return {title:m.length+" surebets nuevas",body:m.slice(0,3).map(function(a){return "+"+coma(a.sb,1)+" % "+a.suceso.replace("Surebet · ","")}).join("\n")+(m.length>3?"\n y "+(m.length-3)+" más":"")+"\n"+LEGAL};
+  if(m.some(function(a){return a.tipo}))return {title:m.length+" avisos nuevos",body:m.slice(0,3).map(function(a){return quees(a)+" · "+a.suceso.replace("Surebet · ","").split(" · ")[0]}).join("\n")+(m.length>3?"\n y "+(m.length-3)+" más":"")+"\n"+LEGAL};
   var top=m.slice().sort(function(x,y){return y.ev-x.ev}).slice(0,3);
   return {title:m.length+" selecciones nuevas con tu EV",
     body:top.map(function(a){return "+"+coma(a.ev,0)+" % "+a.suceso}).join("\n")+(m.length>3?"\n y "+(m.length-3)+" más":"")+"\n"+LEGAL};
@@ -56,7 +62,7 @@ function aBandeja(m){
     var ahora=Date.now();
     m.forEach(function(a){
       var k=a.id+"|"+a.ts;
-      if(!ids[k])b.push({k:k,id:a.id,ts:a.ts,rec:ahora,ev:a.ev,prev:a.prev,cuota:a.cuota,casa:a.casa,suceso:a.suceso,partido:a.partido,hora:a.hora,prob:a.prob,liga:a.liga,sb:a.sb,cs:a.cs,leida:false});
+      if(!ids[k])b.push({k:k,id:a.id,ts:a.ts,rec:ahora,ev:a.ev,prev:a.prev,cuota:a.cuota,casa:a.casa,suceso:a.suceso,partido:a.partido,hora:a.hora,prob:a.prob,liga:a.liga,sb:a.sb,cs:a.cs,tipo:a.tipo,dif:a.dif,leida:false});
     });
     var corte=ahora-7*864e5;
     b=b.filter(function(x){return x.rec>=corte}).slice(-300);

@@ -296,6 +296,9 @@ for a in surebets():
 # ---------- errores de cuota: aviso en cuanto se detectan (cuota >= ERR_RATIO veces la del resto) ----------
 ERR_RATIO = float(os.environ.get("ERR_RATIO", "2.0"))
 ERR_REF_MAX = 2.5
+ERR_RATIO_MIN = 1.25   # desde aqui (la misma diferencia que en la pestana Errores) se manda al servidor: cada usuario elige su minimo en Ajustes
+FRESCO_H = 12          # un error por debajo de ERR_RATIO o una atipica solo se avisa si se detecto hace menos de estas horas
+SH_DESDE = datetime.fromisoformat("2026-12-28T15:31:00+01:00")   # igual que app56.js
 ERR_EV_MIN = float(os.environ.get("ERR_EV_MIN", "0.10"))   # con estimacion propia, solo se avisa si el EV estimado llega a este minimo
 KAMBI = {"Paf", "Speedybet", "EnRacha", "Yosports"}
 # casas que suelen pagar por DEBAJO en ciertos mercados: si la "referencia" viene solo de ellas, puede no ser un error
@@ -327,6 +330,51 @@ def prob_historial(h):
         return None
 
 
+def fresco(x):
+    try:
+        t = datetime.fromisoformat(x["primera"]["t"])
+        return (ahora - (t if t.tzinfo else t.replace(tzinfo=MAD))).total_seconds() < FRESCO_H * 3600
+    except Exception:
+        return False
+
+
+def atipicas():
+    """Avisos de Errores > Atipicas (statshub.json), con el mismo criterio que app56.js."""
+    if SOLO_SB:
+        return []
+    try:
+        sel = json.load(open("statshub.json")).get("sel") or {}
+    except Exception:
+        return []
+
+    def llega(a, mn):
+        p, q = map(int, (a or ["0/0"])[0].split("/"))
+        return q >= mn and p / q >= 0.7
+    out = []
+    for k, x in sel.items():
+        try:
+            ini = datetime.fromisoformat(x["inicio"])
+            if ini.tzinfo is None:
+                ini = ini.replace(tzinfo=MAD)
+            if x.get("estado") != "pendiente" or not x.get("activo") or x.get("filtro") or ahora >= ini:
+                continue
+            h, u = x.get("sh") or {}, x["ultima"]
+            if datetime.fromisoformat(x["primera"]["t"]) < SH_DESDE and not (llega(h.get("temp"), 7) and llega(h.get("sede"), 3)):
+                continue
+            alta = u.get("casas") or []
+            otras = sorted((o for o in u.get("cuotas") or [] if o["b"] not in alta), key=lambda o: -o["c"])[:5]
+            out.append({
+                "id": "at|" + k, "_ev": 0.01, "_fresco": fresco(x), "tipo": "at", "ev": 0, "prob": 0, "cuota": u["c"],
+                "casa": ", ".join(alta),
+                "suceso": x["suceso"] + (" · resto: " + ", ".join("%s %s" % (o["b"], fnum(o["c"])) for o in otras) if otras else ""),
+                "partido": "%s v %s" % (x.get("local", ""), x.get("visitante", "")),
+                "hora": ini.astimezone(MAD).strftime("%d/%m %H:%M"), "liga": x.get("liga", ""),
+            })
+        except Exception:
+            continue
+    return out
+
+
 def errores_cuota():
     if SOLO_SB:
         return []
@@ -356,9 +404,11 @@ def errores_cuota():
             normales = [q for b, q in otras if b not in bajas]
             ref_all = sorted(q for _, q in otras)[len(otras) // 2]
             ref = sorted(normales)[len(normales) // 2] if normales else ref_all
-            if ref >= ERR_REF_MAX or c / ref < ERR_RATIO:
+            if ref >= ERR_REF_MAX or c / ref < ERR_RATIO_MIN:
                 continue
             ratio = c / ref
+            if ratio < ERR_RATIO and not (x.get("auto") or {}).get("ok"):
+                continue      # los menores solo si la app los publica en Errores
             lineas_i = []
             for v in (x.get("hist") or {}).values():
                 if isinstance(v, dict) and v.get("l10"):
@@ -381,7 +431,9 @@ def errores_cuota():
                 info.append(lineas_i[0])
             ev_push = min(ratio - 1, 5.0)   # el aviso sale siempre (tambien con EV propio negativo): el EV propio va en el texto
             out.append({
-                "id": "err|" + k, "_ev": ev_push, "ev": round(ev_push * 100, 1), "cuota": c,
+                "id": "err|" + k, "_ev": ev_push, "cuota": c, "tipo": "err", "dif": round(ev_push * 100, 1),
+                # "ev" es lo que miran los moviles que aun no han elegido minimo: siguen recibiendo solo los de ERR_RATIO o mas
+                "ev": round(ev_push * 100, 1) if ratio >= ERR_RATIO else 0, "_fresco": ratio >= ERR_RATIO or fresco(x),
                 "casa": ", ".join(sorted(alta)) or "", "prob": round((prob or 0) * 100), "err": round(ratio, 2),
                 "suceso": "%s · error de cuota x%s · %s" % (x["suceso"], fnum(ratio), " · ".join(info)),
                 "partido": "%s v %s" % (x.get("local", ""), x.get("visitante", "")),
@@ -392,10 +444,14 @@ def errores_cuota():
     return out
 
 
-for a in errores_cuota():
+for a in errores_cuota() + atipicas():
     previo = (evs.get(a["id"]) or {}).get("ev")
-    a["prev"] = None if previo is None else round(previo * 100, 1)
-    if previo is None:
+    a["difa"] = None if previo is None else round(previo * 100, 1)
+    a["prev"] = a["difa"] if previo is not None and previo >= ERR_RATIO - 1 else None
+    nuevo = a.pop("_fresco")
+    if previo is None and not nuevo:
+        evs[a["id"]] = {"ev": a["_ev"], "t": hoy}      # ya llevaba tiempo publicado: se apunta sin avisar
+    elif previo is None or (a["tipo"] == "err" and a["_ev"] >= previo + 0.10):   # nuevo, o la diferencia ha crecido 10 puntos
         alertas.append(a)
     elif a["id"] in evs:
         if str(evs[a["id"]].get("t", "")) < REFRESCO:

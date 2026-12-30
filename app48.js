@@ -34,7 +34,8 @@
    ".or-h{display:flex;justify-content:space-between;gap:8px;color:var(--mu,#6b7280);font-size:12px}.or-t{font-weight:800;font-size:16px;margin:6px 0 2px}"+
    ".or-s{font-size:13px;color:var(--mu,#6b7280)}.or-g{display:flex;gap:6px;margin:10px 0 6px}.or-g>div{flex:1;border:1px solid var(--line,#dde3ea);border-radius:10px;padding:6px 4px;text-align:center}"+
    ".or-g span{display:block;font-size:11px;color:var(--mu,#6b7280)}.or-g b{font-size:18px}.or-g .pos{color:#15803d}.or-g .neg{color:#b91c1c}"+
-   ".or-m{font-size:12px;color:var(--mu,#6b7280);margin-top:4px}.or-b{display:flex;gap:6px;margin:8px 0}.or-b>div{flex:1;border:1px solid var(--line,#dde3ea);border-radius:10px;padding:6px;text-align:center;font-size:12px}.or-b b{display:block;font-size:15px}";
+   ".or-m{font-size:12px;color:var(--mu,#6b7280);margin-top:4px}.or-b{display:flex;gap:6px;margin:8px 0}.or-b>div{flex:1;border:1px solid var(--line,#dde3ea);border-radius:10px;padding:6px;text-align:center;font-size:12px}.or-b b{display:block;font-size:15px}"+
+   ".or-v{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}.or-v th{font-size:11px;font-weight:600;color:var(--mu,#6b7280);text-align:center;padding:4px 2px}.or-v td{text-align:center;padding:6px 2px;border-top:1px solid var(--line,#dde3ea);vertical-align:top}.or-v th:first-child,.or-v td:first-child{text-align:left}.or-v small{display:block;font-size:11px;color:var(--mu,#6b7280)}.or-v i{font-style:normal;font-size:12px;color:var(--mu,#6b7280)}";
   document.head.appendChild(st);
   function balance(b){
     if(!b)return "";
@@ -45,6 +46,7 @@
     });
     return h+'</div>';
   }
+  function vez(t){var a=String(t).split("/");return +a[1]?'<b>'+E(t)+'</b> <i>'+Math.round(100*a[0]/a[1])+'%</i>':'—'}
   function tarjeta(x){
     var ln=(x.n-0.5).toFixed(1).replace(".",","),mas=x.sentido==="over";
     var evc=x.ev>=0?"pos":"neg";
@@ -53,6 +55,11 @@
     h+='<div class="or-s">'+E(x.local)+' – '+E(x.visitante)+' · '+(mas?x.n+' o más':(x.n-1)+' o menos')+'</div>';
     h+='<div class="or-g"><div><span>Probabilidad</span><b>'+pc(x.prob)+'%</b></div><div><span>Cuota justa</span><b>'+(x.justa?f2(x.justa):'—')+'</b></div><div><span>'+E(x.casa)+'</span><b>'+f2(x.cuota)+'</b></div><div><span>EV</span><b class="'+evc+'">'+(x.ev>=0?'+':'')+pc(x.ev)+'%</b></div></div>';
     h+='<div class="or-m">'+E(x.equipo)+' hace '+f2(x.propio)+' por partido (últ. 10) · el rival concede '+f2(x.concede)+' · esperado '+f2(x.lam)+'</div>';
+    if(x.vp&&x.vr){
+      var loc=x.lado==="local",riv=loc?x.visitante:x.local,fila=function(n,q,v,s){return '<tr><td><b>'+E(n)+'</b><small>'+q+'</small></td><td>'+vez(v[0])+'</td><td>'+vez(v[1])+'<small>'+s+'</small></td></tr>'};
+      h+='<table class="or-v"><tr><th>Veces que se cumple '+(mas?'+':'−')+ln+'</th><th>Últ. 20</th><th>Últ. 10 casa/fuera</th></tr>'+
+        fila(x.equipo,"los que hace",x.vp,loc?"en casa":"fuera")+fila(riv,"los que le hacen",x.vr,loc?"fuera":"en casa")+'</table>';
+    }
     var oc=Object.keys(x.cuotas||{}).map(function(c){return E(c)+' '+f2(x.cuotas[c])}).join(' · ');
     if(oc)h+='<div class="or-m">Cuotas: '+oc+'</div>';
     return h+'</div>';
