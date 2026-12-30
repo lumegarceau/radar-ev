@@ -1,5 +1,5 @@
 {
- "ts": 1798638286.1408653,
+ "ts": 1798640682.5990968,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -140,15 +140,15 @@
     },
     {
      "linea": 223,
-     "antes": 2.38,
-     "nueva": 2.55,
-     "subida": 0.0714
+     "antes": 2.36,
+     "nueva": 2.5,
+     "subida": 0.0593
     },
     {
      "linea": 232,
-     "antes": 3.7,
-     "nueva": 3.9,
-     "subida": 0.0541
+     "antes": 3.8,
+     "nueva": 4.0,
+     "subida": 0.0526
     },
     {
      "linea": 237,
@@ -164,21 +164,21 @@
     },
     {
      "linea": 251,
-     "antes": 1.95,
-     "nueva": 2.15,
-     "subida": 0.1026
+     "antes": 2.0,
+     "nueva": 2.2,
+     "subida": 0.1
     },
     {
      "linea": 256,
-     "antes": 6.6,
-     "nueva": 7.0,
-     "subida": 0.0606
+     "antes": 7.0,
+     "nueva": 7.5,
+     "subida": 0.0714
     },
     {
      "linea": 261,
-     "antes": 2.68,
-     "nueva": 2.875,
-     "subida": 0.0728
+     "antes": 2.72,
+     "nueva": 2.9,
+     "subida": 0.0662
     },
     {
      "linea": 271,
@@ -424,8 +424,8 @@
     "Utah Jazz",
     "1ª Mitad - Ganador",
     "Antes",
-    "2.38",
-    "2.55",
+    "2.36",
+    "2.50",
     "Philadelphia 76ers",
     "@",
     "Phoenix Suns",
@@ -433,8 +433,8 @@
     "Sí",
     "LeBron James Double-Double",
     "Antes",
-    "3.70",
-    "3.90",
+    "3.80",
+    "4.00",
     "Philadelphia 76ers",
     "1º Cuarto - Ganador",
     "Antes",
@@ -452,18 +452,18 @@
     "Más de 4.5",
     "Kevin Durant Total Asistencias 4.5",
     "Antes",
-    "1.95",
-    "2.15",
+    "2.00",
+    "2.20",
     "Sí",
     "Alperen Sengun Triple-Double",
     "Antes",
-    "6.60",
     "7.00",
+    "7.50",
     "Golden State Warriors",
     "1ª Mitad - Ganador",
     "Antes",
-    "2.68",
-    "2.875",
+    "2.72",
+    "2.90",
     "FÚTBOL AMERICANO",
     "Baltimore Ravens",
     "@",
@@ -584,9 +584,9 @@
     },
     {
      "linea": 108,
-     "antes": 3.35,
-     "nueva": 3.65,
-     "subida": 0.0896
+     "antes": 3.4,
+     "nueva": 3.7,
+     "subida": 0.0882
     },
     {
      "linea": 113,
@@ -819,8 +819,8 @@
     "Sunderland / Empate y Más de 1.5",
     "Doble Oportunidad y Goles Totales Más/Menos",
     "Antes",
-    "3.35",
-    "3.65",
+    "3.40",
+    "3.70",
     "Bruno Fernandes",
     "Goleador en cualquier momento",
     "Antes",
@@ -1214,15 +1214,15 @@
     },
     {
      "linea": 308,
-     "antes": 8.0,
-     "nueva": 9.0,
-     "subida": 0.125
+     "antes": 8.5,
+     "nueva": 9.5,
+     "subida": 0.1176
     },
     {
      "linea": 315,
-     "antes": 7.5,
-     "nueva": 8.5,
-     "subida": 0.1333
+     "antes": 7.0,
+     "nueva": 8.0,
+     "subida": 0.1429
     },
     {
      "linea": 322,
@@ -1256,9 +1256,9 @@
     },
     {
      "linea": 355,
-     "antes": 8.5,
-     "nueva": 9.5,
-     "subida": 0.1176
+     "antes": 8.0,
+     "nueva": 9.0,
+     "subida": 0.125
     },
     {
      "linea": 362,
@@ -1577,15 +1577,15 @@
     "Cristiano Ronaldo - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "8.00",
-    "9.00",
+    "8.50",
+    "9.50",
     "Al Hilal SFC - Ganador (1X2)",
     "Ollie Watkins - Goleador Cualquier Momento",
     "Gabriel Martinelli - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "7.50",
-    "8.50",
+    "7.00",
+    "8.00",
     "Al Hilal SFC - Ganador (1X2)",
     "+de 3.5 - Goles Totales - Más/Menos",
     "Ollie Watkins - Goleador Cualquier Momento",
@@ -1624,8 +1624,8 @@
     "Noah Okafor - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "8.50",
-    "9.50",
+    "8.00",
+    "9.00",
     "Si - Ambos Marcan",
     "+de 5.5 - Leeds United Corners - Más/Menos",
     "+de 3.5 - Everton FC Corners - Más/Menos",
