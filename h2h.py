@@ -170,7 +170,9 @@ for f in fixtures:
             if "missing" in (bj.get(pid) or "").lower():
                 continue
             for s in (STATS_G if e["pos"] == "G" else STATS_J):
-                vals = [(p.get(s) or 0, fl) for _, fl, p in e["g"]]
+                # remates: los partidos en los que faltan los bloqueados no cuentan
+                gs = [z for z in e["g"] if s != "shots" or z[2].get(s) is not None]
+                vals = [(p.get(s) or 0, fl) for _, fl, p in gs]
                 r = mejor_escalon(vals, 10 if s == "saves" else 6, es_local)
                 if not r:
                     continue
@@ -186,7 +188,7 @@ for f in fixtures:
                            "num": (sq.get(str(pid)) or {}).get("num"), "mercado": s, "n": n, "aciertos": a,
                            "total": t, "alcance": alc, "cuotas": cs, "mejor": m["c"], "casa": m["b"],
                            "serie": [{"v": p.get(s) or 0, "l": 1 if fl else 0, "f": x["fixture"]["date"][:10]}
-                                     for x, fl, p in reversed(e["g"]) if alc == "total" or fl == es_local],
+                                     for x, fl, p in reversed(gs) if alc == "total" or fl == es_local],
                            "duda": bj.get(pid) or None})
                 probradar.pon(it, PRAD.get("j|%d|%d|%s|%s|%d" % (f["fid"], tid, pid, s, n)))
                 items.append(it)

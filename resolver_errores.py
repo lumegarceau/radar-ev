@@ -130,6 +130,8 @@ def main(ARCH=ARCH):
                         r["motivo"] = "suplente"
                         continue
                 v = p0[0].get(r["mercado"])
+                if r["mercado"] == "shots":
+                    v = rjug.remates_seguros(p0[0], lin)
                 if v is None:
                     continue
                 gana = v >= lin

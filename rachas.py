@@ -289,8 +289,12 @@ for f in fixtures:
             val = [x for x in g if rjug.calif(x)]
             if len(val) < 10:
                 continue
-            val = val[-20:]
+            todos = val
             for st in (STATS_G if e.get("pos") == "G" else STATS_J):
+                # remates: los partidos en los que faltan los bloqueados no cuentan
+                val = [x for x in todos if st != "shots" or x.get(st) is not None][-20:]
+                if len(val) < 10:
+                    continue
                 vals = [(x.get(st) or 0) for x in val]
                 pasan = []
                 for n in (1, 2, 3, 4, 5):
@@ -522,6 +526,10 @@ for fid_ in pend:
                 elif p_.get("sub") is None and al is None:
                     continue   # sin once inicial todavia: se reintenta
                 val = p_.get(v["mercado"]) or 0
+                if v["mercado"] == "shots":
+                    val = rjug.remates_seguros(p_, v["n"])
+                    if val is None:
+                        continue   # faltan los bloqueados: se espera a TheStatsAPI
             elif v.get("mas"):
                 st_m = v["mercado"][4:]
                 a_ = (ps.get(str(v["tid"])) or {}).get(st_m)

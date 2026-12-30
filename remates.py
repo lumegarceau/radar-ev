@@ -1,7 +1,7 @@
 """Remates de jugador COMPLETOS (con los bloqueados), de TheStatsAPI.
 API-Football dejo de contar los bloqueados de cada jugador en los partidos desde el 10/12/2026 (antes los contaba en
 muchos partidos, no en todos). Este programa baja los remates completos de los partidos que ya
-tenemos en cache/p<partido>.json y los guarda aparte, en nuestra base. NO cambia picks, resultados ni calibracion.
+tenemos en cache/p<partido>.json y los guarda aparte, en nuestra base. rjug.py los usa en los picks.
 
   cache/rb<año-mes>.json.gz  {"<partido>": {"e": estado, "mid": id en TheStatsAPI, "t": dia en que se miro,
                                             "j": {jugador: remates}, "f": [jugadores sin emparejar],
@@ -154,7 +154,21 @@ def guardar(base):
 def nuestros():
     """Partidos terminados de nuestra base que tienen estadisticas de jugador guardadas."""
     ms = {}
-    for f in glob.glob("cache/mt*.json"):
+    # picks de remates por resolver: su partido puede no estar aun en la lista de ningun equipo (sin marcador: no se compara)
+    for r in ((leer("historial.json", {}) or {}).get("sel") or {}).values():
+        if (r.get("tipo") == "jugador" and r.get("mercado") == "shots" and r.get("estado") == "pendiente" and r.get("hid")
+                and r.get("aid") and os.path.exists("cache/p%d.json" % r["fixture"])):
+            ini = hora(r["inicio"]).astimezone(datetime.timezone.utc)
+            if ini < HOY - datetime.timedelta(hours=2):
+                ms[r["fixture"]] = [r["fixture"], ini.isoformat(), "FT", None, r.get("lid"), r.get("liga"), r.get("pais"), None,
+                                    r["hid"], r["local"], r["aid"], r["visitante"]] + [None] * 6
+    # calendario de los ultimos dias
+    for f in sorted(glob.glob("cache/md*.json.gz"))[-10:]:
+        for m in leer(f, None) or []:
+            if m[2] in FIN and "riendl" not in (m[5] or "") and os.path.exists("cache/p%d.json" % m[0]):
+                ms[m[0]] = m
+    # partidos de cada equipo (mt) y enfrentamientos directos de anos anteriores (mh, los usa H2H)
+    for f in glob.glob("cache/mt*.json") + glob.glob("cache/mh*.json"):
         for m in (leer(f, {}) or {}).get("m") or []:
             if m[2] in FIN and "riendl" not in (m[5] or "") and os.path.exists("cache/p%d.json" % m[0]):
                 ms[m[0]] = m
@@ -176,16 +190,20 @@ def hora(s):
 
 
 def encaja(m, x, eq):
-    """¿Es el mismo partido? Equipos (ya conocidos o de nombre parecido), hora y marcador."""
+    """¿Es el mismo partido? Equipos (ya conocidos o de nombre parecido), hora y marcador.
+    Si solo se reconoce a uno de los dos (Wolves / Wolverhampton), hace falta la misma hora y el mismo marcador."""
+    dudas = 0
     for tid, nom, lado in ((m[8], m[9], "home_team"), (m[10], m[11], "away_team")):
         t = x.get(lado) or {}
         if str(tid) in eq:
             if eq[str(tid)] != t.get("id"):
                 return False
         elif not (trozos(nom) & trozos(t.get("name"))):
-            return False
+            dudas += 1
+    if dudas > 1:
+        return False
     try:
-        if abs((hora(m[1]) - hora(x["utc_date"])).total_seconds()) > 26 * 3600:
+        if abs((hora(m[1]) - hora(x["utc_date"])).total_seconds()) > (5400 if dudas else 26 * 3600):
             return False
     except (KeyError, ValueError, AttributeError):
         return False
@@ -193,7 +211,9 @@ def encaja(m, x, eq):
     s = x.get("score") or {}
     r = s.get("regulation") if isinstance(s.get("regulation"), dict) else {}
     dados = {(a, b) for a, b in ((s.get("home"), s.get("away")), (r.get("home"), r.get("away"))) if a is not None and b is not None}
-    return not dados or bool(dados & {(m[12], m[13]), (m[16], m[17])})
+    if m[12] is None or not dados:
+        return not dudas
+    return bool(dados & {(m[12], m[13]), (m[16], m[17])})
 
 
 class Indice:
@@ -413,7 +433,9 @@ def main():
         if r is None:
             return True
         reciente = (HOY.date() - datetime.date.fromisoformat(m[1][:10])).days <= 14
-        return r["e"] in ("pend", "nf") and reciente and r["t"] != str(HOY.date())
+        if r["e"] == "nf" and "mid" not in r and not r.get("v"):
+            return True             # no encontrado con la version anterior: se busca una vez mas
+        return reciente and (r["e"] == "pend" or r["e"] == "nf" and r["t"] != str(HOY.date()))
     faltan = {k: m for k, m in ms.items() if toca(k, m)}
     print("partidos nuestros: %d | por completar: %d" % (len(ms), len(faltan)), flush=True)
     cuenta = collections.Counter()
@@ -448,7 +470,7 @@ def main():
         if completo:
             for k, m in faltan.items():
                 if k not in ix.par:
-                    apuntar(base, m, {"e": "nf"})
+                    apuntar(base, m, {"e": "nf", "v": 2})
         guardar(base)
     resumen(base, ms, cuenta)
 

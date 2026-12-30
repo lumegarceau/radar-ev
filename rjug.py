@@ -1,4 +1,6 @@
 import difflib
+import glob
+import gzip
 import html
 import json
 import os
@@ -53,7 +55,92 @@ def canon_nombre(n):
     return t
 
 
+# ================= REMATES COMPLETOS (con los bloqueados) =================
+# API-Football no siempre cuenta los remates bloqueados de cada jugador (desde el 10/12/2026, casi nunca). remates.py baja
+# los completos de TheStatsAPI a cache/rb<mes>.json.gz. Aqui se ponen en lugar de los de API-Football:
+#   - si TheStatsAPI tiene el partido, manda su numero;
+#   - si no, valen los de API-Football solo cuando la suma de los jugadores llega al total del equipo (no falta ninguno);
+#   - si no se puede saber, "shots" queda en None: ese partido no cuenta para los remates. Nunca se estima.
+# "shotsAF" guarda lo que decia API-Football cuando es distinto. REMATES=0 en el workflow lo desactiva.
+REMATES_ON = os.environ.get("REMATES", "1") != "0"
+RB = {}
+RB_N = {"tsa": 0, "af": 0, "sin": 0}
+RB_VISTOS = set()
+
+
+def _rb():
+    if not RB:
+        RB["ok"] = True
+        for f in glob.glob("cache/rb*.json.gz"):
+            try:
+                with gzip.open(f, "rt", encoding="utf-8") as h:
+                    RB.update(json.load(h))
+            except (OSError, ValueError, EOFError) as e:
+                print("aviso: no se pudo leer", f, repr(e)[:60])
+    return RB
+
+
+def rb_partido(fid):
+    """Lo guardado de TheStatsAPI para un partido, o None si no lo hay o no es fiable."""
+    x = _rb().get(str(fid))
+    if not x or x.get("e") not in ("ok", "st", "nc"):
+        return None
+    if x["e"] == "nc" and max(abs(a - b) for a, b in x.get("s") or [[0, 99]]) > 3:
+        return None
+    return x
+
+
+def completar_remates(fid, d):
+    if not REMATES_ON or not d or len(_rb()) <= 1:
+        return d
+    x = rb_partido(fid)
+    st = None
+    out = {}
+    for t, lista in d.items():
+        if t == "v":
+            out[t] = lista
+            continue
+        entero = None
+        nueva = []
+        for p in lista:
+            k = str(p["id"])
+            if x and k not in map(str, x.get("f") or ()):
+                v = x["j"].get(k, p["shots"])
+            elif not (p.get("min") or 0):
+                v = p["shots"]
+            else:
+                if entero is None:
+                    if st is None:
+                        try:
+                            with open("cache/s" + str(fid) + ".json") as h:
+                                st = json.load(h)
+                        except (OSError, ValueError):
+                            st = {}
+                    tot = (st.get(t) or {}).get("shots")
+                    entero = tot is not None and sum(q["shots"] for q in lista) >= tot
+                v = p["shots"] if entero else None
+            nueva.append(p if v == p["shots"] else dict(p, shots=v, shotsAF=p["shots"]))
+        out[t] = nueva
+        if fid not in RB_VISTOS:
+            RB_N["tsa" if x else "af" if entero else "sin"] += 1
+    RB_VISTOS.add(fid)
+    return out
+
+
+def remates_seguros(p, linea):
+    """Remates de un jugador para resolver una apuesta de "linea o mas". Si faltan los bloqueados pero lo que ya cuenta
+    API-Football llega a la linea, esta cumplida (los bloqueados solo pueden sumar). None = hay que esperar al dato."""
+    v = p.get("shots")
+    if v is None and (p.get("shotsAF") or 0) >= linea:
+        return p["shotsAF"]
+    return v
+
+
 def jugadores_fixture(fid, viejo):
+    return completar_remates(fid, _jugadores_api(fid, viejo))
+
+
+def _jugadores_api(fid, viejo):
     f = "cache/p" + str(fid) + ".json"
     ant = None
     if os.path.exists(f):
@@ -105,6 +192,15 @@ def _diag():
 
 
 atexit.register(_diag)
+
+
+def _diag_rb():
+    if sum(RB_N.values()):
+        print("DIAG remates completos: equipos-partido con TheStatsAPI %d | completos en API-Football %d | sin dato completo (no cuentan) %d" % (
+            RB_N["tsa"], RB_N["af"], RB_N["sin"]))
+
+
+atexit.register(_diag_rb)
 MAX_EVENTOS = int(os.environ.get("MAX_EVENTOS", "500"))
 EVENTOS = [0]
 DIAG_CAMBIOS = {"pares": 0, "valid": 0, "sin_datos": 0}
@@ -344,7 +440,7 @@ def hist_jug(tid):
                     if a in por_id:
                         DIAG_CAMBIOS["pares"] += 1
                         if b in por_id and por_id[b].get("sub") is True and (por_id[b].get("min") or 0) > 0:
-                            sal[a] = {k: por_id[b].get(k) or 0 for k in STATS_SS}
+                            sal[a] = {k: por_id[b].get(k) or 0 for k in STATS_SS if k != "shots" or por_id[b].get(k) is not None}
                             DIAG_CAMBIOS["valid"] += 1
                         else:
                             sal[a] = None  # pareja que no cuadra: sin dato
@@ -538,6 +634,8 @@ def extras(juegos, stat):
     for g in jj:
         if "ss" not in g:
             ss.append(None)
+        elif g["ss"] and stat not in g["ss"]:
+            ss.append(None)     # le sustituyeron, pero no se sabe cuantos remates hizo quien entro
         else:
             ss.append(g["ss"].get(stat) or 0)
     ss = list(reversed(ss))[:20]

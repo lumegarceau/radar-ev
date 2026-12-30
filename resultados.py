@@ -182,6 +182,8 @@ for fid, ks in pend.items():
                 r["motivo"] = "sin datos del jugador"
                 continue
             v = p0[0].get(r["mercado"])
+            if r["mercado"] == "shots":
+                v = rjug.remates_seguros(p0[0], lin)
             if v is None:
                 continue
             gana = v >= lin
@@ -194,6 +196,22 @@ for fid, ks in pend.items():
         r.pop("motivo", None)
         r["estado"] = "ganada" if gana else "perdida"
         r["resuelta"] = ahora.isoformat(timespec="minutes")
+# Picks de remates ya resueltos sin los bloqueados: el resultado con el dato completo se apunta APARTE. El original no se toca.
+corr = {"revisados": 0, "distintos": 0}
+for r in sel.values():
+    if r.get("tipo") != "jugador" or r.get("mercado") != "shots" or r["estado"] not in ("ganada", "perdida") or r.get("pid") is None:
+        continue
+    x = rjug.rb_partido(r["fixture"])
+    if not x or r["pid"] in (x.get("f") or ()) or r.get("valor") is None:
+        continue
+    corr["revisados"] += 1
+    real = x["j"].get(str(r["pid"]))
+    if real is None or real == r["valor"]:
+        continue
+    r["valorReal"] = real
+    r["estadoReal"] = "ganada" if real >= r["linea"] else "perdida"
+    corr["distintos"] += r["estadoReal"] != r["estado"]
+print("DIAG remates picks: comprobados con el dato completo %(revisados)d | cambiarian de resultado %(distintos)d (solo apuntado aparte)" % corr)
 json.dump(H, open(FH, "w"), ensure_ascii=False)
 cuenta = {}
 for r in sel.values():
