@@ -1,5 +1,9 @@
 """Resuelve los errores de cuota de errores.json cuando el partido ha acabado.
-No toca historial.json. Si algo falla, no rompe nada."""
+No toca historial.json. Si algo falla, no rompe nada.
+Al final corrige con el dato completo (TheStatsAPI) los errores de cuota y las rachas de remates de jugador que se
+resolvieron sin contar los bloqueados. Lo que habia antes se conserva en valorAF y estadoAF."""
+import csv
+import gzip
 import json
 import os
 from datetime import datetime, timedelta
@@ -151,6 +155,102 @@ def main(ARCH=ARCH):
     print("errores de cuota: estados", c, "| peticiones API-Football:", gasto[0])
 
 
+def remates_reales(fid, pid):
+    """Remates completos de ese jugador en ese partido, o None si no se conocen con seguridad."""
+    x = rjug.rb_partido(fid)
+    if not x or pid in (x.get("f") or ()):
+        return None
+    return x["j"].get(str(pid))
+
+
+def corregir_uno(r, linea, real, bien, mal):
+    """Corrige valor y estado. Devuelve (cambia el valor, cambia el resultado).
+    Solo hacia arriba: contar los bloqueados nunca resta. Si el dato nuevo es menor, los dos proveedores no coinciden y
+    no se toca."""
+    if real is None or r.get("estado") not in (bien, mal) or r.get("manual") or r.get("valor") is None or real <= r["valor"]:
+        return False, False
+    r.setdefault("valorAF", r["valor"])
+    r["valor"] = real
+    nuevo = bien if real >= linea else mal
+    if nuevo == r["estado"]:
+        return True, False
+    r.setdefault("estadoAF", r["estado"])
+    r["estado"] = nuevo
+    return True, True
+
+
+def leer(fn):
+    with (gzip.open(fn, "rt", encoding="utf-8") if fn.endswith(".gz") else open(fn, encoding="utf-8")) as f:
+        return json.load(f)
+
+
+def escribir(fn, d):
+    tmp = fn + ".tmp"
+    with (gzip.open(tmp, "wt", encoding="utf-8", compresslevel=9) if fn.endswith(".gz")
+          else open(tmp, "w", encoding="utf-8")) as f:
+        json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, fn)
+
+
+def diag(fn, tocados, cambian):
+    print("DIAG remates corregidos en %s: remates %d | pasan a acertados %d" % (fn, tocados, cambian))
+
+
+def corregir_errores(fn):
+    d = leer(fn)
+    sel = d["sel"] if "sel" in d else d      # errores_hist.json.gz no lleva "sel"
+    tocados, cambian = {}, 0
+    for k, r in sel.items():
+        if r.get("tipo") != "jugador" or r.get("mercado") != "shots":
+            continue
+        pid = int(k.split("|")[3])
+        t, c = corregir_uno(r, r["linea"], remates_reales(r["fixture"], pid) if pid > 0 else None, "ganada", "perdida")
+        if t:
+            tocados[k] = r
+        if c:
+            cambian += 1
+    if tocados:
+        escribir(fn, d)
+    diag(fn, len(tocados), cambian)
+    return tocados
+
+
+def corregir_csv(fn, tocados):
+    """El mismo cambio en la copia para Excel: solo las columnas estado y valor_real de esas filas."""
+    if not tocados or not os.path.exists(fn):
+        return
+    with open(fn, encoding="utf-8-sig", newline="") as f:
+        filas = list(csv.reader(f, delimiter=";"))
+    ie, iv, n = filas[0].index("estado"), filas[0].index("valor_real"), 0
+    for x in filas[1:]:
+        if x and x[0] in tocados:
+            x[ie], x[iv] = tocados[x[0]]["estado"], tocados[x[0]]["valor"]
+            n += 1
+    with open(fn + ".tmp", "w", encoding="utf-8-sig", newline="") as f:
+        csv.writer(f, delimiter=";").writerows(filas)
+    os.replace(fn + ".tmp", fn)
+    print("DIAG remates corregidos en %s: filas %d" % (fn, n))
+
+
+def corregir_rachas(fn):
+    d = leer(fn)
+    lista = [(r["k"] if "k" in r else None, r) for r in d["items"]] if "items" in d else list(d.items())
+    tocados, cambian = 0, 0
+    for k, r in lista:
+        if r.get("tipo") != "jugador" or r.get("mercado") != "shots" or not r.get("res"):
+            continue
+        pid = r.get("pid") or (int(k.split("|")[2]) if k else None)
+        if not pid:
+            continue
+        t, c = corregir_uno(r["res"], r["n"], remates_reales(r["fixture"], pid), "acierto", "fallo")
+        tocados += t
+        if c:
+            cambian += 1
+    if tocados:
+        escribir(fn, d)
+    diag(fn, tocados, cambian)
+
+
 if __name__ == "__main__":
     try:
         main()
@@ -160,3 +260,15 @@ if __name__ == "__main__":
         main("statshub.json")       # diferencias de cuota de StatsHub: mismo formato y mismas reglas
     except Exception as e:
         print("resolver StatsHub: fallo controlado:", repr(e)[:200])
+    for fn in ("errores.json", "statshub.json", "errores_hist.json.gz"):
+        try:
+            t = corregir_errores(fn)
+            if fn.endswith(".gz"):
+                corregir_csv("errores_archivo.csv", t)
+        except Exception as e:
+            print("corregir remates: fallo controlado en", fn, repr(e)[:200])
+    for fn in ("rachas_archivo.json", "rachas_resultados.json", "rachas_ayer.json", "rachas_hoy.json"):
+        try:
+            corregir_rachas(fn)
+        except Exception as e:
+            print("corregir remates: fallo controlado en", fn, repr(e)[:200])
