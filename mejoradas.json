@@ -1,5 +1,5 @@
 {
- "ts": 1798622688.672695,
+ "ts": 1798623880.4301314,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -14,15 +14,15 @@
     },
     {
      "linea": 81,
-     "antes": 3.55,
-     "nueva": 3.8,
-     "subida": 0.0704
+     "antes": 3.6,
+     "nueva": 3.85,
+     "subida": 0.0694
     },
     {
      "linea": 90,
-     "antes": 3.4,
-     "nueva": 3.65,
-     "subida": 0.0735
+     "antes": 3.45,
+     "nueva": 3.7,
+     "subida": 0.0725
     },
     {
      "linea": 95,
@@ -110,9 +110,9 @@
     },
     {
      "linea": 189,
-     "antes": 3.25,
-     "nueva": 3.5,
-     "subida": 0.0769
+     "antes": 3.3,
+     "nueva": 3.55,
+     "subida": 0.0758
     },
     {
      "linea": 194,
@@ -140,7 +140,7 @@
     }
    ],
    "texto": [
-    "La probabilidad de ser un jugador que pierde dinero es del 75%",
+    "La ludopatía es un riesgo del juego",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "APUESTAS",
     "CASINO",
@@ -222,8 +222,8 @@
     "Bournemouth / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "3.55",
-    "3.80",
+    "3.60",
+    "3.85",
     "Fulham",
     "v",
     "Arsenal",
@@ -231,8 +231,8 @@
     "Arsenal / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "3.40",
-    "3.65",
+    "3.45",
+    "3.70",
     "Viktor Gyokeres",
     "Tiros a puerta (Tiros a puerta 2)",
     "Antes",
@@ -330,8 +330,8 @@
     "Al Hilal / Si",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "3.25",
-    "3.50",
+    "3.30",
+    "3.55",
     "Cristiano Ronaldo",
     "Marca En Cualquier Momento",
     "Antes",
@@ -404,7 +404,7 @@
     "Contacto",
     "RTP Máquinas de Azar",
     "Accesibilidad",
-    "La ludopatía es un riesgo del juego",
+    "La probabilidad de ser un jugador que pierde dinero es del 75 %",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "© 2026 VERSUS — Todos los derechos reservados",
     "Utilizamos cookies propias y de terceros para garantizar el funcionamiento básico del sitio, medir la audiencia, mejorar la experiencia de usuario y mostrar publicidad personalizada, en función de tu consentimiento. Puedes aceptar todas las cookies, rechazarlas todas excepto las necesarias para el funcionamiento básico del sitio, o configurar y guardar tu selección por categorías en cualquier momento. Las cookies funcionales son siempre necesarias y no pueden desactivarse. Para más información consulta nuestra política de cookies.",
@@ -421,9 +421,9 @@
    "cuotas": [
     {
      "linea": 68,
-     "antes": 3.4,
-     "nueva": 3.6,
-     "subida": 0.0588
+     "antes": 3.45,
+     "nueva": 3.65,
+     "subida": 0.058
     },
     {
      "linea": 73,
@@ -511,21 +511,21 @@
     },
     {
      "linea": 165,
-     "antes": 3.65,
-     "nueva": 3.9,
-     "subida": 0.0685
-    },
-    {
-     "linea": 172,
-     "antes": 2.8,
-     "nueva": 3.0,
+     "antes": 3.5,
+     "nueva": 3.75,
      "subida": 0.0714
     },
     {
+     "linea": 172,
+     "antes": 2.85,
+     "nueva": 3.1,
+     "subida": 0.0877
+    },
+    {
      "linea": 179,
-     "antes": 3.75,
-     "nueva": 4.2,
-     "subida": 0.12
+     "antes": 3.65,
+     "nueva": 3.95,
+     "subida": 0.0822
     },
     {
      "linea": 188,
@@ -553,15 +553,15 @@
     },
     {
      "linea": 212,
-     "antes": 3.5,
-     "nueva": 3.8,
-     "subida": 0.0857
+     "antes": 3.4,
+     "nueva": 3.7,
+     "subida": 0.0882
     },
     {
      "linea": 217,
-     "antes": 4.333,
-     "nueva": 4.75,
-     "subida": 0.0962
+     "antes": 4.5,
+     "nueva": 5.0,
+     "subida": 0.1111
     },
     {
      "linea": 224,
@@ -652,8 +652,8 @@
     "Arsenal / Sí",
     "Resultado/Ambos Equipos Marcan",
     "Antes",
-    "3.40",
-    "3.60",
+    "3.45",
+    "3.65",
     "Viktor Gyokeres",
     "Jugador Decisivo: (Goles + Asistencias = 2)",
     "Antes",
@@ -749,22 +749,22 @@
     "Bradley Barcola - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "3.65",
-    "3.90",
+    "3.50",
+    "3.75",
     "Aston Villa/Empate - Doble Oportunidad",
     "Nicolas Jackson - (1 o +) Tiros a Puerta Totales",
     "Ibrahim Mbaye - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "2.80",
-    "3.00",
+    "2.85",
+    "3.10",
     "Liverpool - Resultado Final",
     "Alexander Isak - Goleador en cualquier momento",
     "Alisson - (2 o +) Paradas Totales",
     "Cuota Mejorada",
     "Antes",
-    "3.75",
-    "4.20",
+    "3.65",
+    "3.95",
     "Al Ittihad Jeddah",
     "v",
     "Al Taawon",
@@ -796,13 +796,13 @@
     "Al Nassr Riyadh",
     "Equipo Marca Gol en Ambas Mitades",
     "Antes",
-    "3.50",
-    "3.80",
+    "3.40",
+    "3.70",
     "Al Hilal",
     "Victoria Sin Encajar Gol",
     "Antes",
-    "4.333",
-    "4.75",
+    "4.50",
+    "5.00",
     "Al Nassr Riyadh - Resultado Final",
     "Cristiano Ronaldo - Marca en Cualquier Momento",
     "Más de 9 - Corners Totales - 3 Opciones",
@@ -991,9 +991,9 @@
     },
     {
      "linea": 205,
-     "antes": 2.8,
-     "nueva": 3.0,
-     "subida": 0.0714
+     "antes": 2.75,
+     "nueva": 2.95,
+     "subida": 0.0727
     },
     {
      "linea": 210,
@@ -1003,9 +1003,9 @@
     },
     {
      "linea": 215,
-     "antes": 5.75,
-     "nueva": 6.25,
-     "subida": 0.087
+     "antes": 6.0,
+     "nueva": 6.5,
+     "subida": 0.0833
     },
     {
      "linea": 220,
@@ -1111,9 +1111,9 @@
     },
     {
      "linea": 336,
-     "antes": 2.5,
-     "nueva": 2.7,
-     "subida": 0.08
+     "antes": 2.45,
+     "nueva": 2.68,
+     "subida": 0.0939
     },
     {
      "linea": 341,
@@ -1123,9 +1123,9 @@
     },
     {
      "linea": 348,
-     "antes": 5.25,
-     "nueva": 6.0,
-     "subida": 0.1429
+     "antes": 5.0,
+     "nueva": 5.75,
+     "subida": 0.15
     },
     {
      "linea": 355,
@@ -1347,8 +1347,8 @@
     "Cole Palmer",
     "Goleador Cualquier Momento",
     "Antes",
-    "2.80",
-    "3.00",
+    "2.75",
+    "2.95",
     "X / 2",
     "Mitad/Final del partido",
     "Antes",
@@ -1357,8 +1357,8 @@
     "1 - 0",
     "1ª Mitad - Marcador Exacto",
     "Antes",
-    "5.75",
-    "6.25",
+    "6.00",
+    "6.50",
     "Joao Pedro",
     "Tiros a Puerta (Tiros a Puerta 3)",
     "Antes",
@@ -1478,8 +1478,8 @@
     "Lukas Nmecha",
     "Goleador Cualquier Momento",
     "Antes",
-    "2.50",
-    "2.70",
+    "2.45",
+    "2.68",
     "1 - 0",
     "1ª Mitad - Marcador Exacto",
     "Antes",
@@ -1490,8 +1490,8 @@
     "Lukas Nmecha - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "5.25",
-    "6.00",
+    "5.00",
+    "5.75",
     "Leeds United - 1ª Mitad - Ganador",
     "+de 4.5 - 1ª Mitad - Corners - Más/Menos",
     "Noah Okafor - Goleador Cualquier Momento",
