@@ -1,5 +1,5 @@
 {
- "ts": 1798637079.5051794,
+ "ts": 1798638286.1408653,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -110,9 +110,9 @@
     },
     {
      "linea": 189,
-     "antes": 3.3,
-     "nueva": 3.55,
-     "subida": 0.0758
+     "antes": 3.25,
+     "nueva": 3.5,
+     "subida": 0.0769
     },
     {
      "linea": 194,
@@ -134,15 +134,15 @@
     },
     {
      "linea": 218,
-     "antes": 2.15,
-     "nueva": 2.35,
-     "subida": 0.093
+     "antes": 2.2,
+     "nueva": 2.375,
+     "subida": 0.0795
     },
     {
      "linea": 223,
-     "antes": 2.44,
-     "nueva": 2.6,
-     "subida": 0.0656
+     "antes": 2.38,
+     "nueva": 2.55,
+     "subida": 0.0714
     },
     {
      "linea": 232,
@@ -200,7 +200,7 @@
     }
    ],
    "texto": [
-    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
+    "La ludopatía es un riesgo del juego",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "APUESTAS",
     "CASINO",
@@ -390,8 +390,8 @@
     "Al Hilal / Si",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "3.30",
-    "3.55",
+    "3.25",
+    "3.50",
     "Cristiano Ronaldo",
     "Marca En Cualquier Momento",
     "Antes",
@@ -419,13 +419,13 @@
     "Más de 2.5",
     "Jalen Brunson Triples anotados 2.5",
     "Antes",
-    "2.15",
-    "2.35",
+    "2.20",
+    "2.375",
     "Utah Jazz",
     "1ª Mitad - Ganador",
     "Antes",
-    "2.44",
-    "2.60",
+    "2.38",
+    "2.55",
     "Philadelphia 76ers",
     "@",
     "Phoenix Suns",
@@ -531,7 +531,7 @@
     "Contacto",
     "RTP Máquinas de Azar",
     "Accesibilidad",
-    "La probabilidad de ser un jugador que pierde dinero es del 75 %",
+    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "© 2026 VERSUS — Todos los derechos reservados",
     "Utilizamos cookies propias y de terceros para garantizar el funcionamiento básico del sitio, medir la audiencia, mejorar la experiencia de usuario y mostrar publicidad personalizada, en función de tu consentimiento. Puedes aceptar todas las cookies, rechazarlas todas excepto las necesarias para el funcionamiento básico del sitio, o configurar y guardar tu selección por categorías en cualquier momento. Las cookies funcionales son siempre necesarias y no pueden desactivarse. Para más información consulta nuestra política de cookies.",
@@ -590,9 +590,9 @@
     },
     {
      "linea": 113,
-     "antes": 2.25,
-     "nueva": 2.5,
-     "subida": 0.1111
+     "antes": 2.3,
+     "nueva": 2.55,
+     "subida": 0.1087
     },
     {
      "linea": 118,
@@ -614,9 +614,9 @@
     },
     {
      "linea": 139,
-     "antes": 5.75,
-     "nueva": 6.25,
-     "subida": 0.087
+     "antes": 5.5,
+     "nueva": 6.0,
+     "subida": 0.0909
     },
     {
      "linea": 148,
@@ -680,27 +680,27 @@
     },
     {
      "linea": 212,
-     "antes": 3.4,
-     "nueva": 3.7,
-     "subida": 0.0882
+     "antes": 3.45,
+     "nueva": 3.75,
+     "subida": 0.087
     },
     {
      "linea": 217,
-     "antes": 4.5,
-     "nueva": 5.0,
-     "subida": 0.1111
+     "antes": 4.333,
+     "nueva": 4.75,
+     "subida": 0.0962
     },
     {
      "linea": 224,
-     "antes": 6.0,
-     "nueva": 6.5,
-     "subida": 0.0833
-    },
-    {
-     "linea": 231,
      "antes": 6.25,
      "nueva": 7.0,
      "subida": 0.12
+    },
+    {
+     "linea": 231,
+     "antes": 6.0,
+     "nueva": 6.5,
+     "subida": 0.0833
     },
     {
      "linea": 238,
@@ -824,8 +824,8 @@
     "Bruno Fernandes",
     "Goleador en cualquier momento",
     "Antes",
-    "2.25",
-    "2.50",
+    "2.30",
+    "2.55",
     "Man. United",
     "Victoria Sin Encajar Gol",
     "Antes",
@@ -850,8 +850,8 @@
     "Bruno Fernandes - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "5.75",
-    "6.25",
+    "5.50",
+    "6.00",
     "Aston Villa",
     "v",
     "Liverpool",
@@ -923,27 +923,27 @@
     "Al Nassr Riyadh",
     "Equipo Marca Gol en Ambas Mitades",
     "Antes",
-    "3.40",
-    "3.70",
+    "3.45",
+    "3.75",
     "Al Hilal",
     "Victoria Sin Encajar Gol",
     "Antes",
-    "4.50",
-    "5.00",
+    "4.333",
+    "4.75",
     "Al Nassr Riyadh - Resultado Final",
     "Cristiano Ronaldo - Marca en Cualquier Momento",
     "Más de 9 - Corners Totales - 3 Opciones",
     "Cuota Mejorada",
     "Antes",
-    "6.00",
-    "6.50",
+    "6.25",
+    "7.00",
     "Al Hilal - Resultado Final",
     "Ollie Watkins - Marca en Cualquier Momento",
     "Más de 5.5 - Total Tarjetas",
     "Cuota Mejorada",
     "Antes",
-    "6.25",
-    "7.00",
+    "6.00",
+    "6.50",
     "Más de 2.5 - Goles Totales - Más/Menos",
     "Más de 9 - Corners Totales - 3 Opciones",
     "Más de 5.5 - Total Tarjetas",
@@ -1022,9 +1022,9 @@
     },
     {
      "linea": 97,
-     "antes": 6.5,
-     "nueva": 7.5,
-     "subida": 0.1538
+     "antes": 6.25,
+     "nueva": 7.25,
+     "subida": 0.16
     },
     {
      "linea": 105,
@@ -1118,15 +1118,15 @@
     },
     {
      "linea": 205,
-     "antes": 2.75,
-     "nueva": 2.95,
-     "subida": 0.0727
+     "antes": 2.8,
+     "nueva": 3.0,
+     "subida": 0.0714
     },
     {
      "linea": 210,
-     "antes": 4.2,
-     "nueva": 4.75,
-     "subida": 0.131
+     "antes": 4.5,
+     "nueva": 5.0,
+     "subida": 0.1111
     },
     {
      "linea": 215,
@@ -1148,9 +1148,9 @@
     },
     {
      "linea": 234,
-     "antes": 5.75,
-     "nueva": 6.5,
-     "subida": 0.1304
+     "antes": 6.0,
+     "nueva": 6.75,
+     "subida": 0.125
     },
     {
      "linea": 242,
@@ -1214,9 +1214,9 @@
     },
     {
      "linea": 308,
-     "antes": 8.5,
-     "nueva": 9.5,
-     "subida": 0.1176
+     "antes": 8.0,
+     "nueva": 9.0,
+     "subida": 0.125
     },
     {
      "linea": 315,
@@ -1366,8 +1366,8 @@
     "Kai Havertz - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "6.50",
-    "7.50",
+    "6.25",
+    "7.25",
     "Kai Havertz - (1 o +) Tiros a Puerta Totales",
     "Viktor Gyokeres - (1 o +) Tiros a Puerta Totales",
     "Mikel Merino - (1 o +) Tiros a Puerta Totales",
@@ -1474,13 +1474,13 @@
     "Cole Palmer",
     "Goleador Cualquier Momento",
     "Antes",
-    "2.75",
-    "2.95",
+    "2.80",
+    "3.00",
     "X / 2",
     "Mitad/Final del partido",
     "Antes",
-    "4.20",
-    "4.75",
+    "4.50",
+    "5.00",
     "1 - 0",
     "1ª Mitad - Marcador Exacto",
     "Antes",
@@ -1503,8 +1503,8 @@
     "Cole Palmer - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "5.75",
-    "6.50",
+    "6.00",
+    "6.75",
     "Christian Walton - (2 o +) Paradas Totales",
     "Emiliano Martinez - (2 o +) Paradas Totales",
     "Pedro Neto - (1 o +) Tiros a Puerta Totales",
@@ -1577,8 +1577,8 @@
     "Cristiano Ronaldo - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "8.50",
-    "9.50",
+    "8.00",
+    "9.00",
     "Al Hilal SFC - Ganador (1X2)",
     "Ollie Watkins - Goleador Cualquier Momento",
     "Gabriel Martinelli - Goleador Cualquier Momento",
