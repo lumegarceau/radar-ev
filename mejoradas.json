@@ -1,5 +1,5 @@
 {
- "ts": 1798641881.710717,
+ "ts": 1798644275.5091352,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -20,9 +20,9 @@
     },
     {
      "linea": 90,
-     "antes": 3.55,
-     "nueva": 3.8,
-     "subida": 0.0704
+     "antes": 3.4,
+     "nueva": 3.65,
+     "subida": 0.0735
     },
     {
      "linea": 95,
@@ -122,33 +122,33 @@
     },
     {
      "linea": 204,
-     "antes": 2.42,
+     "antes": 2.4,
      "nueva": 2.6,
-     "subida": 0.0744
+     "subida": 0.0833
     },
     {
      "linea": 209,
-     "antes": 2.94,
-     "nueva": 3.1,
-     "subida": 0.0544
+     "antes": 2.95,
+     "nueva": 3.2,
+     "subida": 0.0847
     },
     {
      "linea": 218,
-     "antes": 2.2,
-     "nueva": 2.375,
-     "subida": 0.0795
+     "antes": 2.25,
+     "nueva": 2.4,
+     "subida": 0.0667
     },
     {
      "linea": 223,
-     "antes": 2.36,
-     "nueva": 2.5,
-     "subida": 0.0593
+     "antes": 2.38,
+     "nueva": 2.55,
+     "subida": 0.0714
     },
     {
      "linea": 232,
-     "antes": 3.7,
-     "nueva": 3.9,
-     "subida": 0.0541
+     "antes": 3.55,
+     "nueva": 3.75,
+     "subida": 0.0563
     },
     {
      "linea": 237,
@@ -158,9 +158,9 @@
     },
     {
      "linea": 242,
-     "antes": 2.1,
-     "nueva": 2.3,
-     "subida": 0.0952
+     "antes": 2.15,
+     "nueva": 2.35,
+     "subida": 0.093
     },
     {
      "linea": 251,
@@ -170,9 +170,9 @@
     },
     {
      "linea": 256,
-     "antes": 6.8,
-     "nueva": 7.0,
-     "subida": 0.0294
+     "antes": 6.25,
+     "nueva": 6.5,
+     "subida": 0.04
     },
     {
      "linea": 261,
@@ -291,8 +291,8 @@
     "Arsenal / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "3.55",
-    "3.80",
+    "3.40",
+    "3.65",
     "Viktor Gyokeres",
     "Tiros a puerta (Tiros a puerta 2)",
     "Antes",
@@ -405,13 +405,13 @@
     "Sí",
     "Jayson Tatum Double-Double",
     "Antes",
-    "2.42",
+    "2.40",
     "2.60",
     "Chicago Bulls",
     "1º Cuarto - Ganador",
     "Antes",
-    "2.94",
-    "3.10",
+    "2.95",
+    "3.20",
     "New York Knicks",
     "@",
     "Utah Jazz",
@@ -419,13 +419,13 @@
     "Más de 2.5",
     "Jalen Brunson Triples anotados 2.5",
     "Antes",
-    "2.20",
-    "2.375",
+    "2.25",
+    "2.40",
     "Utah Jazz",
     "1ª Mitad - Ganador",
     "Antes",
-    "2.36",
-    "2.50",
+    "2.38",
+    "2.55",
     "Philadelphia 76ers",
     "@",
     "Phoenix Suns",
@@ -433,8 +433,8 @@
     "Sí",
     "LeBron James Double-Double",
     "Antes",
-    "3.70",
-    "3.90",
+    "3.55",
+    "3.75",
     "Philadelphia 76ers",
     "1º Cuarto - Ganador",
     "Antes",
@@ -443,8 +443,8 @@
     "Phoenix Suns/Phoenix Suns",
     "Descanso/Final",
     "Antes",
-    "2.10",
-    "2.30",
+    "2.15",
+    "2.35",
     "Houston Rockets",
     "@",
     "Golden State Warriors",
@@ -457,8 +457,8 @@
     "Sí",
     "Alperen Sengun Triple-Double",
     "Antes",
-    "6.80",
-    "7.00",
+    "6.25",
+    "6.50",
     "Golden State Warriors",
     "1ª Mitad - Ganador",
     "Antes",
@@ -531,7 +531,7 @@
     "Contacto",
     "RTP Máquinas de Azar",
     "Accesibilidad",
-    "La ludopatía es un riesgo del juego",
+    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "© 2026 VERSUS — Todos los derechos reservados",
     "Utilizamos cookies propias y de terceros para garantizar el funcionamiento básico del sitio, medir la audiencia, mejorar la experiencia de usuario y mostrar publicidad personalizada, en función de tu consentimiento. Puedes aceptar todas las cookies, rechazarlas todas excepto las necesarias para el funcionamiento básico del sitio, o configurar y guardar tu selección por categorías en cualquier momento. Las cookies funcionales son siempre necesarias y no pueden desactivarse. Para más información consulta nuestra política de cookies.",
@@ -548,9 +548,9 @@
    "cuotas": [
     {
      "linea": 68,
-     "antes": 3.55,
-     "nueva": 3.75,
-     "subida": 0.0563
+     "antes": 3.4,
+     "nueva": 3.6,
+     "subida": 0.0588
     },
     {
      "linea": 73,
@@ -560,15 +560,15 @@
     },
     {
      "linea": 78,
-     "antes": 2.9,
-     "nueva": 3.1,
-     "subida": 0.069
+     "antes": 2.95,
+     "nueva": 3.2,
+     "subida": 0.0847
     },
     {
      "linea": 85,
-     "antes": 4.33,
+     "antes": 4.2,
      "nueva": 5.0,
-     "subida": 0.1547
+     "subida": 0.1905
     },
     {
      "linea": 92,
@@ -578,9 +578,9 @@
     },
     {
      "linea": 99,
-     "antes": 4.2,
+     "antes": 4.33,
      "nueva": 4.5,
-     "subida": 0.0714
+     "subida": 0.0393
     },
     {
      "linea": 108,
@@ -590,9 +590,9 @@
     },
     {
      "linea": 113,
-     "antes": 2.3,
-     "nueva": 2.55,
-     "subida": 0.1087
+     "antes": 2.25,
+     "nueva": 2.5,
+     "subida": 0.1111
     },
     {
      "linea": 118,
@@ -707,6 +707,42 @@
      "antes": 4.33,
      "nueva": 4.75,
      "subida": 0.097
+    },
+    {
+     "linea": 247,
+     "antes": 6.5,
+     "nueva": 7.5,
+     "subida": 0.1538
+    },
+    {
+     "linea": 252,
+     "antes": 4.333,
+     "nueva": 4.75,
+     "subida": 0.0962
+    },
+    {
+     "linea": 257,
+     "antes": 3.5,
+     "nueva": 3.8,
+     "subida": 0.0857
+    },
+    {
+     "linea": 264,
+     "antes": 3.1,
+     "nueva": 3.4,
+     "subida": 0.0968
+    },
+    {
+     "linea": 271,
+     "antes": 7.0,
+     "nueva": 8.0,
+     "subida": 0.1429
+    },
+    {
+     "linea": 279,
+     "antes": 7.0,
+     "nueva": 8.0,
+     "subida": 0.1429
     }
    ],
    "texto": [
@@ -779,8 +815,8 @@
     "Arsenal / Sí",
     "Resultado/Ambos Equipos Marcan",
     "Antes",
-    "3.55",
-    "3.75",
+    "3.40",
+    "3.60",
     "Viktor Gyokeres",
     "Jugador Decisivo: (Goles + Asistencias = 2)",
     "Antes",
@@ -789,14 +825,14 @@
     "Fulham",
     "Gana Cualquier Mitad",
     "Antes",
-    "2.90",
-    "3.10",
+    "2.95",
+    "3.20",
     "Arsenal - Resultado Final",
     "Viktor Gyokeres - Goleador en cualquier momento",
     "Kai Havertz - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "4.33",
+    "4.20",
     "5.00",
     "Fulham/Empate - Doble Oportunidad",
     "Gonzalo Garcia Torres - (1 o +) Tiros a Puerta Totales",
@@ -810,7 +846,7 @@
     "Viktor Gyokeres - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "4.20",
+    "4.33",
     "4.50",
     "Man. United",
     "v",
@@ -824,8 +860,8 @@
     "Bruno Fernandes",
     "Goleador en cualquier momento",
     "Antes",
-    "2.30",
-    "2.55",
+    "2.25",
+    "2.50",
     "Man. United",
     "Victoria Sin Encajar Gol",
     "Antes",
@@ -951,6 +987,47 @@
     "Antes",
     "4.33",
     "4.75",
+    "Leeds",
+    "v",
+    "Everton",
+    "1 ene, 21:00",
+    "2 - 0",
+    "Marcador Exacto",
+    "Antes",
+    "6.50",
+    "7.50",
+    "Thierno Barry",
+    "Tiros a Puerta (Tiros a Puerta 2)",
+    "Antes",
+    "4.333",
+    "4.75",
+    "Daniel James",
+    "Tiros a Puerta desde fuera del Area (Tiros a Puerta 1)",
+    "Antes",
+    "3.50",
+    "3.80",
+    "Leeds - Resultado Final",
+    "Lukas Nmecha - (1 o +) Tiros a Puerta Totales",
+    "Daniel James - (1 o +) Tiros a Puerta Totales",
+    "Cuota Mejorada",
+    "Antes",
+    "3.10",
+    "3.40",
+    "Everton - Resultado Final",
+    "Más de 1.5 - Goles Totales - Más/Menos",
+    "Más de 8 - Corners Totales - 3 Opciones",
+    "Cuota Mejorada",
+    "Antes",
+    "7.00",
+    "8.00",
+    "Carlos Alcaraz - (1 o +) Tiros a Puerta Totales",
+    "Thierno Barry - (1 o +) Tiros a Puerta Totales",
+    "Harry Wilson - (1 o +) Tiros a Puerta Totales",
+    "Noah Okafor - (1 o +) Tiros a Puerta Totales",
+    "Cuota Mejorada",
+    "Antes",
+    "7.00",
+    "8.00",
     "Volver al inicio",
     "Boleto (0)",
     "Mis Apuestas (0)",
@@ -992,9 +1069,9 @@
    "cuotas": [
     {
      "linea": 68,
-     "antes": 7.0,
-     "nueva": 7.5,
-     "subida": 0.0714
+     "antes": 7.25,
+     "nueva": 7.75,
+     "subida": 0.069
     },
     {
      "linea": 73,
@@ -1214,15 +1291,15 @@
     },
     {
      "linea": 308,
-     "antes": 8.0,
-     "nueva": 9.0,
-     "subida": 0.125
+     "antes": 8.5,
+     "nueva": 9.5,
+     "subida": 0.1176
     },
     {
      "linea": 315,
-     "antes": 7.5,
-     "nueva": 8.5,
-     "subida": 0.1333
+     "antes": 7.0,
+     "nueva": 8.0,
+     "subida": 0.1429
     },
     {
      "linea": 322,
@@ -1238,9 +1315,9 @@
     },
     {
      "linea": 336,
-     "antes": 2.55,
-     "nueva": 2.75,
-     "subida": 0.0784
+     "antes": 2.5,
+     "nueva": 2.7,
+     "subida": 0.08
     },
     {
      "linea": 341,
@@ -1256,9 +1333,9 @@
     },
     {
      "linea": 355,
-     "antes": 8.5,
-     "nueva": 9.5,
-     "subida": 0.1176
+     "antes": 8.0,
+     "nueva": 9.0,
+     "subida": 0.125
     },
     {
      "linea": 362,
@@ -1337,8 +1414,8 @@
     "Fulham / Empate y Más de 2.5",
     "Doble Oportunidad y Goles Totales",
     "Antes",
-    "7.00",
-    "7.50",
+    "7.25",
+    "7.75",
     "Kai Havertz",
     "Jugador Marca y su Equipo Gana",
     "Antes",
@@ -1577,15 +1654,15 @@
     "Cristiano Ronaldo - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "8.00",
-    "9.00",
+    "8.50",
+    "9.50",
     "Al Hilal SFC - Ganador (1X2)",
     "Ollie Watkins - Goleador Cualquier Momento",
     "Gabriel Martinelli - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "7.50",
-    "8.50",
+    "7.00",
+    "8.00",
     "Al Hilal SFC - Ganador (1X2)",
     "+de 3.5 - Goles Totales - Más/Menos",
     "Ollie Watkins - Goleador Cualquier Momento",
@@ -1605,8 +1682,8 @@
     "Lukas Nmecha",
     "Goleador Cualquier Momento",
     "Antes",
-    "2.55",
-    "2.75",
+    "2.50",
+    "2.70",
     "1 - 0",
     "1ª Mitad - Marcador Exacto",
     "Antes",
@@ -1624,8 +1701,8 @@
     "Noah Okafor - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "8.50",
-    "9.50",
+    "8.00",
+    "9.00",
     "Si - Ambos Marcan",
     "+de 5.5 - Leeds United Corners - Más/Menos",
     "+de 3.5 - Everton FC Corners - Más/Menos",
