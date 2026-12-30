@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-30T16:27+01:00",
+ "actualizado": "2026-12-30T18:07+01:00",
  "sel": {
   "1557546|jug|shots|64003|1": {
    "tipo": "jugador",
@@ -5830,15 +5830,15 @@
     ]
    },
    "ultima": {
-    "t": "2026-12-30T13:50+01:00",
+    "t": "2026-12-30T18:07+01:00",
     "c": 2.0,
     "casas": [
      "Bet365"
     ],
-    "ref": 1.82,
-    "gap": 0.0989,
+    "ref": 1.8,
+    "gap": 0.1111,
     "n": 10,
-    "media": 1.66,
+    "media": 1.65,
     "cuotas": [
      {
       "b": "Bet365",
@@ -5846,11 +5846,11 @@
      },
      {
       "b": "Napoleon Sports",
-      "c": 1.82
+      "c": 1.8
      },
      {
       "b": "Superbet",
-      "c": 1.82
+      "c": 1.8
      },
      {
       "b": "Winamax",
@@ -5870,7 +5870,7 @@
      },
      {
       "b": "FanDuel",
-      "c": 1.54
+      "c": 1.56
      },
      {
       "b": "Betfred",
@@ -5883,15 +5883,15 @@
     ]
    },
    "max": {
-    "t": "2026-12-30T13:50+01:00",
+    "t": "2026-12-30T18:07+01:00",
     "c": 2.0,
     "casas": [
      "Bet365"
     ],
-    "ref": 1.82,
-    "gap": 0.0989,
+    "ref": 1.8,
+    "gap": 0.1111,
     "n": 10,
-    "media": 1.66,
+    "media": 1.65,
     "cuotas": [
      {
       "b": "Bet365",
@@ -5899,11 +5899,11 @@
      },
      {
       "b": "Napoleon Sports",
-      "c": 1.82
+      "c": 1.8
      },
      {
       "b": "Superbet",
-      "c": 1.82
+      "c": 1.8
      },
      {
       "b": "Winamax",
@@ -5923,7 +5923,7 @@
      },
      {
       "b": "FanDuel",
-      "c": 1.54
+      "c": 1.56
      },
      {
       "b": "Betfred",
@@ -5935,7 +5935,7 @@
      }
     ]
    },
-   "vistas": 8,
+   "vistas": 9,
    "estado": "pendiente",
    "auto": {
     "ok": true,
@@ -6045,7 +6045,7 @@
     ],
     "id": "kevin-ciubotaru.036u6dt",
     "ultimo": "2026-12-26",
-    "dif": 0.2084
+    "dif": 0.2098
    }
   },
   "1593731|jug|sot|216806|1": {
@@ -7653,23 +7653,27 @@
     ]
    },
    "ultima": {
-    "t": "2026-12-30T13:50+01:00",
-    "c": 2.0,
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.91,
     "casas": [
      "Bet365"
     ],
-    "ref": 1.33,
-    "gap": 0.5038,
+    "ref": 1.3,
+    "gap": 0.4692,
     "n": 7,
-    "media": 1.37,
+    "media": 1.36,
     "cuotas": [
      {
       "b": "Bet365",
-      "c": 2.0
+      "c": 1.91
+     },
+     {
+      "b": "Betway",
+      "c": 1.3
      },
      {
       "b": "Coral",
-      "c": 1.33
+      "c": 1.3
      },
      {
       "b": "BetVictor",
@@ -7681,10 +7685,6 @@
      },
      {
       "b": "Betfred",
-      "c": 1.25
-     },
-     {
-      "b": "Betway",
       "c": 1.25
      },
      {
@@ -7734,7 +7734,7 @@
      }
     ]
    },
-   "vistas": 3,
+   "vistas": 4,
    "estado": "pendiente",
    "auto": {
     "ok": true,
@@ -7831,7 +7831,7 @@
     "superSubCasa": "si",
     "id": "xavi-espart.1ypn9bp",
     "ultimo": "2026-12-19",
-    "dif": 0.4553
+    "dif": 0.4
    }
   },
   "1593734|jug|shots|284320|1": {
@@ -7885,7 +7885,7 @@
     ]
    },
    "ultima": {
-    "t": "2026-12-30T13:50+01:00",
+    "t": "2026-12-30T18:07+01:00",
     "c": 1.67,
     "casas": [
      "Bet365"
@@ -7922,7 +7922,7 @@
     ]
    },
    "max": {
-    "t": "2026-12-30T13:50+01:00",
+    "t": "2026-12-30T18:07+01:00",
     "c": 1.67,
     "casas": [
      "Bet365"
@@ -7958,7 +7958,7 @@
      }
     ]
    },
-   "vistas": 1,
+   "vistas": 2,
    "estado": "pendiente",
    "auto": {
     "ok": true,
@@ -8186,6 +8186,2795 @@
     "justa": 1.75,
     "ev": 0.329,
     "dif": 0.204
+   }
+  },
+  "1550248|jug|shots|128461|1": {
+   "tipo": "jugador",
+   "fixture": 1550248,
+   "activo": true,
+   "mercado": "shots",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Nadir Zortea 1+ remates",
+   "local": "Bologna",
+   "visitante": "Juventus",
+   "liga": "Serie A",
+   "equipo": "Bologna",
+   "inicio": "2027-01-03T20:45+01:00",
+   "primera": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.73,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.54,
+    "gap": 0.1234,
+    "n": 11,
+    "media": 1.38,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.73
+     },
+     {
+      "b": "Unibet",
+      "c": 1.54
+     },
+     {
+      "b": "10bet",
+      "c": 1.444
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.44
+     },
+     {
+      "b": "Betway",
+      "c": 1.38
+     },
+     {
+      "b": "Coral",
+      "c": 1.36
+     },
+     {
+      "b": "Betfred",
+      "c": 1.29
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.29
+     },
+     {
+      "b": "1xBet",
+      "c": 1.25
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.25
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.22
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.73,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.54,
+    "gap": 0.1234,
+    "n": 11,
+    "media": 1.38,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.73
+     },
+     {
+      "b": "Unibet",
+      "c": 1.54
+     },
+     {
+      "b": "10bet",
+      "c": 1.444
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.44
+     },
+     {
+      "b": "Betway",
+      "c": 1.38
+     },
+     {
+      "b": "Coral",
+      "c": 1.36
+     },
+     {
+      "b": "Betfred",
+      "c": 1.29
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.29
+     },
+     {
+      "b": "1xBet",
+      "c": 1.25
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.25
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.22
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.73,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.54,
+    "gap": 0.1234,
+    "n": 11,
+    "media": 1.38,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.73
+     },
+     {
+      "b": "Unibet",
+      "c": 1.54
+     },
+     {
+      "b": "10bet",
+      "c": 1.444
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.44
+     },
+     {
+      "b": "Betway",
+      "c": 1.38
+     },
+     {
+      "b": "Coral",
+      "c": 1.36
+     },
+     {
+      "b": "Betfred",
+      "c": 1.29
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.29
+     },
+     {
+      "b": "1xBet",
+      "c": 1.25
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.25
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.22
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-30T18:07+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "12/20",
+     "l10": "8/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "ult": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0,
+     1
+    ],
+    "ultSS": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     3,
+     0,
+     0,
+     2
+    ],
+    "media": 0.9,
+    "mediaSS": 1.2,
+    "temp": [
+     "11/14",
+     null
+    ],
+    "sede": [
+     "5/7",
+     null
+    ],
+    "donde": "casa",
+    "l10": [
+     "8/10",
+     "8/10"
+    ],
+    "l15": [
+     "11/15",
+     null
+    ],
+    "l20": [
+     "12/20",
+     "12/20"
+    ],
+    "l40": [
+     "24/40",
+     "25/40"
+    ],
+    "l100": [
+     "60/100",
+     "62/100"
+    ],
+    "club": [
+     "Bologna",
+     "24/39",
+     "25/39"
+    ],
+    "clubAntes": [
+     "Cagliari",
+     "24/35",
+     "25/35"
+    ],
+    "compe": [
+     "Serie A",
+     "53/87",
+     "55/87"
+    ],
+    "puesto": [
+     "RWB",
+     "28/39",
+     "29/39"
+    ],
+    "sedeTotal": [
+     "casa",
+     "33/50",
+     "35/50"
+    ],
+    "h2h": {
+     "riv": "Juventus",
+     "sede": [
+      1,
+      1,
+      0
+     ],
+     "todos": [
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      3,
+      0
+     ]
+    },
+    "titular5": 5,
+    "once": "",
+    "superSubCasa": "si",
+    "id": "nadir-zortea.04kaij1",
+    "ultimo": "2026-12-20",
+    "dif": 0.2525
+   }
+  },
+  "1550254|jug|shots|322630|1": {
+   "tipo": "jugador",
+   "fixture": 1550254,
+   "activo": true,
+   "mercado": "shots",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Giovanni Fabbian 1+ remates",
+   "local": "Parma",
+   "visitante": "Napoli",
+   "liga": "Serie A",
+   "equipo": "Parma",
+   "inicio": "2027-01-03T18:00+01:00",
+   "primera": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.53,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.45,
+    "gap": 0.0552,
+    "n": 11,
+    "media": 1.22,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.53
+     },
+     {
+      "b": "Unibet",
+      "c": 1.45
+     },
+     {
+      "b": "Coral",
+      "c": 1.22
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.17
+     },
+     {
+      "b": "10bet",
+      "c": 1.166
+     },
+     {
+      "b": "Winamax",
+      "c": 1.16
+     },
+     {
+      "b": "Betfred",
+      "c": 1.15
+     },
+     {
+      "b": "1xBet",
+      "c": 1.14
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.14
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.14
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.1
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.53,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.45,
+    "gap": 0.0552,
+    "n": 11,
+    "media": 1.22,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.53
+     },
+     {
+      "b": "Unibet",
+      "c": 1.45
+     },
+     {
+      "b": "Coral",
+      "c": 1.22
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.17
+     },
+     {
+      "b": "10bet",
+      "c": 1.166
+     },
+     {
+      "b": "Winamax",
+      "c": 1.16
+     },
+     {
+      "b": "Betfred",
+      "c": 1.15
+     },
+     {
+      "b": "1xBet",
+      "c": 1.14
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.14
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.14
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.1
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.53,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.45,
+    "gap": 0.0552,
+    "n": 11,
+    "media": 1.22,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.53
+     },
+     {
+      "b": "Unibet",
+      "c": 1.45
+     },
+     {
+      "b": "Coral",
+      "c": 1.22
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.17
+     },
+     {
+      "b": "10bet",
+      "c": 1.166
+     },
+     {
+      "b": "Winamax",
+      "c": 1.16
+     },
+     {
+      "b": "Betfred",
+      "c": 1.15
+     },
+     {
+      "b": "1xBet",
+      "c": 1.14
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.14
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.14
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.1
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-30T18:07+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "15/20",
+     "l10": "9/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "ult": [
+     0,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     3,
+     1
+    ],
+    "ultSS": [
+     0,
+     3,
+     1,
+     1,
+     5,
+     2,
+     1,
+     1,
+     3,
+     1
+    ],
+    "media": 1.2,
+    "mediaSS": 1.8,
+    "temp": [
+     "7/8",
+     "7/8"
+    ],
+    "sede": [
+     "5/5",
+     "5/5"
+    ],
+    "donde": "casa",
+    "l10": [
+     "9/10",
+     "9/10"
+    ],
+    "l15": [
+     "12/15",
+     null
+    ],
+    "l20": [
+     "15/20",
+     "16/20"
+    ],
+    "l40": [
+     "29/40",
+     "34/40"
+    ],
+    "l100": [
+     "67/95",
+     "73/95"
+    ],
+    "club": [
+     "Parma",
+     "7/8",
+     "7/8"
+    ],
+    "clubAntes": [
+     "Fiorentina",
+     "7/10",
+     "8/10"
+    ],
+    "compe": [
+     "Serie A",
+     "25/39",
+     "30/39"
+    ],
+    "puesto": [
+     "RCM",
+     "32/44",
+     "34/44"
+    ],
+    "sedeTotal": [
+     "casa",
+     "38/49",
+     "39/49"
+    ],
+    "h2h": {
+     "riv": "Napoli",
+     "sede": [],
+     "todos": [
+      0
+     ]
+    },
+    "titular5": 2,
+    "once": "",
+    "superSubCasa": "si",
+    "id": "giovanni-fabbian.1mjjnvj",
+    "ultimo": "2026-12-06",
+    "dif": 0.2592
+   }
+  },
+  "1550252|jug|shots|382448|1": {
+   "tipo": "jugador",
+   "fixture": 1550252,
+   "activo": true,
+   "mercado": "shots",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Simone Cinquegrano 1+ remates",
+   "local": "Inter",
+   "visitante": "Sassuolo",
+   "liga": "Serie A",
+   "equipo": "Sassuolo",
+   "inicio": "2027-01-03T12:30+01:00",
+   "primera": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 2,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.73,
+    "gap": 0.1561,
+    "n": 11,
+    "media": 1.63,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.73
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.67
+     },
+     {
+      "b": "Betfair Sportsbook",
+      "c": 1.67
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.67
+     },
+     {
+      "b": "1xBet",
+      "c": 1.67
+     },
+     {
+      "b": "Coral",
+      "c": 1.6
+     },
+     {
+      "b": "Winamax",
+      "c": 1.58
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.45
+     },
+     {
+      "b": "Betfred",
+      "c": 1.44
+     },
+     {
+      "b": "Betway",
+      "c": 1.4
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 2,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.73,
+    "gap": 0.1561,
+    "n": 11,
+    "media": 1.63,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.73
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.67
+     },
+     {
+      "b": "Betfair Sportsbook",
+      "c": 1.67
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.67
+     },
+     {
+      "b": "1xBet",
+      "c": 1.67
+     },
+     {
+      "b": "Coral",
+      "c": 1.6
+     },
+     {
+      "b": "Winamax",
+      "c": 1.58
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.45
+     },
+     {
+      "b": "Betfred",
+      "c": 1.44
+     },
+     {
+      "b": "Betway",
+      "c": 1.4
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 2,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.73,
+    "gap": 0.1561,
+    "n": 11,
+    "media": 1.63,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 2
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.73
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.67
+     },
+     {
+      "b": "Betfair Sportsbook",
+      "c": 1.67
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.67
+     },
+     {
+      "b": "1xBet",
+      "c": 1.67
+     },
+     {
+      "b": "Coral",
+      "c": 1.6
+     },
+     {
+      "b": "Winamax",
+      "c": 1.58
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.45
+     },
+     {
+      "b": "Betfred",
+      "c": 1.44
+     },
+     {
+      "b": "Betway",
+      "c": 1.4
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-30T18:07+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "10/20",
+     "l10": "7/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "ult": [
+     1,
+     0,
+     0,
+     2,
+     0,
+     1,
+     1,
+     2,
+     1,
+     1
+    ],
+    "ultSS": [
+     1,
+     0,
+     0,
+     2,
+     0,
+     1,
+     1,
+     2,
+     1,
+     1
+    ],
+    "media": 0.9,
+    "mediaSS": 0.9,
+    "temp": [
+     "7/10",
+     "7/10"
+    ],
+    "sede": [
+     "4/5",
+     "4/5"
+    ],
+    "donde": "fuera",
+    "l10": [
+     "7/10",
+     "7/10"
+    ],
+    "l15": [
+     "9/15",
+     null
+    ],
+    "l20": [
+     "10/20",
+     "10/20"
+    ],
+    "l40": [
+     "18/40",
+     "20/40"
+    ],
+    "club": [
+     "Sassuolo",
+     "7/10",
+     "7/10"
+    ],
+    "clubAntes": [
+     "Inter U23",
+     "12/31",
+     "14/31"
+    ],
+    "compe": [
+     "Serie A",
+     "4/7",
+     "4/7"
+    ],
+    "puesto": [
+     "RB",
+     "6/10",
+     "7/10"
+    ],
+    "sedeTotal": [
+     "fuera",
+     "8/27",
+     "10/27"
+    ],
+    "h2h": {
+     "riv": "Inter",
+     "sede": [],
+     "todos": []
+    },
+    "titular5": 1,
+    "once": "",
+    "superSubCasa": "si",
+    "id": "simone-cinquegrano.0bv3a1d",
+    "ultimo": "2026-12-12",
+    "dif": 0.2304
+   }
+  },
+  "1552861|jug|drawn|21381|1": {
+   "tipo": "jugador",
+   "fixture": 1552861,
+   "activo": true,
+   "mercado": "drawn",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Jordan Lefort 1+ faltas recibidas",
+   "local": "Toulouse",
+   "visitante": "Angers",
+   "liga": "Ligue 1",
+   "equipo": "Angers",
+   "inicio": "2027-01-02T21:00+01:00",
+   "primera": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.94,
+    "casas": [
+     "Winamax"
+    ],
+    "ref": 1.75,
+    "gap": 0.1086,
+    "n": 5,
+    "media": 1.57,
+    "cuotas": [
+     {
+      "b": "Winamax",
+      "c": 1.94
+     },
+     {
+      "b": "Betfred",
+      "c": 1.75
+     },
+     {
+      "b": "Betano",
+      "c": 1.65
+     },
+     {
+      "b": "10bet",
+      "c": 1.25
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.24
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.94,
+    "casas": [
+     "Winamax"
+    ],
+    "ref": 1.75,
+    "gap": 0.1086,
+    "n": 5,
+    "media": 1.57,
+    "cuotas": [
+     {
+      "b": "Winamax",
+      "c": 1.94
+     },
+     {
+      "b": "Betfred",
+      "c": 1.75
+     },
+     {
+      "b": "Betano",
+      "c": 1.65
+     },
+     {
+      "b": "10bet",
+      "c": 1.25
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.24
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.94,
+    "casas": [
+     "Winamax"
+    ],
+    "ref": 1.75,
+    "gap": 0.1086,
+    "n": 5,
+    "media": 1.57,
+    "cuotas": [
+     {
+      "b": "Winamax",
+      "c": 1.94
+     },
+     {
+      "b": "Betfred",
+      "c": 1.75
+     },
+     {
+      "b": "Betano",
+      "c": 1.65
+     },
+     {
+      "b": "10bet",
+      "c": 1.25
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.24
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-30T18:07+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "12/20",
+     "l10": "7/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "ult": [
+     2,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     2,
+     1,
+     1
+    ],
+    "ultSS": [
+     2,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     2,
+     1,
+     1
+    ],
+    "media": 0.9,
+    "mediaSS": 0.9,
+    "temp": [
+     "8/11",
+     "8/11"
+    ],
+    "sede": [
+     "3/4",
+     "3/4"
+    ],
+    "donde": "fuera",
+    "l10": [
+     "7/10",
+     "7/10"
+    ],
+    "l15": [
+     "9/15",
+     null
+    ],
+    "l20": [
+     "12/20",
+     "12/20"
+    ],
+    "l40": [
+     "18/40",
+     "18/40"
+    ],
+    "l100": [
+     "48/100",
+     "48/100"
+    ],
+    "club": [
+     "Angers",
+     "48/100",
+     "48/100"
+    ],
+    "compe": [
+     "Ligue 1",
+     "34/79",
+     "34/79"
+    ],
+    "puesto": [
+     "LCB",
+     "23/46",
+     "23/46"
+    ],
+    "sedeTotal": [
+     "fuera",
+     "25/49",
+     "25/49"
+    ],
+    "h2h": {
+     "riv": "Toulouse",
+     "sede": [
+      1,
+      1
+     ],
+     "todos": [
+      0,
+      1,
+      1,
+      0,
+      1
+     ]
+    },
+    "titular5": 2,
+    "once": "",
+    "superSubCasa": "",
+    "id": "jordan-lefort.0o7nt83",
+    "ultimo": "2026-12-12",
+    "dif": 0.2388
+   }
+  },
+  "1557550|jug|tk|90590|1": {
+   "tipo": "jugador",
+   "fixture": 1557550,
+   "activo": true,
+   "mercado": "tk",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Georginio Rutter 1+ entradas",
+   "local": "Brighton",
+   "visitante": "Manchester United",
+   "liga": "Premier League",
+   "equipo": "Brighton",
+   "inicio": "2027-01-02T13:30+01:00",
+   "primera": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.5,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.2,
+    "gap": 0.25,
+    "n": 6,
+    "media": 1.21,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.5
+     },
+     {
+      "b": "Betano",
+      "c": 1.2
+     },
+     {
+      "b": "1xBet",
+      "c": 1.17
+     },
+     {
+      "b": "10bet",
+      "c": 1.142
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.14
+     },
+     {
+      "b": "Betway",
+      "c": 1.13
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.5,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.2,
+    "gap": 0.25,
+    "n": 6,
+    "media": 1.21,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.5
+     },
+     {
+      "b": "Betano",
+      "c": 1.2
+     },
+     {
+      "b": "1xBet",
+      "c": 1.17
+     },
+     {
+      "b": "10bet",
+      "c": 1.142
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.14
+     },
+     {
+      "b": "Betway",
+      "c": 1.13
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.5,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.2,
+    "gap": 0.25,
+    "n": 6,
+    "media": 1.21,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.5
+     },
+     {
+      "b": "Betano",
+      "c": 1.2
+     },
+     {
+      "b": "1xBet",
+      "c": 1.17
+     },
+     {
+      "b": "10bet",
+      "c": 1.142
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.14
+     },
+     {
+      "b": "Betway",
+      "c": 1.13
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-30T18:07+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "17/20",
+     "l10": "8/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "ult": [
+     2,
+     3,
+     1,
+     2,
+     2,
+     0,
+     3,
+     0,
+     2,
+     2
+    ],
+    "ultSS": [
+     4,
+     3,
+     1,
+     2,
+     2,
+     0,
+     3,
+     0,
+     2,
+     2
+    ],
+    "media": 1.7,
+    "mediaSS": 1.9,
+    "temp": [
+     "9/11",
+     null
+    ],
+    "sede": [
+     "4/4",
+     "4/4"
+    ],
+    "donde": "casa",
+    "l10": [
+     "8/10",
+     "8/10"
+    ],
+    "l15": [
+     "13/15",
+     null
+    ],
+    "l20": [
+     "17/20",
+     "17/20"
+    ],
+    "l40": [
+     "34/40",
+     "36/40"
+    ],
+    "l100": [
+     "76/100",
+     "83/100"
+    ],
+    "club": [
+     "Brighton",
+     "48/57",
+     "51/57"
+    ],
+    "clubAntes": [
+     "Leeds",
+     "28/43",
+     "32/43"
+    ],
+    "compe": [
+     "Premier League",
+     "38/44",
+     "40/44"
+    ],
+    "puesto": [
+     "ST",
+     "26/39",
+     "30/39"
+    ],
+    "sedeTotal": [
+     "casa",
+     "41/52",
+     "45/52"
+    ],
+    "h2h": {
+     "riv": "Manchester United",
+     "sede": [],
+     "todos": [
+      2,
+      0
+     ]
+    },
+    "titular5": 1,
+    "once": "",
+    "superSubCasa": "si",
+    "id": "georginio-rutter.1xdyg3w",
+    "ultimo": "2026-12-29",
+    "dif": 0.2359
+   }
+  },
+  "1557550|jug|fouls|7090|1": {
+   "tipo": "jugador",
+   "fixture": 1557550,
+   "activo": true,
+   "mercado": "fouls",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Michael Svoboda 1+ faltas cometidas",
+   "local": "Brighton",
+   "visitante": "Manchester United",
+   "liga": "Premier League",
+   "equipo": "Brighton",
+   "inicio": "2027-01-02T13:30+01:00",
+   "primera": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.727,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.65,
+    "gap": 0.0467,
+    "n": 5,
+    "media": 1.4,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.727
+     },
+     {
+      "b": "William Hill",
+      "c": 1.65
+     },
+     {
+      "b": "Betano",
+      "c": 1.27
+     },
+     {
+      "b": "10bet",
+      "c": 1.181
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.18
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.727,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.65,
+    "gap": 0.0467,
+    "n": 5,
+    "media": 1.4,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.727
+     },
+     {
+      "b": "William Hill",
+      "c": 1.65
+     },
+     {
+      "b": "Betano",
+      "c": 1.27
+     },
+     {
+      "b": "10bet",
+      "c": 1.181
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.18
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.727,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.65,
+    "gap": 0.0467,
+    "n": 5,
+    "media": 1.4,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.727
+     },
+     {
+      "b": "William Hill",
+      "c": 1.65
+     },
+     {
+      "b": "Betano",
+      "c": 1.27
+     },
+     {
+      "b": "10bet",
+      "c": 1.181
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.18
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-30T18:07+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "18/20",
+     "l10": "10/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "ult": [
+     1,
+     2,
+     1,
+     2,
+     1,
+     1,
+     3,
+     1,
+     6,
+     2
+    ],
+    "ultSS": [
+     1,
+     2,
+     1,
+     2,
+     2,
+     1,
+     3,
+     1,
+     6,
+     2
+    ],
+    "media": 2.0,
+    "mediaSS": 2.1,
+    "temp": [
+     "7/7",
+     "7/7"
+    ],
+    "sede": [
+     "4/4",
+     "4/4"
+    ],
+    "donde": "casa",
+    "l10": [
+     "10/10",
+     "10/10"
+    ],
+    "l15": [
+     "14/15",
+     null
+    ],
+    "l20": [
+     "18/20",
+     "18/20"
+    ],
+    "l40": [
+     "30/40",
+     "31/40"
+    ],
+    "l100": [
+     "60/100",
+     "61/100"
+    ],
+    "club": [
+     "Brighton",
+     "7/7",
+     "7/7"
+    ],
+    "clubAntes": [
+     "Venezia",
+     "53/93",
+     "54/93"
+    ],
+    "compe": [
+     "Premier League",
+     "1/1",
+     "1/1"
+    ],
+    "puesto": [
+     "RCB",
+     "17/28",
+     "17/28"
+    ],
+    "sedeTotal": [
+     "casa",
+     "31/53",
+     "31/53"
+    ],
+    "h2h": {
+     "riv": "Manchester United",
+     "sede": [],
+     "todos": []
+    },
+    "titular5": 0,
+    "once": "",
+    "superSubCasa": "si",
+    "id": "michael-svoboda.0uqvgyq",
+    "ultimo": "2026-12-17",
+    "dif": 0.2322
+   }
+  },
+  "1557550|jug|tk|387521|1": {
+   "tipo": "jugador",
+   "fixture": 1557550,
+   "activo": true,
+   "mercado": "tk",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Luka Vušković 1+ entradas",
+   "local": "Brighton",
+   "visitante": "Manchester United",
+   "liga": "Premier League",
+   "equipo": "Brighton",
+   "inicio": "2027-01-02T13:30+01:00",
+   "primera": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.5,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.42,
+    "gap": 0.0563,
+    "n": 6,
+    "media": 1.24,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.5
+     },
+     {
+      "b": "Betano",
+      "c": 1.42
+     },
+     {
+      "b": "1xBet",
+      "c": 1.15
+     },
+     {
+      "b": "Betway",
+      "c": 1.13
+     },
+     {
+      "b": "10bet",
+      "c": 1.125
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.12
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.5,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.42,
+    "gap": 0.0563,
+    "n": 6,
+    "media": 1.24,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.5
+     },
+     {
+      "b": "Betano",
+      "c": 1.42
+     },
+     {
+      "b": "1xBet",
+      "c": 1.15
+     },
+     {
+      "b": "Betway",
+      "c": 1.13
+     },
+     {
+      "b": "10bet",
+      "c": 1.125
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.12
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.5,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.42,
+    "gap": 0.0563,
+    "n": 6,
+    "media": 1.24,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.5
+     },
+     {
+      "b": "Betano",
+      "c": 1.42
+     },
+     {
+      "b": "1xBet",
+      "c": 1.15
+     },
+     {
+      "b": "Betway",
+      "c": 1.13
+     },
+     {
+      "b": "10bet",
+      "c": 1.125
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.12
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-30T18:07+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "18/20",
+     "l10": "9/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "ult": [
+     5,
+     1,
+     3,
+     1,
+     1,
+     3,
+     1,
+     1,
+     0,
+     1
+    ],
+    "ultSS": [
+     5,
+     1,
+     3,
+     1,
+     1,
+     5,
+     1,
+     1,
+     0,
+     1
+    ],
+    "media": 1.7,
+    "mediaSS": 1.9,
+    "temp": [
+     "20/23",
+     "20/23"
+    ],
+    "sede": [
+     "8/10",
+     null
+    ],
+    "donde": "casa",
+    "l10": [
+     "9/10",
+     "9/10"
+    ],
+    "l15": [
+     "13/15",
+     null
+    ],
+    "l20": [
+     "18/20",
+     "18/20"
+    ],
+    "l40": [
+     "29/40",
+     "29/40"
+    ],
+    "l100": [
+     "54/100",
+     "55/100"
+    ],
+    "club": [
+     "Brighton",
+     "20/23",
+     "20/23"
+    ],
+    "clubAntes": [
+     "HSV",
+     "14/29",
+     "14/29"
+    ],
+    "compe": [
+     "Premier League",
+     "15/18",
+     "15/18"
+    ],
+    "puesto": [
+     "RCB",
+     "22/27",
+     "22/27"
+    ],
+    "sedeTotal": [
+     "casa",
+     "25/49",
+     "25/49"
+    ],
+    "h2h": {
+     "riv": "Manchester United",
+     "sede": [],
+     "todos": [
+      2
+     ]
+    },
+    "titular5": 5,
+    "once": "",
+    "superSubCasa": "si",
+    "id": "luka-vuskovic.0i9nlw7",
+    "ultimo": "2026-12-29",
+    "dif": 0.2089
+   }
+  },
+  "1552858|jug|fouls|215827|1": {
+   "tipo": "jugador",
+   "fixture": 1552858,
+   "activo": true,
+   "mercado": "fouls",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Fredrik Oppegård 1+ faltas cometidas",
+   "local": "Lorient",
+   "visitante": "Auxerre",
+   "liga": "Ligue 1",
+   "equipo": "Auxerre",
+   "inicio": "2027-01-02T21:00+01:00",
+   "primera": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.8,
+    "casas": [
+     "Winamax"
+    ],
+    "ref": 1.62,
+    "gap": 0.1111,
+    "n": 4,
+    "media": 1.5,
+    "cuotas": [
+     {
+      "b": "Winamax",
+      "c": 1.8
+     },
+     {
+      "b": "Betfred",
+      "c": 1.62
+     },
+     {
+      "b": "Betano",
+      "c": 1.42
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.14
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.8,
+    "casas": [
+     "Winamax"
+    ],
+    "ref": 1.62,
+    "gap": 0.1111,
+    "n": 4,
+    "media": 1.5,
+    "cuotas": [
+     {
+      "b": "Winamax",
+      "c": 1.8
+     },
+     {
+      "b": "Betfred",
+      "c": 1.62
+     },
+     {
+      "b": "Betano",
+      "c": 1.42
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.14
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.8,
+    "casas": [
+     "Winamax"
+    ],
+    "ref": 1.62,
+    "gap": 0.1111,
+    "n": 4,
+    "media": 1.5,
+    "cuotas": [
+     {
+      "b": "Winamax",
+      "c": 1.8
+     },
+     {
+      "b": "Betfred",
+      "c": 1.62
+     },
+     {
+      "b": "Betano",
+      "c": 1.42
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.14
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-30T18:07+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "11/20",
+     "l10": "8/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "ult": [
+     0,
+     1,
+     3,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     0
+    ],
+    "ultSS": [
+     1,
+     1,
+     4,
+     2,
+     1,
+     1,
+     1,
+     3,
+     1,
+     0
+    ],
+    "media": 1.2,
+    "mediaSS": 1.5,
+    "temp": [
+     "8/9",
+     "9/9"
+    ],
+    "sede": [
+     "4/4",
+     "4/4"
+    ],
+    "donde": "fuera",
+    "l10": [
+     "8/10",
+     "9/10"
+    ],
+    "l15": [
+     "10/15",
+     null
+    ],
+    "l20": [
+     "11/20",
+     "13/20"
+    ],
+    "l40": [
+     "19/40",
+     "22/40"
+    ],
+    "l100": [
+     "44/88",
+     "49/88"
+    ],
+    "club": [
+     "Auxerre",
+     "14/27",
+     "17/27"
+    ],
+    "clubAntes": [
+     "PSV",
+     "4/7",
+     "4/7"
+    ],
+    "compe": [
+     "Ligue 1",
+     "14/26",
+     "17/26"
+    ],
+    "puesto": [
+     "LWB",
+     "12/20",
+     "13/20"
+    ],
+    "sedeTotal": [
+     "fuera",
+     "27/47",
+     "27/47"
+    ],
+    "h2h": {
+     "riv": "Lorient",
+     "sede": [
+      0
+     ],
+     "todos": [
+      0
+     ]
+    },
+    "titular5": 2,
+    "once": "",
+    "superSubCasa": "",
+    "id": "fredrik-oppegard.1mon3hh",
+    "ultimo": "2026-12-19",
+    "dif": 0.204
+   }
+  },
+  "1550250|jug|tk|291589|2": {
+   "tipo": "jugador",
+   "fixture": 1550250,
+   "activo": true,
+   "mercado": "tk",
+   "linea": 2,
+   "sentido": "over",
+   "suceso": "Kialonda Gaspar 2+ entradas",
+   "local": "Como",
+   "visitante": "Lecce",
+   "liga": "Serie A",
+   "equipo": "Lecce",
+   "inicio": "2027-01-03T15:00+01:00",
+   "primera": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.65,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 1.25,
+    "gap": 0.32,
+    "n": 3,
+    "media": 1.37,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 1.65
+     },
+     {
+      "b": "1xBet",
+      "c": 1.25
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.2
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.65,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 1.25,
+    "gap": 0.32,
+    "n": 3,
+    "media": 1.37,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 1.65
+     },
+     {
+      "b": "1xBet",
+      "c": 1.25
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.2
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.65,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 1.25,
+    "gap": 0.32,
+    "n": 3,
+    "media": 1.37,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 1.65
+     },
+     {
+      "b": "1xBet",
+      "c": 1.25
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.2
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-30T18:07+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "13/20",
+     "l10": "10/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "ult": [
+     2,
+     3,
+     4,
+     2,
+     2,
+     2,
+     2,
+     2,
+     5,
+     4
+    ],
+    "ultSS": [
+     2,
+     3,
+     4,
+     2,
+     2,
+     2,
+     2,
+     2,
+     5,
+     4
+    ],
+    "media": 2.8,
+    "mediaSS": 2.8,
+    "temp": [
+     "11/11",
+     null
+    ],
+    "sede": [
+     "7/7",
+     null
+    ],
+    "donde": "fuera",
+    "l10": [
+     "10/10",
+     "10/10"
+    ],
+    "l15": [
+     "12/15",
+     null
+    ],
+    "l20": [
+     "13/20",
+     "14/20"
+    ],
+    "l40": [
+     "18/40",
+     "19/40"
+    ],
+    "l100": [
+     "46/94",
+     "48/94"
+    ],
+    "club": [
+     "Lecce",
+     "26/58",
+     "27/58"
+    ],
+    "clubAntes": [
+     "Estrela Amadora",
+     "18/30",
+     "19/30"
+    ],
+    "compe": [
+     "Serie A",
+     "25/55",
+     "26/55"
+    ],
+    "puesto": [
+     "RCB",
+     "17/38",
+     "18/38"
+    ],
+    "sedeTotal": [
+     "fuera",
+     "24/44",
+     "24/44"
+    ],
+    "h2h": {
+     "riv": "Como",
+     "sede": [],
+     "todos": [
+      0
+     ]
+    },
+    "titular5": 3,
+    "once": "",
+    "superSubCasa": "",
+    "id": "kialonda-gaspar.0ug2wiv",
+    "ultimo": "2026-12-18",
+    "dif": 0.2073
+   }
+  },
+  "1570089|jug|shots|190530|2": {
+   "tipo": "jugador",
+   "fixture": 1570089,
+   "activo": true,
+   "mercado": "shots",
+   "linea": 2,
+   "sentido": "over",
+   "suceso": "Pablo Sáenz 2+ remates",
+   "local": "Oviedo",
+   "visitante": "Castellón",
+   "liga": "Segunda División",
+   "equipo": "Oviedo",
+   "inicio": "2027-01-03T18:30+01:00",
+   "primera": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.67,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.31,
+    "gap": 0.2748,
+    "n": 4,
+    "media": 1.39,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.67
+     },
+     {
+      "b": "Winamax",
+      "c": 1.31
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.29
+     },
+     {
+      "b": "Betfred",
+      "c": 1.29
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.67,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.31,
+    "gap": 0.2748,
+    "n": 4,
+    "media": 1.39,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.67
+     },
+     {
+      "b": "Winamax",
+      "c": 1.31
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.29
+     },
+     {
+      "b": "Betfred",
+      "c": 1.29
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.67,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.31,
+    "gap": 0.2748,
+    "n": 4,
+    "media": 1.39,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.67
+     },
+     {
+      "b": "Winamax",
+      "c": 1.31
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.29
+     },
+     {
+      "b": "Betfred",
+      "c": 1.29
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-30T18:07+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "13/20",
+     "l10": "9/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "ult": [
+     4,
+     2,
+     3,
+     2,
+     3,
+     4,
+     2,
+     4,
+     0,
+     2
+    ],
+    "ultSS": [
+     5,
+     2,
+     3,
+     2,
+     4,
+     4,
+     2,
+     4,
+     1,
+     2
+    ],
+    "media": 2.6,
+    "mediaSS": 2.9,
+    "temp": [
+     "8/9",
+     "8/9"
+    ],
+    "sede": [
+     "4/5",
+     "4/5"
+    ],
+    "donde": "casa",
+    "l10": [
+     "9/10",
+     "9/10"
+    ],
+    "l15": [
+     "11/15",
+     null
+    ],
+    "l20": [
+     "13/20",
+     "15/20"
+    ],
+    "l40": [
+     "25/40",
+     "28/40"
+    ],
+    "l100": [
+     "29/46",
+     "32/46"
+    ],
+    "club": [
+     "Real Oviedo",
+     "8/9",
+     "8/9"
+    ],
+    "clubAntes": [
+     "Granada",
+     "16/27",
+     "18/27"
+    ],
+    "compe": [
+     "LaLiga 2",
+     "26/42",
+     "29/42"
+    ],
+    "puesto": [
+     "LW",
+     "2/2",
+     "2/2"
+    ],
+    "sedeTotal": [
+     "casa",
+     "20/25",
+     "21/25"
+    ],
+    "h2h": {
+     "riv": "Castellón",
+     "sede": [],
+     "todos": [
+      1,
+      2
+     ]
+    },
+    "titular5": 0,
+    "once": "",
+    "superSubCasa": "no",
+    "id": "pablo-saenz.10skfll",
+    "ultimo": "2026-12-20",
+    "dif": 0.2014
+   }
+  },
+  "1550251|jug|shots|41734|1": {
+   "tipo": "jugador",
+   "fixture": 1550251,
+   "activo": true,
+   "mercado": "shots",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "João Mário 1+ remates",
+   "local": "Fiorentina",
+   "visitante": "Lazio",
+   "liga": "Serie A",
+   "equipo": "Fiorentina",
+   "inicio": "2027-01-02T15:00+01:00",
+   "primera": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.83,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.73,
+    "gap": 0.0578,
+    "n": 17,
+    "media": 1.51,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.83
+     },
+     {
+      "b": "Unibet",
+      "c": 1.73
+     },
+     {
+      "b": "Cloudbet",
+      "c": 1.66
+     },
+     {
+      "b": "DraftKings",
+      "c": 1.588
+     },
+     {
+      "b": "Granawin",
+      "c": 1.57
+     },
+     {
+      "b": "Stake",
+      "c": 1.57
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.53
+     },
+     {
+      "b": "Coral",
+      "c": 1.53
+     },
+     {
+      "b": "10bet",
+      "c": 1.5
+     },
+     {
+      "b": "Codere",
+      "c": 1.5
+     },
+     {
+      "b": "Winamax",
+      "c": 1.46
+     },
+     {
+      "b": "Bwin",
+      "c": 1.44
+     },
+     {
+      "b": "1xBet",
+      "c": 1.36
+     },
+     {
+      "b": "Betfred",
+      "c": 1.36
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.36
+     },
+     {
+      "b": "Betway",
+      "c": 1.333
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.33
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.83,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.73,
+    "gap": 0.0578,
+    "n": 17,
+    "media": 1.51,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.83
+     },
+     {
+      "b": "Unibet",
+      "c": 1.73
+     },
+     {
+      "b": "Cloudbet",
+      "c": 1.66
+     },
+     {
+      "b": "DraftKings",
+      "c": 1.588
+     },
+     {
+      "b": "Granawin",
+      "c": 1.57
+     },
+     {
+      "b": "Stake",
+      "c": 1.57
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.53
+     },
+     {
+      "b": "Coral",
+      "c": 1.53
+     },
+     {
+      "b": "10bet",
+      "c": 1.5
+     },
+     {
+      "b": "Codere",
+      "c": 1.5
+     },
+     {
+      "b": "Winamax",
+      "c": 1.46
+     },
+     {
+      "b": "Bwin",
+      "c": 1.44
+     },
+     {
+      "b": "1xBet",
+      "c": 1.36
+     },
+     {
+      "b": "Betfred",
+      "c": 1.36
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.36
+     },
+     {
+      "b": "Betway",
+      "c": 1.333
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.33
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-30T18:07+01:00",
+    "c": 1.83,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.73,
+    "gap": 0.0578,
+    "n": 17,
+    "media": 1.51,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.83
+     },
+     {
+      "b": "Unibet",
+      "c": 1.73
+     },
+     {
+      "b": "Cloudbet",
+      "c": 1.66
+     },
+     {
+      "b": "DraftKings",
+      "c": 1.588
+     },
+     {
+      "b": "Granawin",
+      "c": 1.57
+     },
+     {
+      "b": "Stake",
+      "c": 1.57
+     },
+     {
+      "b": "BetVictor",
+      "c": 1.53
+     },
+     {
+      "b": "Coral",
+      "c": 1.53
+     },
+     {
+      "b": "10bet",
+      "c": 1.5
+     },
+     {
+      "b": "Codere",
+      "c": 1.5
+     },
+     {
+      "b": "Winamax",
+      "c": 1.46
+     },
+     {
+      "b": "Bwin",
+      "c": 1.44
+     },
+     {
+      "b": "1xBet",
+      "c": 1.36
+     },
+     {
+      "b": "Betfred",
+      "c": 1.36
+     },
+     {
+      "b": "Paddy Power",
+      "c": 1.36
+     },
+     {
+      "b": "Betway",
+      "c": 1.333
+     },
+     {
+      "b": "Sky Bet",
+      "c": 1.33
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-30T18:07+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "11/20",
+     "l10": "7/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "ult": [
+     1,
+     0,
+     1,
+     1,
+     1,
+     5,
+     1,
+     0,
+     0,
+     1
+    ],
+    "ultSS": [
+     1,
+     0,
+     1,
+     1,
+     1,
+     5,
+     1,
+     0,
+     0,
+     1
+    ],
+    "media": 1.1,
+    "mediaSS": 1.1,
+    "temp": [
+     "7/10",
+     "7/10"
+    ],
+    "sede": [
+     "4/5",
+     "4/5"
+    ],
+    "donde": "casa",
+    "l10": [
+     "7/10",
+     "7/10"
+    ],
+    "l15": [
+     "8/15",
+     null
+    ],
+    "l20": [
+     "11/20",
+     "11/20"
+    ],
+    "l40": [
+     "18/40",
+     "18/40"
+    ],
+    "l100": [
+     "45/100",
+     "48/100"
+    ],
+    "club": [
+     "Fiorentina",
+     "7/10",
+     "7/10"
+    ],
+    "clubAntes": [
+     "Bologna",
+     "6/15",
+     "6/15"
+    ],
+    "compe": [
+     "Serie A",
+     "10/20",
+     "10/20"
+    ],
+    "puesto": [
+     "LB",
+     "9/14",
+     "9/14"
+    ],
+    "sedeTotal": [
+     "casa",
+     "25/49",
+     "26/49"
+    ],
+    "h2h": {
+     "riv": "Lazio",
+     "sede": [
+      1
+     ],
+     "todos": [
+      1
+     ]
+    },
+    "titular5": 2,
+    "once": "",
+    "superSubCasa": "si",
+    "id": "joao-mario.0b3a2jz",
+    "ultimo": "2026-12-20",
+    "dif": 0.2128
    }
   }
  }
