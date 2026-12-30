@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-30T12:03+01:00",
+ "actualizado": "2026-12-30T13:50+01:00",
  "sel": {
   "1557546|jug|shots|64003|1": {
    "tipo": "jugador",
@@ -5778,7 +5778,7 @@
   "1556749|jug|shots|395878|1": {
    "tipo": "jugador",
    "fixture": 1556749,
-   "activo": false,
+   "activo": true,
    "mercado": "shots",
    "linea": 1,
    "sentido": "over",
@@ -5826,19 +5826,27 @@
     ]
    },
    "ultima": {
-    "t": "2026-12-29T18:01+01:00",
+    "t": "2026-12-30T13:50+01:00",
     "c": 2.0,
     "casas": [
      "Bet365"
     ],
-    "ref": 1.64,
-    "gap": 0.2195,
-    "n": 8,
-    "media": 1.58,
+    "ref": 1.82,
+    "gap": 0.0989,
+    "n": 10,
+    "media": 1.66,
     "cuotas": [
      {
       "b": "Bet365",
       "c": 2.0
+     },
+     {
+      "b": "Napoleon Sports",
+      "c": 1.82
+     },
+     {
+      "b": "Superbet",
+      "c": 1.82
      },
      {
       "b": "Winamax",
@@ -5846,15 +5854,19 @@
      },
      {
       "b": "Bwin",
-      "c": 1.61
+      "c": 1.62
+     },
+     {
+      "b": "Betway",
+      "c": 1.571
      },
      {
       "b": "Paddy Power",
       "c": 1.57
      },
      {
-      "b": "1xBet",
-      "c": 1.57
+      "b": "FanDuel",
+      "c": 1.54
      },
      {
       "b": "Betfred",
@@ -5863,27 +5875,31 @@
      {
       "b": "BetMGM UK",
       "c": 1.44
-     },
-     {
-      "b": "Betway",
-      "c": 1.3
      }
     ]
    },
    "max": {
-    "t": "2026-12-29T18:01+01:00",
+    "t": "2026-12-30T13:50+01:00",
     "c": 2.0,
     "casas": [
      "Bet365"
     ],
-    "ref": 1.64,
-    "gap": 0.2195,
-    "n": 8,
-    "media": 1.58,
+    "ref": 1.82,
+    "gap": 0.0989,
+    "n": 10,
+    "media": 1.66,
     "cuotas": [
      {
       "b": "Bet365",
       "c": 2.0
+     },
+     {
+      "b": "Napoleon Sports",
+      "c": 1.82
+     },
+     {
+      "b": "Superbet",
+      "c": 1.82
      },
      {
       "b": "Winamax",
@@ -5891,15 +5907,19 @@
      },
      {
       "b": "Bwin",
-      "c": 1.61
+      "c": 1.62
+     },
+     {
+      "b": "Betway",
+      "c": 1.571
      },
      {
       "b": "Paddy Power",
       "c": 1.57
      },
      {
-      "b": "1xBet",
-      "c": 1.57
+      "b": "FanDuel",
+      "c": 1.54
      },
      {
       "b": "Betfred",
@@ -5908,14 +5928,10 @@
      {
       "b": "BetMGM UK",
       "c": 1.44
-     },
-     {
-      "b": "Betway",
-      "c": 1.3
      }
     ]
    },
-   "vistas": 7,
+   "vistas": 8,
    "estado": "pendiente",
    "auto": {
     "ok": true,
@@ -6025,10 +6041,8 @@
     ],
     "id": "kevin-ciubotaru.036u6dt",
     "ultimo": "2026-12-26",
-    "dif": 0.2638
-   },
-   "cerrado": "2026-12-30T12:03+01:00",
-   "filtro": true
+    "dif": 0.2084
+   }
   },
   "1593731|jug|sot|216806|1": {
    "tipo": "jugador",
@@ -7634,7 +7648,7 @@
     ]
    },
    "ultima": {
-    "t": "2026-12-30T12:03+01:00",
+    "t": "2026-12-30T13:50+01:00",
     "c": 2.0,
     "casas": [
      "Bet365"
@@ -7675,7 +7689,7 @@
     ]
    },
    "max": {
-    "t": "2026-12-30T12:03+01:00",
+    "t": "2026-12-30T13:50+01:00",
     "c": 2.0,
     "casas": [
      "Bet365"
@@ -7715,7 +7729,7 @@
      }
     ]
    },
-   "vistas": 2,
+   "vistas": 3,
    "estado": "pendiente",
    "auto": {
     "ok": true,
@@ -7813,6 +7827,237 @@
     "id": "xavi-espart.1ypn9bp",
     "ultimo": "2026-12-19",
     "dif": 0.4553
+   }
+  },
+  "1593734|jug|shots|284320|1": {
+   "tipo": "jugador",
+   "fixture": 1593734,
+   "activo": true,
+   "mercado": "shots",
+   "linea": 1,
+   "sentido": "over",
+   "suceso": "Dylan Scicluna 1+ remates",
+   "local": "Western Sydney Wanderers",
+   "visitante": "Macarthur",
+   "liga": "A-League",
+   "equipo": "Western Sydney Wanderers",
+   "inicio": "2027-01-01T09:00+01:00",
+   "primera": {
+    "t": "2026-12-30T13:50+01:00",
+    "c": 1.67,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.26,
+    "gap": 0.3254,
+    "n": 6,
+    "media": 1.31,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.67
+     },
+     {
+      "b": "Napoleon Sports",
+      "c": 1.26
+     },
+     {
+      "b": "Superbet",
+      "c": 1.26
+     },
+     {
+      "b": "Betfred",
+      "c": 1.25
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.25
+     },
+     {
+      "b": "Cloudbet",
+      "c": 1.18
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-30T13:50+01:00",
+    "c": 1.67,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.26,
+    "gap": 0.3254,
+    "n": 6,
+    "media": 1.31,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.67
+     },
+     {
+      "b": "Napoleon Sports",
+      "c": 1.26
+     },
+     {
+      "b": "Superbet",
+      "c": 1.26
+     },
+     {
+      "b": "Betfred",
+      "c": 1.25
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.25
+     },
+     {
+      "b": "Cloudbet",
+      "c": 1.18
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-30T13:50+01:00",
+    "c": 1.67,
+    "casas": [
+     "Bet365"
+    ],
+    "ref": 1.26,
+    "gap": 0.3254,
+    "n": 6,
+    "media": 1.31,
+    "cuotas": [
+     {
+      "b": "Bet365",
+      "c": 1.67
+     },
+     {
+      "b": "Napoleon Sports",
+      "c": 1.26
+     },
+     {
+      "b": "Superbet",
+      "c": 1.26
+     },
+     {
+      "b": "Betfred",
+      "c": 1.25
+     },
+     {
+      "b": "BetMGM UK",
+      "c": 1.25
+     },
+     {
+      "b": "Cloudbet",
+      "c": 1.18
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-30T13:50+01:00"
+   },
+   "hist": {
+    "jug": {
+     "l20": "12/20",
+     "l10": "8/10",
+     "cond": "",
+     "condTxt": ""
+    }
+   },
+   "sh": {
+    "temp": [
+     "7/9",
+     "7/9"
+    ],
+    "sede": [
+     "4/5",
+     "4/5"
+    ],
+    "donde": "casa",
+    "l10": [
+     "8/10",
+     "8/10"
+    ],
+    "l15": [
+     "9/15",
+     null
+    ],
+    "l20": [
+     "12/20",
+     "12/20"
+    ],
+    "l40": [
+     "13/27",
+     "16/27"
+    ],
+    "club": [
+     "Western Sydney",
+     "12/25",
+     "14/25"
+    ],
+    "clubAntes": [
+     "Wolves U21",
+     "1/2",
+     "2/2"
+    ],
+    "compe": [
+     "A-League",
+     "12/25",
+     "14/25"
+    ],
+    "puesto": [
+     "LCDM",
+     "5/10",
+     "5/10"
+    ],
+    "sedeTotal": [
+     "casa",
+     "7/13",
+     "8/13"
+    ],
+    "ult": [
+     1,
+     1,
+     0,
+     1,
+     1,
+     2,
+     1,
+     3,
+     0,
+     1
+    ],
+    "ultSS": [
+     1,
+     1,
+     0,
+     1,
+     1,
+     3,
+     1,
+     3,
+     0,
+     1
+    ],
+    "h2h": {
+     "riv": "Macarthur",
+     "sede": [],
+     "todos": [
+      1,
+      0
+     ]
+    },
+    "titular5": 5,
+    "once": "",
+    "media": 1.1,
+    "mediaSS": 1.2,
+    "superSubCasa": "no",
+    "id": "dylan-scicluna.018irsb",
+    "ultimo": "2026-12-26",
+    "dif": 0.2732
    }
   }
  }
