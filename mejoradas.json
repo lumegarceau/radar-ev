@@ -1,5 +1,5 @@
 {
- "ts": 1798659877.2031262,
+ "ts": 1798662277.0990646,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -8,145 +8,103 @@
    "cuotas": [
     {
      "linea": 72,
-     "antes": 3.5,
-     "nueva": 3.75,
-     "subida": 0.0714
-    },
-    {
-     "linea": 77,
-     "antes": 2.05,
-     "nueva": 2.3,
-     "subida": 0.122
-    },
-    {
-     "linea": 82,
-     "antes": 2.375,
-     "nueva": 2.6,
-     "subida": 0.0947
-    },
-    {
-     "linea": 87,
-     "antes": 3.5,
-     "nueva": 3.75,
-     "subida": 0.0714
-    },
-    {
-     "linea": 96,
-     "antes": 4.333,
-     "nueva": 5.5,
-     "subida": 0.2693
-    },
-    {
-     "linea": 101,
-     "antes": 2.8,
-     "nueva": 3.0,
-     "subida": 0.0714
-    },
-    {
-     "linea": 110,
-     "antes": 2.9,
-     "nueva": 3.25,
-     "subida": 0.1207
-    },
-    {
-     "linea": 115,
-     "antes": 2.75,
-     "nueva": 2.95,
-     "subida": 0.0727
-    },
-    {
-     "linea": 124,
-     "antes": 3.25,
-     "nueva": 3.5,
-     "subida": 0.0769
-    },
-    {
-     "linea": 129,
-     "antes": 2.3,
-     "nueva": 2.5,
-     "subida": 0.087
-    },
-    {
-     "linea": 139,
      "antes": 2.48,
      "nueva": 2.625,
      "subida": 0.0585
     },
     {
-     "linea": 144,
-     "antes": 2.98,
-     "nueva": 3.2,
-     "subida": 0.0738
+     "linea": 77,
+     "antes": 3.05,
+     "nueva": 3.25,
+     "subida": 0.0656
     },
     {
-     "linea": 153,
+     "linea": 86,
      "antes": 2.25,
      "nueva": 2.4,
      "subida": 0.0667
     },
     {
-     "linea": 158,
+     "linea": 91,
      "antes": 2.38,
      "nueva": 2.55,
      "subida": 0.0714
     },
     {
-     "linea": 167,
-     "antes": 3.45,
-     "nueva": 3.65,
-     "subida": 0.058
+     "linea": 100,
+     "antes": 2.15,
+     "nueva": 2.35,
+     "subida": 0.093
     },
     {
-     "linea": 172,
-     "antes": 2.08,
+     "linea": 105,
+     "antes": 2.05,
      "nueva": 2.25,
-     "subida": 0.0817
+     "subida": 0.0976
     },
     {
-     "linea": 177,
-     "antes": 2.1,
-     "nueva": 2.3,
-     "subida": 0.0952
-    },
-    {
-     "linea": 186,
+     "linea": 114,
      "antes": 2.0,
      "nueva": 2.2,
      "subida": 0.1
     },
     {
-     "linea": 191,
+     "linea": 119,
      "antes": 6.25,
      "nueva": 6.5,
      "subida": 0.04
     },
     {
-     "linea": 196,
-     "antes": 2.86,
-     "nueva": 3.1,
-     "subida": 0.0839
+     "linea": 124,
+     "antes": 2.82,
+     "nueva": 3.0,
+     "subida": 0.0638
     },
     {
-     "linea": 206,
+     "linea": 134,
+     "antes": 2.875,
+     "nueva": 3.2,
+     "subida": 0.113
+    },
+    {
+     "linea": 139,
+     "antes": 2.75,
+     "nueva": 2.95,
+     "subida": 0.0727
+    },
+    {
+     "linea": 148,
+     "antes": 3.25,
+     "nueva": 3.5,
+     "subida": 0.0769
+    },
+    {
+     "linea": 153,
+     "antes": 2.3,
+     "nueva": 2.5,
+     "subida": 0.087
+    },
+    {
+     "linea": 163,
      "antes": 2.0,
      "nueva": 2.25,
      "subida": 0.125
     },
     {
-     "linea": 211,
+     "linea": 168,
      "antes": 5.5,
      "nueva": 7.0,
      "subida": 0.2727
     },
     {
-     "linea": 216,
+     "linea": 173,
      "antes": 2.1,
      "nueva": 2.35,
      "subida": 0.119
     }
    ],
    "texto": [
-    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
+    "La ludopatía es un riesgo del juego",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "APUESTAS",
     "CASINO",
@@ -211,45 +169,69 @@
     "Política de privacidad",
     "Ayuda",
     "Mejoras de precio",
-    "FÚTBOL",
-    "Aston Villa",
-    "v",
-    "Liverpool",
-    "Hoy, 21:15",
-    "Liverpool / Sí",
-    "Resultado del partido / Ambos equipos anotan",
+    "BALONCESTO",
+    "Boston Celtics",
+    "@",
+    "Chicago Bulls",
+    "Mañana, 2:00",
+    "Sí",
+    "Jayson Tatum Double-Double",
     "Antes",
-    "3.50",
-    "3.75",
-    "Alexander Isak",
-    "Marca en cualquier momento",
+    "2.48",
+    "2.625",
+    "Chicago Bulls",
+    "1º Cuarto - Ganador",
+    "Antes",
+    "3.05",
+    "3.25",
+    "New York Knicks",
+    "@",
+    "Utah Jazz",
+    "Mañana, 3:00",
+    "Más de 2.5",
+    "Jalen Brunson Triples anotados 2.5",
+    "Antes",
+    "2.25",
+    "2.40",
+    "Utah Jazz",
+    "1ª Mitad - Ganador",
+    "Antes",
+    "2.38",
+    "2.55",
+    "Philadelphia 76ers",
+    "@",
+    "Phoenix Suns",
+    "Mañana, 3:00",
+    "Philadelphia 76ers",
+    "1º Cuarto - Ganador",
+    "Antes",
+    "2.15",
+    "2.35",
+    "Phoenix Suns/Phoenix Suns",
+    "Descanso/Final",
     "Antes",
     "2.05",
-    "2.30",
-    "Alexander Isak",
-    "Tiros a puerta (Tiros a puerta 2)",
+    "2.25",
+    "Houston Rockets",
+    "@",
+    "Golden State Warriors",
+    "Mañana, 4:00",
+    "Más de 4.5",
+    "Kevin Durant Total Asistencias 4.5",
     "Antes",
-    "2.375",
-    "2.60",
-    "Virgil van Dijk",
-    "Faltas cometidas (Faltas 2)",
+    "2.00",
+    "2.20",
+    "Sí",
+    "Alperen Sengun Triple-Double",
     "Antes",
-    "3.50",
-    "3.75",
-    "Ipswich Town",
-    "v",
-    "Chelsea",
-    "Hoy, 21:15",
-    "Chelsea Y Más de 3.5",
-    "Resultado Final con Más/Menos Goles",
+    "6.25",
+    "6.50",
+    "Golden State Warriors",
+    "1ª Mitad - Ganador",
     "Antes",
-    "4.333",
-    "5.50",
-    "Cole Palmer",
-    "Marca en cualquier momento",
-    "Antes",
-    "2.80",
+    "2.82",
     "3.00",
+    "FÚTBOL",
     "Central Coast Mariners FC",
     "v",
     "Melbourne City",
@@ -257,8 +239,8 @@
     "Melbourne City / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.90",
-    "3.25",
+    "2.875",
+    "3.20",
     "Emiliano Marcondes Camargo Hansen",
     "Marca en cualquier momento",
     "Antes",
@@ -278,73 +260,6 @@
     "Antes",
     "2.30",
     "2.50",
-    "BALONCESTO",
-    "Boston Celtics",
-    "@",
-    "Chicago Bulls",
-    "Mañana, 2:00",
-    "Sí",
-    "Jayson Tatum Double-Double",
-    "Antes",
-    "2.48",
-    "2.625",
-    "Chicago Bulls",
-    "1º Cuarto - Ganador",
-    "Antes",
-    "2.98",
-    "3.20",
-    "New York Knicks",
-    "@",
-    "Utah Jazz",
-    "Mañana, 3:00",
-    "Más de 2.5",
-    "Jalen Brunson Triples anotados 2.5",
-    "Antes",
-    "2.25",
-    "2.40",
-    "Utah Jazz",
-    "1ª Mitad - Ganador",
-    "Antes",
-    "2.38",
-    "2.55",
-    "Philadelphia 76ers",
-    "@",
-    "Phoenix Suns",
-    "Mañana, 3:00",
-    "Sí",
-    "LeBron James Double-Double",
-    "Antes",
-    "3.45",
-    "3.65",
-    "Philadelphia 76ers",
-    "1º Cuarto - Ganador",
-    "Antes",
-    "2.08",
-    "2.25",
-    "Phoenix Suns/Phoenix Suns",
-    "Descanso/Final",
-    "Antes",
-    "2.10",
-    "2.30",
-    "Houston Rockets",
-    "@",
-    "Golden State Warriors",
-    "Mañana, 4:00",
-    "Más de 4.5",
-    "Kevin Durant Total Asistencias 4.5",
-    "Antes",
-    "2.00",
-    "2.20",
-    "Sí",
-    "Alperen Sengun Triple-Double",
-    "Antes",
-    "6.25",
-    "6.50",
-    "Golden State Warriors",
-    "1ª Mitad - Ganador",
-    "Antes",
-    "2.86",
-    "3.10",
     "FÚTBOL AMERICANO",
     "Baltimore Ravens",
     "@",
@@ -412,7 +327,7 @@
     "Contacto",
     "RTP Máquinas de Azar",
     "Accesibilidad",
-    "La probabilidad de ser un jugador que pierde dinero es del 75 %",
+    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "© 2026 VERSUS — Todos los derechos reservados",
     "Utilizamos cookies propias y de terceros para garantizar el funcionamiento básico del sitio, medir la audiencia, mejorar la experiencia de usuario y mostrar publicidad personalizada, en función de tu consentimiento. Puedes aceptar todas las cookies, rechazarlas todas excepto las necesarias para el funcionamiento básico del sitio, o configurar y guardar tu selección por categorías en cualquier momento. Las cookies funcionales son siempre necesarias y no pueden desactivarse. Para más información consulta nuestra política de cookies.",
@@ -429,282 +344,246 @@
    "cuotas": [
     {
      "linea": 67,
-     "antes": 3.2,
-     "nueva": 3.5,
-     "subida": 0.0938
-    },
-    {
-     "linea": 72,
-     "antes": 4.5,
-     "nueva": 5.0,
-     "subida": 0.1111
-    },
-    {
-     "linea": 77,
-     "antes": 3.4,
-     "nueva": 3.7,
-     "subida": 0.0882
-    },
-    {
-     "linea": 84,
-     "antes": 3.55,
-     "nueva": 3.8,
-     "subida": 0.0704
-    },
-    {
-     "linea": 91,
-     "antes": 2.8,
-     "nueva": 3.0,
-     "subida": 0.0714
-    },
-    {
-     "linea": 98,
-     "antes": 3.8,
-     "nueva": 4.333,
-     "subida": 0.1403
-    },
-    {
-     "linea": 107,
      "antes": 2.875,
      "nueva": 3.1,
      "subida": 0.0783
     },
     {
-     "linea": 112,
+     "linea": 72,
+     "antes": 6.0,
+     "nueva": 6.5,
+     "subida": 0.0833
+    },
+    {
+     "linea": 77,
+     "antes": 6.25,
+     "nueva": 7.0,
+     "subida": 0.12
+    },
+    {
+     "linea": 86,
+     "antes": 5.5,
+     "nueva": 6.0,
+     "subida": 0.0909
+    },
+    {
+     "linea": 91,
+     "antes": 3.45,
+     "nueva": 3.75,
+     "subida": 0.087
+    },
+    {
+     "linea": 96,
+     "antes": 4.333,
+     "nueva": 4.75,
+     "subida": 0.0962
+    },
+    {
+     "linea": 103,
+     "antes": 6.25,
+     "nueva": 7.0,
+     "subida": 0.12
+    },
+    {
+     "linea": 110,
      "antes": 6.0,
      "nueva": 6.5,
      "subida": 0.0833
     },
     {
      "linea": 117,
-     "antes": 6.25,
-     "nueva": 7.0,
-     "subida": 0.12
-    },
-    {
-     "linea": 126,
-     "antes": 5.5,
-     "nueva": 6.0,
-     "subida": 0.0909
-    },
-    {
-     "linea": 131,
-     "antes": 3.45,
-     "nueva": 3.75,
-     "subida": 0.087
-    },
-    {
-     "linea": 136,
-     "antes": 4.333,
-     "nueva": 4.75,
-     "subida": 0.0962
-    },
-    {
-     "linea": 143,
-     "antes": 6.25,
-     "nueva": 7.0,
-     "subida": 0.12
-    },
-    {
-     "linea": 150,
-     "antes": 6.0,
-     "nueva": 6.5,
-     "subida": 0.0833
-    },
-    {
-     "linea": 157,
      "antes": 4.33,
      "nueva": 4.75,
      "subida": 0.097
     },
     {
-     "linea": 166,
+     "linea": 126,
      "antes": 6.5,
      "nueva": 7.5,
      "subida": 0.1538
     },
     {
-     "linea": 171,
+     "linea": 131,
      "antes": 4.333,
      "nueva": 4.75,
      "subida": 0.0962
     },
     {
-     "linea": 176,
+     "linea": 136,
      "antes": 3.5,
      "nueva": 3.8,
      "subida": 0.0857
     },
     {
-     "linea": 183,
+     "linea": 143,
      "antes": 3.1,
      "nueva": 3.25,
      "subida": 0.0484
     },
     {
-     "linea": 190,
+     "linea": 150,
      "antes": 7.0,
      "nueva": 8.0,
      "subida": 0.1429
     },
     {
-     "linea": 198,
+     "linea": 158,
      "antes": 7.0,
      "nueva": 8.0,
      "subida": 0.1429
     },
     {
-     "linea": 207,
+     "linea": 167,
      "antes": 2.45,
      "nueva": 2.7,
      "subida": 0.102
     },
     {
-     "linea": 212,
+     "linea": 172,
      "antes": 5.0,
      "nueva": 5.5,
      "subida": 0.1
     },
     {
-     "linea": 217,
+     "linea": 177,
      "antes": 2.55,
      "nueva": 2.8,
      "subida": 0.098
     },
     {
-     "linea": 224,
+     "linea": 184,
      "antes": 4.5,
      "nueva": 5.25,
      "subida": 0.1667
     },
     {
-     "linea": 231,
+     "linea": 191,
      "antes": 2.4,
      "nueva": 2.65,
      "subida": 0.1042
     },
     {
-     "linea": 238,
+     "linea": 198,
      "antes": 4.5,
      "nueva": 5.0,
      "subida": 0.1111
     },
     {
-     "linea": 247,
+     "linea": 207,
      "antes": 4.75,
      "nueva": 5.25,
      "subida": 0.1053
     },
     {
-     "linea": 252,
+     "linea": 212,
      "antes": 2.8,
      "nueva": 3.1,
      "subida": 0.1071
     },
     {
-     "linea": 257,
+     "linea": 217,
      "antes": 3.3,
      "nueva": 3.55,
      "subida": 0.0758
     },
     {
-     "linea": 264,
+     "linea": 224,
      "antes": 3.95,
      "nueva": 4.333,
      "subida": 0.097
     },
     {
-     "linea": 271,
+     "linea": 231,
      "antes": 3.6,
      "nueva": 3.9,
      "subida": 0.0833
     },
     {
-     "linea": 278,
+     "linea": 238,
      "antes": 4.2,
      "nueva": 4.5,
      "subida": 0.0714
     },
     {
-     "linea": 287,
+     "linea": 247,
      "antes": 2.1,
      "nueva": 2.35,
      "subida": 0.119
     },
     {
-     "linea": 292,
+     "linea": 252,
      "antes": 3.7,
      "nueva": 4.0,
      "subida": 0.0811
     },
     {
-     "linea": 297,
+     "linea": 257,
      "antes": 3.6,
      "nueva": 3.9,
      "subida": 0.0833
     },
     {
-     "linea": 305,
+     "linea": 265,
      "antes": 3.55,
      "nueva": 3.8,
      "subida": 0.0704
     },
     {
-     "linea": 312,
+     "linea": 272,
      "antes": 3.9,
      "nueva": 4.2,
      "subida": 0.0769
     },
     {
-     "linea": 319,
+     "linea": 279,
      "antes": 4.0,
      "nueva": 4.333,
      "subida": 0.0833
     },
     {
-     "linea": 328,
+     "linea": 288,
      "antes": 5.75,
      "nueva": 6.25,
      "subida": 0.087
     },
     {
-     "linea": 333,
+     "linea": 293,
      "antes": 6.5,
      "nueva": 7.5,
      "subida": 0.1538
     },
     {
-     "linea": 338,
+     "linea": 298,
      "antes": 2.85,
      "nueva": 3.1,
      "subida": 0.0877
     },
     {
-     "linea": 343,
+     "linea": 303,
      "antes": 2.95,
      "nueva": 3.25,
      "subida": 0.1017
     },
     {
-     "linea": 348,
+     "linea": 308,
      "antes": 2.3,
      "nueva": 2.55,
      "subida": 0.1087
     },
     {
-     "linea": 355,
+     "linea": 315,
      "antes": 3.45,
      "nueva": 3.7,
      "subida": 0.0725
     },
     {
-     "linea": 362,
+     "linea": 322,
      "antes": 7.0,
      "nueva": 8.0,
      "subida": 0.1429
     },
     {
-     "linea": 370,
+     "linea": 330,
      "antes": 6.0,
      "nueva": 6.5,
      "subida": 0.0833
@@ -772,46 +651,6 @@
     "Resultados",
     "Cuotas Mejoradas",
     "FUTBOL",
-    "Aston Villa",
-    "v",
-    "Liverpool",
-    "Hoy, 21:15",
-    "Aston Villa y Más de 2.5",
-    "Resultado Final y Goles Totales Más/Menos",
-    "Antes",
-    "3.20",
-    "3.50",
-    "Alexander Isak",
-    "Próximo Jugador en Marcar (Gol 1)",
-    "Antes",
-    "4.50",
-    "5.00",
-    "Bradley Barcola",
-    "Tiros a Puerta (Tiros a Puerta 2)",
-    "Antes",
-    "3.40",
-    "3.70",
-    "Liverpool - Resultado Final",
-    "Alexander Isak - (1 o +) Tiros a Puerta Totales",
-    "Bradley Barcola - (1 o +) Tiros a Puerta Totales",
-    "Cuota Mejorada",
-    "Antes",
-    "3.55",
-    "3.80",
-    "Aston Villa/Empate - Doble Oportunidad",
-    "Nicolas Jackson - (1 o +) Tiros a Puerta Totales",
-    "Ibrahim Mbaye - (1 o +) Tiros a Puerta Totales",
-    "Cuota Mejorada",
-    "Antes",
-    "2.80",
-    "3.00",
-    "Liverpool - Resultado Final",
-    "Alexander Isak - Goleador en cualquier momento",
-    "Alisson - (2 o +) Paradas Totales",
-    "Cuota Mejorada",
-    "Antes",
-    "3.80",
-    "4.333",
     "Al Ittihad Jeddah",
     "v",
     "Al Taawon",
@@ -1125,192 +964,108 @@
    "cuotas": [
     {
      "linea": 67,
-     "antes": 2.0,
-     "nueva": 2.2,
-     "subida": 0.1
-    },
-    {
-     "linea": 72,
-     "antes": 3.6,
-     "nueva": 4.2,
-     "subida": 0.1667
-    },
-    {
-     "linea": 77,
-     "antes": 5.5,
-     "nueva": 6.0,
-     "subida": 0.0909
-    },
-    {
-     "linea": 82,
-     "antes": 2.1,
-     "nueva": 2.3,
-     "subida": 0.0952
-    },
-    {
-     "linea": 87,
-     "antes": 7.5,
-     "nueva": 8.25,
-     "subida": 0.1
-    },
-    {
-     "linea": 94,
-     "antes": 5.25,
-     "nueva": 6.0,
-     "subida": 0.1429
-    },
-    {
-     "linea": 101,
-     "antes": 7.0,
-     "nueva": 8.0,
-     "subida": 0.1429
-    },
-    {
-     "linea": 109,
-     "antes": 3.85,
-     "nueva": 4.33,
-     "subida": 0.1247
-    },
-    {
-     "linea": 118,
-     "antes": 2.6,
-     "nueva": 2.75,
-     "subida": 0.0577
-    },
-    {
-     "linea": 123,
-     "antes": 4.2,
-     "nueva": 4.75,
-     "subida": 0.131
-    },
-    {
-     "linea": 128,
-     "antes": 5.75,
-     "nueva": 6.25,
-     "subida": 0.087
-    },
-    {
-     "linea": 133,
-     "antes": 5.0,
-     "nueva": 5.75,
-     "subida": 0.15
-    },
-    {
-     "linea": 140,
-     "antes": 5.75,
-     "nueva": 6.5,
-     "subida": 0.1304
-    },
-    {
-     "linea": 148,
-     "antes": 3.3,
-     "nueva": 3.6,
-     "subida": 0.0909
-    },
-    {
-     "linea": 157,
      "antes": 8.25,
      "nueva": 9.0,
      "subida": 0.0909
     },
     {
-     "linea": 162,
+     "linea": 72,
      "antes": 1.9,
      "nueva": 2.1,
      "subida": 0.1053
     },
     {
-     "linea": 167,
+     "linea": 77,
      "antes": 7.0,
      "nueva": 7.5,
      "subida": 0.0714
     },
     {
-     "linea": 174,
+     "linea": 84,
      "antes": 3.35,
      "nueva": 3.85,
      "subida": 0.1493
     },
     {
-     "linea": 181,
+     "linea": 91,
      "antes": 3.95,
      "nueva": 5.5,
      "subida": 0.3924
     },
     {
-     "linea": 188,
+     "linea": 98,
      "antes": 3.75,
      "nueva": 4.2,
      "subida": 0.12
     },
     {
-     "linea": 197,
+     "linea": 107,
      "antes": 4.2,
      "nueva": 4.5,
      "subida": 0.0714
     },
     {
-     "linea": 202,
+     "linea": 112,
      "antes": 8.25,
      "nueva": 9.0,
      "subida": 0.0909
     },
     {
-     "linea": 207,
+     "linea": 117,
      "antes": 4.2,
      "nueva": 4.5,
      "subida": 0.0714
     },
     {
-     "linea": 214,
+     "linea": 124,
      "antes": 8.5,
      "nueva": 9.5,
      "subida": 0.1176
     },
     {
-     "linea": 221,
+     "linea": 131,
      "antes": 7.0,
      "nueva": 8.0,
      "subida": 0.1429
     },
     {
-     "linea": 228,
+     "linea": 138,
      "antes": 5.5,
      "nueva": 6.25,
      "subida": 0.1364
     },
     {
-     "linea": 237,
+     "linea": 147,
      "antes": 3.3,
      "nueva": 3.5,
      "subida": 0.0606
     },
     {
-     "linea": 242,
+     "linea": 152,
      "antes": 2.65,
      "nueva": 2.88,
      "subida": 0.0868
     },
     {
-     "linea": 247,
-     "antes": 3.4,
-     "nueva": 3.6,
-     "subida": 0.0588
+     "linea": 157,
+     "antes": 3.5,
+     "nueva": 3.7,
+     "subida": 0.0571
     },
     {
-     "linea": 254,
+     "linea": 164,
      "antes": 5.5,
      "nueva": 6.25,
      "subida": 0.1364
     },
     {
-     "linea": 261,
+     "linea": 171,
      "antes": 8.0,
      "nueva": 9.0,
      "subida": 0.125
     },
     {
-     "linea": 268,
+     "linea": 178,
      "antes": 6.25,
      "nueva": 7.0,
      "subida": 0.12
@@ -1378,96 +1133,6 @@
     "Blog",
     "Cuotas Mejoradas",
     "FÚTBOL",
-    "Aston Villa",
-    "v",
-    "Liverpool",
-    "Hoy, 21:15",
-    "Liverpool o Empate y Si",
-    "Doble Oportunidad y Ambos Marcan",
-    "Antes",
-    "2.00",
-    "2.20",
-    "Bradley Barcola",
-    "Goleador Cualquier Momento",
-    "Antes",
-    "3.60",
-    "4.20",
-    "Alexander Isak",
-    "Tiros a Puerta (Tiros a Puerta 3)",
-    "Antes",
-    "5.50",
-    "6.00",
-    "Cody Gakpo",
-    "Jugador Decisivo : Goles + Asistencias = 1 o más",
-    "Antes",
-    "2.10",
-    "2.30",
-    "Aston Villa",
-    "Ganará Ambas Mitades",
-    "Antes",
-    "7.50",
-    "8.25",
-    "Liverpool - Ganador (1X2)",
-    "+de 3.5 - Goles Totales - Más/Menos",
-    "Alexander Isak - Goleador Cualquier Momento",
-    "Cuota Mejorada",
-    "Antes",
-    "5.25",
-    "6.00",
-    "Liverpool - Ganador (1X2)",
-    "Alexander Isak - Goleador Cualquier Momento",
-    "Lewis Koumas - Goleador Cualquier Momento",
-    "Cuota Mejorada",
-    "Antes",
-    "7.00",
-    "8.00",
-    "Bradley Barcola - (1 o +) Tiros a Puerta Totales",
-    "Cody Gakpo - (1 o +) Tiros a Puerta Totales",
-    "Alexander Isak - (1 o +) Tiros a Puerta Totales",
-    "Nicolas Jackson - (1 o +) Tiros a Puerta Totales",
-    "Cuota Mejorada",
-    "Antes",
-    "3.85",
-    "4.33",
-    "Ipswich Town",
-    "v",
-    "Chelsea",
-    "Hoy, 21:15",
-    "Cole Palmer",
-    "Goleador Cualquier Momento",
-    "Antes",
-    "2.60",
-    "2.75",
-    "X / 2",
-    "Mitad/Final del partido",
-    "Antes",
-    "4.20",
-    "4.75",
-    "1 - 0",
-    "1ª Mitad - Marcador Exacto",
-    "Antes",
-    "5.75",
-    "6.25",
-    "Joao Pedro",
-    "Tiros a Puerta (Tiros a Puerta 3)",
-    "Antes",
-    "5.00",
-    "5.75",
-    "Chelsea - Ganador (1X2)",
-    "Joao Pedro - Goleador Cualquier Momento",
-    "Cole Palmer - Goleador Cualquier Momento",
-    "Cuota Mejorada",
-    "Antes",
-    "5.75",
-    "6.50",
-    "Christian Walton - (2 o +) Paradas Totales",
-    "Emiliano Martinez - (2 o +) Paradas Totales",
-    "Pedro Neto - (1 o +) Tiros a Puerta Totales",
-    "Jack Clarke - (1 o +) Tiros a Puerta Totales",
-    "Cuota Mejorada",
-    "Antes",
-    "3.30",
-    "3.60",
     "Al Ittihad Jeddah",
     "v",
     "Al-Taawoun FC",
@@ -1565,8 +1230,8 @@
     "1 - 0",
     "1ª Mitad - Marcador Exacto",
     "Antes",
-    "3.40",
-    "3.60",
+    "3.50",
+    "3.70",
     "Leeds United - Ganador (1X2)",
     "Dominic Calvert-Lewin - Goleador Cualquier Momento",
     "Lukas Nmecha - Goleador Cualquier Momento",
