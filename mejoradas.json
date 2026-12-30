@@ -1,5 +1,5 @@
 {
- "ts": 1798627480.4080212,
+ "ts": 1798629879.47535,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -44,9 +44,9 @@
     },
     {
      "linea": 114,
-     "antes": 3.2,
-     "nueva": 3.45,
-     "subida": 0.0781
+     "antes": 3.1,
+     "nueva": 3.4,
+     "subida": 0.0968
     },
     {
      "linea": 119,
@@ -56,15 +56,15 @@
     },
     {
      "linea": 128,
-     "antes": 3.8,
-     "nueva": 4.2,
-     "subida": 0.1053
+     "antes": 3.65,
+     "nueva": 3.9,
+     "subida": 0.0685
     },
     {
      "linea": 137,
-     "antes": 3.35,
-     "nueva": 3.6,
-     "subida": 0.0746
+     "antes": 3.45,
+     "nueva": 3.7,
+     "subida": 0.0725
     },
     {
      "linea": 142,
@@ -134,49 +134,61 @@
     },
     {
      "linea": 218,
+     "antes": 2.15,
+     "nueva": 2.35,
+     "subida": 0.093
+    },
+    {
+     "linea": 223,
      "antes": 2.4,
      "nueva": 2.6,
      "subida": 0.0833
     },
     {
-     "linea": 227,
+     "linea": 232,
      "antes": 3.75,
      "nueva": 3.95,
      "subida": 0.0533
     },
     {
-     "linea": 232,
+     "linea": 237,
      "antes": 2.12,
      "nueva": 2.3,
      "subida": 0.0849
     },
     {
-     "linea": 237,
+     "linea": 242,
      "antes": 2.05,
      "nueva": 2.25,
      "subida": 0.0976
     },
     {
-     "linea": 247,
+     "linea": 251,
+     "antes": 2.7,
+     "nueva": 2.9,
+     "subida": 0.0741
+    },
+    {
+     "linea": 261,
      "antes": 2.0,
      "nueva": 2.25,
      "subida": 0.125
     },
     {
-     "linea": 252,
+     "linea": 266,
      "antes": 5.5,
      "nueva": 7.0,
      "subida": 0.2727
     },
     {
-     "linea": 257,
+     "linea": 271,
      "antes": 2.1,
      "nueva": 2.35,
      "subida": 0.119
     }
    ],
    "texto": [
-    "La probabilidad de ser un jugador que pierde dinero es del 75%",
+    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "APUESTAS",
     "CASINO",
@@ -291,8 +303,8 @@
     "Manchester United / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "3.20",
-    "3.45",
+    "3.10",
+    "3.40",
     "Marcus Rashford",
     "Marca en cualquier momento",
     "Antes",
@@ -305,8 +317,8 @@
     "Newcastle / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "3.80",
-    "4.20",
+    "3.65",
+    "3.90",
     "Aston Villa",
     "v",
     "Liverpool",
@@ -314,8 +326,8 @@
     "Liverpool / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "3.35",
-    "3.60",
+    "3.45",
+    "3.70",
     "Alexander Isak",
     "Marca en cualquier momento",
     "Antes",
@@ -392,6 +404,11 @@
     "@",
     "Utah Jazz",
     "Mañana, 3:00",
+    "Más de 2.5",
+    "Jalen Brunson Triples anotados 2.5",
+    "Antes",
+    "2.15",
+    "2.35",
     "Utah Jazz",
     "1ª Mitad - Ganador",
     "Antes",
@@ -416,6 +433,15 @@
     "Antes",
     "2.05",
     "2.25",
+    "Houston Rockets",
+    "@",
+    "Golden State Warriors",
+    "Mañana, 4:00",
+    "Golden State Warriors",
+    "1ª Mitad - Ganador",
+    "Antes",
+    "2.70",
+    "2.90",
     "FÚTBOL AMERICANO",
     "Baltimore Ravens",
     "@",
@@ -483,7 +509,7 @@
     "Contacto",
     "RTP Máquinas de Azar",
     "Accesibilidad",
-    "La probabilidad de ser un jugador que pierde dinero es del 75 %",
+    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "© 2026 VERSUS — Todos los derechos reservados",
     "Utilizamos cookies propias y de terceros para garantizar el funcionamiento básico del sitio, medir la audiencia, mejorar la experiencia de usuario y mostrar publicidad personalizada, en función de tu consentimiento. Puedes aceptar todas las cookies, rechazarlas todas excepto las necesarias para el funcionamiento básico del sitio, o configurar y guardar tu selección por categorías en cualquier momento. Las cookies funcionales son siempre necesarias y no pueden desactivarse. Para más información consulta nuestra política de cookies.",
@@ -518,9 +544,9 @@
     },
     {
      "linea": 85,
-     "antes": 4.2,
+     "antes": 4.33,
      "nueva": 5.0,
-     "subida": 0.1905
+     "subida": 0.1547
     },
     {
      "linea": 92,
@@ -644,15 +670,15 @@
     },
     {
      "linea": 224,
-     "antes": 6.25,
-     "nueva": 7.0,
-     "subida": 0.12
-    },
-    {
-     "linea": 231,
      "antes": 6.0,
      "nueva": 6.5,
      "subida": 0.0833
+    },
+    {
+     "linea": 231,
+     "antes": 6.25,
+     "nueva": 7.0,
+     "subida": 0.12
     },
     {
      "linea": 238,
@@ -748,7 +774,7 @@
     "Kai Havertz - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "4.20",
+    "4.33",
     "5.00",
     "Fulham/Empate - Doble Oportunidad",
     "Gonzalo Garcia Torres - (1 o +) Tiros a Puerta Totales",
@@ -887,15 +913,15 @@
     "Más de 9 - Corners Totales - 3 Opciones",
     "Cuota Mejorada",
     "Antes",
-    "6.25",
-    "7.00",
+    "6.00",
+    "6.50",
     "Al Hilal - Resultado Final",
     "Ollie Watkins - Marca en Cualquier Momento",
     "Más de 5.5 - Total Tarjetas",
     "Cuota Mejorada",
     "Antes",
-    "6.00",
-    "6.50",
+    "6.25",
+    "7.00",
     "Más de 2.5 - Goles Totales - Más/Menos",
     "Más de 9 - Corners Totales - 3 Opciones",
     "Más de 5.5 - Total Tarjetas",
@@ -1052,9 +1078,9 @@
     },
     {
      "linea": 181,
-     "antes": 4.75,
-     "nueva": 5.5,
-     "subida": 0.1579
+     "antes": 5.0,
+     "nueva": 5.75,
+     "subida": 0.15
     },
     {
      "linea": 188,
@@ -1402,8 +1428,8 @@
     "Alexander Isak - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "4.75",
-    "5.50",
+    "5.00",
+    "5.75",
     "Liverpool - Ganador (1X2)",
     "Alexander Isak - Goleador Cualquier Momento",
     "Lewis Koumas - Goleador Cualquier Momento",
