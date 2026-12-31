@@ -481,6 +481,7 @@ for v in ARCH.values():
 pend = sorted({v["fixture"] for v in ARCH.values()
                if "res" not in v and ahora_ts - v["ts"] > 3 * 3600})
 estado = {}
+goles = {}   # goles de cada equipo segun el marcador: la API no los da en las estadisticas
 for i in range(0, len(pend), 20):
     if agotado():
         break
@@ -490,6 +491,8 @@ for i in range(0, len(pend), 20):
         r = []
     for x in r:
         estado[x["fixture"]["id"]] = x["fixture"]["status"]["short"]
+        for lado in ("home", "away"):
+            goles[(x["fixture"]["id"], x["teams"][lado]["id"])] = (x.get("goals") or {}).get(lado)
 for fid_ in pend:
     est = estado.get(fid_)
     claves = [k for k, v in ARCH.items() if v["fixture"] == fid_ and "res" not in v]
@@ -539,7 +542,10 @@ for fid_ in pend:
                 v["res"] = {"estado": "acierto" if a_ > b_ else "fallo", "valor": "%s-%s" % (a_, b_), "v": 2}
                 continue
             else:
-                val = (ps.get(str(v["tid"])) or {}).get(v["mercado"])
+                if v["mercado"] == "goals":
+                    val = goles.get((fid_, v["tid"]))
+                else:
+                    val = (ps.get(str(v["tid"])) or {}).get(v["mercado"])
                 if val is None:
                     continue
             v["res"] = {"estado": "acierto" if val >= v["n"] else "fallo", "valor": val, "v": 2}
