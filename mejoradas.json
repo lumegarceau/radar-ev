@@ -1,5 +1,5 @@
 {
- "ts": 1798663479.244479,
+ "ts": 1798701880.9557645,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -8,99 +8,45 @@
    "cuotas": [
     {
      "linea": 72,
-     "antes": 2.48,
-     "nueva": 2.625,
-     "subida": 0.0585
+     "antes": 3.0,
+     "nueva": 3.35,
+     "subida": 0.1167
     },
     {
      "linea": 77,
-     "antes": 3.05,
-     "nueva": 3.25,
-     "subida": 0.0656
-    },
-    {
-     "linea": 86,
-     "antes": 2.25,
-     "nueva": 2.4,
-     "subida": 0.0667
-    },
-    {
-     "linea": 91,
-     "antes": 2.38,
-     "nueva": 2.55,
-     "subida": 0.0714
-    },
-    {
-     "linea": 100,
-     "antes": 2.15,
-     "nueva": 2.35,
-     "subida": 0.093
-    },
-    {
-     "linea": 105,
-     "antes": 2.05,
-     "nueva": 2.25,
-     "subida": 0.0976
-    },
-    {
-     "linea": 114,
-     "antes": 2.0,
-     "nueva": 2.2,
-     "subida": 0.1
-    },
-    {
-     "linea": 119,
-     "antes": 6.4,
-     "nueva": 6.5,
-     "subida": 0.0156
-    },
-    {
-     "linea": 124,
-     "antes": 2.78,
-     "nueva": 2.95,
-     "subida": 0.0612
-    },
-    {
-     "linea": 134,
-     "antes": 2.875,
-     "nueva": 3.2,
-     "subida": 0.113
-    },
-    {
-     "linea": 139,
-     "antes": 2.75,
-     "nueva": 2.95,
-     "subida": 0.0727
-    },
-    {
-     "linea": 148,
-     "antes": 3.25,
-     "nueva": 3.5,
+     "antes": 2.6,
+     "nueva": 2.8,
      "subida": 0.0769
     },
     {
-     "linea": 153,
-     "antes": 2.3,
-     "nueva": 2.5,
-     "subida": 0.087
+     "linea": 86,
+     "antes": 3.1,
+     "nueva": 3.4,
+     "subida": 0.0968
     },
     {
-     "linea": 163,
-     "antes": 2.0,
-     "nueva": 2.25,
-     "subida": 0.125
+     "linea": 91,
+     "antes": 2.375,
+     "nueva": 2.6,
+     "subida": 0.0947
     },
     {
-     "linea": 168,
+     "linea": 101,
+     "antes": 1.833,
+     "nueva": 1.95,
+     "subida": 0.0638
+    },
+    {
+     "linea": 106,
      "antes": 5.5,
      "nueva": 7.0,
      "subida": 0.2727
     },
     {
-     "linea": 173,
-     "antes": 2.1,
-     "nueva": 2.35,
-     "subida": 0.119
+     "linea": 111,
+     "antes": 2.05,
+     "nueva": 2.3,
+     "subida": 0.122
     }
    ],
    "texto": [
@@ -121,10 +67,10 @@
     "ENLACES RÁPIDOS",
     "🔝​ Cuotas Top",
     "⚽ Premier League",
-    "🏀 Euroliga",
-    "🏀 ACB",
+    "⚽ A-League",
+    "⚽ Arabia Saudí, L. Profesional",
+    "⚽ Copa Portugal",
     "🏀 NBA",
-    "🎾 Six Kings Slam",
     "🏒 NHL",
     "🏈 NFL",
     "🎮 e-SPORTS",
@@ -169,107 +115,45 @@
     "Política de privacidad",
     "Ayuda",
     "Mejoras de precio",
-    "BALONCESTO",
-    "Boston Celtics",
-    "@",
-    "Chicago Bulls",
-    "Mañana, 2:00",
-    "Sí",
-    "Jayson Tatum Double-Double",
-    "Antes",
-    "2.48",
-    "2.625",
-    "Chicago Bulls",
-    "1º Cuarto - Ganador",
-    "Antes",
-    "3.05",
-    "3.25",
-    "New York Knicks",
-    "@",
-    "Utah Jazz",
-    "Mañana, 3:00",
-    "Más de 2.5",
-    "Jalen Brunson Triples anotados 2.5",
-    "Antes",
-    "2.25",
-    "2.40",
-    "Utah Jazz",
-    "1ª Mitad - Ganador",
-    "Antes",
-    "2.38",
-    "2.55",
-    "Philadelphia 76ers",
-    "@",
-    "Phoenix Suns",
-    "Mañana, 3:00",
-    "Philadelphia 76ers",
-    "1º Cuarto - Ganador",
-    "Antes",
-    "2.15",
-    "2.35",
-    "Phoenix Suns/Phoenix Suns",
-    "Descanso/Final",
-    "Antes",
-    "2.05",
-    "2.25",
-    "Houston Rockets",
-    "@",
-    "Golden State Warriors",
-    "Mañana, 4:00",
-    "Más de 4.5",
-    "Kevin Durant Total Asistencias 4.5",
-    "Antes",
-    "2.00",
-    "2.20",
-    "Sí",
-    "Alperen Sengun Triple-Double",
-    "Antes",
-    "6.40",
-    "6.50",
-    "Golden State Warriors",
-    "1ª Mitad - Ganador",
-    "Antes",
-    "2.78",
-    "2.95",
     "FÚTBOL",
     "Central Coast Mariners FC",
     "v",
     "Melbourne City",
-    "Mañana, 9:00",
+    "Hoy, 9:00",
     "Melbourne City / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.875",
-    "3.20",
+    "3.00",
+    "3.35",
     "Emiliano Marcondes Camargo Hansen",
     "Marca en cualquier momento",
     "Antes",
-    "2.75",
-    "2.95",
+    "2.60",
+    "2.80",
     "Al Nassr Riyadh",
     "v",
     "Al Hilal",
-    "1 ene, 17:30",
+    "Mañana, 17:30",
     "Al Hilal / Si",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "3.25",
-    "3.50",
+    "3.10",
+    "3.40",
     "Cristiano Ronaldo",
     "Marca En Cualquier Momento",
     "Antes",
-    "2.30",
-    "2.50",
+    "2.375",
+    "2.60",
     "FÚTBOL AMERICANO",
     "Baltimore Ravens",
     "@",
     "Cincinnati Bengals",
-    "1 ene, 2:15",
+    "Mañana, 2:15",
     "Tee Higgins",
     "Anota Touchdown",
     "Antes",
-    "2.00",
-    "2.25",
+    "1.833",
+    "1.95",
     "JaMarr Chase",
     "Primer Anotador de Touchdown",
     "Antes",
@@ -278,8 +162,8 @@
     "Cincinnati Bengals y Más 51.5",
     "Ganador y Total de puntos",
     "Antes",
-    "2.10",
-    "2.35",
+    "2.05",
+    "2.30",
     "Boleto de Apuesta (0)",
     "Mis apuestas (0)",
     "Su boleto de apuesta está vacío",
@@ -327,7 +211,7 @@
     "Contacto",
     "RTP Máquinas de Azar",
     "Accesibilidad",
-    "La ludopatía es un riesgo del juego",
+    "La probabilidad de ser un jugador que pierde dinero es del 75 %",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "© 2026 VERSUS — Todos los derechos reservados",
     "Utilizamos cookies propias y de terceros para garantizar el funcionamiento básico del sitio, medir la audiencia, mejorar la experiencia de usuario y mostrar publicidad personalizada, en función de tu consentimiento. Puedes aceptar todas las cookies, rechazarlas todas excepto las necesarias para el funcionamiento básico del sitio, o configurar y guardar tu selección por categorías en cualquier momento. Las cookies funcionales son siempre necesarias y no pueden desactivarse. Para más información consulta nuestra política de cookies.",
@@ -343,247 +227,247 @@
    "http": 200,
    "cuotas": [
     {
-     "linea": 67,
-     "antes": 2.875,
-     "nueva": 3.1,
-     "subida": 0.0783
+     "linea": 66,
+     "antes": 2.85,
+     "nueva": 3.0,
+     "subida": 0.0526
     },
     {
-     "linea": 72,
+     "linea": 71,
      "antes": 6.0,
      "nueva": 6.5,
      "subida": 0.0833
     },
     {
-     "linea": 77,
-     "antes": 6.25,
-     "nueva": 7.0,
-     "subida": 0.12
+     "linea": 76,
+     "antes": 6.5,
+     "nueva": 7.5,
+     "subida": 0.1538
     },
     {
-     "linea": 86,
+     "linea": 85,
      "antes": 5.5,
      "nueva": 6.0,
      "subida": 0.0909
     },
     {
-     "linea": 91,
-     "antes": 3.45,
-     "nueva": 3.75,
-     "subida": 0.087
+     "linea": 90,
+     "antes": 3.65,
+     "nueva": 3.95,
+     "subida": 0.0822
     },
     {
-     "linea": 96,
-     "antes": 4.333,
-     "nueva": 4.75,
-     "subida": 0.0962
-    },
-    {
-     "linea": 103,
-     "antes": 6.25,
-     "nueva": 7.0,
-     "subida": 0.12
-    },
-    {
-     "linea": 110,
-     "antes": 6.0,
-     "nueva": 6.5,
-     "subida": 0.0833
-    },
-    {
-     "linea": 117,
-     "antes": 4.33,
-     "nueva": 4.75,
-     "subida": 0.097
-    },
-    {
-     "linea": 126,
-     "antes": 6.5,
-     "nueva": 7.5,
-     "subida": 0.1538
-    },
-    {
-     "linea": 131,
-     "antes": 4.333,
-     "nueva": 4.75,
-     "subida": 0.0962
-    },
-    {
-     "linea": 136,
-     "antes": 3.5,
-     "nueva": 3.8,
-     "subida": 0.0857
-    },
-    {
-     "linea": 143,
-     "antes": 3.1,
-     "nueva": 3.25,
-     "subida": 0.0484
-    },
-    {
-     "linea": 150,
-     "antes": 7.0,
-     "nueva": 8.0,
-     "subida": 0.1429
-    },
-    {
-     "linea": 158,
-     "antes": 7.0,
-     "nueva": 8.0,
-     "subida": 0.1429
-    },
-    {
-     "linea": 167,
-     "antes": 2.45,
-     "nueva": 2.7,
-     "subida": 0.102
-    },
-    {
-     "linea": 172,
-     "antes": 5.0,
-     "nueva": 5.5,
-     "subida": 0.1
-    },
-    {
-     "linea": 177,
-     "antes": 2.55,
-     "nueva": 2.8,
-     "subida": 0.098
-    },
-    {
-     "linea": 184,
-     "antes": 4.5,
-     "nueva": 5.25,
-     "subida": 0.1667
-    },
-    {
-     "linea": 191,
-     "antes": 2.4,
-     "nueva": 2.65,
-     "subida": 0.1042
-    },
-    {
-     "linea": 198,
-     "antes": 4.5,
-     "nueva": 5.0,
-     "subida": 0.1111
-    },
-    {
-     "linea": 207,
-     "antes": 4.75,
-     "nueva": 5.25,
-     "subida": 0.1053
-    },
-    {
-     "linea": 212,
-     "antes": 2.8,
-     "nueva": 3.1,
-     "subida": 0.1071
-    },
-    {
-     "linea": 217,
-     "antes": 3.3,
-     "nueva": 3.55,
-     "subida": 0.0758
-    },
-    {
-     "linea": 224,
-     "antes": 3.95,
-     "nueva": 4.333,
-     "subida": 0.097
-    },
-    {
-     "linea": 231,
-     "antes": 3.6,
-     "nueva": 3.9,
-     "subida": 0.0833
-    },
-    {
-     "linea": 238,
-     "antes": 4.2,
-     "nueva": 4.5,
-     "subida": 0.0714
-    },
-    {
-     "linea": 247,
-     "antes": 2.1,
-     "nueva": 2.35,
-     "subida": 0.119
-    },
-    {
-     "linea": 252,
-     "antes": 3.7,
-     "nueva": 4.0,
-     "subida": 0.0811
-    },
-    {
-     "linea": 257,
-     "antes": 3.6,
-     "nueva": 3.9,
-     "subida": 0.0833
-    },
-    {
-     "linea": 265,
-     "antes": 3.55,
-     "nueva": 3.8,
-     "subida": 0.0704
-    },
-    {
-     "linea": 272,
-     "antes": 3.9,
-     "nueva": 4.2,
-     "subida": 0.0769
-    },
-    {
-     "linea": 279,
+     "linea": 95,
      "antes": 4.0,
      "nueva": 4.333,
      "subida": 0.0833
     },
     {
-     "linea": 288,
-     "antes": 5.75,
-     "nueva": 6.25,
-     "subida": 0.087
-    },
-    {
-     "linea": 293,
+     "linea": 102,
      "antes": 6.5,
      "nueva": 7.5,
      "subida": 0.1538
     },
     {
-     "linea": 298,
-     "antes": 2.85,
-     "nueva": 3.1,
-     "subida": 0.0877
+     "linea": 109,
+     "antes": 5.75,
+     "nueva": 6.25,
+     "subida": 0.087
     },
     {
-     "linea": 303,
-     "antes": 2.95,
+     "linea": 116,
+     "antes": 4.33,
+     "nueva": 4.75,
+     "subida": 0.097
+    },
+    {
+     "linea": 125,
+     "antes": 6.5,
+     "nueva": 7.5,
+     "subida": 0.1538
+    },
+    {
+     "linea": 130,
+     "antes": 4.333,
+     "nueva": 4.75,
+     "subida": 0.0962
+    },
+    {
+     "linea": 135,
+     "antes": 3.5,
+     "nueva": 3.8,
+     "subida": 0.0857
+    },
+    {
+     "linea": 142,
+     "antes": 3.1,
      "nueva": 3.25,
-     "subida": 0.1017
+     "subida": 0.0484
     },
     {
-     "linea": 308,
-     "antes": 2.3,
-     "nueva": 2.55,
-     "subida": 0.1087
-    },
-    {
-     "linea": 315,
-     "antes": 3.45,
-     "nueva": 3.7,
-     "subida": 0.0725
-    },
-    {
-     "linea": 322,
+     "linea": 149,
      "antes": 7.0,
      "nueva": 8.0,
      "subida": 0.1429
     },
     {
-     "linea": 330,
+     "linea": 157,
+     "antes": 7.0,
+     "nueva": 8.0,
+     "subida": 0.1429
+    },
+    {
+     "linea": 166,
+     "antes": 2.45,
+     "nueva": 2.7,
+     "subida": 0.102
+    },
+    {
+     "linea": 171,
+     "antes": 5.0,
+     "nueva": 5.5,
+     "subida": 0.1
+    },
+    {
+     "linea": 176,
+     "antes": 2.5,
+     "nueva": 2.75,
+     "subida": 0.1
+    },
+    {
+     "linea": 183,
+     "antes": 4.5,
+     "nueva": 5.25,
+     "subida": 0.1667
+    },
+    {
+     "linea": 190,
+     "antes": 2.4,
+     "nueva": 2.65,
+     "subida": 0.1042
+    },
+    {
+     "linea": 197,
+     "antes": 4.33,
+     "nueva": 4.5,
+     "subida": 0.0393
+    },
+    {
+     "linea": 206,
+     "antes": 4.75,
+     "nueva": 5.25,
+     "subida": 0.1053
+    },
+    {
+     "linea": 211,
+     "antes": 2.8,
+     "nueva": 3.1,
+     "subida": 0.1071
+    },
+    {
+     "linea": 216,
+     "antes": 3.3,
+     "nueva": 3.55,
+     "subida": 0.0758
+    },
+    {
+     "linea": 223,
+     "antes": 4.0,
+     "nueva": 4.5,
+     "subida": 0.125
+    },
+    {
+     "linea": 230,
+     "antes": 3.55,
+     "nueva": 3.85,
+     "subida": 0.0845
+    },
+    {
+     "linea": 237,
+     "antes": 4.2,
+     "nueva": 4.5,
+     "subida": 0.0714
+    },
+    {
+     "linea": 246,
+     "antes": 2.1,
+     "nueva": 2.35,
+     "subida": 0.119
+    },
+    {
+     "linea": 251,
+     "antes": 3.7,
+     "nueva": 4.0,
+     "subida": 0.0811
+    },
+    {
+     "linea": 256,
+     "antes": 3.6,
+     "nueva": 3.9,
+     "subida": 0.0833
+    },
+    {
+     "linea": 264,
+     "antes": 3.55,
+     "nueva": 3.8,
+     "subida": 0.0704
+    },
+    {
+     "linea": 271,
+     "antes": 3.9,
+     "nueva": 4.2,
+     "subida": 0.0769
+    },
+    {
+     "linea": 278,
+     "antes": 4.0,
+     "nueva": 4.333,
+     "subida": 0.0833
+    },
+    {
+     "linea": 287,
+     "antes": 5.5,
+     "nueva": 6.0,
+     "subida": 0.0909
+    },
+    {
+     "linea": 292,
+     "antes": 6.5,
+     "nueva": 7.5,
+     "subida": 0.1538
+    },
+    {
+     "linea": 297,
+     "antes": 2.85,
+     "nueva": 3.1,
+     "subida": 0.0877
+    },
+    {
+     "linea": 302,
+     "antes": 2.95,
+     "nueva": 3.25,
+     "subida": 0.1017
+    },
+    {
+     "linea": 307,
+     "antes": 2.3,
+     "nueva": 2.55,
+     "subida": 0.1087
+    },
+    {
+     "linea": 314,
+     "antes": 3.45,
+     "nueva": 3.7,
+     "subida": 0.0725
+    },
+    {
+     "linea": 321,
+     "antes": 6.5,
+     "nueva": 7.5,
+     "subida": 0.1538
+    },
+    {
+     "linea": 329,
      "antes": 6.0,
      "nueva": 6.5,
      "subida": 0.0833
@@ -610,9 +494,8 @@
     "Resultados",
     "Enlaces Rápidos",
     "Top Fútbol",
-    "🏀 ACB",
-    "🏀 Euroliga",
     "🏀 NBA",
+    "🏈 NFL",
     "Cuotas Mejoradas",
     "Deportes",
     "Futbol",
@@ -654,12 +537,12 @@
     "Al Ittihad Jeddah",
     "v",
     "Al Taawon",
-    "Mañana, 18:00",
+    "Hoy, 18:00",
     "Al Ittihad Jeddah / Sí",
     "Resultado/Ambos Equipos Marcan",
     "Antes",
-    "2.875",
-    "3.10",
+    "2.85",
+    "3.00",
     "Youssef En Nesyri",
     "Jugador que Marca 2 o Más Goles",
     "Antes",
@@ -668,12 +551,12 @@
     "Al Taawon",
     "Sin Goles Encajados",
     "Antes",
-    "6.25",
-    "7.00",
+    "6.50",
+    "7.50",
     "Al Nassr Riyadh",
     "v",
     "Al Hilal",
-    "1 ene, 17:30",
+    "Mañana, 17:30",
     "Cristiano Ronaldo",
     "Próximo Jugador en Marcar (Gol 1)",
     "Antes",
@@ -682,27 +565,27 @@
     "Al Nassr Riyadh",
     "Equipo Marca Gol en Ambas Mitades",
     "Antes",
-    "3.45",
-    "3.75",
+    "3.65",
+    "3.95",
     "Al Hilal",
     "Victoria Sin Encajar Gol",
     "Antes",
+    "4.00",
     "4.333",
-    "4.75",
     "Al Nassr Riyadh - Resultado Final",
     "Cristiano Ronaldo - Marca en Cualquier Momento",
     "Más de 9 - Corners Totales - 3 Opciones",
     "Cuota Mejorada",
     "Antes",
-    "6.25",
-    "7.00",
+    "6.50",
+    "7.50",
     "Al Hilal - Resultado Final",
     "Ollie Watkins - Marca en Cualquier Momento",
     "Más de 5.5 - Total Tarjetas",
     "Cuota Mejorada",
     "Antes",
-    "6.00",
-    "6.50",
+    "5.75",
+    "6.25",
     "Más de 2.5 - Goles Totales - Más/Menos",
     "Más de 9 - Corners Totales - 3 Opciones",
     "Más de 5.5 - Total Tarjetas",
@@ -713,7 +596,7 @@
     "Leeds",
     "v",
     "Everton",
-    "1 ene, 21:00",
+    "Mañana, 21:00",
     "2 - 0",
     "Marcador Exacto",
     "Antes",
@@ -768,8 +651,8 @@
     "Rayo V.",
     "Gana Cualquier Mitad",
     "Antes",
-    "2.55",
-    "2.80",
+    "2.50",
+    "2.75",
     "Rayo V./Empate - Doble Oportunidad",
     "Alvaro Garcia Canto - (1 o +) Tiros a Puerta Totales",
     "Sergio Camello - (1 o +) Tiros a Puerta Totales",
@@ -789,8 +672,8 @@
     "Más de 4.5 - Total Tarjetas",
     "Cuota Mejorada",
     "Antes",
+    "4.33",
     "4.50",
-    "5.00",
     "Levante",
     "v",
     "Valencia",
@@ -815,15 +698,15 @@
     "M. Ryan - (2 o +) Paradas Totales",
     "Cuota Mejorada",
     "Antes",
-    "3.95",
-    "4.333",
+    "4.00",
+    "4.50",
     "Valencia - Resultado Final",
     "Umar Sadiq - (1 o +) Tiros a Puerta Totales",
     "Stole Dimitrievski - (2 o +) Paradas Totales",
     "Cuota Mejorada",
     "Antes",
-    "3.60",
-    "3.90",
+    "3.55",
+    "3.85",
     "Sí - Ambos equipos marcan",
     "Más de 7 - Corners Totales - 3 Opciones",
     "Más de 4.5 - Total Tarjetas",
@@ -879,8 +762,8 @@
     "Espanyol / Empate y Más de 1.5",
     "Doble Oportunidad y Goles Totales Más/Menos",
     "Antes",
-    "5.75",
-    "6.25",
+    "5.50",
+    "6.00",
     "0 - 3",
     "Marcador Exacto",
     "Antes",
@@ -913,8 +796,8 @@
     "Más de 8 - Corners Totales - 3 Opciones",
     "Cuota Mejorada",
     "Antes",
-    "7.00",
-    "8.00",
+    "6.50",
+    "7.50",
     "Roberto Fernandez - (1 o +) Tiros a Puerta Totales",
     "Raphinha - (1 o +) Tiros a Puerta Totales",
     "Javi Hernandez - (1 o +) Tiros a Puerta Totales",
@@ -970,9 +853,9 @@
     },
     {
      "linea": 72,
-     "antes": 1.9,
-     "nueva": 2.1,
-     "subida": 0.1053
+     "antes": 1.85,
+     "nueva": 2.0,
+     "subida": 0.0811
     },
     {
      "linea": 77,
@@ -988,9 +871,9 @@
     },
     {
      "linea": 91,
-     "antes": 3.95,
-     "nueva": 5.5,
-     "subida": 0.3924
+     "antes": 3.9,
+     "nueva": 5.25,
+     "subida": 0.3462
     },
     {
      "linea": 98,
@@ -1000,27 +883,27 @@
     },
     {
      "linea": 107,
-     "antes": 4.2,
-     "nueva": 4.5,
-     "subida": 0.0714
+     "antes": 4.6,
+     "nueva": 5.0,
+     "subida": 0.087
     },
     {
      "linea": 112,
-     "antes": 8.25,
-     "nueva": 9.0,
-     "subida": 0.0909
+     "antes": 8.0,
+     "nueva": 8.75,
+     "subida": 0.0938
     },
     {
      "linea": 117,
-     "antes": 4.2,
-     "nueva": 4.5,
-     "subida": 0.0714
+     "antes": 4.0,
+     "nueva": 4.2,
+     "subida": 0.05
     },
     {
      "linea": 124,
-     "antes": 8.5,
-     "nueva": 9.5,
-     "subida": 0.1176
+     "antes": 9.0,
+     "nueva": 10.0,
+     "subida": 0.1111
     },
     {
      "linea": 131,
@@ -1030,9 +913,9 @@
     },
     {
      "linea": 138,
-     "antes": 5.5,
-     "nueva": 6.25,
-     "subida": 0.1364
+     "antes": 5.25,
+     "nueva": 6.0,
+     "subida": 0.1429
     },
     {
      "linea": 147,
@@ -1042,21 +925,21 @@
     },
     {
      "linea": 152,
-     "antes": 2.65,
-     "nueva": 2.88,
-     "subida": 0.0868
+     "antes": 2.55,
+     "nueva": 2.75,
+     "subida": 0.0784
     },
     {
      "linea": 157,
-     "antes": 3.5,
-     "nueva": 3.7,
-     "subida": 0.0571
+     "antes": 3.4,
+     "nueva": 3.6,
+     "subida": 0.0588
     },
     {
      "linea": 164,
-     "antes": 5.5,
-     "nueva": 6.25,
-     "subida": 0.1364
+     "antes": 5.25,
+     "nueva": 6.0,
+     "subida": 0.1429
     },
     {
      "linea": 171,
@@ -1066,9 +949,9 @@
     },
     {
      "linea": 178,
-     "antes": 6.25,
-     "nueva": 7.0,
-     "subida": 0.12
+     "antes": 6.0,
+     "nueva": 6.75,
+     "subida": 0.125
     }
    ],
    "texto": [
@@ -1093,10 +976,11 @@
     "Estadísticas",
     "Resultados",
     "ENLACES RÁPIDOS",
+    "Fútbol Español",
     "Top Fútbol",
     "🏀 NBA",
     "🏈 NFL",
-    "🏒 NHL",
+    "🎾 Tenis del Dia",
     "🎮 eSports",
     "Cuotas Mejoradas",
     "DEPORTES",
@@ -1116,7 +1000,6 @@
     "eSports",
     "Fútbol",
     "Fútbol Americano",
-    "Futbol Sala",
     "Galgos",
     "Golf",
     "Hockey Hielo",
@@ -1136,7 +1019,7 @@
     "Al Ittihad Jeddah",
     "v",
     "Al-Taawoun FC",
-    "Mañana, 18:00",
+    "Hoy, 18:00",
     "2 - 1",
     "Marcador Exacto",
     "Antes",
@@ -1145,8 +1028,8 @@
     "Youssef En-Nesyri",
     "Goleador Cualquier Momento",
     "Antes",
-    "1.90",
-    "2.10",
+    "1.85",
+    "2.00",
     "Si",
     "Dejará su portería a cero - Al-Taawoun FC",
     "Antes",
@@ -1164,8 +1047,8 @@
     "Youssef En-Nesyri - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "3.95",
-    "5.50",
+    "3.90",
+    "5.25",
     "+de 1.5 - 1ª Mitad - Más/Menos Goles Totales",
     "Al Ittihad Jeddah - 1ª Mitad - Ganador",
     "Al Ittihad Jeddah - Ganador (1X2)",
@@ -1176,29 +1059,29 @@
     "Al-Nassr Riyadh",
     "v",
     "Al Hilal SFC",
-    "1 ene, 17:30",
+    "Mañana, 17:30",
     "Al-Nassr Riyadh y Más de 2.5",
     "Ganador y Goles Totales",
     "Antes",
-    "4.20",
-    "4.50",
+    "4.60",
+    "5.00",
     "Cristiano Ronaldo",
     "Marcará 2 o Más Goles",
     "Antes",
-    "8.25",
-    "9.00",
+    "8.00",
+    "8.75",
     "Si",
     "Al Hilal SFC Ganará dejando su Portería a Cero",
     "Antes",
+    "4.00",
     "4.20",
-    "4.50",
     "Al-Nassr Riyadh - Ganador (1X2)",
     "+de 3.5 - Goles Totales - Más/Menos",
     "Cristiano Ronaldo - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "8.50",
-    "9.50",
+    "9.00",
+    "10.00",
     "Al Hilal SFC - Ganador (1X2)",
     "Ollie Watkins - Goleador Cualquier Momento",
     "Gabriel Martinelli - Goleador Cualquier Momento",
@@ -1211,12 +1094,12 @@
     "Ollie Watkins - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "5.50",
-    "6.25",
+    "5.25",
+    "6.00",
     "Leeds United",
     "v",
     "Everton FC",
-    "1 ene, 21:00",
+    "Mañana, 21:00",
     "Everton FC o Empate y Si",
     "Doble Oportunidad y Ambos Marcan",
     "Antes",
@@ -1225,20 +1108,20 @@
     "Lukas Nmecha",
     "Goleador Cualquier Momento",
     "Antes",
-    "2.65",
-    "2.88",
+    "2.55",
+    "2.75",
     "1 - 0",
     "1ª Mitad - Marcador Exacto",
     "Antes",
-    "3.50",
-    "3.70",
+    "3.40",
+    "3.60",
     "Leeds United - Ganador (1X2)",
     "Dominic Calvert-Lewin - Goleador Cualquier Momento",
     "Lukas Nmecha - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "5.50",
-    "6.25",
+    "5.25",
+    "6.00",
     "Leeds United - 1ª Mitad - Ganador",
     "+de 4.5 - 1ª Mitad - Corners - Más/Menos",
     "Noah Okafor - Goleador Cualquier Momento",
@@ -1251,8 +1134,8 @@
     "+de 3.5 - Everton FC Corners - Más/Menos",
     "Cuota Mejorada",
     "Antes",
-    "6.25",
-    "7.00",
+    "6.00",
+    "6.75",
     "Volver al inicio",
     "Boleto (0)",
     "Mis Apuestas (0)",
