@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-31T19:34+01:00",
+ "actualizado": "2026-12-31T19:40+01:00",
  "sel": {
   "1557546|jug|shots|64003|1": {
    "tipo": "jugador",
@@ -13037,6 +13037,375 @@
     "justa": 1.74,
     "ev": 0.278,
     "dif": 0.214
+   }
+  },
+  "1563382|eq|shots|away|10.5|over": {
+   "tipo": "equipo",
+   "fixture": 1563382,
+   "activo": true,
+   "luis": true,
+   "mercado": "shots",
+   "linea": 10.5,
+   "sentido": "over",
+   "suceso": "Bolton +10,5 tiros",
+   "local": "Wrexham",
+   "visitante": "Bolton",
+   "liga": "Championship",
+   "equipo": "Bolton",
+   "inicio": "2027-01-01T16:00+01:00",
+   "primera": {
+    "t": "2026-12-31T19:40+01:00",
+    "c": 2.15,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 1.69,
+    "gap": 0.2722,
+    "n": 4,
+    "media": 1.79,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.15
+     },
+     {
+      "b": "Betsson",
+      "c": 1.69
+     },
+     {
+      "b": "Codere",
+      "c": 1.67
+     },
+     {
+      "b": "Bet365",
+      "c": 1.67
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-31T19:40+01:00",
+    "c": 2.15,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 1.69,
+    "gap": 0.2722,
+    "n": 4,
+    "media": 1.79,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.15
+     },
+     {
+      "b": "Betsson",
+      "c": 1.69
+     },
+     {
+      "b": "Codere",
+      "c": 1.67
+     },
+     {
+      "b": "Bet365",
+      "c": 1.67
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-31T19:40+01:00",
+    "c": 2.15,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 1.69,
+    "gap": 0.2722,
+    "n": 4,
+    "media": 1.79,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.15
+     },
+     {
+      "b": "Betsson",
+      "c": 1.69
+     },
+     {
+      "b": "Codere",
+      "c": 1.67
+     },
+     {
+      "b": "Bet365",
+      "c": 1.67
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-31T19:40+01:00"
+   },
+   "hist": {
+    "eq": {
+     "l20": "15/20",
+     "l10": "8/10",
+     "cond": "8/10",
+     "condTxt": "visitante"
+    }
+   },
+   "sh": {
+    "l15eq": "12/15",
+    "mediaEq": 14.6,
+    "justa": 1.85,
+    "ev": 0.162,
+    "dif": 0.198
+   }
+  },
+  "1557549|eq|shots|home|16.5|under": {
+   "tipo": "equipo",
+   "fixture": 1557549,
+   "activo": true,
+   "luis": true,
+   "mercado": "shots",
+   "linea": 16.5,
+   "sentido": "under",
+   "suceso": "Brentford menos de 16,5 tiros",
+   "local": "Brentford",
+   "visitante": "Crystal Palace",
+   "liga": "Premier League",
+   "equipo": "Brentford",
+   "inicio": "2027-01-02T16:00+01:00",
+   "primera": {
+    "t": "2026-12-31T19:40+01:00",
+    "c": 2.42,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 2.0,
+    "gap": 0.21,
+    "n": 4,
+    "media": 2.04,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.42
+     },
+     {
+      "b": "Bet365",
+      "c": 2.0
+     },
+     {
+      "b": "LeoVegas",
+      "c": 1.95
+     },
+     {
+      "b": "Paf",
+      "c": 1.95
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-31T19:40+01:00",
+    "c": 2.42,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 2.0,
+    "gap": 0.21,
+    "n": 4,
+    "media": 2.04,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.42
+     },
+     {
+      "b": "Bet365",
+      "c": 2.0
+     },
+     {
+      "b": "LeoVegas",
+      "c": 1.95
+     },
+     {
+      "b": "Paf",
+      "c": 1.95
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-31T19:40+01:00",
+    "c": 2.42,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 2.0,
+    "gap": 0.21,
+    "n": 4,
+    "media": 2.04,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.42
+     },
+     {
+      "b": "Bet365",
+      "c": 2.0
+     },
+     {
+      "b": "LeoVegas",
+      "c": 1.95
+     },
+     {
+      "b": "Paf",
+      "c": 1.95
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-31T19:40+01:00"
+   },
+   "hist": {
+    "eq": {
+     "l20": "15/20",
+     "l10": "8/10",
+     "cond": "8/10",
+     "condTxt": "local"
+    }
+   },
+   "sh": {
+    "l15eq": "13/15",
+    "mediaEq": 13.2,
+    "justa": 1.97,
+    "ev": 0.226,
+    "dif": 0.186
+   }
+  },
+  "1550255|eq|shots|home|13.5|under": {
+   "tipo": "equipo",
+   "fixture": 1550255,
+   "activo": true,
+   "luis": true,
+   "mercado": "shots",
+   "linea": 13.5,
+   "sentido": "under",
+   "suceso": "Torino menos de 13,5 tiros",
+   "local": "Torino",
+   "visitante": "Venezia",
+   "liga": "Serie A",
+   "equipo": "Torino",
+   "inicio": "2027-01-02T15:00+01:00",
+   "primera": {
+    "t": "2026-12-31T19:40+01:00",
+    "c": 2.55,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 2.2,
+    "gap": 0.1591,
+    "n": 4,
+    "media": 2.17,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.55
+     },
+     {
+      "b": "Bet365",
+      "c": 2.2
+     },
+     {
+      "b": "Paf",
+      "c": 2.0
+     },
+     {
+      "b": "LeoVegas",
+      "c": 1.93
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-31T19:40+01:00",
+    "c": 2.55,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 2.2,
+    "gap": 0.1591,
+    "n": 4,
+    "media": 2.17,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.55
+     },
+     {
+      "b": "Bet365",
+      "c": 2.2
+     },
+     {
+      "b": "Paf",
+      "c": 2.0
+     },
+     {
+      "b": "LeoVegas",
+      "c": 1.93
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-31T19:40+01:00",
+    "c": 2.55,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 2.2,
+    "gap": 0.1591,
+    "n": 4,
+    "media": 2.17,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.55
+     },
+     {
+      "b": "Bet365",
+      "c": 2.2
+     },
+     {
+      "b": "Paf",
+      "c": 2.0
+     },
+     {
+      "b": "LeoVegas",
+      "c": 1.93
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-31T19:40+01:00"
+   },
+   "hist": {
+    "eq": {
+     "l20": "16/20",
+     "l10": "8/10",
+     "cond": "8/10",
+     "condTxt": "local"
+    }
+   },
+   "sh": {
+    "l15eq": "11/15",
+    "mediaEq": 11.9,
+    "justa": 1.86,
+    "ev": 0.372,
+    "dif": 0.175
    }
   }
  }
