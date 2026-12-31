@@ -1,5 +1,5 @@
 {
- "ts": 1798739075.8880558,
+ "ts": 1798741477.6067944,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -32,55 +32,49 @@
     },
     {
      "linea": 112,
-     "antes": 2.0,
-     "nueva": 2.3,
-     "subida": 0.15
-    },
-    {
-     "linea": 121,
      "antes": 2.25,
      "nueva": 2.45,
      "subida": 0.0889
     },
     {
-     "linea": 126,
+     "linea": 117,
      "antes": 3.05,
      "nueva": 3.4,
      "subida": 0.1148
     },
     {
-     "linea": 135,
+     "linea": 126,
      "antes": 2.0,
      "nueva": 2.25,
      "subida": 0.125
     },
     {
-     "linea": 140,
-     "antes": 2.36,
+     "linea": 131,
+     "antes": 2.34,
      "nueva": 2.75,
-     "subida": 0.1653
+     "subida": 0.1752
     },
     {
-     "linea": 160,
+     "linea": 141,
      "antes": 1.75,
      "nueva": 1.9,
      "subida": 0.0857
     },
     {
-     "linea": 165,
+     "linea": 146,
      "antes": 5.25,
      "nueva": 6.5,
      "subida": 0.2381
     },
     {
-     "linea": 170,
+     "linea": 151,
      "antes": 2.1,
      "nueva": 2.35,
      "subida": 0.119
     }
    ],
    "texto": [
-    "La probabilidad de ser un jugador que pierde dinero es del 75%",
+    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "APUESTAS",
     "CASINO",
@@ -186,15 +180,6 @@
     "3.20",
     "3.50",
     "BALONCESTO",
-    "San Antonio Spurs",
-    "@",
-    "Charlotte Hornets",
-    "Hoy, 19:00",
-    "Más de 11.5",
-    "Victor Wembanyama Total Rebotes 11.5",
-    "Antes",
-    "2.00",
-    "2.30",
     "Denver Nuggets",
     "@",
     "Minnesota Timberwolves",
@@ -221,18 +206,8 @@
     "Sí",
     "Luka Doncic Double-Double",
     "Antes",
-    "2.36",
+    "2.34",
     "2.75",
-    "New York Knicks",
-    "@",
-    "Phoenix Suns",
-    "Mañana, 3:00",
-    "Más de 27.5 - Jalen Brunson Puntos",
-    "New York Knicks - Ganador del partido",
-    "Cuota Top",
-    "Era",
-    "2.875",
-    "3.30",
     "FÚTBOL AMERICANO",
     "Baltimore Ravens",
     "@",
@@ -300,7 +275,7 @@
     "Contacto",
     "RTP Máquinas de Azar",
     "Accesibilidad",
-    "La ludopatía es un riesgo del juego",
+    "La probabilidad de ser un jugador que pierde dinero es del 75 %",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "© 2026 VERSUS — Todos los derechos reservados",
     "Utilizamos cookies propias y de terceros para garantizar el funcionamiento básico del sitio, medir la audiencia, mejorar la experiencia de usuario y mostrar publicidad personalizada, en función de tu consentimiento. Puedes aceptar todas las cookies, rechazarlas todas excepto las necesarias para el funcionamiento básico del sitio, o configurar y guardar tu selección por categorías en cualquier momento. Las cookies funcionales son siempre necesarias y no pueden desactivarse. Para más información consulta nuestra política de cookies.",
@@ -1133,8 +1108,8 @@
     {
      "linea": 252,
      "antes": 3.8,
-     "nueva": 4.1,
-     "subida": 0.0789
+     "nueva": 4.0,
+     "subida": 0.0526
     },
     {
      "linea": 260,
@@ -1482,7 +1457,7 @@
     "Cuota Mejorada",
     "Antes",
     "3.80",
-    "4.10",
+    "4.00",
     "Si - Ambos Marcan",
     "+de 7.5 - Corners - Más/Menos",
     "Mathew Ryan - (2 o +) Paradas Totales",
