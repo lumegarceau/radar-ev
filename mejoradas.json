@@ -1,5 +1,5 @@
 {
- "ts": 1798701880.9557645,
+ "ts": 1798703077.0702648,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -50,7 +50,7 @@
     }
    ],
    "texto": [
-    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
+    "La probabilidad de ser un jugador que pierde dinero es del 75%",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "APUESTAS",
     "CASINO",
@@ -211,7 +211,7 @@
     "Contacto",
     "RTP Máquinas de Azar",
     "Accesibilidad",
-    "La probabilidad de ser un jugador que pierde dinero es del 75 %",
+    "La ludopatía es un riesgo del juego",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "© 2026 VERSUS — Todos los derechos reservados",
     "Utilizamos cookies propias y de terceros para garantizar el funcionamiento básico del sitio, medir la audiencia, mejorar la experiencia de usuario y mostrar publicidad personalizada, en función de tu consentimiento. Puedes aceptar todas las cookies, rechazarlas todas excepto las necesarias para el funcionamiento básico del sitio, o configurar y guardar tu selección por categorías en cualquier momento. Las cookies funcionales son siempre necesarias y no pueden desactivarse. Para más información consulta nuestra política de cookies.",
@@ -396,9 +396,9 @@
     },
     {
      "linea": 251,
-     "antes": 3.7,
-     "nueva": 4.0,
-     "subida": 0.0811
+     "antes": 3.75,
+     "nueva": 4.2,
+     "subida": 0.12
     },
     {
      "linea": 256,
@@ -432,9 +432,9 @@
     },
     {
      "linea": 292,
-     "antes": 6.5,
-     "nueva": 7.5,
-     "subida": 0.1538
+     "antes": 7.0,
+     "nueva": 8.0,
+     "subida": 0.1429
     },
     {
      "linea": 297,
@@ -726,8 +726,8 @@
     "Sí",
     "1ª Mitad - Ambos Equipos Marcan",
     "Antes",
-    "3.70",
-    "4.00",
+    "3.75",
+    "4.20",
     "1 - 0",
     "1ª Mitad - Resultado Exacto",
     "Antes",
@@ -767,8 +767,8 @@
     "0 - 3",
     "Marcador Exacto",
     "Antes",
-    "6.50",
-    "7.50",
+    "7.00",
+    "8.00",
     "Roberto Fernandez",
     "Goleador en cualquier momento",
     "Antes",
