@@ -1,5 +1,5 @@
 {
- "ts": 1798716271.4789557,
+ "ts": 1798717474.7102897,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -98,7 +98,7 @@
     }
    ],
    "texto": [
-    "La ludopatía es un riesgo del juego",
+    "La probabilidad de ser un jugador que pierde dinero es del 75%",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "APUESTAS",
     "CASINO",
@@ -344,7 +344,7 @@
     "Contacto",
     "RTP Máquinas de Azar",
     "Accesibilidad",
-    "La ludopatía es un riesgo del juego",
+    "La probabilidad de ser un jugador que pierde dinero es del 75 %",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "© 2026 VERSUS — Todos los derechos reservados",
     "Utilizamos cookies propias y de terceros para garantizar el funcionamiento básico del sitio, medir la audiencia, mejorar la experiencia de usuario y mostrar publicidad personalizada, en función de tu consentimiento. Puedes aceptar todas las cookies, rechazarlas todas excepto las necesarias para el funcionamiento básico del sitio, o configurar y guardar tu selección por categorías en cualquier momento. Las cookies funcionales son siempre necesarias y no pueden desactivarse. Para más información consulta nuestra política de cookies.",
@@ -361,9 +361,9 @@
    "cuotas": [
     {
      "linea": 68,
-     "antes": 2.75,
-     "nueva": 2.9,
-     "subida": 0.0545
+     "antes": 2.8,
+     "nueva": 2.95,
+     "subida": 0.0536
     },
     {
      "linea": 73,
@@ -451,9 +451,9 @@
     },
     {
      "linea": 168,
-     "antes": 2.375,
-     "nueva": 2.6,
-     "subida": 0.0947
+     "antes": 2.4,
+     "nueva": 2.625,
+     "subida": 0.0938
     },
     {
      "linea": 173,
@@ -499,15 +499,15 @@
     },
     {
      "linea": 218,
-     "antes": 2.5,
-     "nueva": 2.75,
-     "subida": 0.1
+     "antes": 2.55,
+     "nueva": 2.8,
+     "subida": 0.098
     },
     {
      "linea": 225,
-     "antes": 4.5,
+     "antes": 4.33,
      "nueva": 5.25,
-     "subida": 0.1667
+     "subida": 0.2125
     },
     {
      "linea": 232,
@@ -517,9 +517,9 @@
     },
     {
      "linea": 239,
-     "antes": 4.33,
-     "nueva": 4.5,
-     "subida": 0.0393
+     "antes": 4.5,
+     "nueva": 5.0,
+     "subida": 0.1111
     },
     {
      "linea": 248,
@@ -712,8 +712,8 @@
     "Al Ittihad Jeddah / Sí",
     "Resultado/Ambos Equipos Marcan",
     "Antes",
-    "2.75",
-    "2.90",
+    "2.80",
+    "2.95",
     "Youssef En Nesyri",
     "Jugador que Marca 2 o Más Goles",
     "Antes",
@@ -812,8 +812,8 @@
     "Brighton y Más de 2.5",
     "Resultado Final y Goles Totales Más/Menos",
     "Antes",
-    "2.375",
-    "2.60",
+    "2.40",
+    "2.625",
     "Bruno Fernandes",
     "Goleador en cualquier momento",
     "Antes",
@@ -862,14 +862,14 @@
     "Rayo V.",
     "Gana Cualquier Mitad",
     "Antes",
-    "2.50",
-    "2.75",
+    "2.55",
+    "2.80",
     "Rayo V./Empate - Doble Oportunidad",
     "Alvaro Garcia Canto - (1 o +) Tiros a Puerta Totales",
     "Sergio Camello - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "4.50",
+    "4.33",
     "5.25",
     "At. Madrid - Resultado Final",
     "Julian Alvarez - (1 o +) Tiros a Puerta Totales",
@@ -883,8 +883,8 @@
     "Más de 4.5 - Total Tarjetas",
     "Cuota Mejorada",
     "Antes",
-    "4.33",
     "4.50",
+    "5.00",
     "Levante",
     "v",
     "Valencia",
@@ -1064,9 +1064,9 @@
     },
     {
      "linea": 72,
-     "antes": 1.8,
-     "nueva": 1.98,
-     "subida": 0.1
+     "antes": 1.85,
+     "nueva": 2.05,
+     "subida": 0.1081
     },
     {
      "linea": 77,
@@ -1082,9 +1082,9 @@
     },
     {
      "linea": 91,
-     "antes": 3.8,
-     "nueva": 4.75,
-     "subida": 0.25
+     "antes": 3.85,
+     "nueva": 5.0,
+     "subida": 0.2987
     },
     {
      "linea": 98,
@@ -1130,9 +1130,9 @@
     },
     {
      "linea": 147,
-     "antes": 3.3,
-     "nueva": 3.5,
-     "subida": 0.0606
+     "antes": 3.2,
+     "nueva": 3.4,
+     "subida": 0.0625
     },
     {
      "linea": 152,
@@ -1142,9 +1142,9 @@
     },
     {
      "linea": 157,
-     "antes": 3.4,
-     "nueva": 3.6,
-     "subida": 0.0588
+     "antes": 3.5,
+     "nueva": 3.7,
+     "subida": 0.0571
     },
     {
      "linea": 164,
@@ -1202,15 +1202,15 @@
     },
     {
      "linea": 227,
-     "antes": 3.1,
-     "nueva": 3.35,
-     "subida": 0.0806
+     "antes": 3.2,
+     "nueva": 3.45,
+     "subida": 0.0781
     },
     {
      "linea": 232,
-     "antes": 5.5,
-     "nueva": 6.0,
-     "subida": 0.0909
+     "antes": 5.25,
+     "nueva": 5.75,
+     "subida": 0.0952
     },
     {
      "linea": 237,
@@ -1292,9 +1292,9 @@
     },
     {
      "linea": 327,
-     "antes": 4.0,
-     "nueva": 4.33,
-     "subida": 0.0825
+     "antes": 3.9,
+     "nueva": 4.1,
+     "subida": 0.0513
     },
     {
      "linea": 334,
@@ -1431,8 +1431,8 @@
     "Youssef En-Nesyri",
     "Goleador Cualquier Momento",
     "Antes",
-    "1.80",
-    "1.98",
+    "1.85",
+    "2.05",
     "Si",
     "Dejará su portería a cero - Al-Taawoun FC",
     "Antes",
@@ -1450,8 +1450,8 @@
     "Youssef En-Nesyri - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "3.80",
-    "4.75",
+    "3.85",
+    "5.00",
     "+de 1.5 - 1ª Mitad - Más/Menos Goles Totales",
     "Al Ittihad Jeddah - 1ª Mitad - Ganador",
     "Al Ittihad Jeddah - Ganador (1X2)",
@@ -1506,8 +1506,8 @@
     "Everton FC o Empate y Si",
     "Doble Oportunidad y Ambos Marcan",
     "Antes",
-    "3.30",
-    "3.50",
+    "3.20",
+    "3.40",
     "Lukas Nmecha",
     "Goleador Cualquier Momento",
     "Antes",
@@ -1516,8 +1516,8 @@
     "1 - 0",
     "1ª Mitad - Marcador Exacto",
     "Antes",
-    "3.40",
-    "3.60",
+    "3.50",
+    "3.70",
     "Leeds United - Ganador (1X2)",
     "Dominic Calvert-Lewin - Goleador Cualquier Momento",
     "Lukas Nmecha - Goleador Cualquier Momento",
@@ -1586,13 +1586,13 @@
     "Rayo V. o Empate y Si",
     "Doble Oportunidad y Ambos Marcan",
     "Antes",
-    "3.10",
-    "3.35",
+    "3.20",
+    "3.45",
     "Julian Alvarez",
     "1º Goleador",
     "Antes",
-    "5.50",
-    "6.00",
+    "5.25",
+    "5.75",
     "Si",
     "At. Madrid - Ganará dejando su Portería a Cero",
     "Antes",
@@ -1686,8 +1686,8 @@
     "Luka Sucic - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "4.00",
-    "4.33",
+    "3.90",
+    "4.10",
     "2 o X - Doble Oportunidad",
     "Ante Budimir - (1 o +) Tiros a Puerta Totales",
     "Raul Garcia - (1 o +) Tiros a Puerta Totales",
