@@ -1,27 +1,26 @@
 {
- "actualizado": "2026-12-30T23:30+00:00",
- "consultas": 460,
- "quedan_mes": 88933,
+ "actualizado": "2026-12-31T02:31+00:00",
+ "consultas": 97,
+ "quedan_mes": 88879,
  "limite_mes": 100000,
  "parada": "",
- "partidos_nuestros": 10696,
+ "partidos_nuestros": 10697,
  "estados": {
-  "ok": 6245,
+  "ok": 6254,
   "nc": 486,
   "nf": 1704,
   "nd": 361,
   "st": 1868
  },
  "jugadores_esta_vez": {
-  "jug": 6459,
-  "exactos": 6398,
-  "corregidos": 1030,
-  "sin_pareja": 25,
-  "distintos": 61
+  "jug": 275,
+  "exactos": 275,
+  "corregidos": 54,
+  "sin_pareja": 5
  },
  "picks": {
-  "perdida": 93,
-  "ganada": 170,
+  "perdida": 95,
+  "ganada": 177,
   "ganada_sin_comprobar": 9,
   "perdida_sin_comprobar": 3
  },
@@ -29,7 +28,7 @@
   "Championship (England)": {
    "ok": 465,
    "nc": 32,
-   "st": 13
+   "st": 12
   },
   "Major League Soccer (USA)": {
    "ok": 307,
@@ -38,7 +37,7 @@
    "nf": 5
   },
   "Premier League (England)": {
-   "ok": 377,
+   "ok": 379,
    "nc": 6,
    "st": 5
   },
@@ -90,8 +89,8 @@
    "nf": 2
   },
   "Premiership (Scotland)": {
-   "ok": 210,
-   "st": 28,
+   "ok": 215,
+   "st": 27,
    "nd": 6,
    "nc": 16
   },
@@ -135,7 +134,7 @@
    "nd": 2
   },
   "UEFA Champions League (World)": {
-   "ok": 138,
+   "ok": 137,
    "nd": 11,
    "nc": 12,
    "st": 6
@@ -336,6 +335,34 @@
  },
  "no_cuadran": [
   [
+   "1603073",
+   "mt_206039103",
+   [
+    [
+     16,
+     16
+    ],
+    [
+     17,
+     16
+    ]
+   ]
+  ],
+  [
+   "1636241",
+   "mt_643065682",
+   [
+    [
+     8,
+     9
+    ],
+    [
+     15,
+     15
+    ]
+   ]
+  ],
+  [
    "1636404",
    "mt_024505841",
    [
@@ -388,34 +415,6 @@
     [
      35,
      35
-    ]
-   ]
-  ],
-  [
-   "1551016",
-   "mt_899694282",
-   [
-    [
-     16,
-     16
-    ],
-    [
-     12,
-     11
-    ]
-   ]
-  ],
-  [
-   "1493162",
-   "mt_895939360",
-   [
-    [
-     21,
-     21
-    ],
-    [
-     15,
-     16
     ]
    ]
   ],
