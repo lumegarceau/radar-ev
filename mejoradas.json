@@ -1,5 +1,5 @@
 {
- "ts": 1798713912.7819946,
+ "ts": 1798716271.4789557,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -7,105 +7,106 @@
    "http": 200,
    "cuotas": [
     {
-     "linea": 71,
+     "linea": 72,
      "antes": 3.1,
      "nueva": 3.4,
      "subida": 0.0968
     },
     {
-     "linea": 76,
+     "linea": 77,
      "antes": 2.375,
      "nueva": 2.6,
      "subida": 0.0947
     },
     {
-     "linea": 91,
-     "antes": 3.85,
-     "nueva": 4.2,
-     "subida": 0.0909
+     "linea": 92,
+     "antes": 3.8,
+     "nueva": 4.0,
+     "subida": 0.0526
     },
     {
-     "linea": 96,
+     "linea": 97,
      "antes": 2.5,
      "nueva": 2.7,
      "subida": 0.08
     },
     {
-     "linea": 112,
-     "antes": 2.0,
-     "nueva": 2.3,
-     "subida": 0.15
+     "linea": 113,
+     "antes": 1.95,
+     "nueva": 2.25,
+     "subida": 0.1538
     },
     {
-     "linea": 121,
+     "linea": 122,
      "antes": 2.25,
      "nueva": 2.45,
      "subida": 0.0889
     },
     {
-     "linea": 126,
-     "antes": 2.94,
+     "linea": 127,
+     "antes": 2.9,
      "nueva": 3.3,
-     "subida": 0.1224
+     "subida": 0.1379
     },
     {
-     "linea": 135,
+     "linea": 136,
      "antes": 2.1,
      "nueva": 2.35,
      "subida": 0.119
     },
     {
-     "linea": 140,
+     "linea": 141,
      "antes": 2.36,
      "nueva": 2.55,
      "subida": 0.0805
     },
     {
-     "linea": 149,
+     "linea": 150,
      "antes": 1.909,
      "nueva": 2.1,
      "subida": 0.1001
     },
     {
-     "linea": 154,
+     "linea": 155,
      "antes": 1.909,
      "nueva": 2.15,
      "subida": 0.1262
     },
     {
-     "linea": 169,
+     "linea": 170,
      "antes": 1.9,
      "nueva": 2.1,
      "subida": 0.1053
     },
     {
-     "linea": 185,
+     "linea": 186,
      "antes": 1.833,
      "nueva": 1.95,
      "subida": 0.0638
     },
     {
-     "linea": 190,
+     "linea": 191,
      "antes": 5.5,
      "nueva": 7.0,
      "subida": 0.2727
     },
     {
-     "linea": 195,
+     "linea": 196,
      "antes": 2.05,
      "nueva": 2.3,
      "subida": 0.122
     }
    ],
    "texto": [
-    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
+    "La ludopatía es un riesgo del juego",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "APUESTAS",
     "CASINO",
     "PROMOS",
     "VERSUS CLUB",
     "LOCALES",
-    "Entrar Regístrate",
+    "ENTRAR",
+    "REGÍSTRATE",
     "Apuestas deportivas",
     "En Vivo",
     "Fútbol",
@@ -190,8 +191,8 @@
     "Leeds United / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "3.85",
-    "4.20",
+    "3.80",
+    "4.00",
     "Noah Okafor",
     "Marca en cualquier momento",
     "Antes",
@@ -201,8 +202,8 @@
     "Leeds United - Resultado Del Partido",
     "Cuota Top",
     "Era",
-    "3.25",
-    "3.55",
+    "3.20",
+    "3.50",
     "BALONCESTO",
     "San Antonio Spurs",
     "@",
@@ -211,8 +212,8 @@
     "Más de 11.5",
     "Victor Wembanyama Total Rebotes 11.5",
     "Antes",
-    "2.00",
-    "2.30",
+    "1.95",
+    "2.25",
     "Denver Nuggets",
     "@",
     "Minnesota Timberwolves",
@@ -225,7 +226,7 @@
     "Sí",
     "Nikola Jokic Triple-Double",
     "Antes",
-    "2.94",
+    "2.90",
     "3.30",
     "Los Angeles Lakers",
     "@",
@@ -296,36 +297,60 @@
     "Antes",
     "2.05",
     "2.30",
-    "Volver al inicio",
     "Boleto de Apuesta (0)",
     "Mis apuestas (0)",
     "Su boleto de apuesta está vacío",
-    "Encuentra tu local",
-    "más cercano Deposita y retira",
+    "ENCUENTRA TU LOCAL",
+    "MÁS CERCANO",
+    "Deposita y retira",
     "en efectivo con",
     "Más de 1.500 puntos",
     "de venta en toda",
     "España",
-    "Ver locales",
-    "Métodos de pago",
-    "Descarga la app",
-    "Márcate un follow",
+    "VER LOCALES",
+    "MÉTODOS DE PAGO",
+    "DESCARGA LA APP",
+    "MÁRCATE UN FOLLOW",
     "VERSUS opera en España bajo Versus Online, S.A., sociedad homologada por la Dirección General de la Ordenación del Juego y con licencia singular para apuestas deportivas de contrapartida, apuestas hípicas de contrapartida, otras apuestas de contrapartida, máquinas de azar, ruleta y blackjack; y con domicilio en Marqués de Montemar, 17 Edificio \"Jazmín\" 52006 Melilla, España. Juego autorizado por la regulación española.",
-    "Sobre VERSUS",
-    "Apuestas Deportivas Apuestas en Live Casino Ruleta en vivo Blackjack Slots Jackpots",
-    "Reglas de apuestas",
-    "Reglas de Apuestas Deportivas Reglas de Apuestas Locales Físicos Reglas de Máquinas de Azar Reglas de Ruletas Reglas de BlackJack Apuestas de fútbol Streaming fútbol",
-    "Legal",
-    "Terminos y Condiciones Generales T&C Bonificaciones Aviso legal Privacidad y Confidencialidad Política y Configuración de Cookies Juego más seguro Juego autorizado",
-    "Ayuda",
-    "Centro de ayuda Métodos de depósito Métodos de retirada Afiliados Contacto RTP Máquinas de Azar Accesibilidad",
-    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
+    "SOBRE VERSUS",
+    "Apuestas Deportivas",
+    "Apuestas en Live",
+    "Casino",
+    "Ruleta en vivo",
+    "Blackjack",
+    "Slots",
+    "Jackpots",
+    "REGLAS DE APUESTAS",
+    "Reglas de Apuestas Deportivas",
+    "Reglas de Apuestas Locales Físicos",
+    "Reglas de Máquinas de Azar",
+    "Reglas de Ruletas",
+    "Reglas de BlackJack",
+    "Apuestas de fútbol",
+    "Streaming fútbol",
+    "LEGAL",
+    "Terminos y Condiciones Generales",
+    "T&C Bonificaciones",
+    "Aviso legal",
+    "Privacidad y Confidencialidad",
+    "Política y Configuración de Cookies",
+    "Juego más seguro",
+    "Juego autorizado",
+    "AYUDA",
+    "Centro de ayuda",
+    "Métodos de depósito",
+    "Métodos de retirada",
+    "Afiliados",
+    "Contacto",
+    "RTP Máquinas de Azar",
+    "Accesibilidad",
+    "La ludopatía es un riesgo del juego",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "© 2026 VERSUS — Todos los derechos reservados",
     "Utilizamos cookies propias y de terceros para garantizar el funcionamiento básico del sitio, medir la audiencia, mejorar la experiencia de usuario y mostrar publicidad personalizada, en función de tu consentimiento. Puedes aceptar todas las cookies, rechazarlas todas excepto las necesarias para el funcionamiento básico del sitio, o configurar y guardar tu selección por categorías en cualquier momento. Las cookies funcionales son siempre necesarias y no pueden desactivarse. Para más información consulta nuestra política de cookies.",
-    "Aceptar todo",
-    "Rechazar todo",
-    "Configurar",
+    "ACEPTAR TODO",
+    "RECHAZAR TODO",
+    "CONFIGURAR",
     "+"
    ]
   },
@@ -336,9 +361,9 @@
    "cuotas": [
     {
      "linea": 68,
-     "antes": 2.8,
-     "nueva": 2.95,
-     "subida": 0.0536
+     "antes": 2.75,
+     "nueva": 2.9,
+     "subida": 0.0545
     },
     {
      "linea": 73,
@@ -360,9 +385,9 @@
     },
     {
      "linea": 92,
-     "antes": 3.65,
-     "nueva": 3.95,
-     "subida": 0.0822
+     "antes": 3.7,
+     "nueva": 4.0,
+     "subida": 0.0811
     },
     {
      "linea": 97,
@@ -409,14 +434,14 @@
     {
      "linea": 144,
      "antes": 3.1,
-     "nueva": 3.35,
-     "subida": 0.0806
+     "nueva": 3.3,
+     "subida": 0.0645
     },
     {
      "linea": 151,
-     "antes": 6.25,
-     "nueva": 7.5,
-     "subida": 0.2
+     "antes": 6.5,
+     "nueva": 8.0,
+     "subida": 0.2308
     },
     {
      "linea": 159,
@@ -687,8 +712,8 @@
     "Al Ittihad Jeddah / Sí",
     "Resultado/Ambos Equipos Marcan",
     "Antes",
-    "2.80",
-    "2.95",
+    "2.75",
+    "2.90",
     "Youssef En Nesyri",
     "Jugador que Marca 2 o Más Goles",
     "Antes",
@@ -711,8 +736,8 @@
     "Al Nassr Riyadh",
     "Equipo Marca Gol en Ambas Mitades",
     "Antes",
-    "3.65",
-    "3.95",
+    "3.70",
+    "4.00",
     "Al Hilal",
     "Victoria Sin Encajar Gol",
     "Antes",
@@ -764,14 +789,14 @@
     "Cuota Mejorada",
     "Antes",
     "3.10",
-    "3.35",
+    "3.30",
     "Everton - Resultado Final",
     "Más de 1.5 - Goles Totales - Más/Menos",
     "Más de 8 - Corners Totales - 3 Opciones",
     "Cuota Mejorada",
     "Antes",
-    "6.25",
-    "7.50",
+    "6.50",
+    "8.00",
     "Carlos Alcaraz - (1 o +) Tiros a Puerta Totales",
     "Thierno Barry - (1 o +) Tiros a Puerta Totales",
     "Harry Wilson - (1 o +) Tiros a Puerta Totales",
@@ -1129,9 +1154,9 @@
     },
     {
      "linea": 171,
-     "antes": 8.0,
-     "nueva": 9.0,
-     "subida": 0.125
+     "antes": 8.5,
+     "nueva": 9.5,
+     "subida": 0.1176
     },
     {
      "linea": 178,
@@ -1303,9 +1328,9 @@
     },
     {
      "linea": 365,
-     "antes": 2.875,
-     "nueva": 3.15,
-     "subida": 0.0957
+     "antes": 3.0,
+     "nueva": 3.3,
+     "subida": 0.1
     },
     {
      "linea": 370,
@@ -1315,9 +1340,9 @@
     },
     {
      "linea": 377,
-     "antes": 3.6,
-     "nueva": 3.85,
-     "subida": 0.0694
+     "antes": 3.75,
+     "nueva": 4.0,
+     "subida": 0.0667
     },
     {
      "linea": 384,
@@ -1505,8 +1530,8 @@
     "Noah Okafor - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "8.00",
-    "9.00",
+    "8.50",
+    "9.50",
     "Si - Ambos Marcan",
     "+de 5.5 - Leeds United Corners - Más/Menos",
     "+de 3.5 - Everton FC Corners - Más/Menos",
@@ -1699,8 +1724,8 @@
     "Raphinha",
     "Marcará 2 o Más Goles",
     "Antes",
-    "2.875",
-    "3.15",
+    "3.00",
+    "3.30",
     "Fermin Lopez",
     "Tiros a Puerta (Tiros a Puerta 2)",
     "Antes",
@@ -1711,8 +1736,8 @@
     "Fermin Lopez - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "3.60",
-    "3.85",
+    "3.75",
+    "4.00",
     "1 o X - Doble Oportunidad",
     "Roberto Fernandez - (1 o +) Tiros a Puerta Totales",
     "A. Fortuño - (3 o +) Paradas Totales",
