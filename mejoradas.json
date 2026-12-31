@@ -1,5 +1,5 @@
 {
- "ts": 1798728279.5666656,
+ "ts": 1798730681.4184177,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -44,9 +44,9 @@
     },
     {
      "linea": 126,
-     "antes": 2.9,
-     "nueva": 3.3,
-     "subida": 0.1379
+     "antes": 2.96,
+     "nueva": 3.35,
+     "subida": 0.1318
     },
     {
      "linea": 135,
@@ -86,13 +86,13 @@
     },
     {
      "linea": 184,
-     "antes": 2.05,
-     "nueva": 2.3,
-     "subida": 0.122
+     "antes": 2.1,
+     "nueva": 2.35,
+     "subida": 0.119
     }
    ],
    "texto": [
-    "La ludopatía es un riesgo del juego",
+    "La probabilidad de ser un jugador que pierde dinero es del 75%",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "APUESTAS",
     "CASINO",
@@ -219,8 +219,8 @@
     "Sí",
     "Nikola Jokic Triple-Double",
     "Antes",
-    "2.90",
-    "3.30",
+    "2.96",
+    "3.35",
     "Los Angeles Lakers",
     "@",
     "New Orleans Pelicans",
@@ -277,8 +277,8 @@
     "Cincinnati Bengals y Más 51.5",
     "Ganador y Total de puntos",
     "Antes",
-    "2.05",
-    "2.30",
+    "2.10",
+    "2.35",
     "Boleto de Apuesta (0)",
     "Mis apuestas (0)",
     "Su boleto de apuesta está vacío",
@@ -343,9 +343,9 @@
    "cuotas": [
     {
      "linea": 68,
-     "antes": 2.8,
-     "nueva": 2.95,
-     "subida": 0.0536
+     "antes": 2.75,
+     "nueva": 2.9,
+     "subida": 0.0545
     },
     {
      "linea": 73,
@@ -355,9 +355,9 @@
     },
     {
      "linea": 78,
-     "antes": 7.0,
-     "nueva": 8.0,
-     "subida": 0.1429
+     "antes": 6.5,
+     "nueva": 7.5,
+     "subida": 0.1538
     },
     {
      "linea": 87,
@@ -534,91 +534,85 @@
      "subida": 0.0845
     },
     {
-     "linea": 279,
-     "antes": 4.2,
-     "nueva": 4.5,
-     "subida": 0.0714
-    },
-    {
-     "linea": 288,
+     "linea": 281,
      "antes": 2.1,
      "nueva": 2.35,
      "subida": 0.119
     },
     {
-     "linea": 293,
+     "linea": 286,
      "antes": 3.65,
      "nueva": 3.95,
      "subida": 0.0822
     },
     {
-     "linea": 298,
+     "linea": 291,
      "antes": 3.65,
      "nueva": 3.95,
      "subida": 0.0822
     },
     {
-     "linea": 306,
+     "linea": 299,
      "antes": 3.55,
      "nueva": 3.8,
      "subida": 0.0704
     },
     {
-     "linea": 313,
+     "linea": 306,
      "antes": 3.9,
      "nueva": 4.2,
      "subida": 0.0769
     },
     {
-     "linea": 320,
+     "linea": 313,
      "antes": 4.0,
      "nueva": 4.333,
      "subida": 0.0833
     },
     {
-     "linea": 329,
+     "linea": 322,
      "antes": 5.5,
      "nueva": 6.0,
      "subida": 0.0909
     },
     {
-     "linea": 334,
+     "linea": 327,
      "antes": 7.0,
      "nueva": 8.0,
      "subida": 0.1429
     },
     {
-     "linea": 339,
+     "linea": 332,
      "antes": 2.85,
      "nueva": 3.1,
      "subida": 0.0877
     },
     {
-     "linea": 344,
+     "linea": 337,
      "antes": 2.95,
      "nueva": 3.25,
      "subida": 0.1017
     },
     {
-     "linea": 349,
+     "linea": 342,
      "antes": 2.3,
      "nueva": 2.55,
      "subida": 0.1087
     },
     {
-     "linea": 356,
+     "linea": 349,
      "antes": 3.45,
      "nueva": 3.7,
      "subida": 0.0725
     },
     {
-     "linea": 363,
+     "linea": 356,
      "antes": 6.5,
      "nueva": 7.5,
      "subida": 0.1538
     },
     {
-     "linea": 371,
+     "linea": 364,
      "antes": 5.75,
      "nueva": 6.25,
      "subida": 0.087
@@ -694,8 +688,8 @@
     "Al Ittihad Jeddah / Sí",
     "Resultado/Ambos Equipos Marcan",
     "Antes",
-    "2.80",
-    "2.95",
+    "2.75",
+    "2.90",
     "Youssef En Nesyri",
     "Jugador que Marca 2 o Más Goles",
     "Antes",
@@ -704,8 +698,8 @@
     "Al Taawon",
     "Sin Goles Encajados",
     "Antes",
-    "7.00",
-    "8.00",
+    "6.50",
+    "7.50",
     "Al Nassr Riyadh",
     "v",
     "Al Hilal",
@@ -900,13 +894,6 @@
     "Antes",
     "3.55",
     "3.85",
-    "Sí - Ambos equipos marcan",
-    "Más de 7 - Corners Totales - 3 Opciones",
-    "Más de 4.5 - Total Tarjetas",
-    "Cuota Mejorada",
-    "Antes",
-    "4.20",
-    "4.50",
     "R. Sociedad",
     "v",
     "Osasuna",
@@ -1040,15 +1027,15 @@
    "cuotas": [
     {
      "linea": 66,
-     "antes": 8.0,
-     "nueva": 8.75,
-     "subida": 0.0938
+     "antes": 8.25,
+     "nueva": 9.0,
+     "subida": 0.0909
     },
     {
      "linea": 71,
      "antes": 1.85,
-     "nueva": 2.05,
-     "subida": 0.1081
+     "nueva": 2.0,
+     "subida": 0.0811
     },
     {
      "linea": 76,
@@ -1064,9 +1051,9 @@
     },
     {
      "linea": 90,
-     "antes": 3.85,
-     "nueva": 5.0,
-     "subida": 0.2987
+     "antes": 3.8,
+     "nueva": 4.75,
+     "subida": 0.25
     },
     {
      "linea": 97,
@@ -1244,15 +1231,15 @@
     },
     {
      "linea": 292,
-     "antes": 3.9,
-     "nueva": 4.2,
-     "subida": 0.0769
+     "antes": 3.85,
+     "nueva": 4.1,
+     "subida": 0.0649
     },
     {
      "linea": 300,
-     "antes": 3.6,
-     "nueva": 3.9,
-     "subida": 0.0833
+     "antes": 3.55,
+     "nueva": 3.85,
+     "subida": 0.0845
     },
     {
      "linea": 309,
@@ -1407,13 +1394,13 @@
     "2 - 1",
     "Marcador Exacto",
     "Antes",
-    "8.00",
-    "8.75",
+    "8.25",
+    "9.00",
     "Youssef En-Nesyri",
     "Goleador Cualquier Momento",
     "Antes",
     "1.85",
-    "2.05",
+    "2.00",
     "Si",
     "Dejará su portería a cero - Al-Taawoun FC",
     "Antes",
@@ -1431,8 +1418,8 @@
     "Youssef En-Nesyri - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "3.85",
-    "5.00",
+    "3.80",
+    "4.75",
     "+de 1.5 - 1ª Mitad - Más/Menos Goles Totales",
     "Al Ittihad Jeddah - 1ª Mitad - Ganador",
     "Al Ittihad Jeddah - Ganador (1X2)",
@@ -1633,16 +1620,16 @@
     "+de 7.5 - Corners - Más/Menos",
     "Cuota Mejorada",
     "Antes",
-    "3.90",
-    "4.20",
+    "3.85",
+    "4.10",
     "Si - Ambos Marcan",
     "+de 7.5 - Corners - Más/Menos",
     "Mathew Ryan - (2 o +) Paradas Totales",
     "Stole Dimitrievski - (2 o +) Paradas Totales",
     "Cuota Mejorada",
     "Antes",
-    "3.60",
-    "3.90",
+    "3.55",
+    "3.85",
     "R. Sociedad",
     "v",
     "Osasuna",
