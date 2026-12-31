@@ -1,5 +1,5 @@
 {
- "ts": 1798748681.2914085,
+ "ts": 1798749880.6001265,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -32,15 +32,15 @@
     },
     {
      "linea": 112,
-     "antes": 2.15,
-     "nueva": 2.375,
-     "subida": 0.1047
+     "antes": 2.25,
+     "nueva": 2.45,
+     "subida": 0.0889
     },
     {
      "linea": 117,
-     "antes": 3.0,
-     "nueva": 3.4,
-     "subida": 0.1333
+     "antes": 3.1,
+     "nueva": 3.45,
+     "subida": 0.1129
     },
     {
      "linea": 126,
@@ -187,13 +187,13 @@
     "Más de 3.5",
     "LaMelo Ball Triples anotados 3.5",
     "Antes",
-    "2.15",
-    "2.375",
+    "2.25",
+    "2.45",
     "Sí",
     "Nikola Jokic Triple-Double",
     "Antes",
-    "3.00",
-    "3.40",
+    "3.10",
+    "3.45",
     "Los Angeles Lakers",
     "@",
     "New Orleans Pelicans",
