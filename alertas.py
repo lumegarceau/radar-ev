@@ -5,6 +5,7 @@ import json
 import math
 import os
 import re
+import subprocess
 import sys
 import time
 import urllib.request
@@ -509,7 +510,31 @@ def esperar_web():
         time.sleep(ESPERA_PASO)
 
 
+def quitar_enviados(lista):
+    """El radar, el bucle de errores y el de surebets avisan por separado. Justo antes de enviar se mira el estado mas
+    reciente del repositorio y se quita lo que otro ya ha avisado mientras tanto, para no mandarlo dos veces."""
+    try:
+        subprocess.run(["git", "fetch", "-q", "--depth", "1", "origin", "main"], timeout=60, check=True)
+        r = subprocess.run(["git", "show", "FETCH_HEAD:" + FE], timeout=30, check=True, capture_output=True)
+        otros = json.loads(r.stdout.decode("utf-8")).get("evs") or {}
+    except Exception as e:
+        print("no se pudo mirar si ya estaban avisados:", repr(e)[:80])
+        return lista
+    quedan = [a for a in lista if a["id"] not in otros or otros[a["id"]]["ev"] < estado["evs"][a["id"]]["ev"] - 1e-6]
+    for k, v in otros.items():
+        if str(v.get("t", "")) >= corte and (k not in estado["evs"] or v["ev"] > estado["evs"][k]["ev"]):
+            estado["evs"][k] = v
+    if len(quedan) < len(lista):
+        print("ya avisados por otra lectura: %d" % (len(lista) - len(quedan)))
+    return quedan
+
+
 esperar_web()
+alertas = quitar_enviados(alertas)
+if not alertas:
+    guarda()
+    print("sin cambios que avisar")
+    sys.exit(0)
 try:
     cursor = None
     total = 0
