@@ -1,5 +1,5 @@
 {
- "ts": 1798723500.4327562,
+ "ts": 1798724680.1389844,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -62,43 +62,43 @@
     },
     {
      "linea": 149,
-     "antes": 1.909,
-     "nueva": 2.1,
-     "subida": 0.1001
+     "antes": 1.9,
+     "nueva": 2.05,
+     "subida": 0.0789
     },
     {
      "linea": 154,
-     "antes": 1.909,
-     "nueva": 2.15,
-     "subida": 0.1262
-    },
-    {
-     "linea": 169,
      "antes": 1.9,
      "nueva": 2.1,
      "subida": 0.1053
     },
     {
-     "linea": 185,
+     "linea": 163,
+     "antes": 1.9,
+     "nueva": 2.1,
+     "subida": 0.1053
+    },
+    {
+     "linea": 179,
      "antes": 1.75,
      "nueva": 1.9,
      "subida": 0.0857
     },
     {
-     "linea": 190,
+     "linea": 184,
      "antes": 5.25,
      "nueva": 6.5,
      "subida": 0.2381
     },
     {
-     "linea": 195,
+     "linea": 189,
      "antes": 2.05,
      "nueva": 2.3,
      "subida": 0.122
     }
    ],
    "texto": [
-    "La probabilidad de ser un jugador que pierde dinero es del 75%",
+    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "APUESTAS",
     "CASINO",
@@ -248,19 +248,13 @@
     "Más de 26.5",
     "Giannis Antetokounmpo Total Puntos 26.5",
     "Antes",
-    "1.909",
-    "2.10",
+    "1.90",
+    "2.05",
     "Más de 38.5",
     "Shai Gilgeous-Alexander Total Puntos y Asistencias 38.5",
     "Antes",
-    "1.909",
-    "2.15",
-    "Más de 26.5 - Giannis Antetokounmpo Puntos",
-    "Más de 31.5 - Shai Gilgeous-Alexander Puntos",
-    "Cuota Top",
-    "Era",
-    "3.10",
-    "3.40",
+    "1.90",
+    "2.10",
     "New York Knicks",
     "@",
     "Phoenix Suns",
@@ -343,7 +337,7 @@
     "Contacto",
     "RTP Máquinas de Azar",
     "Accesibilidad",
-    "La probabilidad de ser un jugador que pierde dinero es del 75 %",
+    "La ludopatía es un riesgo del juego",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "© 2026 VERSUS — Todos los derechos reservados",
     "Utilizamos cookies propias y de terceros para garantizar el funcionamiento básico del sitio, medir la audiencia, mejorar la experiencia de usuario y mostrar publicidad personalizada, en función de tu consentimiento. Puedes aceptar todas las cookies, rechazarlas todas excepto las necesarias para el funcionamiento básico del sitio, o configurar y guardar tu selección por categorías en cualquier momento. Las cookies funcionales son siempre necesarias y no pueden desactivarse. Para más información consulta nuestra política de cookies.",
@@ -1291,9 +1285,9 @@
     },
     {
      "linea": 326,
-     "antes": 3.9,
-     "nueva": 4.1,
-     "subida": 0.0513
+     "antes": 4.0,
+     "nueva": 4.33,
+     "subida": 0.0825
     },
     {
      "linea": 333,
@@ -1684,8 +1678,8 @@
     "Luka Sucic - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "3.90",
-    "4.10",
+    "4.00",
+    "4.33",
     "2 o X - Doble Oportunidad",
     "Ante Budimir - (1 o +) Tiros a Puerta Totales",
     "Raul Garcia - (1 o +) Tiros a Puerta Totales",
