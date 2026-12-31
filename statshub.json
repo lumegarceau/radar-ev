@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-31T19:40+01:00",
+ "actualizado": "2026-12-31T19:41+01:00",
  "sel": {
   "1557546|jug|shots|64003|1": {
    "tipo": "jugador",
@@ -12919,7 +12919,7 @@
   "1550256|eq|shots|home|14.5|under": {
    "tipo": "equipo",
    "fixture": 1550256,
-   "activo": true,
+   "activo": false,
    "luis": true,
    "mercado": "shots",
    "linea": 14.5,
@@ -13018,7 +13018,7 @@
     ]
    },
    "vistas": 1,
-   "estado": "pendiente",
+   "estado": "nula",
    "auto": {
     "ok": true,
     "t": "2026-12-31T19:34+01:00"
@@ -13037,7 +13037,9 @@
     "justa": 1.74,
     "ev": 0.278,
     "dif": 0.214
-   }
+   },
+   "cerrado": "2026-12-31T19:41+01:00",
+   "nota": "quitada por Luis antes del partido"
   },
   "1563382|eq|shots|away|10.5|over": {
    "tipo": "equipo",
