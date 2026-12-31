@@ -1,5 +1,5 @@
 {
- "ts": 1798746274.3484259,
+ "ts": 1798748681.2914085,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -32,33 +32,33 @@
     },
     {
      "linea": 112,
-     "antes": 2.2,
-     "nueva": 2.4,
-     "subida": 0.0909
+     "antes": 2.15,
+     "nueva": 2.375,
+     "subida": 0.1047
     },
     {
      "linea": 117,
-     "antes": 3.05,
+     "antes": 3.0,
      "nueva": 3.4,
-     "subida": 0.1148
+     "subida": 0.1333
     },
     {
      "linea": 126,
-     "antes": 2.1,
-     "nueva": 2.35,
-     "subida": 0.119
+     "antes": 2.05,
+     "nueva": 2.3,
+     "subida": 0.122
     },
     {
      "linea": 131,
-     "antes": 2.36,
+     "antes": 2.35,
      "nueva": 2.75,
-     "subida": 0.1653
+     "subida": 0.1702
     },
     {
      "linea": 141,
-     "antes": 1.75,
-     "nueva": 1.9,
-     "subida": 0.0857
+     "antes": 1.8,
+     "nueva": 1.93,
+     "subida": 0.0722
     },
     {
      "linea": 146,
@@ -74,7 +74,7 @@
     }
    ],
    "texto": [
-    "La probabilidad de ser un jugador que pierde dinero es del 75%",
+    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "APUESTAS",
     "CASINO",
@@ -187,12 +187,12 @@
     "Más de 3.5",
     "LaMelo Ball Triples anotados 3.5",
     "Antes",
-    "2.20",
-    "2.40",
+    "2.15",
+    "2.375",
     "Sí",
     "Nikola Jokic Triple-Double",
     "Antes",
-    "3.05",
+    "3.00",
     "3.40",
     "Los Angeles Lakers",
     "@",
@@ -201,12 +201,12 @@
     "Más de 2.5",
     "Austin Reaves Triples anotados 2.5",
     "Antes",
-    "2.10",
-    "2.35",
+    "2.05",
+    "2.30",
     "Sí",
     "Luka Doncic Double-Double",
     "Antes",
-    "2.36",
+    "2.35",
     "2.75",
     "FÚTBOL AMERICANO",
     "Baltimore Ravens",
@@ -216,8 +216,8 @@
     "Tee Higgins",
     "Anota Touchdown",
     "Antes",
-    "1.75",
-    "1.90",
+    "1.80",
+    "1.93",
     "JaMarr Chase",
     "Primer Anotador de Touchdown",
     "Antes",
@@ -275,7 +275,7 @@
     "Contacto",
     "RTP Máquinas de Azar",
     "Accesibilidad",
-    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
+    "La ludopatía es un riesgo del juego",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "© 2026 VERSUS — Todos los derechos reservados",
     "Utilizamos cookies propias y de terceros para garantizar el funcionamiento básico del sitio, medir la audiencia, mejorar la experiencia de usuario y mostrar publicidad personalizada, en función de tu consentimiento. Puedes aceptar todas las cookies, rechazarlas todas excepto las necesarias para el funcionamiento básico del sitio, o configurar y guardar tu selección por categorías en cualquier momento. Las cookies funcionales son siempre necesarias y no pueden desactivarse. Para más información consulta nuestra política de cookies.",
@@ -1173,9 +1173,9 @@
     },
     {
      "linea": 324,
-     "antes": 3.0,
-     "nueva": 3.3,
-     "subida": 0.1
+     "antes": 2.875,
+     "nueva": 3.15,
+     "subida": 0.0957
     },
     {
      "linea": 329,
@@ -1185,9 +1185,9 @@
     },
     {
      "linea": 336,
-     "antes": 3.6,
-     "nueva": 3.85,
-     "subida": 0.0694
+     "antes": 3.55,
+     "nueva": 3.8,
+     "subida": 0.0704
     },
     {
      "linea": 343,
@@ -1528,8 +1528,8 @@
     "Raphinha",
     "Marcará 2 o Más Goles",
     "Antes",
-    "3.00",
-    "3.30",
+    "2.875",
+    "3.15",
     "Fermin Lopez",
     "Tiros a Puerta (Tiros a Puerta 2)",
     "Antes",
@@ -1540,8 +1540,8 @@
     "Fermin Lopez - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "3.60",
-    "3.85",
+    "3.55",
+    "3.80",
     "1 o X - Doble Oportunidad",
     "Roberto Fernandez - (1 o +) Tiros a Puerta Totales",
     "A. Fortuño - (3 o +) Paradas Totales",
