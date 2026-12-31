@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-31T18:02+01:00",
+ "actualizado": "2026-12-31T19:34+01:00",
  "sel": {
   "1557546|jug|shots|64003|1": {
    "tipo": "jugador",
@@ -12791,6 +12791,252 @@
     "id": "rodrigo-bentancur.01a1jrw",
     "ultimo": "2026-12-29",
     "dif": 0.227
+   }
+  },
+  "1570509|eq|shots|away|15.5|under": {
+   "tipo": "equipo",
+   "fixture": 1570509,
+   "activo": true,
+   "luis": true,
+   "mercado": "shots",
+   "linea": 15.5,
+   "sentido": "under",
+   "suceso": "Atletico Madrid menos de 15,5 tiros",
+   "local": "Rayo Vallecano",
+   "visitante": "Atletico Madrid",
+   "liga": "La Liga",
+   "equipo": "Atletico Madrid",
+   "inicio": "2027-01-02T14:00+01:00",
+   "primera": {
+    "t": "2026-12-31T19:34+01:00",
+    "c": 2.22,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 1.8,
+    "gap": 0.2333,
+    "n": 4,
+    "media": 1.84,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.22
+     },
+     {
+      "b": "Bet365",
+      "c": 1.8
+     },
+     {
+      "b": "Paf",
+      "c": 1.77
+     },
+     {
+      "b": "1xBet",
+      "c": 1.73
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-31T19:34+01:00",
+    "c": 2.22,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 1.8,
+    "gap": 0.2333,
+    "n": 4,
+    "media": 1.84,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.22
+     },
+     {
+      "b": "Bet365",
+      "c": 1.8
+     },
+     {
+      "b": "Paf",
+      "c": 1.77
+     },
+     {
+      "b": "1xBet",
+      "c": 1.73
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-31T19:34+01:00",
+    "c": 2.22,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 1.8,
+    "gap": 0.2333,
+    "n": 4,
+    "media": 1.84,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.22
+     },
+     {
+      "b": "Bet365",
+      "c": 1.8
+     },
+     {
+      "b": "Paf",
+      "c": 1.77
+     },
+     {
+      "b": "1xBet",
+      "c": 1.73
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-31T19:34+01:00"
+   },
+   "hist": {
+    "eq": {
+     "l20": "11/20",
+     "l10": "6/10",
+     "cond": "5/10",
+     "condTxt": "visitante"
+    }
+   },
+   "sh": {
+    "l15eq": "9/15",
+    "mediaEq": 14.7,
+    "justa": 1.64,
+    "ev": 0.353,
+    "dif": 0.203
+   }
+  },
+  "1550256|eq|shots|home|14.5|under": {
+   "tipo": "equipo",
+   "fixture": 1550256,
+   "activo": true,
+   "luis": true,
+   "mercado": "shots",
+   "linea": 14.5,
+   "sentido": "under",
+   "suceso": "Udinese menos de 14,5 tiros",
+   "local": "Udinese",
+   "visitante": "Atalanta",
+   "liga": "Serie A",
+   "equipo": "Udinese",
+   "inicio": "2027-01-03T15:00+01:00",
+   "primera": {
+    "t": "2026-12-31T19:34+01:00",
+    "c": 2.22,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 1.77,
+    "gap": 0.2542,
+    "n": 4,
+    "media": 1.83,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.22
+     },
+     {
+      "b": "Paf",
+      "c": 1.77
+     },
+     {
+      "b": "Bet365",
+      "c": 1.73
+     },
+     {
+      "b": "1xBet",
+      "c": 1.73
+     }
+    ]
+   },
+   "ultima": {
+    "t": "2026-12-31T19:34+01:00",
+    "c": 2.22,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 1.77,
+    "gap": 0.2542,
+    "n": 4,
+    "media": 1.83,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.22
+     },
+     {
+      "b": "Paf",
+      "c": 1.77
+     },
+     {
+      "b": "Bet365",
+      "c": 1.73
+     },
+     {
+      "b": "1xBet",
+      "c": 1.73
+     }
+    ]
+   },
+   "max": {
+    "t": "2026-12-31T19:34+01:00",
+    "c": 2.22,
+    "casas": [
+     "Betano"
+    ],
+    "ref": 1.77,
+    "gap": 0.2542,
+    "n": 4,
+    "media": 1.83,
+    "cuotas": [
+     {
+      "b": "Betano",
+      "c": 2.22
+     },
+     {
+      "b": "Paf",
+      "c": 1.77
+     },
+     {
+      "b": "Bet365",
+      "c": 1.73
+     },
+     {
+      "b": "1xBet",
+      "c": 1.73
+     }
+    ]
+   },
+   "vistas": 1,
+   "estado": "pendiente",
+   "auto": {
+    "ok": true,
+    "t": "2026-12-31T19:34+01:00"
+   },
+   "hist": {
+    "eq": {
+     "l20": "13/20",
+     "l10": "7/10",
+     "cond": "5/10",
+     "condTxt": "local"
+    }
+   },
+   "sh": {
+    "l15eq": "9/15",
+    "mediaEq": 13.9,
+    "justa": 1.74,
+    "ev": 0.278,
+    "dif": 0.214
    }
   }
  }
