@@ -1,5 +1,5 @@
 {
- "ts": 1798789475.089636,
+ "ts": 1798791874.2391908,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -8,9 +8,9 @@
    "cuotas": [
     {
      "linea": 72,
-     "antes": 2.9,
-     "nueva": 3.25,
-     "subida": 0.1207
+     "antes": 2.95,
+     "nueva": 3.3,
+     "subida": 0.1186
     },
     {
      "linea": 77,
@@ -20,15 +20,15 @@
     },
     {
      "linea": 92,
-     "antes": 4.0,
-     "nueva": 4.75,
-     "subida": 0.1875
+     "antes": 4.2,
+     "nueva": 5.0,
+     "subida": 0.1905
     },
     {
      "linea": 97,
-     "antes": 2.6,
-     "nueva": 2.8,
-     "subida": 0.0769
+     "antes": 2.7,
+     "nueva": 2.9,
+     "subida": 0.0741
     },
     {
      "linea": 112,
@@ -98,7 +98,7 @@
     }
    ],
    "texto": [
-    "La probabilidad de ser un jugador que pierde dinero es del 75%",
+    "La ludopatía es un riesgo del juego",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "APUESTAS",
     "CASINO",
@@ -171,8 +171,8 @@
     "Al Hilal / Si",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.90",
-    "3.25",
+    "2.95",
+    "3.30",
     "Cristiano Ronaldo",
     "Marca En Cualquier Momento",
     "Antes",
@@ -191,19 +191,19 @@
     "Leeds United / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "4.00",
-    "4.75",
+    "4.20",
+    "5.00",
     "Noah Okafor",
     "Marca en cualquier momento",
     "Antes",
-    "2.60",
-    "2.80",
+    "2.70",
+    "2.90",
     "Dominic Calvert-Lewin - (+1.5) Tiros a puerta",
     "Leeds United - Resultado Del Partido",
     "Cuota Top",
     "Era",
-    "3.25",
-    "3.60",
+    "3.35",
+    "3.65",
     "Rayo Vallecano",
     "v",
     "Atlético Madrid",
@@ -342,7 +342,7 @@
     "Contacto",
     "RTP Máquinas de Azar",
     "Accesibilidad",
-    "La ludopatía es un riesgo del juego",
+    "La probabilidad de ser un jugador que pierde dinero es del 75 %",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "© 2027 VERSUS — Todos los derechos reservados",
     "Utilizamos cookies propias y de terceros para garantizar el funcionamiento básico del sitio, medir la audiencia, mejorar la experiencia de usuario y mostrar publicidad personalizada, en función de tu consentimiento. Puedes aceptar todas las cookies, rechazarlas todas excepto las necesarias para el funcionamiento básico del sitio, o configurar y guardar tu selección por categorías en cualquier momento. Las cookies funcionales son siempre necesarias y no pueden desactivarse. Para más información consulta nuestra política de cookies.",
@@ -420,8 +420,8 @@
     {
      "linea": 133,
      "antes": 6.5,
-     "nueva": 8.0,
-     "subida": 0.2308
+     "nueva": 7.5,
+     "subida": 0.1538
     },
     {
      "linea": 141,
@@ -455,9 +455,9 @@
     },
     {
      "linea": 174,
-     "antes": 8.0,
-     "nueva": 9.0,
-     "subida": 0.125
+     "antes": 7.5,
+     "nueva": 8.5,
+     "subida": 0.1333
     },
     {
      "linea": 181,
@@ -752,7 +752,7 @@
     "Cuota Mejorada",
     "Antes",
     "6.50",
-    "8.00",
+    "7.50",
     "Carlos Alcaraz - (1 o +) Tiros a Puerta Totales",
     "Thierno Barry - (1 o +) Tiros a Puerta Totales",
     "Harry Wilson - (1 o +) Tiros a Puerta Totales",
@@ -792,8 +792,8 @@
     "Georginio Rutter - Goleador en cualquier momento",
     "Cuota Mejorada",
     "Antes",
-    "8.00",
-    "9.00",
+    "7.50",
+    "8.50",
     "Más de 3.5 - Goles Totales - Más/Menos",
     "Más de 9.5 - Corners - Más/Menos",
     "Más de 4.5 - Total Tarjetas",
@@ -1031,9 +1031,9 @@
     },
     {
      "linea": 91,
-     "antes": 7.0,
-     "nueva": 8.0,
-     "subida": 0.1429
+     "antes": 6.5,
+     "nueva": 7.5,
+     "subida": 0.1538
     },
     {
      "linea": 98,
@@ -1043,21 +1043,21 @@
     },
     {
      "linea": 107,
-     "antes": 3.4,
-     "nueva": 3.6,
-     "subida": 0.0588
+     "antes": 3.3,
+     "nueva": 3.5,
+     "subida": 0.0606
     },
     {
      "linea": 112,
-     "antes": 2.6,
-     "nueva": 2.8,
-     "subida": 0.0769
+     "antes": 2.65,
+     "nueva": 2.88,
+     "subida": 0.0868
     },
     {
      "linea": 117,
-     "antes": 3.4,
-     "nueva": 3.6,
-     "subida": 0.0588
+     "antes": 3.5,
+     "nueva": 3.7,
+     "subida": 0.0571
     },
     {
      "linea": 124,
@@ -1363,8 +1363,8 @@
     "Gabriel Martinelli - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "7.00",
-    "8.00",
+    "6.50",
+    "7.50",
     "Al Hilal SFC - Ganador (1X2)",
     "+de 3.5 - Goles Totales - Más/Menos",
     "Ollie Watkins - Goleador Cualquier Momento",
@@ -1379,18 +1379,18 @@
     "Everton FC o Empate y Si",
     "Doble Oportunidad y Ambos Marcan",
     "Antes",
-    "3.40",
-    "3.60",
+    "3.30",
+    "3.50",
     "Lukas Nmecha",
     "Goleador Cualquier Momento",
     "Antes",
-    "2.60",
-    "2.80",
+    "2.65",
+    "2.88",
     "1 - 0",
     "1ª Mitad - Marcador Exacto",
     "Antes",
-    "3.40",
-    "3.60",
+    "3.50",
+    "3.70",
     "Leeds United - Ganador (1X2)",
     "Dominic Calvert-Lewin - Goleador Cualquier Momento",
     "Lukas Nmecha - Goleador Cualquier Momento",
