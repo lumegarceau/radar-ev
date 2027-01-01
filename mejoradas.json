@@ -1,5 +1,5 @@
 {
- "ts": 1798825475.9148467,
+ "ts": 1798827988.8339064,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -8,15 +8,15 @@
    "cuotas": [
     {
      "linea": 72,
-     "antes": 4.0,
-     "nueva": 4.75,
-     "subida": 0.1875
+     "antes": 4.333,
+     "nueva": 5.25,
+     "subida": 0.2116
     },
     {
      "linea": 77,
-     "antes": 2.6,
-     "nueva": 2.8,
-     "subida": 0.0769
+     "antes": 2.75,
+     "nueva": 2.95,
+     "subida": 0.0727
     },
     {
      "linea": 92,
@@ -92,21 +92,21 @@
     },
     {
      "linea": 185,
-     "antes": 1.95,
-     "nueva": 2.15,
-     "subida": 0.1026
+     "antes": 2.0,
+     "nueva": 2.2,
+     "subida": 0.1
     },
     {
      "linea": 194,
-     "antes": 2.95,
-     "nueva": 3.3,
-     "subida": 0.1186
+     "antes": 2.9,
+     "nueva": 3.25,
+     "subida": 0.1207
     },
     {
      "linea": 199,
-     "antes": 3.25,
-     "nueva": 3.5,
-     "subida": 0.0769
+     "antes": 3.2,
+     "nueva": 3.45,
+     "subida": 0.0781
     },
     {
      "linea": 204,
@@ -122,21 +122,21 @@
     },
     {
      "linea": 222,
-     "antes": 2.15,
-     "nueva": 2.4,
-     "subida": 0.1163
+     "antes": 2.2,
+     "nueva": 2.45,
+     "subida": 0.1136
     },
     {
      "linea": 227,
-     "antes": 1.8,
+     "antes": 1.75,
      "nueva": 2.3,
-     "subida": 0.2778
+     "subida": 0.3143
     },
     {
      "linea": 232,
-     "antes": 2.95,
-     "nueva": 3.25,
-     "subida": 0.1017
+     "antes": 2.85,
+     "nueva": 3.0,
+     "subida": 0.0526
     },
     {
      "linea": 237,
@@ -242,9 +242,9 @@
     },
     {
      "linea": 353,
-     "antes": 2.05,
-     "nueva": 2.3,
-     "subida": 0.122
+     "antes": 2.0,
+     "nueva": 2.25,
+     "subida": 0.125
     },
     {
      "linea": 358,
@@ -290,13 +290,13 @@
     },
     {
      "linea": 410,
-     "antes": 2.58,
-     "nueva": 2.75,
-     "subida": 0.0659
+     "antes": 2.54,
+     "nueva": 2.7,
+     "subida": 0.063
     }
    ],
    "texto": [
-    "La ludopatía es un riesgo del juego",
+    "La probabilidad de ser un jugador que pierde dinero es del 75%",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "APUESTAS",
     "CASINO",
@@ -369,18 +369,18 @@
     "Leeds United / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "4.00",
-    "4.75",
+    "4.333",
+    "5.25",
     "Noah Okafor",
     "Marca en cualquier momento",
     "Antes",
-    "2.60",
-    "2.80",
+    "2.75",
+    "2.95",
     "Dominic Calvert-Lewin - (+1.5) Tiros a puerta",
     "Leeds United - Resultado Del Partido",
     "Cuota Top",
     "Era",
-    "3.30",
+    "3.35",
     "3.65",
     "Rayo Vallecano",
     "v",
@@ -482,8 +482,8 @@
     "Roma / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "1.95",
-    "2.15",
+    "2.00",
+    "2.20",
     "Real Sociedad",
     "v",
     "Osasuna",
@@ -491,13 +491,13 @@
     "Real Sociedad / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.95",
-    "3.30",
+    "2.90",
+    "3.25",
     "Gonçalo Guedes",
     "Marca en cualquier momento",
     "Antes",
-    "3.25",
-    "3.50",
+    "3.20",
+    "3.45",
     "Mikel Oyarzabal",
     "Tiros a puerta (Tiros a puerta 2)",
     "Antes",
@@ -519,18 +519,18 @@
     "Barcelona / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.15",
-    "2.40",
+    "2.20",
+    "2.45",
     "Lamine Yamal",
     "Marca en cualquier momento",
     "Antes",
-    "1.80",
+    "1.75",
     "2.30",
     "Raphinha",
     "Jugador Anota 2 o más goles",
     "Antes",
-    "2.95",
-    "3.25",
+    "2.85",
+    "3.00",
     "Lamine Yamal",
     "Tiros a puerta (Tiros a puerta 3)",
     "Antes",
@@ -650,8 +650,8 @@
     "Yassir Zabiri",
     "Marca en cualquier momento",
     "Antes",
-    "2.05",
-    "2.30",
+    "2.00",
+    "2.25",
     "Nico Williams",
     "Tiros a puerta (Tiros a puerta 2)",
     "Antes",
@@ -707,8 +707,8 @@
     "Sí",
     "Jayson Tatum Double-Double",
     "Antes",
-    "2.58",
-    "2.75",
+    "2.54",
+    "2.70",
     "Boleto de Apuesta (0)",
     "Mis apuestas (0)",
     "Su boleto de apuesta está vacío",
@@ -791,9 +791,9 @@
     },
     {
      "linea": 86,
-     "antes": 3.2,
-     "nueva": 3.35,
-     "subida": 0.0469
+     "antes": 3.25,
+     "nueva": 3.4,
+     "subida": 0.0462
     },
     {
      "linea": 93,
@@ -821,9 +821,9 @@
     },
     {
      "linea": 120,
-     "antes": 3.35,
-     "nueva": 3.6,
-     "subida": 0.0746
+     "antes": 3.4,
+     "nueva": 3.65,
+     "subida": 0.0735
     },
     {
      "linea": 127,
@@ -905,9 +905,9 @@
     },
     {
      "linea": 214,
-     "antes": 3.5,
-     "nueva": 3.8,
-     "subida": 0.0857
+     "antes": 3.6,
+     "nueva": 3.9,
+     "subida": 0.0833
     },
     {
      "linea": 223,
@@ -917,27 +917,27 @@
     },
     {
      "linea": 228,
-     "antes": 3.65,
-     "nueva": 3.95,
-     "subida": 0.0822
+     "antes": 3.7,
+     "nueva": 4.0,
+     "subida": 0.0811
     },
     {
      "linea": 233,
-     "antes": 3.65,
-     "nueva": 3.95,
-     "subida": 0.0822
+     "antes": 3.6,
+     "nueva": 3.9,
+     "subida": 0.0833
     },
     {
      "linea": 241,
-     "antes": 3.65,
-     "nueva": 3.9,
-     "subida": 0.0685
+     "antes": 3.55,
+     "nueva": 3.8,
+     "subida": 0.0704
     },
     {
      "linea": 248,
-     "antes": 3.7,
-     "nueva": 3.85,
-     "subida": 0.0405
+     "antes": 3.9,
+     "nueva": 4.2,
+     "subida": 0.0769
     },
     {
      "linea": 255,
@@ -947,9 +947,9 @@
     },
     {
      "linea": 264,
-     "antes": 5.5,
-     "nueva": 6.0,
-     "subida": 0.0909
+     "antes": 5.25,
+     "nueva": 5.75,
+     "subida": 0.0952
     },
     {
      "linea": 269,
@@ -959,15 +959,15 @@
     },
     {
      "linea": 274,
-     "antes": 2.85,
-     "nueva": 3.1,
-     "subida": 0.0877
+     "antes": 2.8,
+     "nueva": 3.0,
+     "subida": 0.0714
     },
     {
      "linea": 279,
-     "antes": 2.95,
-     "nueva": 3.25,
-     "subida": 0.1017
+     "antes": 2.85,
+     "nueva": 3.0,
+     "subida": 0.0526
     },
     {
      "linea": 284,
@@ -983,9 +983,9 @@
     },
     {
      "linea": 298,
-     "antes": 6.5,
-     "nueva": 7.5,
-     "subida": 0.1538
+     "antes": 6.25,
+     "nueva": 7.0,
+     "subida": 0.12
     },
     {
      "linea": 306,
@@ -1082,8 +1082,8 @@
     "Daniel James - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "3.20",
-    "3.35",
+    "3.25",
+    "3.40",
     "Everton - Resultado Final",
     "Más de 1.5 - Goles Totales - Más/Menos",
     "Más de 8 - Corners Totales - 3 Opciones",
@@ -1116,8 +1116,8 @@
     "Sí",
     "1ª Mitad - Ambos Equipos Marcan",
     "Antes",
-    "3.35",
-    "3.60",
+    "3.40",
+    "3.65",
     "Brighton - Resultado Final",
     "Más de 3.5 - Goles Totales - Más/Menos",
     "Charalampos Kostoulas - Goleador en cualquier momento",
@@ -1210,8 +1210,8 @@
     "Stole Dimitrievski - (2 o +) Paradas Totales",
     "Cuota Mejorada",
     "Antes",
-    "3.50",
-    "3.80",
+    "3.60",
+    "3.90",
     "R. Sociedad",
     "v",
     "Osasuna",
@@ -1224,28 +1224,28 @@
     "Sí",
     "1ª Mitad - Ambos Equipos Marcan",
     "Antes",
-    "3.65",
-    "3.95",
+    "3.70",
+    "4.00",
     "1 - 0",
     "1ª Mitad - Resultado Exacto",
     "Antes",
-    "3.65",
-    "3.95",
+    "3.60",
+    "3.90",
     "R. Sociedad - Resultado Final",
     "Oyarzabal - (1 o +) Tiros a Puerta Totales",
     "Takefusa Kubo - (1 o +) Tiros a Puerta Totales",
     "Gonçalo Guedes - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "3.65",
-    "3.90",
+    "3.55",
+    "3.80",
     "Osasuna/Empate - Doble Oportunidad",
     "Ante Budimir - (1 o +) Tiros a Puerta Totales",
     "Raul Garcia - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "3.70",
-    "3.85",
+    "3.90",
+    "4.20",
     "R. Sociedad - Resultado Final",
     "Alejandro Remiro Gargallo - (3 o +) Paradas Totales",
     "Más de 8 - Corners Totales - 3 Opciones",
@@ -1260,8 +1260,8 @@
     "Espanyol / Empate y Más de 1.5",
     "Doble Oportunidad y Goles Totales Más/Menos",
     "Antes",
-    "5.50",
-    "6.00",
+    "5.25",
+    "5.75",
     "0 - 3",
     "Marcador Exacto",
     "Antes",
@@ -1270,13 +1270,13 @@
     "Roberto Fernandez",
     "Goleador en cualquier momento",
     "Antes",
-    "2.85",
-    "3.10",
+    "2.80",
+    "3.00",
     "Raphinha",
     "Jugador que Marca 2 o Más Goles",
     "Antes",
-    "2.95",
-    "3.25",
+    "2.85",
+    "3.00",
     "Fermin Lopez",
     "Tiros a Puerta desde fuera del Area (Tiros a Puerta 1)",
     "Antes",
@@ -1294,8 +1294,8 @@
     "Más de 8 - Corners Totales - 3 Opciones",
     "Cuota Mejorada",
     "Antes",
-    "6.50",
-    "7.50",
+    "6.25",
+    "7.00",
     "Roberto Fernandez - (1 o +) Tiros a Puerta Totales",
     "Raphinha - (1 o +) Tiros a Puerta Totales",
     "Javi Hernandez - (1 o +) Tiros a Puerta Totales",
@@ -1345,27 +1345,27 @@
    "cuotas": [
     {
      "linea": 67,
-     "antes": 3.3,
-     "nueva": 3.5,
-     "subida": 0.0606
+     "antes": 3.4,
+     "nueva": 3.6,
+     "subida": 0.0588
     },
     {
      "linea": 72,
-     "antes": 2.65,
-     "nueva": 2.88,
-     "subida": 0.0868
+     "antes": 2.8,
+     "nueva": 3.05,
+     "subida": 0.0893
     },
     {
      "linea": 77,
-     "antes": 3.5,
-     "nueva": 3.7,
-     "subida": 0.0571
+     "antes": 3.4,
+     "nueva": 3.6,
+     "subida": 0.0588
     },
     {
      "linea": 84,
-     "antes": 5.75,
-     "nueva": 6.5,
-     "subida": 0.1304
+     "antes": 6.0,
+     "nueva": 6.75,
+     "subida": 0.125
     },
     {
      "linea": 91,
@@ -1387,9 +1387,9 @@
     },
     {
      "linea": 112,
-     "antes": 2.4,
-     "nueva": 2.68,
-     "subida": 0.1167
+     "antes": 2.6,
+     "nueva": 2.85,
+     "subida": 0.0962
     },
     {
      "linea": 117,
@@ -1525,9 +1525,9 @@
     },
     {
      "linea": 270,
-     "antes": 5.5,
-     "nueva": 6.0,
-     "subida": 0.0909
+     "antes": 5.75,
+     "nueva": 6.25,
+     "subida": 0.087
     },
     {
      "linea": 275,
@@ -1543,9 +1543,9 @@
     },
     {
      "linea": 285,
-     "antes": 3.0,
-     "nueva": 3.3,
-     "subida": 0.1
+     "antes": 2.875,
+     "nueva": 3.15,
+     "subida": 0.0957
     },
     {
      "linea": 290,
@@ -1555,9 +1555,9 @@
     },
     {
      "linea": 297,
-     "antes": 3.75,
-     "nueva": 4.0,
-     "subida": 0.0667
+     "antes": 3.6,
+     "nueva": 3.85,
+     "subida": 0.0694
     },
     {
      "linea": 304,
@@ -1641,25 +1641,25 @@
     "Everton FC o Empate y Si",
     "Doble Oportunidad y Ambos Marcan",
     "Antes",
-    "3.30",
-    "3.50",
+    "3.40",
+    "3.60",
     "Lukas Nmecha",
     "Goleador Cualquier Momento",
     "Antes",
-    "2.65",
-    "2.88",
+    "2.80",
+    "3.05",
     "1 - 0",
     "1ª Mitad - Marcador Exacto",
     "Antes",
-    "3.50",
-    "3.70",
+    "3.40",
+    "3.60",
     "Leeds United - Ganador (1X2)",
     "Dominic Calvert-Lewin - Goleador Cualquier Momento",
     "Lukas Nmecha - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "5.75",
-    "6.50",
+    "6.00",
+    "6.75",
     "Leeds United - 1ª Mitad - Ganador",
     "+de 4.5 - 1ª Mitad - Corners - Más/Menos",
     "Noah Okafor - Goleador Cualquier Momento",
@@ -1686,8 +1686,8 @@
     "Bryan Mbeumo",
     "Jugador Decisivo : Goles + Asistencias = 1 o más",
     "Antes",
-    "2.40",
-    "2.68",
+    "2.60",
+    "2.85",
     "Brighton y Si",
     "Ganador y Ambos Marcan",
     "Antes",
@@ -1844,8 +1844,8 @@
     "Espanyol / Empate y Más de 1.5",
     "Doble Oportunidad y Goles Totales",
     "Antes",
-    "5.50",
-    "6.00",
+    "5.75",
+    "6.25",
     "0 - 3",
     "Marcador Exacto",
     "Antes",
@@ -1859,8 +1859,8 @@
     "Raphinha",
     "Marcará 2 o Más Goles",
     "Antes",
-    "3.00",
-    "3.30",
+    "2.875",
+    "3.15",
     "Fermin Lopez",
     "Tiros a Puerta (Tiros a Puerta 2)",
     "Antes",
@@ -1871,8 +1871,8 @@
     "Fermin Lopez - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "3.75",
-    "4.00",
+    "3.60",
+    "3.85",
     "1 o X - Doble Oportunidad",
     "Roberto Fernandez - (1 o +) Tiros a Puerta Totales",
     "A. Fortuño - (3 o +) Paradas Totales",
