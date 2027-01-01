@@ -1,5 +1,5 @@
 {
- "ts": 1798821871.4899054,
+ "ts": 1798824285.975926,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -44,9 +44,9 @@
     },
     {
      "linea": 126,
-     "antes": 2.75,
-     "nueva": 2.9,
-     "subida": 0.0545
+     "antes": 2.65,
+     "nueva": 2.85,
+     "subida": 0.0755
     },
     {
      "linea": 131,
@@ -98,9 +98,9 @@
     },
     {
      "linea": 194,
-     "antes": 2.9,
-     "nueva": 3.25,
-     "subida": 0.1207
+     "antes": 2.95,
+     "nueva": 3.3,
+     "subida": 0.1186
     },
     {
      "linea": 199,
@@ -254,43 +254,37 @@
     },
     {
      "linea": 368,
-     "antes": 1.9,
-     "nueva": 2.05,
-     "subida": 0.0789
-    },
-    {
-     "linea": 377,
      "antes": 2.46,
      "nueva": 2.65,
      "subida": 0.0772
     },
     {
-     "linea": 382,
+     "linea": 373,
      "antes": 1.9,
      "nueva": 2.1,
      "subida": 0.1053
     },
     {
-     "linea": 391,
+     "linea": 382,
      "antes": 1.93,
      "nueva": 2.2,
      "subida": 0.1399
     },
     {
-     "linea": 400,
-     "antes": 2.05,
-     "nueva": 2.3,
-     "subida": 0.122
+     "linea": 391,
+     "antes": 2.0,
+     "nueva": 2.25,
+     "subida": 0.125
     },
     {
-     "linea": 405,
-     "antes": 2.62,
-     "nueva": 2.8,
-     "subida": 0.0687
+     "linea": 396,
+     "antes": 2.58,
+     "nueva": 2.75,
+     "subida": 0.0659
     }
    ],
    "texto": [
-    "La ludopatía es un riesgo del juego",
+    "La probabilidad de ser un jugador que pierde dinero es del 75%",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "APUESTAS",
     "CASINO",
@@ -417,8 +411,8 @@
     "Arsenal / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.75",
-    "2.90",
+    "2.65",
+    "2.85",
     "Kai Havertz",
     "Tiros a puerta (Tiros a puerta 3)",
     "Antes",
@@ -485,8 +479,8 @@
     "Real Sociedad / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.90",
-    "3.25",
+    "2.95",
+    "3.30",
     "Gonçalo Guedes",
     "Marca en cualquier momento",
     "Antes",
@@ -652,15 +646,6 @@
     "2.75",
     "2.95",
     "BALONCESTO",
-    "San Antonio Spurs",
-    "@",
-    "Washington Wizards",
-    "Hoy, 23:00",
-    "Más de 11.5",
-    "Victor Wembanyama Total Rebotes 11.5",
-    "Antes",
-    "1.90",
-    "2.05",
     "Philadelphia 76ers",
     "@",
     "Milwaukee Bucks",
@@ -691,13 +676,13 @@
     "Más de 3.5",
     "Paul George Triples anotados 3.5",
     "Antes",
-    "2.05",
-    "2.30",
+    "2.00",
+    "2.25",
     "Sí",
     "Jayson Tatum Double-Double",
     "Antes",
-    "2.62",
-    "2.80",
+    "2.58",
+    "2.75",
     "Boleto de Apuesta (0)",
     "Mis apuestas (0)",
     "Su boleto de apuesta está vacío",
@@ -906,9 +891,9 @@
     },
     {
      "linea": 228,
-     "antes": 3.75,
-     "nueva": 4.2,
-     "subida": 0.12
+     "antes": 3.65,
+     "nueva": 3.95,
+     "subida": 0.0822
     },
     {
      "linea": 233,
@@ -1213,8 +1198,8 @@
     "Sí",
     "1ª Mitad - Ambos Equipos Marcan",
     "Antes",
-    "3.75",
-    "4.20",
+    "3.65",
+    "3.95",
     "1 - 0",
     "1ª Mitad - Resultado Exacto",
     "Antes",
@@ -1514,9 +1499,9 @@
     },
     {
      "linea": 270,
-     "antes": 5.75,
-     "nueva": 6.25,
-     "subida": 0.087
+     "antes": 5.5,
+     "nueva": 6.0,
+     "subida": 0.0909
     },
     {
      "linea": 275,
@@ -1833,8 +1818,8 @@
     "Espanyol / Empate y Más de 1.5",
     "Doble Oportunidad y Goles Totales",
     "Antes",
-    "5.75",
-    "6.25",
+    "5.50",
+    "6.00",
     "0 - 3",
     "Marcador Exacto",
     "Antes",
