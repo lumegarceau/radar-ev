@@ -1,4 +1,4 @@
-# Orsay (pruebas): fueras de juego de EQUIPO en LaLiga, Premier, Ligue 1 y Serie A.
+# Orsay (pruebas): fueras de juego de EQUIPO en las ligas de MEDIA_LIGA (las mismas que ORS_LIGAS en radar.py).
 # Lee orsay_cuotas.json (lo escribe radar.py), estima la probabilidad y guarda orsay.json + orsay_registro.json (para medir el ROI).
 # Formula nueva (01/01/2027): ult. 20 partidos, el rival pesa mas que el equipo, media de cada liga y campo.
 # El balance cuenta solo lo leido con esta formula ("v": 2 en el registro).
@@ -16,14 +16,16 @@ GUARDAR_DIAS = 90
 # Coeficientes ajustados con 6.860 casos reales del historico (hasta el 31/12/2026)
 F_BASE, F_EQUIPO, F_RIVAL, F_LIGA, F_CASA = -0.0363, 0.4406, 0.974, -0.4018, 0.0765
 F_DISP = 0.0591                                            # dispersion de la binomial negativa
-MEDIA_LIGA = {39: 1.823, 140: 2.062, 135: 2.022, 61: 1.775}  # fueras de juego por equipo y partido
+MEDIA_LIGA = {39: 1.823, 140: 2.062, 135: 2.022, 61: 1.775, 2: 1.997, 3: 1.575, 40: 2.202, 78: 1.73, 141: 2.025,
+              79: 2.029, 144: 1.932, 203: 1.979, 307: 2.14, 253: 1.765, 71: 1.498, 179: 1.522, 119: 1.533,
+              197: 1.761, 188: 1.83}                       # fueras de juego por equipo y partido
 F_PREVIOS = 8                                              # partidos "de media" que suavizan las rachas
 VERSION = 2
 
 
 def esperados(suma_eq, n_eq, suma_riv, n_riv, lid, local):
     """Fueras de juego esperados con la formula nueva."""
-    av = MEDIA_LIGA.get(lid, 1.9)
+    av = MEDIA_LIGA[lid]
     a = (suma_eq + F_PREVIOS * av) / (n_eq + F_PREVIOS)
     c = (suma_riv + F_PREVIOS * av) / (n_riv + F_PREVIOS)
     return math.exp(F_BASE + F_EQUIPO * math.log(a) + F_RIVAL * math.log(c) + F_LIGA * math.log(av) + F_CASA * bool(local))
@@ -77,7 +79,7 @@ def main(hist=None):
 
     items = []
     for fx, m in sorted(cu["f"].items(), key=lambda kv: kv[1]["ts"]):
-        if m["ts"] < ahora:
+        if m["ts"] < ahora or m["lid"] not in MEDIA_LIGA:
             continue
         for tid, rival, lado in ((m["hid"], m["aid"], "local"), (m["aid"], m["hid"], "visitante")):
             own, n1 = prom(H(tid), "pro", 20)
@@ -120,18 +122,19 @@ def main(hist=None):
             r["v"], r["ev0"] = VERSION, it["ev"]
         r.update({"prob": it["prob"], "cuota": it["cuota"], "casa": it["casa"], "ev": it["ev"], "lam": it["lam"], "vis": int(ahora)})
     # resolver partidos terminados
-    hechos = 0
+    vistos = {}      # cada partido se consulta una sola vez por pasada (maximo MAX_RESOLVER partidos)
     for k, r in reg.items():
         if "res" in r or ahora < r["ts"] + 3 * 3600:
             continue
-        if hechos >= MAX_RESOLVER:
-            break
         fx = int(k.split("|")[0])
-        hechos += 1
-        try:
-            st = rmodelo.stats(fx, False)
-        except Exception:
-            continue
+        if fx not in vistos:
+            if len(vistos) >= MAX_RESOLVER:
+                continue
+            try:
+                vistos[fx] = rmodelo.stats(fx, False)
+            except Exception:
+                vistos[fx] = None
+        st = vistos[fx]
         v = (st or {}).get(str(r["tid"]), {}).get("offsides")
         if v is None:
             if ahora > r["ts"] + 3 * 86400:

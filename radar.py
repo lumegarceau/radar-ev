@@ -244,7 +244,9 @@ con_es = 0
 res = []
 sin_par = []
 ALLE = {}  # cuotas de equipo para la pestaña Racha
-ORS = {}   # fueras de juego de equipo (mas/menos) de LaLiga, Premier y Ligue 1 para la pestana Orsay
+ORS = {}   # fueras de juego de equipo (mas/menos) para la pestana Orsay
+# Ligas de Orsay: las que tienen historico suficiente para comprobar la formula de orsay.py (MEDIA_LIGA)
+ORS_LIGAS = (140, 39, 61, 135, 2, 3, 40, 78, 141, 79, 144, 203, 307, 253, 71, 179, 119, 197, 188)
 SURE = []  # cruces mas/menos de entre casas distintas (vigilancia de surebets)
 con_bw = 0
 con_vo = 0
@@ -335,7 +337,7 @@ for lid, (pais, liga) in LIGAS.items():
         except Exception as e_sb:
             print("surebets fallo:", repr(e_sb)[:80])
         try:
-            if lid in (140, 39, 61, 135):
+            if lid in ORS_LIGAS:
                 _c = {}
                 for (kind_, stat_, lado_, ln_, sent_), q_ in cu.items():
                     if kind_ == "eq" and stat_ == "offsides" and sent_ in ("over", "under") and q_:
@@ -579,7 +581,10 @@ except Exception as e_sb:
 try:
     if ORS:
         json.dump({"ts": datetime.now(MAD).isoformat(timespec="seconds"), "f": ORS}, open("orsay_cuotas.json", "w"), ensure_ascii=False, separators=(",", ":"))
-        print("orsay: partidos con cuotas de fueras de juego:", len(ORS))
+        _nl = {}
+        for _o in ORS.values():
+            _nl[_o["liga"]] = _nl.get(_o["liga"], 0) + 1
+        print("orsay: partidos con cuotas de fueras de juego:", len(ORS), _nl)
 except Exception as e_or:
     print("orsay_cuotas no se guarda:", repr(e_or)[:80])
 try:
