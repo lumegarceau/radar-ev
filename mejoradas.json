@@ -1,5 +1,5 @@
 {
- "ts": 1798803876.9795032,
+ "ts": 1798806270.9638941,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -14,9 +14,9 @@
     },
     {
      "linea": 77,
-     "antes": 2.375,
+     "antes": 2.5,
      "nueva": 2.75,
-     "subida": 0.1579
+     "subida": 0.1
     },
     {
      "linea": 92,
@@ -68,9 +68,9 @@
     },
     {
      "linea": 156,
-     "antes": 2.15,
-     "nueva": 2.4,
-     "subida": 0.1163
+     "antes": 2.1,
+     "nueva": 2.375,
+     "subida": 0.131
     },
     {
      "linea": 165,
@@ -134,73 +134,169 @@
     },
     {
      "linea": 242,
-     "antes": 2.15,
-     "nueva": 2.4,
-     "subida": 0.1163
-    },
-    {
-     "linea": 247,
      "antes": 1.8,
      "nueva": 2.3,
      "subida": 0.2778
     },
     {
-     "linea": 252,
+     "linea": 247,
      "antes": 2.95,
      "nueva": 3.25,
      "subida": 0.1017
     },
     {
-     "linea": 257,
+     "linea": 252,
      "antes": 2.6,
      "nueva": 2.8,
      "subida": 0.0769
     },
     {
-     "linea": 274,
-     "antes": 1.93,
-     "nueva": 2.15,
-     "subida": 0.114
+     "linea": 268,
+     "antes": 2.3,
+     "nueva": 2.5,
+     "subida": 0.087
     },
     {
-     "linea": 283,
-     "antes": 2.46,
-     "nueva": 2.65,
-     "subida": 0.0772
+     "linea": 273,
+     "antes": 4.5,
+     "nueva": 5.75,
+     "subida": 0.2778
     },
     {
-     "linea": 288,
-     "antes": 1.93,
-     "nueva": 2.2,
-     "subida": 0.1399
+     "linea": 282,
+     "antes": 3.25,
+     "nueva": 3.5,
+     "subida": 0.0769
     },
     {
-     "linea": 297,
-     "antes": 1.87,
-     "nueva": 2.05,
-     "subida": 0.0963
-    },
-    {
-     "linea": 302,
-     "antes": 1.93,
-     "nueva": 2.15,
-     "subida": 0.114
-    },
-    {
-     "linea": 311,
+     "linea": 287,
      "antes": 2.0,
      "nueva": 2.25,
      "subida": 0.125
     },
     {
-     "linea": 316,
+     "linea": 292,
+     "antes": 3.5,
+     "nueva": 3.75,
+     "subida": 0.0714
+    },
+    {
+     "linea": 301,
+     "antes": 3.0,
+     "nueva": 3.35,
+     "subida": 0.1167
+    },
+    {
+     "linea": 306,
+     "antes": 2.85,
+     "nueva": 3.1,
+     "subida": 0.0877
+    },
+    {
+     "linea": 311,
+     "antes": 2.05,
+     "nueva": 2.3,
+     "subida": 0.122
+    },
+    {
+     "linea": 320,
+     "antes": 2.5,
+     "nueva": 2.7,
+     "subida": 0.08
+    },
+    {
+     "linea": 325,
+     "antes": 5.5,
+     "nueva": 7.0,
+     "subida": 0.2727
+    },
+    {
+     "linea": 330,
+     "antes": 2.05,
+     "nueva": 2.3,
+     "subida": 0.122
+    },
+    {
+     "linea": 339,
+     "antes": 3.5,
+     "nueva": 3.75,
+     "subida": 0.0714
+    },
+    {
+     "linea": 344,
+     "antes": 2.9,
+     "nueva": 3.25,
+     "subida": 0.1207
+    },
+    {
+     "linea": 349,
+     "antes": 3.95,
+     "nueva": 4.75,
+     "subida": 0.2025
+    },
+    {
+     "linea": 354,
+     "antes": 3.2,
+     "nueva": 3.45,
+     "subida": 0.0781
+    },
+    {
+     "linea": 363,
+     "antes": 2.2,
+     "nueva": 2.4,
+     "subida": 0.0909
+    },
+    {
+     "linea": 368,
+     "antes": 2.05,
+     "nueva": 2.3,
+     "subida": 0.122
+    },
+    {
+     "linea": 373,
+     "antes": 2.75,
+     "nueva": 2.95,
+     "subida": 0.0727
+    },
+    {
+     "linea": 383,
+     "antes": 1.93,
+     "nueva": 2.15,
+     "subida": 0.114
+    },
+    {
+     "linea": 392,
+     "antes": 2.46,
+     "nueva": 2.65,
+     "subida": 0.0772
+    },
+    {
+     "linea": 401,
+     "antes": 1.87,
+     "nueva": 2.05,
+     "subida": 0.0963
+    },
+    {
+     "linea": 406,
+     "antes": 1.93,
+     "nueva": 2.15,
+     "subida": 0.114
+    },
+    {
+     "linea": 415,
+     "antes": 2.0,
+     "nueva": 2.25,
+     "subida": 0.125
+    },
+    {
+     "linea": 420,
      "antes": 2.55,
      "nueva": 2.75,
      "subida": 0.0784
     }
    ],
    "texto": [
-    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
+    "La ludopatía es un riesgo del juego",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "APUESTAS",
     "CASINO",
@@ -278,14 +374,14 @@
     "Cristiano Ronaldo",
     "Marca En Cualquier Momento",
     "Antes",
-    "2.375",
+    "2.50",
     "2.75",
     "Cristiano Ronaldo - Marca En Cualquier Momento",
     "Al Nassr Riyadh - Resultado final",
     "Cuota Top",
     "Era",
-    "5.50",
-    "7.00",
+    "5.75",
+    "7.50",
     "Leeds United",
     "v",
     "Everton",
@@ -304,8 +400,8 @@
     "Leeds United - Resultado Del Partido",
     "Cuota Top",
     "Era",
-    "3.35",
-    "3.65",
+    "3.30",
+    "3.60",
     "Rayo Vallecano",
     "v",
     "Atlético Madrid",
@@ -357,8 +453,8 @@
     "Viktor Gyokeres",
     "Jugador marca y su equipo gana",
     "Antes",
-    "2.15",
-    "2.40",
+    "2.10",
+    "2.375",
     "Liverpool",
     "v",
     "Coventry",
@@ -440,11 +536,6 @@
     "v",
     "Barcelona",
     "Mañana, 21:00",
-    "Barcelona / Sí",
-    "Resultado del partido / Ambos equipos anotan",
-    "Antes",
-    "2.15",
-    "2.40",
     "Lamine Yamal",
     "Marca en cualquier momento",
     "Antes",
@@ -467,6 +558,120 @@
     "Era",
     "2.70",
     "3.00",
+    "Inter",
+    "v",
+    "Sassuolo",
+    "3 ene, 12:30",
+    "Inter / Sí",
+    "Resultado del partido / Ambos equipos anotan",
+    "Antes",
+    "2.30",
+    "2.50",
+    "Lautaro Martinez",
+    "Jugador Anota 2 o más goles",
+    "Antes",
+    "4.50",
+    "5.75",
+    "Villarreal",
+    "v",
+    "Sevilla",
+    "3 ene, 14:00",
+    "Villarreal / Sí",
+    "Resultado del partido / Ambos equipos anotan",
+    "Antes",
+    "3.25",
+    "3.50",
+    "Georges Mikautadze",
+    "Marca en cualquier momento",
+    "Antes",
+    "2.00",
+    "2.25",
+    "Alberto Moleiro",
+    "Tiros a puerta (Tiros a puerta 2)",
+    "Antes",
+    "3.50",
+    "3.75",
+    "Chelsea",
+    "v",
+    "Newcastle",
+    "3 ene, 15:00",
+    "Chelsea / Sí",
+    "Resultado del partido / Ambos equipos anotan",
+    "Antes",
+    "3.00",
+    "3.35",
+    "Cole Palmer",
+    "Marca en cualquier momento",
+    "Antes",
+    "2.85",
+    "3.10",
+    "Joao Pedro Junqueira de Jesus",
+    "Tiros a puerta (Tiros a puerta 2)",
+    "Antes",
+    "2.05",
+    "2.30",
+    "Real Madrid",
+    "v",
+    "Getafe",
+    "3 ene, 16:15",
+    "Real Madrid / Sí",
+    "Resultado del partido / Ambos equipos anotan",
+    "Antes",
+    "2.50",
+    "2.70",
+    "Kylian Mbappé",
+    "Hat-Trick",
+    "Antes",
+    "5.50",
+    "7.00",
+    "Yan Diomande",
+    "Tiros a puerta (Tiros a puerta 2)",
+    "Antes",
+    "2.05",
+    "2.30",
+    "Manchester City",
+    "v",
+    "Tottenham",
+    "3 ene, 17:30",
+    "Manchester City Y Más de 3.5",
+    "Resultado Final con Más/Menos Goles",
+    "Antes",
+    "3.50",
+    "3.75",
+    "Manchester City / Sí",
+    "Resultado del partido / Ambos equipos anotan",
+    "Antes",
+    "2.90",
+    "3.25",
+    "Erling Braut Haaland",
+    "Jugador Anota 2 o más goles",
+    "Antes",
+    "3.95",
+    "4.75",
+    "Iliman Ndiaye",
+    "Tiros a puerta (Tiros a puerta 2)",
+    "Antes",
+    "3.20",
+    "3.45",
+    "Racing Santander",
+    "v",
+    "Athletic Bilbao",
+    "3 ene, 18:30",
+    "Athletic Bilbao Y Más de 2.5",
+    "Resultado Final con Más/Menos Goles",
+    "Antes",
+    "2.20",
+    "2.40",
+    "Yassir Zabiri",
+    "Marca en cualquier momento",
+    "Antes",
+    "2.05",
+    "2.30",
+    "Nico Williams",
+    "Tiros a puerta (Tiros a puerta 2)",
+    "Antes",
+    "2.75",
+    "2.95",
     "BALONCESTO",
     "San Antonio Spurs",
     "@",
@@ -486,11 +691,6 @@
     "Antes",
     "2.46",
     "2.65",
-    "Más de 23.5",
-    "LeBron James Total Puntos y Rebotes 23.5",
-    "Antes",
-    "1.93",
-    "2.20",
     "Dallas Mavericks",
     "@",
     "Houston Rockets",
@@ -566,7 +766,7 @@
     "Contacto",
     "RTP Máquinas de Azar",
     "Accesibilidad",
-    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
+    "La probabilidad de ser un jugador que pierde dinero es del 75 %",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "© 2027 VERSUS — Todos los derechos reservados",
     "Utilizamos cookies propias y de terceros para garantizar el funcionamiento básico del sitio, medir la audiencia, mejorar la experiencia de usuario y mostrar publicidad personalizada, en función de tu consentimiento. Puedes aceptar todas las cookies, rechazarlas todas excepto las necesarias para el funcionamiento básico del sitio, o configurar y guardar tu selección por categorías en cualquier momento. Las cookies funcionales son siempre necesarias y no pueden desactivarse. Para más información consulta nuestra política de cookies.",
@@ -589,15 +789,15 @@
     },
     {
      "linea": 74,
-     "antes": 3.7,
-     "nueva": 4.0,
-     "subida": 0.0811
+     "antes": 3.65,
+     "nueva": 3.95,
+     "subida": 0.0822
     },
     {
      "linea": 79,
-     "antes": 3.8,
-     "nueva": 3.9,
-     "subida": 0.0263
+     "antes": 3.85,
+     "nueva": 3.95,
+     "subida": 0.026
     },
     {
      "linea": 86,
@@ -644,8 +844,8 @@
     {
      "linea": 133,
      "antes": 6.5,
-     "nueva": 7.5,
-     "subida": 0.1538
+     "nueva": 8.0,
+     "subida": 0.2308
     },
     {
      "linea": 141,
@@ -756,85 +956,91 @@
      "subida": 0.0833
     },
     {
-     "linea": 263,
+     "linea": 261,
+     "antes": 4.0,
+     "nueva": 4.333,
+     "subida": 0.0833
+    },
+    {
+     "linea": 270,
      "antes": 2.1,
      "nueva": 2.35,
      "subida": 0.119
     },
     {
-     "linea": 268,
+     "linea": 275,
      "antes": 3.65,
      "nueva": 3.95,
      "subida": 0.0822
     },
     {
-     "linea": 273,
+     "linea": 280,
      "antes": 3.65,
      "nueva": 3.95,
      "subida": 0.0822
     },
     {
-     "linea": 281,
+     "linea": 288,
      "antes": 3.6,
      "nueva": 3.85,
      "subida": 0.0694
     },
     {
-     "linea": 288,
+     "linea": 295,
      "antes": 3.75,
      "nueva": 3.9,
      "subida": 0.04
     },
     {
-     "linea": 295,
+     "linea": 302,
      "antes": 4.2,
      "nueva": 4.5,
      "subida": 0.0714
     },
     {
-     "linea": 304,
+     "linea": 311,
      "antes": 5.5,
      "nueva": 6.0,
      "subida": 0.0909
     },
     {
-     "linea": 309,
+     "linea": 316,
      "antes": 7.0,
      "nueva": 8.0,
      "subida": 0.1429
     },
     {
-     "linea": 314,
+     "linea": 321,
      "antes": 2.85,
      "nueva": 3.1,
      "subida": 0.0877
     },
     {
-     "linea": 319,
+     "linea": 326,
      "antes": 2.95,
      "nueva": 3.25,
      "subida": 0.1017
     },
     {
-     "linea": 324,
+     "linea": 331,
      "antes": 2.3,
      "nueva": 2.55,
      "subida": 0.1087
     },
     {
-     "linea": 331,
+     "linea": 338,
      "antes": 3.5,
      "nueva": 3.75,
      "subida": 0.0714
     },
     {
-     "linea": 338,
+     "linea": 345,
      "antes": 6.5,
      "nueva": 7.5,
      "subida": 0.1538
     },
     {
-     "linea": 346,
+     "linea": 353,
      "antes": 5.75,
      "nueva": 6.25,
      "subida": 0.087
@@ -916,13 +1122,13 @@
     "Al Nassr Riyadh",
     "Equipo Marca Gol en Ambas Mitades",
     "Antes",
-    "3.70",
-    "4.00",
+    "3.65",
+    "3.95",
     "Al Hilal",
     "Victoria Sin Encajar Gol",
     "Antes",
-    "3.80",
-    "3.90",
+    "3.85",
+    "3.95",
     "Al Nassr Riyadh - Resultado Final",
     "Cristiano Ronaldo - Marca en Cualquier Momento",
     "Más de 9 - Corners Totales - 3 Opciones",
@@ -976,7 +1182,7 @@
     "Cuota Mejorada",
     "Antes",
     "6.50",
-    "7.50",
+    "8.00",
     "Carlos Alcaraz - (1 o +) Tiros a Puerta Totales",
     "Thierno Barry - (1 o +) Tiros a Puerta Totales",
     "Harry Wilson - (1 o +) Tiros a Puerta Totales",
@@ -1098,6 +1304,13 @@
     "Antes",
     "3.60",
     "3.90",
+    "Sí - Ambos equipos marcan",
+    "Más de 7 - Corners Totales - 3 Opciones",
+    "Más de 4.5 - Total Tarjetas",
+    "Cuota Mejorada",
+    "Antes",
+    "4.00",
+    "4.333",
     "R. Sociedad",
     "v",
     "Osasuna",
@@ -1237,9 +1450,9 @@
     },
     {
      "linea": 72,
-     "antes": 6.75,
-     "nueva": 7.5,
-     "subida": 0.1111
+     "antes": 7.25,
+     "nueva": 8.0,
+     "subida": 0.1034
     },
     {
      "linea": 77,
@@ -1447,9 +1660,9 @@
     },
     {
      "linea": 310,
-     "antes": 5.5,
-     "nueva": 6.0,
-     "subida": 0.0909
+     "antes": 5.75,
+     "nueva": 6.25,
+     "subida": 0.087
     },
     {
      "linea": 315,
@@ -1568,8 +1781,8 @@
     "Cristiano Ronaldo",
     "Marcará 2 o Más Goles",
     "Antes",
-    "6.75",
-    "7.50",
+    "7.25",
+    "8.00",
     "Si",
     "Al Hilal SFC Ganará dejando su Portería a Cero",
     "Antes",
@@ -1806,8 +2019,8 @@
     "Espanyol / Empate y Más de 1.5",
     "Doble Oportunidad y Goles Totales",
     "Antes",
-    "5.50",
-    "6.00",
+    "5.75",
+    "6.25",
     "0 - 3",
     "Marcador Exacto",
     "Antes",
