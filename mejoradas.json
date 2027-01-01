@@ -1,5 +1,5 @@
 {
- "ts": 1798749880.6001265,
+ "ts": 1798788307.1322966,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -14,63 +14,87 @@
     },
     {
      "linea": 76,
-     "antes": 2.3,
-     "nueva": 2.5,
-     "subida": 0.087
-    },
-    {
-     "linea": 91,
-     "antes": 3.85,
-     "nueva": 4.2,
-     "subida": 0.0909
-    },
-    {
-     "linea": 96,
-     "antes": 2.5,
-     "nueva": 2.7,
-     "subida": 0.08
-    },
-    {
-     "linea": 112,
      "antes": 2.25,
      "nueva": 2.45,
      "subida": 0.0889
     },
     {
-     "linea": 117,
-     "antes": 3.1,
-     "nueva": 3.45,
-     "subida": 0.1129
+     "linea": 91,
+     "antes": 4.0,
+     "nueva": 4.75,
+     "subida": 0.1875
     },
     {
-     "linea": 126,
-     "antes": 2.05,
-     "nueva": 2.3,
-     "subida": 0.122
+     "linea": 96,
+     "antes": 2.6,
+     "nueva": 2.8,
+     "subida": 0.0769
     },
     {
-     "linea": 131,
-     "antes": 2.35,
+     "linea": 111,
+     "antes": 2.45,
+     "nueva": 2.65,
+     "subida": 0.0816
+    },
+    {
+     "linea": 116,
+     "antes": 3.25,
+     "nueva": 3.5,
+     "subida": 0.0769
+    },
+    {
+     "linea": 125,
+     "antes": 2.625,
+     "nueva": 2.8,
+     "subida": 0.0667
+    },
+    {
+     "linea": 134,
+     "antes": 2.6,
      "nueva": 2.75,
-     "subida": 0.1702
+     "subida": 0.0577
     },
     {
-     "linea": 141,
-     "antes": 1.8,
-     "nueva": 1.93,
-     "subida": 0.0722
+     "linea": 143,
+     "antes": 2.25,
+     "nueva": 2.4,
+     "subida": 0.0667
     },
     {
-     "linea": 146,
-     "antes": 5.25,
-     "nueva": 6.5,
-     "subida": 0.2381
+     "linea": 152,
+     "antes": 2.85,
+     "nueva": 3.1,
+     "subida": 0.0877
     },
     {
-     "linea": 151,
-     "antes": 2.1,
-     "nueva": 2.35,
-     "subida": 0.119
+     "linea": 161,
+     "antes": 2.05,
+     "nueva": 2.25,
+     "subida": 0.0976
+    },
+    {
+     "linea": 170,
+     "antes": 3.2,
+     "nueva": 3.45,
+     "subida": 0.0781
+    },
+    {
+     "linea": 179,
+     "antes": 2.5,
+     "nueva": 2.65,
+     "subida": 0.06
+    },
+    {
+     "linea": 188,
+     "antes": 2.65,
+     "nueva": 2.85,
+     "subida": 0.0755
+    },
+    {
+     "linea": 193,
+     "antes": 2.95,
+     "nueva": 3.25,
+     "subida": 0.1017
     }
    ],
    "texto": [
@@ -81,8 +105,7 @@
     "PROMOS",
     "VERSUS CLUB",
     "LOCALES",
-    "ENTRAR",
-    "REGÍSTRATE",
+    "Entrar Regístrate",
     "Apuestas deportivas",
     "En Vivo",
     "Fútbol",
@@ -93,6 +116,7 @@
     "⚽ Arabia Saudí, L. Profesional",
     "⚽ Premier League",
     "⚽ Top Ligas",
+    "🏀 ACB",
     "🏀 NBA",
     "🏒 NHL",
     "🏈 NFL",
@@ -142,7 +166,7 @@
     "Al Nassr Riyadh",
     "v",
     "Al Hilal",
-    "Mañana, 17:30",
+    "Hoy, 17:30",
     "Al Hilal / Si",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
@@ -151,137 +175,155 @@
     "Cristiano Ronaldo",
     "Marca En Cualquier Momento",
     "Antes",
-    "2.30",
-    "2.50",
+    "2.25",
+    "2.45",
     "Cristiano Ronaldo - Marca En Cualquier Momento",
     "Al Nassr Riyadh - Resultado final",
     "Cuota Top",
     "Era",
     "4.75",
-    "6.00",
+    "6.25",
     "Leeds United",
     "v",
     "Everton",
-    "Mañana, 21:00",
+    "Hoy, 21:00",
     "Leeds United / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "3.85",
-    "4.20",
+    "4.00",
+    "4.75",
     "Noah Okafor",
     "Marca en cualquier momento",
     "Antes",
-    "2.50",
-    "2.70",
+    "2.60",
+    "2.80",
     "Dominic Calvert-Lewin - (+1.5) Tiros a puerta",
     "Leeds United - Resultado Del Partido",
     "Cuota Top",
     "Era",
-    "3.20",
+    "3.30",
+    "3.60",
+    "Rayo Vallecano",
+    "v",
+    "Atlético Madrid",
+    "Mañana, 14:00",
+    "Atlético Madrid Y Más de 2.5",
+    "Resultado Final con Más/Menos Goles",
+    "Antes",
+    "2.45",
+    "2.65",
+    "Sergio Camello",
+    "Marca en cualquier momento",
+    "Antes",
+    "3.25",
     "3.50",
-    "BALONCESTO",
-    "Denver Nuggets",
-    "@",
-    "Minnesota Timberwolves",
-    "Hoy, 22:00",
-    "Más de 3.5",
-    "LaMelo Ball Triples anotados 3.5",
+    "Fiorentina",
+    "v",
+    "Lazio",
+    "Mañana, 15:00",
+    "Lazio Y Más de 2.5",
+    "Resultado Final con Más/Menos Goles",
+    "Antes",
+    "2.625",
+    "2.80",
+    "Arsenal",
+    "v",
+    "Ipswich Town",
+    "Mañana, 16:00",
+    "Arsenal / Sí",
+    "Resultado del partido / Ambos equipos anotan",
+    "Antes",
+    "2.60",
+    "2.75",
+    "Liverpool",
+    "v",
+    "Coventry",
+    "Mañana, 16:00",
+    "Liverpool / No",
+    "Resultado del partido / Ambos equipos anotan",
     "Antes",
     "2.25",
-    "2.45",
-    "Sí",
-    "Nikola Jokic Triple-Double",
+    "2.40",
+    "Levante",
+    "v",
+    "Valencia",
+    "Mañana, 16:15",
+    "Umar Sadiq",
+    "Marca en cualquier momento",
     "Antes",
+    "2.85",
     "3.10",
-    "3.45",
-    "Los Angeles Lakers",
-    "@",
-    "New Orleans Pelicans",
-    "Mañana, 2:00",
-    "Más de 2.5",
-    "Austin Reaves Triples anotados 2.5",
+    "Roma",
+    "v",
+    "Frosinone",
+    "Mañana, 18:00",
+    "Roma / Sí",
+    "Resultado del partido / Ambos equipos anotan",
     "Antes",
     "2.05",
-    "2.30",
-    "Sí",
-    "Luka Doncic Double-Double",
+    "2.25",
+    "Real Sociedad",
+    "v",
+    "Osasuna",
+    "Mañana, 18:30",
+    "Gonçalo Guedes",
+    "Marca en cualquier momento",
     "Antes",
-    "2.35",
-    "2.75",
-    "FÚTBOL AMERICANO",
-    "Baltimore Ravens",
-    "@",
-    "Cincinnati Bengals",
-    "Mañana, 2:15",
-    "Tee Higgins",
-    "Anota Touchdown",
+    "3.20",
+    "3.45",
+    "Monza",
+    "v",
+    "AC Milan",
+    "Mañana, 20:45",
+    "Christian Pulisic",
+    "Marca en cualquier momento",
     "Antes",
-    "1.80",
-    "1.93",
-    "JaMarr Chase",
-    "Primer Anotador de Touchdown",
+    "2.50",
+    "2.65",
+    "Espanyol",
+    "v",
+    "Barcelona",
+    "Mañana, 21:00",
+    "Barcelona Y Menos de 3.5",
+    "Resultado Final con Más/Menos Goles",
     "Antes",
-    "5.25",
-    "6.50",
-    "Cincinnati Bengals y Más 51.5",
-    "Ganador y Total de puntos",
+    "2.65",
+    "2.85",
+    "Raphinha",
+    "Jugador Anota 2 o más goles",
     "Antes",
-    "2.10",
-    "2.35",
+    "2.95",
+    "3.25",
+    "Volver al inicio",
     "Boleto de Apuesta (0)",
     "Mis apuestas (0)",
     "Su boleto de apuesta está vacío",
-    "ENCUENTRA TU LOCAL",
-    "MÁS CERCANO",
-    "Deposita y retira",
+    "Encuentra tu local",
+    "más cercano Deposita y retira",
     "en efectivo con",
     "Más de 1.500 puntos",
     "de venta en toda",
     "España",
-    "VER LOCALES",
-    "MÉTODOS DE PAGO",
-    "DESCARGA LA APP",
-    "MÁRCATE UN FOLLOW",
+    "Ver locales",
+    "Métodos de pago",
+    "Descarga la app",
+    "Márcate un follow",
     "VERSUS opera en España bajo Versus Online, S.A., sociedad homologada por la Dirección General de la Ordenación del Juego y con licencia singular para apuestas deportivas de contrapartida, apuestas hípicas de contrapartida, otras apuestas de contrapartida, máquinas de azar, ruleta y blackjack; y con domicilio en Marqués de Montemar, 17 Edificio \"Jazmín\" 52006 Melilla, España. Juego autorizado por la regulación española.",
-    "SOBRE VERSUS",
-    "Apuestas Deportivas",
-    "Apuestas en Live",
-    "Casino",
-    "Ruleta en vivo",
-    "Blackjack",
-    "Slots",
-    "Jackpots",
-    "REGLAS DE APUESTAS",
-    "Reglas de Apuestas Deportivas",
-    "Reglas de Apuestas Locales Físicos",
-    "Reglas de Máquinas de Azar",
-    "Reglas de Ruletas",
-    "Reglas de BlackJack",
-    "Apuestas de fútbol",
-    "Streaming fútbol",
-    "LEGAL",
-    "Terminos y Condiciones Generales",
-    "T&C Bonificaciones",
-    "Aviso legal",
-    "Privacidad y Confidencialidad",
-    "Política y Configuración de Cookies",
-    "Juego más seguro",
-    "Juego autorizado",
-    "AYUDA",
-    "Centro de ayuda",
-    "Métodos de depósito",
-    "Métodos de retirada",
-    "Afiliados",
-    "Contacto",
-    "RTP Máquinas de Azar",
-    "Accesibilidad",
+    "Sobre VERSUS",
+    "Apuestas Deportivas Apuestas en Live Casino Ruleta en vivo Blackjack Slots Jackpots",
+    "Reglas de apuestas",
+    "Reglas de Apuestas Deportivas Reglas de Apuestas Locales Físicos Reglas de Máquinas de Azar Reglas de Ruletas Reglas de BlackJack Apuestas de fútbol Streaming fútbol",
+    "Legal",
+    "Terminos y Condiciones Generales T&C Bonificaciones Aviso legal Privacidad y Confidencialidad Política y Configuración de Cookies Juego más seguro Juego autorizado",
+    "Ayuda",
+    "Centro de ayuda Métodos de depósito Métodos de retirada Afiliados Contacto RTP Máquinas de Azar Accesibilidad",
     "La ludopatía es un riesgo del juego",
     "Solo para mayores de 18 años | www.juegoseguro.es",
-    "© 2026 VERSUS — Todos los derechos reservados",
+    "© 2027 VERSUS — Todos los derechos reservados",
     "Utilizamos cookies propias y de terceros para garantizar el funcionamiento básico del sitio, medir la audiencia, mejorar la experiencia de usuario y mostrar publicidad personalizada, en función de tu consentimiento. Puedes aceptar todas las cookies, rechazarlas todas excepto las necesarias para el funcionamiento básico del sitio, o configurar y guardar tu selección por categorías en cualquier momento. Las cookies funcionales son siempre necesarias y no pueden desactivarse. Para más información consulta nuestra política de cookies.",
-    "ACEPTAR TODO",
-    "RECHAZAR TODO",
-    "CONFIGURAR",
+    "Aceptar todo",
+    "Rechazar todo",
+    "Configurar",
     "+"
    ]
   },
@@ -291,259 +333,259 @@
    "http": 200,
    "cuotas": [
     {
-     "linea": 68,
+     "linea": 69,
      "antes": 5.5,
      "nueva": 6.0,
      "subida": 0.0909
     },
     {
-     "linea": 73,
-     "antes": 3.35,
-     "nueva": 3.65,
-     "subida": 0.0896
+     "linea": 74,
+     "antes": 3.25,
+     "nueva": 3.55,
+     "subida": 0.0923
     },
     {
-     "linea": 78,
+     "linea": 79,
      "antes": 4.333,
      "nueva": 4.75,
      "subida": 0.0962
     },
     {
-     "linea": 85,
-     "antes": 6.5,
+     "linea": 86,
+     "antes": 6.25,
      "nueva": 7.5,
-     "subida": 0.1538
+     "subida": 0.2
     },
     {
-     "linea": 92,
-     "antes": 5.75,
-     "nueva": 6.25,
-     "subida": 0.087
+     "linea": 93,
+     "antes": 5.5,
+     "nueva": 6.0,
+     "subida": 0.0909
     },
     {
-     "linea": 99,
+     "linea": 100,
      "antes": 4.0,
      "nueva": 4.5,
      "subida": 0.125
     },
     {
-     "linea": 108,
-     "antes": 6.5,
-     "nueva": 7.5,
-     "subida": 0.1538
+     "linea": 109,
+     "antes": 7.0,
+     "nueva": 8.0,
+     "subida": 0.1429
     },
     {
-     "linea": 113,
+     "linea": 114,
      "antes": 4.333,
      "nueva": 4.75,
      "subida": 0.0962
     },
     {
-     "linea": 118,
+     "linea": 119,
      "antes": 3.5,
      "nueva": 3.8,
      "subida": 0.0857
     },
     {
-     "linea": 125,
-     "antes": 3.1,
-     "nueva": 3.25,
-     "subida": 0.0484
+     "linea": 126,
+     "antes": 3.2,
+     "nueva": 3.35,
+     "subida": 0.0469
     },
     {
-     "linea": 132,
+     "linea": 133,
+     "antes": 6.5,
+     "nueva": 8.0,
+     "subida": 0.2308
+    },
+    {
+     "linea": 141,
      "antes": 7.0,
      "nueva": 8.0,
      "subida": 0.1429
     },
     {
-     "linea": 140,
-     "antes": 7.0,
-     "nueva": 8.0,
-     "subida": 0.1429
-    },
-    {
-     "linea": 149,
+     "linea": 150,
      "antes": 2.4,
      "nueva": 2.625,
      "subida": 0.0938
     },
     {
-     "linea": 154,
+     "linea": 155,
      "antes": 3.2,
      "nueva": 3.5,
      "subida": 0.0938
     },
     {
-     "linea": 159,
+     "linea": 160,
      "antes": 3.45,
      "nueva": 3.7,
      "subida": 0.0725
     },
     {
-     "linea": 166,
-     "antes": 4.75,
-     "nueva": 5.25,
-     "subida": 0.1053
-    },
-    {
-     "linea": 173,
-     "antes": 8.0,
-     "nueva": 9.0,
-     "subida": 0.125
-    },
-    {
-     "linea": 180,
-     "antes": 7.5,
-     "nueva": 8.5,
-     "subida": 0.1333
-    },
-    {
-     "linea": 189,
-     "antes": 2.45,
-     "nueva": 2.7,
-     "subida": 0.102
-    },
-    {
-     "linea": 194,
+     "linea": 167,
      "antes": 5.0,
      "nueva": 5.5,
      "subida": 0.1
     },
     {
-     "linea": 199,
+     "linea": 174,
+     "antes": 8.0,
+     "nueva": 9.0,
+     "subida": 0.125
+    },
+    {
+     "linea": 181,
+     "antes": 7.5,
+     "nueva": 8.5,
+     "subida": 0.1333
+    },
+    {
+     "linea": 190,
+     "antes": 2.45,
+     "nueva": 2.7,
+     "subida": 0.102
+    },
+    {
+     "linea": 195,
+     "antes": 5.0,
+     "nueva": 5.5,
+     "subida": 0.1
+    },
+    {
+     "linea": 200,
      "antes": 2.55,
      "nueva": 2.8,
      "subida": 0.098
     },
     {
-     "linea": 206,
+     "linea": 207,
      "antes": 4.33,
      "nueva": 5.25,
      "subida": 0.2125
     },
     {
-     "linea": 213,
+     "linea": 214,
      "antes": 2.4,
      "nueva": 2.65,
      "subida": 0.1042
     },
     {
-     "linea": 220,
+     "linea": 221,
      "antes": 4.5,
      "nueva": 5.0,
      "subida": 0.1111
     },
     {
-     "linea": 229,
+     "linea": 230,
      "antes": 4.75,
      "nueva": 5.25,
      "subida": 0.1053
     },
     {
-     "linea": 234,
+     "linea": 235,
      "antes": 2.8,
      "nueva": 3.1,
      "subida": 0.1071
     },
     {
-     "linea": 239,
-     "antes": 3.3,
-     "nueva": 3.55,
-     "subida": 0.0758
+     "linea": 240,
+     "antes": 3.2,
+     "nueva": 3.45,
+     "subida": 0.0781
     },
     {
-     "linea": 246,
-     "antes": 3.95,
-     "nueva": 4.333,
-     "subida": 0.097
+     "linea": 247,
+     "antes": 4.0,
+     "nueva": 4.5,
+     "subida": 0.125
     },
     {
-     "linea": 253,
-     "antes": 3.65,
-     "nueva": 3.95,
-     "subida": 0.0822
-    },
-    {
-     "linea": 262,
-     "antes": 2.1,
-     "nueva": 2.35,
-     "subida": 0.119
-    },
-    {
-     "linea": 267,
-     "antes": 3.75,
-     "nueva": 4.2,
-     "subida": 0.12
-    },
-    {
-     "linea": 272,
+     "linea": 254,
      "antes": 3.6,
      "nueva": 3.9,
      "subida": 0.0833
     },
     {
-     "linea": 280,
+     "linea": 263,
+     "antes": 2.1,
+     "nueva": 2.35,
+     "subida": 0.119
+    },
+    {
+     "linea": 268,
+     "antes": 3.65,
+     "nueva": 3.95,
+     "subida": 0.0822
+    },
+    {
+     "linea": 273,
+     "antes": 3.65,
+     "nueva": 3.95,
+     "subida": 0.0822
+    },
+    {
+     "linea": 281,
      "antes": 3.55,
      "nueva": 3.8,
      "subida": 0.0704
     },
     {
-     "linea": 287,
-     "antes": 3.85,
-     "nueva": 4.0,
-     "subida": 0.039
+     "linea": 288,
+     "antes": 3.9,
+     "nueva": 4.2,
+     "subida": 0.0769
     },
     {
-     "linea": 294,
+     "linea": 295,
      "antes": 4.0,
      "nueva": 4.333,
      "subida": 0.0833
     },
     {
-     "linea": 303,
+     "linea": 304,
      "antes": 5.5,
      "nueva": 6.0,
      "subida": 0.0909
     },
     {
-     "linea": 308,
+     "linea": 309,
      "antes": 7.0,
      "nueva": 8.0,
      "subida": 0.1429
     },
     {
-     "linea": 313,
+     "linea": 314,
      "antes": 2.85,
      "nueva": 3.1,
      "subida": 0.0877
     },
     {
-     "linea": 318,
+     "linea": 319,
      "antes": 2.95,
      "nueva": 3.25,
      "subida": 0.1017
     },
     {
-     "linea": 323,
+     "linea": 324,
      "antes": 2.3,
      "nueva": 2.55,
      "subida": 0.1087
     },
     {
-     "linea": 330,
+     "linea": 331,
      "antes": 3.45,
      "nueva": 3.7,
      "subida": 0.0725
     },
     {
-     "linea": 337,
-     "antes": 6.5,
-     "nueva": 7.5,
-     "subida": 0.1538
+     "linea": 338,
+     "antes": 6.25,
+     "nueva": 7.0,
+     "subida": 0.12
     },
     {
-     "linea": 345,
+     "linea": 346,
      "antes": 5.75,
      "nueva": 6.25,
      "subida": 0.087
@@ -572,6 +614,7 @@
     "Fútbol Español",
     "Top Fútbol",
     "🎾 Tenis del Día",
+    "🏀 ACB",
     "🏀 NBA",
     "🏈 NFL",
     "Cuotas Mejoradas",
@@ -615,7 +658,7 @@
     "Al Nassr Riyadh",
     "v",
     "Al Hilal",
-    "Mañana, 17:30",
+    "Hoy, 17:30",
     "Cristiano Ronaldo",
     "Próximo Jugador en Marcar (Gol 1)",
     "Antes",
@@ -624,8 +667,8 @@
     "Al Nassr Riyadh",
     "Equipo Marca Gol en Ambas Mitades",
     "Antes",
-    "3.35",
-    "3.65",
+    "3.25",
+    "3.55",
     "Al Hilal",
     "Victoria Sin Encajar Gol",
     "Antes",
@@ -636,15 +679,15 @@
     "Más de 9 - Corners Totales - 3 Opciones",
     "Cuota Mejorada",
     "Antes",
-    "6.50",
+    "6.25",
     "7.50",
     "Al Hilal - Resultado Final",
     "Ollie Watkins - Marca en Cualquier Momento",
     "Más de 5.5 - Total Tarjetas",
     "Cuota Mejorada",
     "Antes",
-    "5.75",
-    "6.25",
+    "5.50",
+    "6.00",
     "Más de 2.5 - Goles Totales - Más/Menos",
     "Más de 9 - Corners Totales - 3 Opciones",
     "Más de 5.5 - Total Tarjetas",
@@ -655,12 +698,12 @@
     "Leeds",
     "v",
     "Everton",
-    "Mañana, 21:00",
+    "Hoy, 21:00",
     "2 - 0",
     "Marcador Exacto",
     "Antes",
-    "6.50",
-    "7.50",
+    "7.00",
+    "8.00",
     "Thierno Barry",
     "Tiros a Puerta (Tiros a Puerta 2)",
     "Antes",
@@ -676,14 +719,14 @@
     "Daniel James - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "3.10",
-    "3.25",
+    "3.20",
+    "3.35",
     "Everton - Resultado Final",
     "Más de 1.5 - Goles Totales - Más/Menos",
     "Más de 8 - Corners Totales - 3 Opciones",
     "Cuota Mejorada",
     "Antes",
-    "7.00",
+    "6.50",
     "8.00",
     "Carlos Alcaraz - (1 o +) Tiros a Puerta Totales",
     "Thierno Barry - (1 o +) Tiros a Puerta Totales",
@@ -696,7 +739,7 @@
     "Brighton",
     "v",
     "Man. United",
-    "2 ene, 13:30",
+    "Mañana, 13:30",
     "Brighton y Más de 2.5",
     "Resultado Final y Goles Totales Más/Menos",
     "Antes",
@@ -717,8 +760,8 @@
     "Charalampos Kostoulas - Goleador en cualquier momento",
     "Cuota Mejorada",
     "Antes",
-    "4.75",
-    "5.25",
+    "5.00",
+    "5.50",
     "Brighton - 1ª Mitad - Resultado",
     "Más de 4.5 - 1ª Mitad - Corners - Más/Menos",
     "Georginio Rutter - Goleador en cualquier momento",
@@ -736,7 +779,7 @@
     "Rayo V.",
     "v",
     "At. Madrid",
-    "2 ene, 14:00",
+    "Mañana, 14:00",
     "At. Madrid y Más de 2.5",
     "Resultado Final y Goles Totales Más/Menos",
     "Antes",
@@ -776,7 +819,7 @@
     "Levante",
     "v",
     "Valencia",
-    "2 ene, 16:15",
+    "Mañana, 16:15",
     "Levante / Sí",
     "Resultado/Ambos Equipos Marcan",
     "Antes",
@@ -790,26 +833,26 @@
     "Valencia",
     "Sin Goles Encajados",
     "Antes",
-    "3.30",
-    "3.55",
+    "3.20",
+    "3.45",
     "Levante - Resultado Final",
     "Ivan Romero - (1 o +) Tiros a Puerta Totales",
     "M. Ryan - (2 o +) Paradas Totales",
     "Cuota Mejorada",
     "Antes",
-    "3.95",
-    "4.333",
+    "4.00",
+    "4.50",
     "Valencia - Resultado Final",
     "Umar Sadiq - (1 o +) Tiros a Puerta Totales",
     "Stole Dimitrievski - (2 o +) Paradas Totales",
     "Cuota Mejorada",
     "Antes",
-    "3.65",
-    "3.95",
+    "3.60",
+    "3.90",
     "R. Sociedad",
     "v",
     "Osasuna",
-    "2 ene, 18:30",
+    "Mañana, 18:30",
     "Takefusa Kubo",
     "Jugador Decisivo: (Goles + Asistencias = 1)",
     "Antes",
@@ -818,13 +861,13 @@
     "Sí",
     "1ª Mitad - Ambos Equipos Marcan",
     "Antes",
-    "3.75",
-    "4.20",
+    "3.65",
+    "3.95",
     "1 - 0",
     "1ª Mitad - Resultado Exacto",
     "Antes",
-    "3.60",
-    "3.90",
+    "3.65",
+    "3.95",
     "R. Sociedad - Resultado Final",
     "Oyarzabal - (1 o +) Tiros a Puerta Totales",
     "Takefusa Kubo - (1 o +) Tiros a Puerta Totales",
@@ -838,8 +881,8 @@
     "Raul Garcia - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "3.85",
-    "4.00",
+    "3.90",
+    "4.20",
     "R. Sociedad - Resultado Final",
     "Alejandro Remiro Gargallo - (3 o +) Paradas Totales",
     "Más de 8 - Corners Totales - 3 Opciones",
@@ -850,7 +893,7 @@
     "Espanyol",
     "v",
     "Barcelona",
-    "2 ene, 21:00",
+    "Mañana, 21:00",
     "Espanyol / Empate y Más de 1.5",
     "Doble Oportunidad y Goles Totales Más/Menos",
     "Antes",
@@ -888,8 +931,8 @@
     "Más de 8 - Corners Totales - 3 Opciones",
     "Cuota Mejorada",
     "Antes",
-    "6.50",
-    "7.50",
+    "6.25",
+    "7.00",
     "Roberto Fernandez - (1 o +) Tiros a Puerta Totales",
     "Raphinha - (1 o +) Tiros a Puerta Totales",
     "Javi Hernandez - (1 o +) Tiros a Puerta Totales",
@@ -938,265 +981,265 @@
    "http": 200,
    "cuotas": [
     {
-     "linea": 66,
+     "linea": 67,
      "antes": 4.2,
      "nueva": 4.5,
      "subida": 0.0714
     },
     {
-     "linea": 71,
-     "antes": 7.75,
-     "nueva": 8.5,
-     "subida": 0.0968
+     "linea": 72,
+     "antes": 7.25,
+     "nueva": 8.0,
+     "subida": 0.1034
     },
     {
-     "linea": 76,
+     "linea": 77,
      "antes": 4.5,
      "nueva": 4.75,
      "subida": 0.0556
     },
     {
-     "linea": 83,
+     "linea": 84,
      "antes": 8.0,
      "nueva": 9.0,
      "subida": 0.125
     },
     {
-     "linea": 90,
+     "linea": 91,
      "antes": 7.0,
      "nueva": 8.0,
      "subida": 0.1429
     },
     {
-     "linea": 97,
+     "linea": 98,
      "antes": 4.75,
      "nueva": 5.5,
      "subida": 0.1579
     },
     {
-     "linea": 106,
-     "antes": 3.3,
-     "nueva": 3.5,
-     "subida": 0.0606
+     "linea": 107,
+     "antes": 3.4,
+     "nueva": 3.6,
+     "subida": 0.0588
     },
     {
-     "linea": 111,
+     "linea": 112,
      "antes": 2.6,
      "nueva": 2.8,
      "subida": 0.0769
     },
     {
-     "linea": 116,
-     "antes": 3.5,
-     "nueva": 3.7,
-     "subida": 0.0571
+     "linea": 117,
+     "antes": 3.4,
+     "nueva": 3.6,
+     "subida": 0.0588
     },
     {
-     "linea": 123,
-     "antes": 5.5,
-     "nueva": 6.25,
-     "subida": 0.1364
+     "linea": 124,
+     "antes": 5.75,
+     "nueva": 6.5,
+     "subida": 0.1304
     },
     {
-     "linea": 130,
+     "linea": 131,
      "antes": 8.5,
      "nueva": 9.5,
      "subida": 0.1176
     },
     {
-     "linea": 137,
-     "antes": 6.0,
-     "nueva": 6.75,
-     "subida": 0.125
-    },
-    {
-     "linea": 146,
-     "antes": 6.5,
-     "nueva": 7.25,
-     "subida": 0.1154
-    },
-    {
-     "linea": 151,
-     "antes": 2.4,
-     "nueva": 2.68,
-     "subida": 0.1167
-    },
-    {
-     "linea": 156,
-     "antes": 3.0,
-     "nueva": 3.3,
-     "subida": 0.1
-    },
-    {
-     "linea": 163,
-     "antes": 4.75,
-     "nueva": 5.25,
-     "subida": 0.1053
-    },
-    {
-     "linea": 170,
-     "antes": 10.0,
-     "nueva": 11.0,
-     "subida": 0.1
-    },
-    {
-     "linea": 177,
-     "antes": 5.25,
-     "nueva": 5.75,
-     "subida": 0.0952
-    },
-    {
-     "linea": 186,
-     "antes": 3.2,
-     "nueva": 3.45,
-     "subida": 0.0781
-    },
-    {
-     "linea": 191,
-     "antes": 5.25,
-     "nueva": 5.75,
-     "subida": 0.0952
-    },
-    {
-     "linea": 196,
-     "antes": 3.0,
-     "nueva": 3.25,
-     "subida": 0.0833
-    },
-    {
-     "linea": 203,
-     "antes": 3.8,
-     "nueva": 4.1,
-     "subida": 0.0789
-    },
-    {
-     "linea": 211,
-     "antes": 3.55,
-     "nueva": 3.85,
-     "subida": 0.0845
-    },
-    {
-     "linea": 219,
-     "antes": 6.5,
-     "nueva": 6.5,
-     "subida": 0.0
-    },
-    {
-     "linea": 228,
-     "antes": 4.2,
-     "nueva": 4.75,
-     "subida": 0.131
-    },
-    {
-     "linea": 233,
-     "antes": 3.9,
-     "nueva": 4.2,
-     "subida": 0.0769
-    },
-    {
-     "linea": 238,
-     "antes": 4.0,
-     "nueva": 4.33,
-     "subida": 0.0825
-    },
-    {
-     "linea": 245,
-     "antes": 4.2,
-     "nueva": 4.5,
-     "subida": 0.0714
-    },
-    {
-     "linea": 252,
-     "antes": 3.8,
-     "nueva": 4.0,
-     "subida": 0.0526
-    },
-    {
-     "linea": 260,
-     "antes": 3.6,
-     "nueva": 3.9,
-     "subida": 0.0833
-    },
-    {
-     "linea": 269,
+     "linea": 138,
      "antes": 6.25,
      "nueva": 7.0,
      "subida": 0.12
     },
     {
-     "linea": 274,
-     "antes": 2.1,
-     "nueva": 2.35,
-     "subida": 0.119
+     "linea": 147,
+     "antes": 6.5,
+     "nueva": 7.25,
+     "subida": 0.1154
     },
     {
-     "linea": 279,
-     "antes": 2.1,
-     "nueva": 2.35,
-     "subida": 0.119
+     "linea": 152,
+     "antes": 2.4,
+     "nueva": 2.68,
+     "subida": 0.1167
     },
     {
-     "linea": 286,
+     "linea": 157,
+     "antes": 3.0,
+     "nueva": 3.3,
+     "subida": 0.1
+    },
+    {
+     "linea": 164,
+     "antes": 4.75,
+     "nueva": 5.25,
+     "subida": 0.1053
+    },
+    {
+     "linea": 171,
+     "antes": 10.0,
+     "nueva": 11.0,
+     "subida": 0.1
+    },
+    {
+     "linea": 178,
+     "antes": 5.25,
+     "nueva": 5.75,
+     "subida": 0.0952
+    },
+    {
+     "linea": 187,
+     "antes": 3.2,
+     "nueva": 3.45,
+     "subida": 0.0781
+    },
+    {
+     "linea": 192,
+     "antes": 5.25,
+     "nueva": 5.75,
+     "subida": 0.0952
+    },
+    {
+     "linea": 197,
+     "antes": 3.0,
+     "nueva": 3.25,
+     "subida": 0.0833
+    },
+    {
+     "linea": 204,
+     "antes": 3.8,
+     "nueva": 4.1,
+     "subida": 0.0789
+    },
+    {
+     "linea": 212,
+     "antes": 3.55,
+     "nueva": 3.85,
+     "subida": 0.0845
+    },
+    {
+     "linea": 220,
+     "antes": 6.5,
+     "nueva": 6.5,
+     "subida": 0.0
+    },
+    {
+     "linea": 229,
+     "antes": 4.2,
+     "nueva": 4.75,
+     "subida": 0.131
+    },
+    {
+     "linea": 234,
+     "antes": 3.9,
+     "nueva": 4.2,
+     "subida": 0.0769
+    },
+    {
+     "linea": 239,
      "antes": 4.0,
      "nueva": 4.33,
      "subida": 0.0825
     },
     {
-     "linea": 293,
-     "antes": 3.8,
-     "nueva": 4.0,
-     "subida": 0.0526
+     "linea": 246,
+     "antes": 4.2,
+     "nueva": 4.5,
+     "subida": 0.0714
     },
     {
-     "linea": 300,
-     "antes": 5.75,
-     "nueva": 6.25,
-     "subida": 0.087
+     "linea": 253,
+     "antes": 3.85,
+     "nueva": 4.1,
+     "subida": 0.0649
     },
     {
-     "linea": 309,
+     "linea": 261,
+     "antes": 3.6,
+     "nueva": 3.9,
+     "subida": 0.0833
+    },
+    {
+     "linea": 270,
+     "antes": 6.25,
+     "nueva": 7.0,
+     "subida": 0.12
+    },
+    {
+     "linea": 275,
+     "antes": 2.1,
+     "nueva": 2.35,
+     "subida": 0.119
+    },
+    {
+     "linea": 280,
+     "antes": 2.1,
+     "nueva": 2.35,
+     "subida": 0.119
+    },
+    {
+     "linea": 287,
+     "antes": 3.95,
+     "nueva": 4.2,
+     "subida": 0.0633
+    },
+    {
+     "linea": 294,
+     "antes": 3.85,
+     "nueva": 4.1,
+     "subida": 0.0649
+    },
+    {
+     "linea": 301,
+     "antes": 6.0,
+     "nueva": 6.5,
+     "subida": 0.0833
+    },
+    {
+     "linea": 310,
      "antes": 5.5,
      "nueva": 6.0,
      "subida": 0.0909
     },
     {
-     "linea": 314,
+     "linea": 315,
      "antes": 7.5,
      "nueva": 8.25,
      "subida": 0.1
     },
     {
-     "linea": 319,
-     "antes": 3.25,
-     "nueva": 3.5,
-     "subida": 0.0769
+     "linea": 320,
+     "antes": 3.3,
+     "nueva": 3.55,
+     "subida": 0.0758
     },
     {
-     "linea": 324,
-     "antes": 2.875,
-     "nueva": 3.15,
-     "subida": 0.0957
+     "linea": 325,
+     "antes": 3.0,
+     "nueva": 3.3,
+     "subida": 0.1
     },
     {
-     "linea": 329,
+     "linea": 330,
      "antes": 2.25,
      "nueva": 2.5,
      "subida": 0.1111
     },
     {
-     "linea": 336,
-     "antes": 3.55,
-     "nueva": 3.8,
-     "subida": 0.0704
+     "linea": 337,
+     "antes": 3.65,
+     "nueva": 3.95,
+     "subida": 0.0822
     },
     {
-     "linea": 343,
+     "linea": 344,
      "antes": 7.5,
      "nueva": 8.25,
      "subida": 0.1
     },
     {
-     "linea": 351,
+     "linea": 352,
      "antes": 4.75,
      "nueva": 5.25,
      "subida": 0.1053
@@ -1256,6 +1299,7 @@
     "Snooker",
     "Tenis",
     "Tenis de Mesa",
+    "Voleibol",
     "INFORMACIÓN",
     "Ayuda",
     "Reglas",
@@ -1266,7 +1310,7 @@
     "Al-Nassr Riyadh",
     "v",
     "Al Hilal SFC",
-    "Mañana, 17:30",
+    "Hoy, 17:30",
     "Al-Nassr Riyadh y Más de 2.5",
     "Ganador y Goles Totales",
     "Antes",
@@ -1275,8 +1319,8 @@
     "Cristiano Ronaldo",
     "Marcará 2 o Más Goles",
     "Antes",
-    "7.75",
-    "8.50",
+    "7.25",
+    "8.00",
     "Si",
     "Al Hilal SFC Ganará dejando su Portería a Cero",
     "Antes",
@@ -1306,12 +1350,12 @@
     "Leeds United",
     "v",
     "Everton FC",
-    "Mañana, 21:00",
+    "Hoy, 21:00",
     "Everton FC o Empate y Si",
     "Doble Oportunidad y Ambos Marcan",
     "Antes",
-    "3.30",
-    "3.50",
+    "3.40",
+    "3.60",
     "Lukas Nmecha",
     "Goleador Cualquier Momento",
     "Antes",
@@ -1320,15 +1364,15 @@
     "1 - 0",
     "1ª Mitad - Marcador Exacto",
     "Antes",
-    "3.50",
-    "3.70",
+    "3.40",
+    "3.60",
     "Leeds United - Ganador (1X2)",
     "Dominic Calvert-Lewin - Goleador Cualquier Momento",
     "Lukas Nmecha - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "5.50",
-    "6.25",
+    "5.75",
+    "6.50",
     "Leeds United - 1ª Mitad - Ganador",
     "+de 4.5 - 1ª Mitad - Corners - Más/Menos",
     "Noah Okafor - Goleador Cualquier Momento",
@@ -1341,12 +1385,12 @@
     "+de 3.5 - Everton FC Corners - Más/Menos",
     "Cuota Mejorada",
     "Antes",
-    "6.00",
-    "6.75",
+    "6.25",
+    "7.00",
     "Brighton",
     "v",
     "Man. United",
-    "2 ene, 13:30",
+    "Mañana, 13:30",
     "X / X",
     "Mitad/Final del partido",
     "Antes",
@@ -1386,7 +1430,7 @@
     "Rayo V.",
     "v",
     "At. Madrid",
-    "2 ene, 14:00",
+    "Mañana, 14:00",
     "Rayo V. o Empate y Si",
     "Doble Oportunidad y Ambos Marcan",
     "Antes",
@@ -1428,7 +1472,7 @@
     "Levante",
     "v",
     "Valencia",
-    "2 ene, 16:15",
+    "Mañana, 16:15",
     "Levante y +de 2.5",
     "Ganador y Goles Totales",
     "Antes",
@@ -1456,8 +1500,8 @@
     "+de 7.5 - Corners - Más/Menos",
     "Cuota Mejorada",
     "Antes",
-    "3.80",
-    "4.00",
+    "3.85",
+    "4.10",
     "Si - Ambos Marcan",
     "+de 7.5 - Corners - Más/Menos",
     "Mathew Ryan - (2 o +) Paradas Totales",
@@ -1469,7 +1513,7 @@
     "R. Sociedad",
     "v",
     "Osasuna",
-    "2 ene, 18:30",
+    "Mañana, 18:30",
     "0 - 1",
     "1ª Mitad - Marcador Exacto",
     "Antes",
@@ -1490,26 +1534,26 @@
     "Luka Sucic - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "4.00",
-    "4.33",
+    "3.95",
+    "4.20",
     "2 o X - Doble Oportunidad",
     "Ante Budimir - (1 o +) Tiros a Puerta Totales",
     "Raul Garcia - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "3.80",
-    "4.00",
+    "3.85",
+    "4.10",
     "R. Sociedad - Ganador (1X2)",
     "R. Sociedad - Dejará su portería a cero",
     "Alex Remiro - (3 o +) Paradas Totales",
     "Cuota Mejorada",
     "Antes",
-    "5.75",
-    "6.25",
+    "6.00",
+    "6.50",
     "Espanyol",
     "v",
     "Barcelona",
-    "2 ene, 21:00",
+    "Mañana, 21:00",
     "Espanyol / Empate y Más de 1.5",
     "Doble Oportunidad y Goles Totales",
     "Antes",
@@ -1523,13 +1567,13 @@
     "Roberto Fernandez",
     "Goleador Cualquier Momento",
     "Antes",
-    "3.25",
-    "3.50",
+    "3.30",
+    "3.55",
     "Raphinha",
     "Marcará 2 o Más Goles",
     "Antes",
-    "2.875",
-    "3.15",
+    "3.00",
+    "3.30",
     "Fermin Lopez",
     "Tiros a Puerta (Tiros a Puerta 2)",
     "Antes",
@@ -1540,8 +1584,8 @@
     "Fermin Lopez - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "3.55",
-    "3.80",
+    "3.65",
+    "3.95",
     "1 o X - Doble Oportunidad",
     "Roberto Fernandez - (1 o +) Tiros a Puerta Totales",
     "A. Fortuño - (3 o +) Paradas Totales",
