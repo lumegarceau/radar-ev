@@ -15,6 +15,30 @@ var ER={sub:"sel",data:null,cargando:false,f:{mk:"",casa:"",solo:"act",ord:"gap"
   document.head.appendChild(s);
   var MK={corners:"córners",cards:"tarjetas",fouls:"faltas",shots:"remates",sot:"remates a puerta",goals:"goles",goals1:"goles 1ª parte",corners1:"córners 1ª parte",cards1:"tarjetas 1ª parte",offsides:"fueras de juego",drawn:"faltas recibidas",saves:"paradas",tk:"entradas"};
   
+  // ---- EV de los errores con la misma cuenta que el Radar (app49.js: baseEV) ----
+  // Probabilidad: la que guardó el detector. Los errores de antes del 18/12 no la tienen: se calcula con la misma regla
+  // (rcommon.calibrar) a partir de sus aciertos L10/L20 y las cuotas de todas las casas que quedaron guardadas.
+  // Si tampoco se guardaron esas cuotas (antes del 11/12), no se inventa: queda sin EV. Nada de lo guardado se cambia.
+  function lgE(p){p=Math.min(0.98,Math.max(0.02,p));return Math.log(p/(1-p))}
+  function probE(r){
+    if(r.prob!=null)return r.prob;
+    if(r._pe!==undefined)return r._pe;
+    var p=null,a=tasaR(r,"10"),b=tasaR(r,"20"),q=((r.ultima||{}).cuotas||[]).map(function(x){return Number(x.c)}).filter(function(c){return c>1}).sort(function(x,y){return x-y}),n=q.length;
+    if(a!=null&&b!=null&&n){
+      var m=n%2?q[(n-1)/2]:(q[n/2-1]+q[n/2])/2;
+      p=1/(1+Math.exp(-(-0.24+0.33*lgE((a+b)/2)+0.52*lgE(1/m))));
+    }
+    return r._pe=p;
+  }
+  // c = cuota con la que se calcula. Devuelve fracción o null
+  window.evErr=function(r,c){
+    if(r.deSH)return r.auto&&r.auto.ev!=null?r.auto.ev:null;
+    var p=probE(r);
+    if(p==null||!(c>1))return null;
+    var b=window.baseEV?window.baseEV(r,p):{p:p,aj:0};
+    return b.p*c-1-b.aj;
+  };
+  function evU(r){return window.evErr(r,(r.ultima||{}).c)}   // con la mejor cuota de ahora, como en las tarjetas del Radar
   function f2(x){return Number(x).toFixed(2).replace(".",",")}
   function T(s){var d=Date.parse(s);return isNaN(d)?null:d}
   function hace(ms){
@@ -61,7 +85,7 @@ var ER={sub:"sel",data:null,cargando:false,f:{mk:"",casa:"",solo:"act",ord:"gap"
       if(c.ok[r._k])return '<span class="erp">Publicado'+hh(c.ok[r._k])+'</span>';
       if(c.no[r._k])return '<span class="erp no">Descartado'+hh(c.no[r._k])+'</span>';
       var a=r.auto;if(!a)return '';
-      var ev=a.ev!=null?' · EV '+(a.ev>=0?'+':'')+Math.round(a.ev*100)+'%':'';
+      var e=evU(r),ev=e!=null?' · EV '+(e>=0?'+':'')+(Math.round(e*1000)/10).toFixed(1).replace('.',',')+'%':'';
       return a.ok?'<span class="erp">Automático: publicado'+ev+'</span>':'<span class="erp no">Automático: descartado ('+esc(a.m||'')+ev+')</span>';
     }
     if(modo==="todos")return '<div class="erb">'+etq()+b('✓ Es error','ok','y')+b('✗ Descartar','no','n')+'</div>';
@@ -106,7 +130,7 @@ var ER={sub:"sel",data:null,cargando:false,f:{mk:"",casa:"",solo:"act",ord:"gap"
       if(f.pct){var t=tasaR(r,f.vent);if(t==null||t*100<Number(f.pct)-0.001)return false}
       return true;
     }).sort(function(a,b){
-      if(f.ord==="ev"){var ea=a.auto&&a.auto.ev!=null?a.auto.ev:-1e9,eb=b.auto&&b.auto.ev!=null?b.auto.ev:-1e9;return eb-ea}
+      if(f.ord==="ev"){var ea=evU(a),eb=evU(b);return (eb==null?-1e9:eb)-(ea==null?-1e9:ea)}
       if(f.ord==="rec"||f.ord==="ant"){var d=(T(b.primera.t)||0)-(T(a.primera.t)||0);return f.ord==="rec"?d:-d}
       var ga=a.ultima.c>3?1:0,gb=b.ultima.c>3?1:0;return ga!==gb?ga-gb:b.ultima.gap-a.ultima.gap});
   }
@@ -233,7 +257,7 @@ var ER={sub:"sel",data:null,cargando:false,f:{mk:"",casa:"",solo:"act",ord:"gap"
       return (ER.fp==="todo"||(ER.fp==="fut"?T(r.inicio)>now:(r.activo&&T(r.inicio)>now)))&&pasa(ER.p,r.ultima.casas||[],r.ultima.c,null,r.ultima.gap);
     });
     if(ER.p.ord==="pub")l.sort(function(a,b){return pubTs(b)-pubTs(a)});
-    else ordenar(l,ER.p.ord,function(r){return r.ultima.c},function(r){return r.auto&&r.auto.ev!=null?r.auto.ev:null},function(r){return T(r.inicio)},function(r){return r.ultima.gap});
+    else ordenar(l,ER.p.ord,function(r){return r.ultima.c},evU,function(r){return T(r.inicio)},function(r){return r.ultima.gap});
     h+='<div class="upd">'+l.length+' resultado'+(l.length===1?'':'s')+'</div>';
     return h+(l.length?l.slice(0,80).map(function(r){return card(r,"pub")}).join(""):'<div class="empty">Ahora mismo no hay ninguno publicado.</div>');
   }

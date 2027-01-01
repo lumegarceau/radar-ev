@@ -8,6 +8,7 @@ var RM={ev:0,tipo:""};
   }
   function calc(L,base){var s=R.base;R.base=base;var A=acc();try{L.forEach(function(r){suma(A,r)})}finally{R.base=s}return A}
   function med(a){if(!a.length)return null;a=a.slice().sort(function(x,y){return x-y});var m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2}
+  function evR(r){return window.evErr(r,cuo(r))}   // mismo EV que en el Radar, con la cuota elegida
   function f2(x){return Number(x).toFixed(2).replace(".",",")}
   function sg(x){return (x>=0?"+":"")+Math.round(x*100)+"%"}
   window.rmE=function(v){RM.ev=Number(v);draw()};
@@ -26,14 +27,14 @@ var RM={ev:0,tipo:""};
       if(r.mercado!=="shots")return false;
       if(!(window.efPub&&efPub(r)&&pubTs(r)>=window.DESDE_MANUAL&&enPer(fmd(r))&&cuo(r)>0))return false;
       if(RM.tipo&&r.tipo!==RM.tipo)return false;
-      if(RM.ev&&!((r.auto||{}).ev>=RM.ev/100))return false;
+      if(RM.ev){var e0=evR(r);if(e0==null||e0<RM.ev/100)return false}
       return true;
     });
     if(!L.length)return h+'<div class="empty">Ningún error de remates con estos filtros.</div>';
     var A=calc(L,R.base),res=A.g+A.p;
     h+='<div class="sum"><div><span>Acierto</span><b>'+pct(A.g,res)+'</b></div><div><span>Beneficio</span>'+bn(A.b)+'</div><div><span>ROI</span><b>'+(res?Math.round(A.b*100/res)+"%":"-")+'</b></div></div>';
     h+='<div class="upd">'+L.length+' errores · '+A.g+' ganados · '+A.p+' perdidos · '+A.n+' nulos · '+(A.pen+A.rev)+' pendientes. Se resuelven unas 3 horas después del partido.</div>';
-    h+=evDiez(L,function(r){return (r.auto||{}).ev});
+    h+=evDiez(L,evR);
     // yield segun la cuota que hubieras cogido
     var Lc=L.filter(function(r){return r.cierre&&r.cierre.c});
     h+='<h3 class="h3r">¿Y si hubieras cogido otra cuota?</h3><div class="upd">Mismas apuestas con la cuota máxima, la primera que vio el radar, la última antes de corregirse y la última que se vio antes del partido (solo las que tienen dato de cierre).</div>';
@@ -59,7 +60,7 @@ var RM={ev:0,tipo:""};
     // tramos
     function grupos(fn,orden){var G={};L.forEach(function(r){var k=fn(r);if(k==null)return;suma(G[k]=G[k]||acc(),r)});return orden.filter(function(k){return G[k]}).map(function(k){return fila(k,G[k])})}
     var NE=["EV 10 % a 25 %","EV 25 % a 50 %","EV más de 50 %","EV menos de 10 %"];
-    h+='<h3 class="h3r">Por EV</h3>'+tabla(CAB,grupos(function(r){var e=(r.auto||{}).ev;if(e==null)return null;return e>=.5?NE[2]:e>=.25?NE[1]:e>=.10?NE[0]:NE[3]},NE));
+    h+='<h3 class="h3r">Por EV</h3>'+tabla(CAB,grupos(function(r){var e=evR(r);if(e==null)return null;return e>=.5?NE[2]:e>=.25?NE[1]:e>=.10?NE[0]:NE[3]},NE));
     var NC=["hasta 2,00","2,00 a 3,00","3,00 a 5,00","más de 5,00"];
     h+='<h3 class="h3r">Por tramo de cuota</h3>'+tabla(CAB,grupos(function(r){var c=cuo(r);return c<=2?NC[0]:c<=3?NC[1]:c<=5?NC[2]:NC[3]},NC));
     var casas={};L.forEach(function(r){var s=r[R.base]||r.primera||{};var k=(s.casas&&s.casas[0])||"—";(casas[k]=casas[k]||acc());suma(casas[k],r)});
@@ -68,7 +69,7 @@ var RM={ev:0,tipo:""};
     var ic={ganada:"✓ ganada",perdida:"✗ perdida",nula:"nula",pendiente:"pendiente",revisar:"a revisar"};
     var D=L.slice().sort(function(a,b){return String(b.primera.t).localeCompare(String(a.primera.t))}).slice(0,30);
     h+='<h3 class="h3r">Últimos errores de remates</h3>'+tabla(["Día","Suceso","Cuota","Cierre","EV","Resultado"],D.map(function(r){
-      var ci=r.cierre&&r.cierre.c?f2(r.cierre.c):"-",ev=(r.auto||{}).ev;
+      var ci=r.cierre&&r.cierre.c?f2(r.cierre.c):"-",ev=evR(r);
       return [String(r.inicio).slice(8,10)+"/"+String(r.inicio).slice(5,7),esc(r.suceso),f2(cuo(r)),ci,ev==null?"-":sg(ev),ic[r.estado]||r.estado];
     }));
     h+='<p class="upd">Ojo: con pocos datos no se pueden sacar conclusiones, y un error de cuota no garantiza ganar dinero: las casas pueden limitar la apuesta, anularla o corregir la cuota.</p>';

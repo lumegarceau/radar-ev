@@ -81,6 +81,7 @@ def _suficiente(h):
         return False
 
 
+EV_AJUSTE = 0.08    # los puntos que resta el Radar al EV (app49.js y alertas.py): si cambian alli, cambiarlos tambien aqui
 AUTO_EV_MIN = 0.0   # solo se publican los de EV positivo; si la cuota paga menos de lo que ocurre (EV < 0) se descarta
 
 
@@ -106,7 +107,7 @@ def _tasas(h):
 
 def _prob_radar(r, ctx, snap):
     """Guarda en el registro la probabilidad del radar: la del modelo calibrada con las cuotas de ahora
-    (rcommon.calibrar), igual que en la lista. Con ella el EV de Errores = prob * cuota - 1, como en el radar."""
+    (rcommon.calibrar), igual que en la lista. Con ella el EV de Errores = prob * cuota - 1 - EV_AJUSTE, como en el radar."""
     pm = ctx.get("pm")
     try:
         from rcommon import calibrar
@@ -140,7 +141,7 @@ def _decidir(r, snap, t):
     p = (t10 + t20) / 2
     if r.get("prob") is not None:   # misma probabilidad (y mismo EV) que la lista del radar
         p = r["prob"]
-    ev = p * snap["c"] - 1
+    ev = p * snap["c"] - 1 - EV_AJUSTE
     out.update({"p": round(p, 3), "ev": round(ev, 3)})
     if ev < AUTO_EV_MIN:
         out.update({"ok": False, "m": "sin valor: paga menos de lo que ocurre"})
@@ -232,7 +233,7 @@ def guardar(tipos):
             if (a and r.get("prob") is not None and a.get("c") and r.get("estado") == "pendiente"
                     and datetime.fromisoformat(r["inicio"]) > _ah):
                 a["p"] = round(r["prob"], 3)
-                a["ev"] = round(r["prob"] * a["c"] - 1, 3)
+                a["ev"] = round(r["prob"] * a["c"] - 1 - EV_AJUSTE, 3)
     except Exception as e:
         print("detector: EV radar fallo", repr(e)[:80])
     # Criterio nuevo (EV >= 0): se reevaluan los ya publicados de partidos sin empezar.

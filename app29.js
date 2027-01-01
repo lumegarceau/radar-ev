@@ -47,7 +47,7 @@ var ES={sec:"sel",casa:""};
   };
   // o: {tit, base: lista ya filtrada (radar) o nada (usa ER.data), ev(r), txtEv, extra(L)}
   window.errStats=function(o){
-    var evDe=o.ev||function(r){return (r.auto||{}).ev};
+    var evDe=o.ev||function(r){return window.evErr(r,cuo(r))};
     var h='<h2>'+esc(o.tit)+'</h2>';
     h+=chips(PERS,R.per,"rP");
     h+='<div class="upd">Cuota usada en el balance</div>'+chips(BASES,R.base,"rB");
@@ -67,7 +67,7 @@ var ES={sec:"sel",casa:""};
     h+='<div class="rs-i"><label>EV mín. (%)<input type="text" inputmode="decimal" placeholder="—" value="'+esc(ES.emin||"")+'" onchange="esN(\'emin\',this.value)"></label><label>EV máx. (%)<input type="text" inputmode="decimal" placeholder="—" value="'+esc(ES.emax||"")+'" onchange="esN(\'emax\',this.value)"></label></div>';
     if(emin!=null||emax!=null){
       L=L.filter(function(r){var e=evDe(r);if(e==null)return false;e=e*100;return (emin==null||e>=emin)&&(emax==null||e<=emax)});
-      h+='<div class="upd">Filtrado por EV'+(emin!=null?' desde '+String(emin).replace(".",",")+' %':'')+(emax!=null?' hasta '+String(emax).replace(".",",")+' %':'')+'. '+(o.txtEv||'El EV es el que calculó el radar al detectar el error.')+'</div>';
+      h+='<div class="upd">Filtrado por EV'+(emin!=null?' desde '+String(emin).replace(".",",")+' %':'')+(emax!=null?' hasta '+String(emax).replace(".",",")+' %':'')+'. '+(o.txtEv||'El EV se calcula igual que en el Radar, con la cuota elegida.')+'</div>';
     }
     var A=acc();L.forEach(function(r){suma(A,r)});
     var res=A.g+A.p;
