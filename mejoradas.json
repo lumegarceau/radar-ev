@@ -1,5 +1,5 @@
 {
- "ts": 1798814677.5714078,
+ "ts": 1798817080.161831,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -8,9 +8,9 @@
    "cuotas": [
     {
      "linea": 72,
-     "antes": 2.85,
-     "nueva": 3.1,
-     "subida": 0.0877
+     "antes": 2.75,
+     "nueva": 2.95,
+     "subida": 0.0727
     },
     {
      "linea": 77,
@@ -74,9 +74,9 @@
     },
     {
      "linea": 165,
-     "antes": 2.25,
-     "nueva": 2.4,
-     "subida": 0.0667
+     "antes": 2.2,
+     "nueva": 2.375,
+     "subida": 0.0795
     },
     {
      "linea": 170,
@@ -104,15 +104,15 @@
     },
     {
      "linea": 205,
-     "antes": 2.05,
-     "nueva": 2.25,
-     "subida": 0.0976
+     "antes": 2.0,
+     "nueva": 2.2,
+     "subida": 0.1
     },
     {
      "linea": 214,
-     "antes": 2.95,
-     "nueva": 3.3,
-     "subida": 0.1186
+     "antes": 2.9,
+     "nueva": 3.25,
+     "subida": 0.1207
     },
     {
      "linea": 219,
@@ -266,27 +266,27 @@
     },
     {
      "linea": 388,
-     "antes": 1.93,
-     "nueva": 2.15,
-     "subida": 0.114
+     "antes": 1.85,
+     "nueva": 2.0,
+     "subida": 0.0811
     },
     {
      "linea": 397,
-     "antes": 2.46,
+     "antes": 2.45,
      "nueva": 2.65,
-     "subida": 0.0772
+     "subida": 0.0816
     },
     {
-     "linea": 406,
-     "antes": 1.9,
-     "nueva": 2.1,
-     "subida": 0.1053
+     "linea": 402,
+     "antes": 1.95,
+     "nueva": 2.25,
+     "subida": 0.1538
     },
     {
      "linea": 411,
-     "antes": 1.93,
-     "nueva": 2.15,
-     "subida": 0.114
+     "antes": 1.87,
+     "nueva": 2.05,
+     "subida": 0.0963
     },
     {
      "linea": 420,
@@ -296,9 +296,9 @@
     },
     {
      "linea": 425,
-     "antes": 2.52,
-     "nueva": 2.7,
-     "subida": 0.0714
+     "antes": 2.56,
+     "nueva": 2.75,
+     "subida": 0.0742
     }
    ],
    "texto": [
@@ -375,8 +375,8 @@
     "Al Hilal / Si",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.85",
-    "3.10",
+    "2.75",
+    "2.95",
     "Cristiano Ronaldo",
     "Marca En Cualquier Momento",
     "Antes",
@@ -386,8 +386,8 @@
     "Al Nassr Riyadh - Resultado final",
     "Cuota Top",
     "Era",
-    "4.33",
-    "5.25",
+    "4.50",
+    "5.75",
     "Leeds United",
     "v",
     "Everton",
@@ -468,8 +468,8 @@
     "Liverpool / No",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.25",
-    "2.40",
+    "2.20",
+    "2.375",
     "Victor Munoz",
     "Marca en cualquier momento",
     "Antes",
@@ -486,7 +486,7 @@
     "Cuota Top",
     "Era",
     "2.40",
-    "2.70",
+    "2.75",
     "Levante",
     "v",
     "Valencia",
@@ -508,8 +508,8 @@
     "Roma / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.05",
-    "2.25",
+    "2.00",
+    "2.20",
     "Real Sociedad",
     "v",
     "Osasuna",
@@ -517,8 +517,8 @@
     "Real Sociedad / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.95",
-    "3.30",
+    "2.90",
+    "3.25",
     "Gonçalo Guedes",
     "Marca en cualquier momento",
     "Antes",
@@ -691,8 +691,8 @@
     "Más de 11.5",
     "Victor Wembanyama Total Rebotes 11.5",
     "Antes",
-    "1.93",
-    "2.15",
+    "1.85",
+    "2.00",
     "Philadelphia 76ers",
     "@",
     "Milwaukee Bucks",
@@ -700,8 +700,13 @@
     "Sí",
     "Joel Embiid Double-Double",
     "Antes",
-    "2.46",
+    "2.45",
     "2.65",
+    "Más de 23.5",
+    "LeBron James Total Puntos y Rebotes 23.5",
+    "Antes",
+    "1.95",
+    "2.25",
     "Dallas Mavericks",
     "@",
     "Houston Rockets",
@@ -709,13 +714,8 @@
     "Más de 29.5",
     "Alperen Sengun Total Puntos y Asistencias 29.5",
     "Antes",
-    "1.90",
-    "2.10",
-    "Más de 26.5",
-    "Kevin Durant Total Puntos y Rebotes 26.5",
-    "Antes",
-    "1.93",
-    "2.15",
+    "1.87",
+    "2.05",
     "Boston Celtics",
     "@",
     "Utah Jazz",
@@ -728,8 +728,8 @@
     "Sí",
     "Jayson Tatum Double-Double",
     "Antes",
-    "2.52",
-    "2.70",
+    "2.56",
+    "2.75",
     "Boleto de Apuesta (0)",
     "Mis apuestas (0)",
     "Su boleto de apuesta está vacío",
@@ -777,7 +777,7 @@
     "Contacto",
     "RTP Máquinas de Azar",
     "Accesibilidad",
-    "La ludopatía es un riesgo del juego",
+    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "© 2027 VERSUS — Todos los derechos reservados",
     "Utilizamos cookies propias y de terceros para garantizar el funcionamiento básico del sitio, medir la audiencia, mejorar la experiencia de usuario y mostrar publicidad personalizada, en función de tu consentimiento. Puedes aceptar todas las cookies, rechazarlas todas excepto las necesarias para el funcionamiento básico del sitio, o configurar y guardar tu selección por categorías en cualquier momento. Las cookies funcionales son siempre necesarias y no pueden desactivarse. Para más información consulta nuestra política de cookies.",
@@ -800,27 +800,27 @@
     },
     {
      "linea": 74,
-     "antes": 3.4,
-     "nueva": 3.7,
-     "subida": 0.0882
+     "antes": 3.6,
+     "nueva": 3.9,
+     "subida": 0.0833
     },
     {
      "linea": 79,
-     "antes": 4.2,
-     "nueva": 4.5,
-     "subida": 0.0714
+     "antes": 3.9,
+     "nueva": 4.0,
+     "subida": 0.0256
     },
     {
      "linea": 86,
-     "antes": 5.75,
-     "nueva": 6.25,
-     "subida": 0.087
+     "antes": 6.0,
+     "nueva": 6.5,
+     "subida": 0.0833
     },
     {
      "linea": 93,
      "antes": 5.0,
-     "nueva": 5.5,
-     "subida": 0.1
+     "nueva": 5.25,
+     "subida": 0.05
     },
     {
      "linea": 100,
@@ -878,9 +878,9 @@
     },
     {
      "linea": 160,
-     "antes": 3.35,
-     "nueva": 3.6,
-     "subida": 0.0746
+     "antes": 3.4,
+     "nueva": 3.65,
+     "subida": 0.0735
     },
     {
      "linea": 167,
@@ -974,9 +974,9 @@
     },
     {
      "linea": 268,
-     "antes": 3.65,
-     "nueva": 3.95,
-     "subida": 0.0822
+     "antes": 3.7,
+     "nueva": 4.0,
+     "subida": 0.0811
     },
     {
      "linea": 273,
@@ -1127,27 +1127,27 @@
     "Al Nassr Riyadh",
     "Equipo Marca Gol en Ambas Mitades",
     "Antes",
-    "3.40",
-    "3.70",
+    "3.60",
+    "3.90",
     "Al Hilal",
     "Victoria Sin Encajar Gol",
     "Antes",
-    "4.20",
-    "4.50",
+    "3.90",
+    "4.00",
     "Al Nassr Riyadh - Resultado Final",
     "Cristiano Ronaldo - Marca en Cualquier Momento",
     "Más de 9 - Corners Totales - 3 Opciones",
     "Cuota Mejorada",
     "Antes",
-    "5.75",
-    "6.25",
+    "6.00",
+    "6.50",
     "Al Hilal - Resultado Final",
     "Ollie Watkins - Marca en Cualquier Momento",
     "Más de 5.5 - Total Tarjetas",
     "Cuota Mejorada",
     "Antes",
     "5.00",
-    "5.50",
+    "5.25",
     "Más de 2.5 - Goles Totales - Más/Menos",
     "Más de 9 - Corners Totales - 3 Opciones",
     "Más de 5.5 - Total Tarjetas",
@@ -1213,8 +1213,8 @@
     "Sí",
     "1ª Mitad - Ambos Equipos Marcan",
     "Antes",
-    "3.35",
-    "3.60",
+    "3.40",
+    "3.65",
     "Brighton - Resultado Final",
     "Más de 3.5 - Goles Totales - Más/Menos",
     "Charalampos Kostoulas - Goleador en cualquier momento",
@@ -1321,8 +1321,8 @@
     "Sí",
     "1ª Mitad - Ambos Equipos Marcan",
     "Antes",
-    "3.65",
-    "3.95",
+    "3.70",
+    "4.00",
     "1 - 0",
     "1ª Mitad - Resultado Exacto",
     "Antes",
@@ -1448,9 +1448,9 @@
     },
     {
      "linea": 72,
-     "antes": 7.25,
-     "nueva": 8.0,
-     "subida": 0.1034
+     "antes": 7.5,
+     "nueva": 8.25,
+     "subida": 0.1
     },
     {
      "linea": 77,
@@ -1460,21 +1460,21 @@
     },
     {
      "linea": 84,
-     "antes": 8.5,
-     "nueva": 9.5,
-     "subida": 0.1176
+     "antes": 9.0,
+     "nueva": 10.0,
+     "subida": 0.1111
     },
     {
      "linea": 91,
-     "antes": 6.25,
-     "nueva": 7.25,
-     "subida": 0.16
+     "antes": 6.0,
+     "nueva": 7.0,
+     "subida": 0.1667
     },
     {
      "linea": 98,
-     "antes": 4.333,
-     "nueva": 4.75,
-     "subida": 0.0962
+     "antes": 4.2,
+     "nueva": 4.6,
+     "subida": 0.0952
     },
     {
      "linea": 107,
@@ -1484,9 +1484,9 @@
     },
     {
      "linea": 112,
-     "antes": 2.75,
-     "nueva": 3.0,
-     "subida": 0.0909
+     "antes": 2.65,
+     "nueva": 2.88,
+     "subida": 0.0868
     },
     {
      "linea": 117,
@@ -1496,9 +1496,9 @@
     },
     {
      "linea": 124,
-     "antes": 6.0,
-     "nueva": 6.75,
-     "subida": 0.125
+     "antes": 5.75,
+     "nueva": 6.5,
+     "subida": 0.1304
     },
     {
      "linea": 131,
@@ -1622,9 +1622,9 @@
     },
     {
      "linea": 270,
-     "antes": 6.0,
-     "nueva": 6.75,
-     "subida": 0.125
+     "antes": 5.75,
+     "nueva": 6.5,
+     "subida": 0.1304
     },
     {
      "linea": 275,
@@ -1640,9 +1640,9 @@
     },
     {
      "linea": 287,
-     "antes": 4.2,
-     "nueva": 4.6,
-     "subida": 0.0952
+     "antes": 4.0,
+     "nueva": 4.33,
+     "subida": 0.0825
     },
     {
      "linea": 294,
@@ -1779,8 +1779,8 @@
     "Cristiano Ronaldo",
     "Marcará 2 o Más Goles",
     "Antes",
-    "7.25",
-    "8.00",
+    "7.50",
+    "8.25",
     "Si",
     "Al Hilal SFC Ganará dejando su Portería a Cero",
     "Antes",
@@ -1791,22 +1791,22 @@
     "Cristiano Ronaldo - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "8.50",
-    "9.50",
+    "9.00",
+    "10.00",
     "Al Hilal SFC - Ganador (1X2)",
     "Ollie Watkins - Goleador Cualquier Momento",
     "Gabriel Martinelli - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "6.25",
-    "7.25",
+    "6.00",
+    "7.00",
     "Al Hilal SFC - Ganador (1X2)",
     "+de 3.5 - Goles Totales - Más/Menos",
     "Ollie Watkins - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "4.333",
-    "4.75",
+    "4.20",
+    "4.60",
     "Leeds United",
     "v",
     "Everton FC",
@@ -1819,8 +1819,8 @@
     "Lukas Nmecha",
     "Goleador Cualquier Momento",
     "Antes",
-    "2.75",
-    "3.00",
+    "2.65",
+    "2.88",
     "1 - 0",
     "1ª Mitad - Marcador Exacto",
     "Antes",
@@ -1831,8 +1831,8 @@
     "Lukas Nmecha - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "6.00",
-    "6.75",
+    "5.75",
+    "6.50",
     "Leeds United - 1ª Mitad - Ganador",
     "+de 4.5 - 1ª Mitad - Corners - Más/Menos",
     "Noah Okafor - Goleador Cualquier Momento",
@@ -1977,8 +1977,8 @@
     "0 - 1",
     "1ª Mitad - Marcador Exacto",
     "Antes",
-    "6.00",
-    "6.75",
+    "5.75",
+    "6.50",
     "Ante Budimir",
     "Remates a Puerta de Cabeza (Tiros a Puerta 1)",
     "Antes",
@@ -1994,8 +1994,8 @@
     "Luka Sucic - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "4.20",
-    "4.60",
+    "4.00",
+    "4.33",
     "2 o X - Doble Oportunidad",
     "Ante Budimir - (1 o +) Tiros a Puerta Totales",
     "Raul Garcia - (1 o +) Tiros a Puerta Totales",
