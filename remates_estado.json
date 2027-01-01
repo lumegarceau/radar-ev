@@ -1,18 +1,24 @@
 {
- "actualizado": "2027-01-01T02:40+00:00",
- "consultas": 87,
- "quedan_mes": 88209,
+ "actualizado": "2027-01-01T13:12+00:00",
+ "consultas": 129,
+ "quedan_mes": 88034,
  "limite_mes": 100000,
  "parada": "",
- "partidos_nuestros": 10918,
+ "partidos_nuestros": 10934,
  "estados": {
   "st": 1883,
-  "nf": 1739,
+  "nf": 1740,
   "nd": 374,
-  "ok": 6393,
-  "nc": 508
+  "ok": 6407,
+  "nc": 509
  },
- "jugadores_esta_vez": {},
+ "jugadores_esta_vez": {
+  "jug": 452,
+  "exactos": 450,
+  "corregidos": 94,
+  "sin_pareja": 9,
+  "distintos": 2
+ },
  "picks": {
   "perdida": 100,
   "ganada": 178,
@@ -47,15 +53,15 @@
    "st": 11,
    "nc": 3
   },
-  "Primeira Liga (Portugal)": {
-   "ok": 311,
-   "nc": 21,
-   "st": 24
-  },
   "La Liga (Spain)": {
-   "ok": 318,
+   "ok": 327,
    "st": 28,
    "nc": 7
+  },
+  "Primeira Liga (Portugal)": {
+   "ok": 315,
+   "nc": 21,
+   "st": 24
   },
   "Pro League (Saudi-Arabia)": {
    "ok": 239,
@@ -68,7 +74,7 @@
    "nc": 9
   },
   "A-League (Australia)": {
-   "ok": 221,
+   "ok": 222,
    "nc": 13,
    "st": 70
   },
@@ -200,7 +206,7 @@
    "ok": 31,
    "nd": 32,
    "nf": 16,
-   "nc": 6,
+   "nc": 7,
    "st": 1,
    "falta": 1
   },
@@ -305,7 +311,7 @@
    "nd": 14,
    "falta": 15,
    "ok": 4,
-   "nf": 4,
+   "nf": 5,
    "nc": 2
   },
   "3. Liga (Germany)": {
