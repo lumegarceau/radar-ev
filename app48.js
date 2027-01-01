@@ -54,7 +54,7 @@
     h+='<div class="or-t">'+E(x.equipo)+' · '+(mas?'Más':'Menos')+' de '+ln+' fueras de juego</div>';
     h+='<div class="or-s">'+E(x.local)+' – '+E(x.visitante)+' · '+(mas?x.n+' o más':(x.n-1)+' o menos')+'</div>';
     h+='<div class="or-g"><div><span>Probabilidad</span><b>'+pc(x.prob)+'%</b></div><div><span>Cuota justa</span><b>'+(x.justa?f2(x.justa):'—')+'</b></div><div><span>'+E(x.casa)+'</span><b>'+f2(x.cuota)+'</b></div><div><span>EV</span><b class="'+evc+'">'+(x.ev>=0?'+':'')+pc(x.ev)+'%</b></div></div>';
-    h+='<div class="or-m">'+E(x.equipo)+' hace '+f2(x.propio)+' por partido (últ. 10) · el rival concede '+f2(x.concede)+' · esperado '+f2(x.lam)+'</div>';
+    h+='<div class="or-m">'+E(x.equipo)+' hace '+f2(x.propio)+' por partido (últ. '+(x.ult||10)+') · el rival concede '+f2(x.concede)+' · esperado '+f2(x.lam)+'</div>';
     if(x.vp&&x.vr){
       var loc=x.lado==="local",riv=loc?x.visitante:x.local,fila=function(n,q,v,s){return '<tr><td><b>'+E(n)+'</b><small>'+q+'</small></td><td>'+vez(v[0])+'</td><td>'+vez(v[1])+'<small>'+s+'</small></td></tr>'};
       h+='<table class="or-v"><tr><th>Veces que se cumple '+(mas?'+':'−')+ln+'</th><th>Últ. 20</th><th>Últ. 10 casa/fuera</th></tr>'+
@@ -69,8 +69,8 @@
     carga();
     if(!O.d)return h+'<div class="empty">Cargando…</div>';
     var ahora=Date.now()/1000,L=(O.d.items||[]).filter(function(x){return x.ts>ahora});
-    h+='<p class="ra-nt">Fueras de juego de equipo en LaLiga, Premier, Ligue 1 y Serie A, con las cuotas de '+((O.d.casas||[]).length?E(O.d.casas.join(" y ")):'todas las casas que las ofrecen (Winamax, Codere, 1XBET y las de Kambi: Paf, LeoVegas, Speedybet...)')+'. La probabilidad sale de lo que hace el equipo y lo que concede el rival (últimos 10 partidos), corregida con unos 12.000 partidos reales. Es una prueba: todas las selecciones se guardan y, cuando se juegan, se anota si salieron, para medir el ROI.'+(O.d.updated_at?' Actualizado '+E(O.d.updated_at)+'.':'')+'</p>';
-    h+=balance(O.d.balance);
+    h+='<p class="ra-nt">Fueras de juego de equipo en LaLiga, Premier, Ligue 1 y Serie A, con las cuotas de '+((O.d.casas||[]).length?E(O.d.casas.join(" y ")):'todas las casas que las ofrecen (Winamax, Codere, 1XBET y las de Kambi: Paf, LeoVegas, Speedybet...)')+'. La probabilidad sale de lo que hace el equipo y lo que concede el rival (últimos '+(O.d.v===2?'20 partidos), dando más peso al rival, y se ha ajustado con miles de partidos reales':'10 partidos), corregida con unos 12.000 partidos reales')+'. Es una prueba: todas las selecciones se guardan y, cuando se juegan, se anota si salieron, para medir el ROI.'+(O.d.updated_at?' Actualizado '+E(O.d.updated_at)+'.':'')+'</p>';
+    if(O.d.v===2)h+=balance(O.d.balance);
     if(!L.length)return h+'<div class="empty">'+(O.d.vacio?'Todavía no hay datos. Aparecerán tras la próxima pasada del radar con la versión nueva.':'Ahora mismo no hay cuotas de fueras de juego de equipo en estas ligas.')+'</div>';
     var dias=[],ligas=[],casas=[];
     L.forEach(function(x){var d=dayStr(x.ts);x._d=d;if(dias.indexOf(d)<0)dias.push(d);if(ligas.indexOf(x.liga)<0)ligas.push(x.liga);if(casas.indexOf(x.casa)<0)casas.push(x.casa)});

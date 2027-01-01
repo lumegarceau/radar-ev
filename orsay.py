@@ -1,17 +1,39 @@
-# Orsay (pruebas): fueras de juego de EQUIPO en LaLiga, Premier y Ligue 1.
-# Lee orsay_cuotas.json (lo escribe radar.py), estima la probabilidad con la tabla de orsay_calib.json
-# (propio ult.10 x lo que concede el rival ult.10) y guarda orsay.json + orsay_registro.json (para medir el ROI).
-import json, os, time
+# Orsay (pruebas): fueras de juego de EQUIPO en LaLiga, Premier, Ligue 1 y Serie A.
+# Lee orsay_cuotas.json (lo escribe radar.py), estima la probabilidad y guarda orsay.json + orsay_registro.json (para medir el ROI).
+# Formula nueva (01/01/2027): ult. 20 partidos, el rival pesa mas que el equipo, media de cada liga y campo.
+# El balance cuenta solo lo leido con esta formula ("v": 2 en el registro).
+import json, math, os, time
 from datetime import datetime
 from zoneinfo import ZoneInfo
 import rmodelo
-from orsay_calib import prob
 
 MAD = ZoneInfo("Europe/Madrid")
 CASAS = [c.strip() for c in os.environ.get("ORSAY_CASAS", "").split(",") if c.strip()]
 MIN_PART = 8
 MAX_RESOLVER = int(os.environ.get("ORSAY_RESOLVER", "40"))
 GUARDAR_DIAS = 90
+
+# Coeficientes ajustados con 6.860 casos reales del historico (hasta el 31/12/2026)
+F_BASE, F_EQUIPO, F_RIVAL, F_LIGA, F_CASA = -0.0363, 0.4406, 0.974, -0.4018, 0.0765
+F_DISP = 0.0591                                            # dispersion de la binomial negativa
+MEDIA_LIGA = {39: 1.823, 140: 2.062, 135: 2.022, 61: 1.775}  # fueras de juego por equipo y partido
+F_PREVIOS = 8                                              # partidos "de media" que suavizan las rachas
+VERSION = 2
+
+
+def esperados(suma_eq, n_eq, suma_riv, n_riv, lid, local):
+    """Fueras de juego esperados con la formula nueva."""
+    av = MEDIA_LIGA.get(lid, 1.9)
+    a = (suma_eq + F_PREVIOS * av) / (n_eq + F_PREVIOS)
+    c = (suma_riv + F_PREVIOS * av) / (n_riv + F_PREVIOS)
+    return math.exp(F_BASE + F_EQUIPO * math.log(a) + F_RIVAL * math.log(c) + F_LIGA * math.log(av) + F_CASA * bool(local))
+
+
+def prob_mas(mu, n):
+    """Probabilidad de n o mas fueras de juego (binomial negativa), sin tope."""
+    r = 1 / F_DISP
+    p = r / (r + mu)
+    return 1 - sum(math.exp(math.lgamma(j + r) - math.lgamma(r) - math.lgamma(j + 1)) * p ** r * (1 - p) ** j for j in range(n))
 
 
 def cargar(f, vacio):
@@ -21,8 +43,8 @@ def cargar(f, vacio):
         return vacio
 
 
-def prom(h, campo):
-    v = [x[campo]["offsides"] for x in h[-10:] if "offsides" in x[campo]]
+def prom(h, campo, ult):
+    v = [x[campo]["offsides"] for x in h[-ult:] if "offsides" in x[campo]]
     return (sum(v) / len(v), len(v)) if v else (None, 0)
 
 
@@ -38,9 +60,8 @@ def veces(h, campo, n, side, local):
 def main(hist=None):
     hist = hist or rmodelo.historial
     cu = cargar("orsay_cuotas.json", None)
-    T = cargar("orsay_calib.json", None)
-    if not cu or not T:
-        print("orsay: sin orsay_cuotas.json u orsay_calib.json")
+    if not cu:
+        print("orsay: sin orsay_cuotas.json")
         return
     ahora = time.time()
     memo = {}
@@ -59,18 +80,18 @@ def main(hist=None):
         if m["ts"] < ahora:
             continue
         for tid, rival, lado in ((m["hid"], m["aid"], "local"), (m["aid"], m["hid"], "visitante")):
-            own, n1 = prom(H(tid), "pro")
-            conc, n2 = prom(H(rival), "contra")
+            own, n1 = prom(H(tid), "pro", 20)
+            conc, n2 = prom(H(rival), "contra", 20)
             if own is None or conc is None or n1 < MIN_PART or n2 < MIN_PART:
                 continue
-            lam = own * conc / T["av"]
+            lam = esperados(own * n1, n1, conc * n2, n2, m["lid"], lado == "local")
             nom = m["local"] if lado == "local" else m["visitante"]
             for k, q in m["c"].items():
                 t, n, side = k.split("|")
                 if int(t) != tid or not (1 <= int(n) <= 6):
                     continue
                 n = int(n)
-                po = prob(T, lam, n)
+                po = prob_mas(lam, n)
                 p = po if side == "over" else 1 - po
                 cs = {c: v for c, v in q.items() if not CASAS or c in CASAS}
                 if not cs:
@@ -83,7 +104,7 @@ def main(hist=None):
                     "tid": tid, "equipo": nom, "lado": lado, "n": n, "sentido": side,
                     "vp": veces(H(tid), "pro", n, side, lado == "local"),
                     "vr": veces(H(rival), "contra", n, side, lado != "local"),
-                    "propio": round(own, 2), "concede": round(conc, 2), "lam": round(lam, 2),
+                    "ult": 20, "propio": round(own, 2), "concede": round(conc, 2), "lam": round(lam, 2),
                     "prob": round(p, 4), "justa": round(1 / p, 2) if p > 0 else None,
                     "cuota": cuota, "casa": casa, "ev": round(p * cuota - 1, 4),
                     "cuotas": {c: v for c, v in sorted(q.items(), key=lambda kv: -kv[1])}})
@@ -95,6 +116,8 @@ def main(hist=None):
         if r is None:
             r = reg[k] = {"ts": it["ts"], "e": it["equipo"], "p": it["local"] + " - " + it["visitante"],
                           "liga": it["liga"], "tid": it["tid"], "n": it["n"], "s": it["sentido"], "ev0": it["ev"]}
+        if r.get("v") != VERSION:      # primera lectura con la formula nueva
+            r["v"], r["ev0"] = VERSION, it["ev"]
         r.update({"prob": it["prob"], "cuota": it["cuota"], "casa": it["casa"], "ev": it["ev"], "lam": it["lam"], "vis": int(ahora)})
     # resolver partidos terminados
     hechos = 0
@@ -118,18 +141,18 @@ def main(hist=None):
         r["res"] = "ok" if ((v >= r["n"]) == (r["s"] == "over")) else "ko"
     reg = {k: r for k, r in reg.items() if r["ts"] > ahora - GUARDAR_DIAS * 86400}
     json.dump(reg, open("orsay_registro.json", "w"), ensure_ascii=False, separators=(",", ":"))
-    # balance de lo resuelto
+    # balance de lo resuelto con la formula nueva
+    hechas = [r for r in reg.values() if r.get("res") in ("ok", "ko") and r.get("v") == VERSION]
     bal = {}
-    for nombre, f in (("todas", lambda r: True), ("ev>=0", lambda r: r["ev"] >= 0), ("ev>=10", lambda r: r["ev"] >= 0.10),
-                      ("ev>=20", lambda r: r["ev"] >= 0.20)):
-        rs = [r for r in reg.values() if r.get("res") in ("ok", "ko") and f(r)]
+    for nombre, minimo in (("todas", None), ("ev>=0", 0), ("ev>=10", 0.10), ("ev>=20", 0.20)):
+        rs = [r for r in hechas if minimo is None or r["ev"] >= minimo]
         gan = sum(r["cuota"] - 1 if r["res"] == "ok" else -1 for r in rs)
         bal[nombre] = {"n": len(rs), "aciertos": sum(r["res"] == "ok" for r in rs),
                        "roi": round(gan / len(rs), 4) if rs else None}
     items.sort(key=lambda i: (i["ts"], -i["ev"]))
-    json.dump({"updated_at": datetime.now(MAD).strftime("%d/%m %H:%M"), "casas": CASAS, "balance": bal, "items": items},
+    json.dump({"updated_at": datetime.now(MAD).strftime("%d/%m %H:%M"), "casas": CASAS, "v": VERSION, "balance": bal, "items": items},
               open("orsay.json", "w"), ensure_ascii=False, separators=(",", ":"))
-    print("orsay: %d selecciones, %d con EV>=10%%; registro %d (resueltas %d)" % (
+    print("orsay: %d selecciones, %d con EV>=10%%; registro %d (resueltas con la formula nueva %d)" % (
         len(items), sum(i["ev"] >= 0.10 for i in items), len(reg), bal["todas"]["n"]))
 
 
