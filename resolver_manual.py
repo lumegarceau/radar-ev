@@ -14,18 +14,7 @@ def _p(fid, equipos=None):
 
 
 LISTA = [
-    _p(1575585, {"Arouca": {"offsides": 0}, "GIL Vicente": {"offsides": 0}}),  # GIL Vicente - Arouca (0 y 0 fueras de juego)
-    _p(1563370, {"Wrexham": {"goals": 0, "offsides": 0}, "Blackburn": {"offsides": 0}}),  # Wrexham - Blackburn
-    _p(1557542, {"Hull City": {"goals": 0, "offsides": 0}, "Leeds": {"offsides": 0}}),  # Hull City - Leeds
-    _p(1563362, {"Sheffield Utd": {"goals": 2}}),  # Derby - Sheffield Utd
-    _p(1563363, {"Bolton": {"goals": 2}}),  # Middlesbrough - Bolton
-    _p(1563365, {"Norwich": {"goals": 1}}),  # Norwich - Charlton
-    _p(1563367, {"Swansea": {"goals": 2}}),  # Swansea - QPR
-    _p(1563368, {"Wolves": {"goals": 0}}),  # Watford - Wolves
-    _p(1563369, {"Preston": {"goals": 6}}),  # West Brom - Preston
-    _p(1557540, {"Manchester City": {"goals": 0}}),  # Everton - Manchester City
-    _p(1563366, {"Southampton": {"goals": 0}}),  # Southampton - West Ham
-    _p(1575581, {"Benfica": {"goals": 3}}),  # Benfica - Sporting CP
+    {"fixture": 1557538, "equipos": {}, "total": {}, "jugadores": {"yegor yarmolyuk": {"shots": 0}}},  # Coventry - Brentford
 ]
 MANUAL = LISTA[0]
 
