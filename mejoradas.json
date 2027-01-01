@@ -1,5 +1,5 @@
 {
- "ts": 1798809872.0886672,
+ "ts": 1798811075.2324204,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -50,15 +50,15 @@
     },
     {
      "linea": 137,
-     "antes": 2.625,
-     "nueva": 2.8,
-     "subida": 0.0667
+     "antes": 2.65,
+     "nueva": 2.85,
+     "subida": 0.0755
     },
     {
      "linea": 146,
-     "antes": 2.55,
-     "nueva": 2.7,
-     "subida": 0.0588
+     "antes": 2.6,
+     "nueva": 2.75,
+     "subida": 0.0577
     },
     {
      "linea": 151,
@@ -158,9 +158,9 @@
     },
     {
      "linea": 273,
-     "antes": 2.3,
-     "nueva": 2.5,
-     "subida": 0.087
+     "antes": 2.25,
+     "nueva": 2.45,
+     "subida": 0.0889
     },
     {
      "linea": 278,
@@ -302,7 +302,7 @@
     }
    ],
    "texto": [
-    "La probabilidad de ser un jugador que pierde dinero es del 75%",
+    "La ludopatía es un riesgo del juego",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "APUESTAS",
     "CASINO",
@@ -407,7 +407,7 @@
     "Cuota Top",
     "Era",
     "3.30",
-    "3.60",
+    "3.65",
     "Rayo Vallecano",
     "v",
     "Atlético Madrid",
@@ -440,8 +440,8 @@
     "Lazio Y Más de 2.5",
     "Resultado Final con Más/Menos Goles",
     "Antes",
-    "2.625",
-    "2.80",
+    "2.65",
+    "2.85",
     "Arsenal",
     "v",
     "Ipswich Town",
@@ -449,8 +449,8 @@
     "Arsenal / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.55",
-    "2.70",
+    "2.60",
+    "2.75",
     "Kai Havertz",
     "Tiros a puerta (Tiros a puerta 3)",
     "Antes",
@@ -576,8 +576,8 @@
     "Inter / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.30",
-    "2.50",
+    "2.25",
+    "2.45",
     "Lautaro Martinez",
     "Jugador Anota 2 o más goles",
     "Antes",
@@ -777,7 +777,7 @@
     "Contacto",
     "RTP Máquinas de Azar",
     "Accesibilidad",
-    "La probabilidad de ser un jugador que pierde dinero es del 75 %",
+    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "© 2027 VERSUS — Todos los derechos reservados",
     "Utilizamos cookies propias y de terceros para garantizar el funcionamiento básico del sitio, medir la audiencia, mejorar la experiencia de usuario y mostrar publicidad personalizada, en función de tu consentimiento. Puedes aceptar todas las cookies, rechazarlas todas excepto las necesarias para el funcionamiento básico del sitio, o configurar y guardar tu selección por categorías en cualquier momento. Las cookies funcionales son siempre necesarias y no pueden desactivarse. Para más información consulta nuestra política de cookies.",
@@ -962,9 +962,9 @@
     },
     {
      "linea": 254,
-     "antes": 3.6,
-     "nueva": 3.9,
-     "subida": 0.0833
+     "antes": 3.5,
+     "nueva": 3.8,
+     "subida": 0.0857
     },
     {
      "linea": 263,
@@ -974,9 +974,9 @@
     },
     {
      "linea": 268,
-     "antes": 3.75,
-     "nueva": 4.2,
-     "subida": 0.12
+     "antes": 3.65,
+     "nueva": 3.95,
+     "subida": 0.0822
     },
     {
      "linea": 273,
@@ -1307,8 +1307,8 @@
     "Stole Dimitrievski - (2 o +) Paradas Totales",
     "Cuota Mejorada",
     "Antes",
-    "3.60",
-    "3.90",
+    "3.50",
+    "3.80",
     "R. Sociedad",
     "v",
     "Osasuna",
@@ -1321,8 +1321,8 @@
     "Sí",
     "1ª Mitad - Ambos Equipos Marcan",
     "Antes",
-    "3.75",
-    "4.20",
+    "3.65",
+    "3.95",
     "1 - 0",
     "1ª Mitad - Resultado Exacto",
     "Antes",
@@ -1622,9 +1622,9 @@
     },
     {
      "linea": 270,
-     "antes": 5.75,
-     "nueva": 6.5,
-     "subida": 0.1304
+     "antes": 6.0,
+     "nueva": 6.75,
+     "subida": 0.125
     },
     {
      "linea": 275,
@@ -1977,8 +1977,8 @@
     "0 - 1",
     "1ª Mitad - Marcador Exacto",
     "Antes",
-    "5.75",
-    "6.50",
+    "6.00",
+    "6.75",
     "Ante Budimir",
     "Remates a Puerta de Cabeza (Tiros a Puerta 1)",
     "Antes",
