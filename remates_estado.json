@@ -1,21 +1,21 @@
 {
- "actualizado": "2027-01-01T13:12+00:00",
- "consultas": 129,
- "quedan_mes": 88034,
+ "actualizado": "2027-01-01T21:18+00:00",
+ "consultas": 101,
+ "quedan_mes": 87979,
  "limite_mes": 100000,
  "parada": "",
- "partidos_nuestros": 10934,
+ "partidos_nuestros": 10929,
  "estados": {
   "st": 1883,
   "nf": 1740,
   "nd": 374,
-  "ok": 6407,
-  "nc": 509
+  "ok": 6421,
+  "nc": 510
  },
  "jugadores_esta_vez": {
-  "jug": 452,
-  "exactos": 450,
-  "corregidos": 94,
+  "jug": 450,
+  "exactos": 448,
+  "corregidos": 88,
   "sin_pareja": 9,
   "distintos": 2
  },
@@ -27,9 +27,9 @@
  },
  "ligas": {
   "Championship (England)": {
-   "ok": 465,
-   "nc": 32,
-   "st": 12
+   "ok": 467,
+   "nc": 33,
+   "st": 10
   },
   "Major League Soccer (USA)": {
    "ok": 307,
@@ -38,7 +38,7 @@
    "nf": 5
   },
   "Premier League (England)": {
-   "ok": 393,
+   "ok": 392,
    "st": 5,
    "nc": 6
   },
@@ -64,9 +64,9 @@
    "st": 24
   },
   "Pro League (Saudi-Arabia)": {
-   "ok": 239,
+   "ok": 242,
    "nc": 14,
-   "st": 94
+   "st": 93
   },
   "Ligue 1 (France)": {
    "ok": 291,
@@ -74,9 +74,9 @@
    "nc": 9
   },
   "A-League (Australia)": {
-   "ok": 222,
+   "ok": 223,
    "nc": 13,
-   "st": 70
+   "st": 69
   },
   "Jupiler Pro League (Belgium)": {
    "ok": 265,
@@ -196,7 +196,7 @@
   "League One (England)": {
    "ok": 15,
    "nc": 4,
-   "st": 80
+   "st": 78
   },
   "Primera División RFEF - Group 2 (Spain)": {
    "nf": 95,
@@ -260,7 +260,7 @@
    "ok": 35,
    "nc": 4,
    "nf": 1,
-   "st": 10,
+   "st": 9,
    "nd": 2
   },
   "J1 League (Japan)": {
@@ -301,7 +301,7 @@
    "nf": 6
   },
   "League Two (England)": {
-   "st": 42
+   "st": 41
   },
   "CONMEBOL Libertadores (World)": {
    "ok": 18,
@@ -338,20 +338,6 @@
   }
  },
  "no_cuadran": [
-  [
-   "1563301",
-   "mt_899703027",
-   [
-    [
-     22,
-     22
-    ],
-    [
-     12,
-     13
-    ]
-   ]
-  ],
   [
    "1563302",
    "mt_022531384",
@@ -1035,6 +1021,20 @@
     [
      6,
      6
+    ]
+   ]
+  ],
+  [
+   "1563378",
+   "mt_022531033",
+   [
+    [
+     18,
+     18
+    ],
+    [
+     11,
+     10
     ]
    ]
   ],
