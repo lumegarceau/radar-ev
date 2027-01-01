@@ -1,5 +1,5 @@
 {
- "ts": 1798831474.7371976,
+ "ts": 1798832673.5053475,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -80,9 +80,9 @@
     },
     {
      "linea": 171,
-     "antes": 4.75,
-     "nueva": 6.0,
-     "subida": 0.2632
+     "antes": 5.0,
+     "nueva": 6.25,
+     "subida": 0.25
     },
     {
      "linea": 176,
@@ -254,15 +254,15 @@
     },
     {
      "linea": 368,
-     "antes": 1.93,
-     "nueva": 2.15,
-     "subida": 0.114
+     "antes": 1.9,
+     "nueva": 2.05,
+     "subida": 0.0789
     },
     {
      "linea": 377,
-     "antes": 2.48,
+     "antes": 2.46,
      "nueva": 2.65,
-     "subida": 0.0685
+     "subida": 0.0772
     },
     {
      "linea": 382,
@@ -272,21 +272,15 @@
     },
     {
      "linea": 391,
-     "antes": 1.93,
-     "nueva": 2.2,
-     "subida": 0.1399
+     "antes": 1.909,
+     "nueva": 2.1,
+     "subida": 0.1001
     },
     {
-     "linea": 396,
-     "antes": 1.87,
-     "nueva": 2.0,
-     "subida": 0.0695
-    },
-    {
-     "linea": 405,
-     "antes": 1.87,
-     "nueva": 2.0,
-     "subida": 0.0695
+     "linea": 400,
+     "antes": 1.9,
+     "nueva": 2.05,
+     "subida": 0.0789
     }
    ],
    "texto": [
@@ -462,8 +456,8 @@
     "Levante / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "4.75",
-    "6.00",
+    "5.00",
+    "6.25",
     "Umar Sadiq",
     "Marca en cualquier momento",
     "Antes",
@@ -659,8 +653,8 @@
     "Más de 11.5",
     "Victor Wembanyama Total Rebotes 11.5",
     "Antes",
-    "1.93",
-    "2.15",
+    "1.90",
+    "2.05",
     "Philadelphia 76ers",
     "@",
     "Milwaukee Bucks",
@@ -668,7 +662,7 @@
     "Sí",
     "Joel Embiid Double-Double",
     "Antes",
-    "2.48",
+    "2.46",
     "2.65",
     "Más de 23.5",
     "LeBron James Total Puntos y Rebotes 23.5",
@@ -679,16 +673,11 @@
     "@",
     "Houston Rockets",
     "Mañana, 2:30",
-    "Más de 29.5",
-    "Alperen Sengun Total Puntos y Asistencias 29.5",
-    "Antes",
-    "1.93",
-    "2.20",
     "Más de 26.5",
     "Kevin Durant Total Puntos y Rebotes 26.5",
     "Antes",
-    "1.87",
-    "2.00",
+    "1.909",
+    "2.10",
     "Boston Celtics",
     "@",
     "Utah Jazz",
@@ -696,8 +685,8 @@
     "Más de 3.5",
     "Paul George Triples anotados 3.5",
     "Antes",
-    "1.87",
-    "2.00",
+    "1.90",
+    "2.05",
     "Boleto de Apuesta (0)",
     "Mis apuestas (0)",
     "Su boleto de apuesta está vacío",
@@ -786,9 +775,9 @@
     },
     {
      "linea": 93,
-     "antes": 7.5,
+     "antes": 7.0,
      "nueva": 8.5,
-     "subida": 0.1333
+     "subida": 0.2143
     },
     {
      "linea": 101,
@@ -870,9 +859,9 @@
     },
     {
      "linea": 190,
-     "antes": 4.75,
-     "nueva": 5.25,
-     "subida": 0.1053
+     "antes": 5.0,
+     "nueva": 5.5,
+     "subida": 0.1
     },
     {
      "linea": 195,
@@ -1078,7 +1067,7 @@
     "Más de 8 - Corners Totales - 3 Opciones",
     "Cuota Mejorada",
     "Antes",
-    "7.50",
+    "7.00",
     "8.50",
     "Carlos Alcaraz - (1 o +) Tiros a Puerta Totales",
     "Thierno Barry - (1 o +) Tiros a Puerta Totales",
@@ -1175,8 +1164,8 @@
     "Levante / Sí",
     "Resultado/Ambos Equipos Marcan",
     "Antes",
-    "4.75",
-    "5.25",
+    "5.00",
+    "5.50",
     "Umar Sadiq",
     "Tiros a Puerta (Tiros a Puerta 2)",
     "Antes",
@@ -1352,9 +1341,9 @@
     },
     {
      "linea": 83,
-     "antes": 6.25,
-     "nueva": 7.0,
-     "subida": 0.12
+     "antes": 6.0,
+     "nueva": 6.75,
+     "subida": 0.125
     },
     {
      "linea": 90,
@@ -1646,8 +1635,8 @@
     "Lukas Nmecha - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "6.25",
-    "7.00",
+    "6.00",
+    "6.75",
     "Leeds United - 1ª Mitad - Ganador",
     "+de 4.5 - 1ª Mitad - Corners - Más/Menos",
     "Noah Okafor - Goleador Cualquier Momento",
