@@ -1,5 +1,5 @@
 {
- "ts": 1798886674.8602636,
+ "ts": 1798889068.8689191,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -32,9 +32,9 @@
     },
     {
      "linea": 106,
-     "antes": 2.875,
-     "nueva": 3.1,
-     "subida": 0.0783
+     "antes": 2.9,
+     "nueva": 3.2,
+     "subida": 0.1034
     },
     {
      "linea": 111,
@@ -68,9 +68,9 @@
     },
     {
      "linea": 151,
-     "antes": 5.25,
-     "nueva": 6.5,
-     "subida": 0.2381
+     "antes": 5.0,
+     "nueva": 6.25,
+     "subida": 0.25
     },
     {
      "linea": 156,
@@ -80,9 +80,9 @@
     },
     {
      "linea": 165,
-     "antes": 1.95,
-     "nueva": 2.15,
-     "subida": 0.1026
+     "antes": 2.0,
+     "nueva": 2.2,
+     "subida": 0.1
     },
     {
      "linea": 174,
@@ -116,9 +116,9 @@
     },
     {
      "linea": 207,
-     "antes": 1.833,
+     "antes": 1.8,
      "nueva": 2.3,
-     "subida": 0.2548
+     "subida": 0.2778
     },
     {
      "linea": 212,
@@ -212,9 +212,9 @@
     },
     {
      "linea": 314,
-     "antes": 4.2,
-     "nueva": 5.25,
-     "subida": 0.25
+     "antes": 4.333,
+     "nueva": 5.5,
+     "subida": 0.2693
     },
     {
      "linea": 319,
@@ -253,85 +253,109 @@
      "subida": 0.0563
     },
     {
-     "linea": 363,
-     "antes": 2.2,
-     "nueva": 2.4,
-     "subida": 0.0909
-    },
-    {
-     "linea": 372,
-     "antes": 2.2,
-     "nueva": 2.4,
-     "subida": 0.0909
-    },
-    {
-     "linea": 381,
-     "antes": 2.1,
-     "nueva": 2.35,
-     "subida": 0.119
-    },
-    {
-     "linea": 390,
-     "antes": 2.8,
-     "nueva": 3.0,
-     "subida": 0.0714
-    },
-    {
-     "linea": 399,
-     "antes": 2.15,
-     "nueva": 2.375,
-     "subida": 0.1047
-    },
-    {
-     "linea": 408,
-     "antes": 2.45,
-     "nueva": 2.65,
-     "subida": 0.0816
-    },
-    {
-     "linea": 417,
-     "antes": 2.15,
-     "nueva": 2.375,
-     "subida": 0.1047
-    },
-    {
-     "linea": 426,
-     "antes": 2.25,
-     "nueva": 2.45,
-     "subida": 0.0889
-    },
-    {
-     "linea": 435,
-     "antes": 2.5,
-     "nueva": 2.7,
-     "subida": 0.08
-    },
-    {
-     "linea": 444,
+     "linea": 362,
      "antes": 2.35,
      "nueva": 2.55,
      "subida": 0.0851
     },
     {
-     "linea": 453,
-     "antes": 4.75,
-     "nueva": 6.0,
-     "subida": 0.2632
+     "linea": 367,
+     "antes": 2.68,
+     "nueva": 2.85,
+     "subida": 0.0634
     },
     {
-     "linea": 462,
-     "antes": 2.95,
-     "nueva": 3.3,
-     "subida": 0.1186
+     "linea": 376,
+     "antes": 1.9,
+     "nueva": 2.0,
+     "subida": 0.0526
     },
     {
-     "linea": 471,
+     "linea": 381,
+     "antes": 3.55,
+     "nueva": 3.75,
+     "subida": 0.0563
+    },
+    {
+     "linea": 391,
+     "antes": 2.2,
+     "nueva": 2.4,
+     "subida": 0.0909
+    },
+    {
+     "linea": 400,
+     "antes": 2.2,
+     "nueva": 2.4,
+     "subida": 0.0909
+    },
+    {
+     "linea": 409,
+     "antes": 2.05,
+     "nueva": 2.3,
+     "subida": 0.122
+    },
+    {
+     "linea": 418,
+     "antes": 2.8,
+     "nueva": 3.0,
+     "subida": 0.0714
+    },
+    {
+     "linea": 427,
+     "antes": 2.15,
+     "nueva": 2.375,
+     "subida": 0.1047
+    },
+    {
+     "linea": 436,
+     "antes": 2.45,
+     "nueva": 2.65,
+     "subida": 0.0816
+    },
+    {
+     "linea": 445,
+     "antes": 2.15,
+     "nueva": 2.375,
+     "subida": 0.1047
+    },
+    {
+     "linea": 454,
      "antes": 2.25,
      "nueva": 2.45,
      "subida": 0.0889
     },
     {
-     "linea": 480,
+     "linea": 463,
+     "antes": 2.5,
+     "nueva": 2.7,
+     "subida": 0.08
+    },
+    {
+     "linea": 472,
+     "antes": 2.35,
+     "nueva": 2.55,
+     "subida": 0.0851
+    },
+    {
+     "linea": 481,
+     "antes": 4.75,
+     "nueva": 6.0,
+     "subida": 0.2632
+    },
+    {
+     "linea": 490,
+     "antes": 2.95,
+     "nueva": 3.3,
+     "subida": 0.1186
+    },
+    {
+     "linea": 499,
+     "antes": 2.25,
+     "nueva": 2.45,
+     "subida": 0.0889
+    },
+    {
+     "linea": 508,
      "antes": 2.05,
      "nueva": 2.3,
      "subida": 0.122
@@ -445,8 +469,8 @@
     "Arsenal / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.875",
-    "3.10",
+    "2.90",
+    "3.20",
     "Kai Havertz",
     "Tiros a puerta (Tiros a puerta 3)",
     "Antes",
@@ -490,8 +514,8 @@
     "Levante / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "5.25",
-    "6.50",
+    "5.00",
+    "6.25",
     "Umar Sadiq",
     "Marca en cualquier momento",
     "Antes",
@@ -504,8 +528,8 @@
     "Roma / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "1.95",
-    "2.15",
+    "2.00",
+    "2.20",
     "Real Sociedad",
     "v",
     "Osasuna",
@@ -546,7 +570,7 @@
     "Lamine Yamal",
     "Marca en cualquier momento",
     "Antes",
-    "1.833",
+    "1.80",
     "2.30",
     "Raphinha",
     "Jugador Anota 2 o más goles",
@@ -564,7 +588,7 @@
     "Cuota Top",
     "Era",
     "2.70",
-    "3.10",
+    "3.00",
     "Inter",
     "v",
     "Sassuolo",
@@ -653,8 +677,8 @@
     "Erling Braut Haaland",
     "Jugador Anota 2 o más goles",
     "Antes",
-    "4.20",
-    "5.25",
+    "4.333",
+    "5.50",
     "Iliman Ndiaye",
     "Tiros a puerta (Tiros a puerta 2)",
     "Antes",
@@ -694,6 +718,34 @@
     "Antes",
     "3.55",
     "3.75",
+    "Los Angeles Lakers",
+    "@",
+    "Chicago Bulls",
+    "Mañana, 2:00",
+    "Sí",
+    "Luka Doncic Double-Double",
+    "Antes",
+    "2.35",
+    "2.55",
+    "Chicago Bulls",
+    "1ª Mitad - Ganador",
+    "Antes",
+    "2.68",
+    "2.85",
+    "Utah Jazz",
+    "@",
+    "Oklahoma City Thunder",
+    "Mañana, 2:00",
+    "Más de 37.5",
+    "Shai Gilgeous-Alexander Total Puntos y Rebotes 37.5",
+    "Antes",
+    "1.90",
+    "2.00",
+    "Utah Jazz",
+    "1ª Mitad - Ganador",
+    "Antes",
+    "3.55",
+    "3.75",
     "FÚTBOL AMERICANO",
     "Kansas City Chiefs",
     "@",
@@ -720,8 +772,8 @@
     "Quinshon Judkins",
     "Anota Touchdown",
     "Antes",
-    "2.10",
-    "2.35",
+    "2.05",
+    "2.30",
     "Los Angeles Rams",
     "@",
     "Tampa Bay Buccaneers",
@@ -885,21 +937,21 @@
    "cuotas": [
     {
      "linea": 69,
-     "antes": 2.4,
-     "nueva": 2.625,
-     "subida": 0.0938
+     "antes": 2.35,
+     "nueva": 2.55,
+     "subida": 0.0851
     },
     {
      "linea": 74,
-     "antes": 3.25,
-     "nueva": 3.55,
-     "subida": 0.0923
+     "antes": 3.35,
+     "nueva": 3.65,
+     "subida": 0.0896
     },
     {
      "linea": 79,
-     "antes": 3.25,
-     "nueva": 3.5,
-     "subida": 0.0769
+     "antes": 3.3,
+     "nueva": 3.55,
+     "subida": 0.0758
     },
     {
      "linea": 86,
@@ -951,15 +1003,15 @@
     },
     {
      "linea": 140,
-     "antes": 4.75,
+     "antes": 5.0,
      "nueva": 5.25,
-     "subida": 0.1053
+     "subida": 0.05
     },
     {
      "linea": 149,
-     "antes": 5.25,
-     "nueva": 5.75,
-     "subida": 0.0952
+     "antes": 5.0,
+     "nueva": 5.5,
+     "subida": 0.1
     },
     {
      "linea": 154,
@@ -1023,15 +1075,15 @@
     },
     {
      "linea": 223,
-     "antes": 5.0,
-     "nueva": 5.5,
-     "subida": 0.1
+     "antes": 4.75,
+     "nueva": 5.25,
+     "subida": 0.1053
     },
     {
      "linea": 228,
-     "antes": 7.0,
-     "nueva": 8.0,
-     "subida": 0.1429
+     "antes": 7.5,
+     "nueva": 8.5,
+     "subida": 0.1333
     },
     {
      "linea": 233,
@@ -1058,46 +1110,106 @@
      "subida": 0.0704
     },
     {
-     "linea": 258,
-     "antes": 5.5,
-     "nueva": 6.0,
-     "subida": 0.0909
+     "linea": 257,
+     "antes": 6.0,
+     "nueva": 6.5,
+     "subida": 0.0833
     },
     {
-     "linea": 267,
+     "linea": 265,
+     "antes": 5.0,
+     "nueva": 5.5,
+     "subida": 0.1
+    },
+    {
+     "linea": 274,
      "antes": 4.2,
      "nueva": 4.75,
      "subida": 0.131
     },
     {
-     "linea": 272,
+     "linea": 279,
      "antes": 10.0,
      "nueva": 11.0,
      "subida": 0.1
     },
     {
-     "linea": 277,
+     "linea": 284,
      "antes": 5.0,
      "nueva": 5.25,
      "subida": 0.05
     },
     {
-     "linea": 286,
+     "linea": 293,
      "antes": 2.5,
      "nueva": 2.75,
      "subida": 0.1
     },
     {
-     "linea": 291,
+     "linea": 298,
      "antes": 2.6,
      "nueva": 2.8,
      "subida": 0.0769
     },
     {
-     "linea": 296,
+     "linea": 303,
      "antes": 6.0,
      "nueva": 6.5,
      "subida": 0.0833
+    },
+    {
+     "linea": 312,
+     "antes": 3.65,
+     "nueva": 3.95,
+     "subida": 0.0822
+    },
+    {
+     "linea": 317,
+     "antes": 2.625,
+     "nueva": 2.7,
+     "subida": 0.0286
+    },
+    {
+     "linea": 322,
+     "antes": 5.5,
+     "nueva": 6.0,
+     "subida": 0.0909
+    },
+    {
+     "linea": 331,
+     "antes": 3.5,
+     "nueva": 3.85,
+     "subida": 0.1
+    },
+    {
+     "linea": 336,
+     "antes": 3.0,
+     "nueva": 3.2,
+     "subida": 0.0667
+    },
+    {
+     "linea": 341,
+     "antes": 2.75,
+     "nueva": 2.85,
+     "subida": 0.0364
+    },
+    {
+     "linea": 350,
+     "antes": 8.5,
+     "nueva": 9.5,
+     "subida": 0.1176
+    },
+    {
+     "linea": 355,
+     "antes": 2.6,
+     "nueva": 2.7,
+     "subida": 0.0385
+    },
+    {
+     "linea": 360,
+     "antes": 2.45,
+     "nueva": 2.55,
+     "subida": 0.0408
     }
    ],
    "texto": [
@@ -1171,18 +1283,18 @@
     "Brighton y Más de 2.5",
     "Resultado Final y Goles Totales Más/Menos",
     "Antes",
-    "2.40",
-    "2.625",
+    "2.35",
+    "2.55",
     "Bruno Fernandes",
     "Goleador en cualquier momento",
     "Antes",
-    "3.25",
-    "3.55",
+    "3.35",
+    "3.65",
     "Sí",
     "1ª Mitad - Ambos Equipos Marcan",
     "Antes",
-    "3.25",
-    "3.50",
+    "3.30",
+    "3.55",
     "Brighton - Resultado Final",
     "Más de 3.5 - Goles Totales - Más/Menos",
     "Charalampos Kostoulas - Goleador en cualquier momento",
@@ -1242,7 +1354,7 @@
     "Más de 4.5 - Total Tarjetas",
     "Cuota Mejorada",
     "Antes",
-    "4.75",
+    "5.00",
     "5.25",
     "Levante",
     "v",
@@ -1251,8 +1363,8 @@
     "Levante / Sí",
     "Resultado/Ambos Equipos Marcan",
     "Antes",
-    "5.25",
-    "5.75",
+    "5.00",
+    "5.50",
     "Umar Sadiq",
     "Tiros a Puerta (Tiros a Puerta 2)",
     "Antes",
@@ -1325,13 +1437,13 @@
     "Espanyol / Empate y Más de 1.5",
     "Doble Oportunidad y Goles Totales Más/Menos",
     "Antes",
-    "5.00",
-    "5.50",
+    "4.75",
+    "5.25",
     "0 - 3",
     "Marcador Exacto",
     "Antes",
-    "7.00",
-    "8.00",
+    "7.50",
+    "8.50",
     "Roberto Fernandez",
     "Goleador en cualquier momento",
     "Antes",
@@ -1354,14 +1466,21 @@
     "Antes",
     "3.55",
     "3.80",
+    "Espanyol/Empate - Doble Oportunidad",
+    "A. Fortuño - (3 o +) Paradas Totales",
+    "Más de 8 - Corners Totales - 3 Opciones",
+    "Cuota Mejorada",
+    "Antes",
+    "6.00",
+    "6.50",
     "Roberto Fernandez - (1 o +) Tiros a Puerta Totales",
     "Raphinha - (1 o +) Tiros a Puerta Totales",
     "Javi Hernandez - (1 o +) Tiros a Puerta Totales",
     "Fermin Lopez - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
+    "5.00",
     "5.50",
-    "6.00",
     "Villarreal",
     "v",
     "Sevilla",
@@ -1400,6 +1519,63 @@
     "Antes",
     "6.00",
     "6.50",
+    "Málaga",
+    "v",
+    "Elche",
+    "Mañana, 18:30",
+    "Málaga y Más de 2.5",
+    "Resultado Final y Goles Totales Más/Menos",
+    "Antes",
+    "3.65",
+    "3.95",
+    "Carlos Ruiz Rubio - Chupete",
+    "Jugador Decisivo: (Goles + Asistencias = 1)",
+    "Antes",
+    "2.625",
+    "2.70",
+    "Abiel Osario",
+    "Jugador que Marca y Gana",
+    "Antes",
+    "5.50",
+    "6.00",
+    "Racing S.",
+    "v",
+    "Athletic",
+    "Mañana, 18:30",
+    "Racing S. / Empate y Más de 2.5",
+    "Doble Oportunidad y Goles Totales Más/Menos",
+    "Antes",
+    "3.50",
+    "3.85",
+    "Sergio Canales",
+    "Jugador Decisivo: (Goles + Asistencias = 1)",
+    "Antes",
+    "3.00",
+    "3.20",
+    "Nico Williams",
+    "Tiros a Puerta (Tiros a Puerta 2)",
+    "Antes",
+    "2.75",
+    "2.85",
+    "Celta",
+    "v",
+    "Deportivo",
+    "Mañana, 21:00",
+    "X/2",
+    "Descanso/Final del partido",
+    "Antes",
+    "8.50",
+    "9.50",
+    "Ferran Jutgla",
+    "Goleador en cualquier momento",
+    "Antes",
+    "2.60",
+    "2.70",
+    "Sí",
+    "Celta Sin Goles Encajados",
+    "Antes",
+    "2.45",
+    "2.55",
     "Volver al inicio",
     "Boleto (0)",
     "Mis Apuestas (0)",
@@ -1453,9 +1629,9 @@
     },
     {
      "linea": 79,
-     "antes": 2.95,
-     "nueva": 3.25,
-     "subida": 0.1017
+     "antes": 3.0,
+     "nueva": 3.3,
+     "subida": 0.1
     },
     {
      "linea": 86,
@@ -1471,9 +1647,9 @@
     },
     {
      "linea": 100,
-     "antes": 4.75,
-     "nueva": 5.25,
-     "subida": 0.1053
+     "antes": 5.0,
+     "nueva": 5.5,
+     "subida": 0.1
     },
     {
      "linea": 109,
@@ -1513,9 +1689,9 @@
     },
     {
      "linea": 151,
-     "antes": 4.2,
-     "nueva": 4.75,
-     "subida": 0.131
+     "antes": 4.5,
+     "nueva": 5.0,
+     "subida": 0.1111
     },
     {
      "linea": 156,
@@ -1531,15 +1707,15 @@
     },
     {
      "linea": 168,
-     "antes": 4.333,
-     "nueva": 4.6,
-     "subida": 0.0616
+     "antes": 4.5,
+     "nueva": 4.75,
+     "subida": 0.0556
     },
     {
      "linea": 175,
-     "antes": 3.85,
-     "nueva": 4.1,
-     "subida": 0.0649
+     "antes": 3.9,
+     "nueva": 4.2,
+     "subida": 0.0769
     },
     {
      "linea": 183,
@@ -1591,21 +1767,21 @@
     },
     {
      "linea": 237,
-     "antes": 8.0,
-     "nueva": 8.75,
-     "subida": 0.0938
+     "antes": 8.5,
+     "nueva": 9.25,
+     "subida": 0.0882
     },
     {
      "linea": 242,
      "antes": 3.0,
-     "nueva": 3.3,
-     "subida": 0.1
+     "nueva": 3.25,
+     "subida": 0.0833
     },
     {
      "linea": 247,
-     "antes": 2.875,
-     "nueva": 3.15,
-     "subida": 0.0957
+     "antes": 3.0,
+     "nueva": 3.3,
+     "subida": 0.1
     },
     {
      "linea": 252,
@@ -1615,9 +1791,9 @@
     },
     {
      "linea": 259,
-     "antes": 3.5,
-     "nueva": 3.75,
-     "subida": 0.0714
+     "antes": 3.6,
+     "nueva": 3.85,
+     "subida": 0.0694
     },
     {
      "linea": 266,
@@ -1663,15 +1839,63 @@
     },
     {
      "linea": 312,
-     "antes": 2.65,
-     "nueva": 2.88,
-     "subida": 0.0868
+     "antes": 2.7,
+     "nueva": 2.95,
+     "subida": 0.0926
     },
     {
      "linea": 321,
+     "antes": 3.6,
+     "nueva": 3.9,
+     "subida": 0.0833
+    },
+    {
+     "linea": 326,
+     "antes": 5.5,
+     "nueva": 6.0,
+     "subida": 0.0909
+    },
+    {
+     "linea": 331,
+     "antes": 2.6,
+     "nueva": 2.7,
+     "subida": 0.0385
+    },
+    {
+     "linea": 340,
      "antes": 3.5,
      "nueva": 3.85,
      "subida": 0.1
+    },
+    {
+     "linea": 345,
+     "antes": 2.75,
+     "nueva": 2.85,
+     "subida": 0.0364
+    },
+    {
+     "linea": 350,
+     "antes": 3.0,
+     "nueva": 3.15,
+     "subida": 0.05
+    },
+    {
+     "linea": 359,
+     "antes": 2.7,
+     "nueva": 2.8,
+     "subida": 0.037
+    },
+    {
+     "linea": 364,
+     "antes": 2.45,
+     "nueva": 2.55,
+     "subida": 0.0408
+    },
+    {
+     "linea": 369,
+     "antes": 9.25,
+     "nueva": 10.0,
+     "subida": 0.0811
     }
    ],
    "texto": [
@@ -1755,8 +1979,8 @@
     "Brighton y Si",
     "Ganador y Ambos Marcan",
     "Antes",
-    "2.95",
-    "3.25",
+    "3.00",
+    "3.30",
     "Brighton - Ganador (1X2)",
     "+de 3.5 - Goles Totales - Más/Menos",
     "Charalampos Kostoulas - Goleador Cualquier Momento",
@@ -1776,8 +2000,8 @@
     "+de 4.5 - Tarjetas Totales (Más/Menos)",
     "Cuota Mejorada",
     "Antes",
-    "4.75",
-    "5.25",
+    "5.00",
+    "5.50",
     "Rayo V.",
     "v",
     "At. Madrid",
@@ -1827,8 +2051,8 @@
     "Levante y +de 2.5",
     "Ganador y Goles Totales",
     "Antes",
-    "4.20",
-    "4.75",
+    "4.50",
+    "5.00",
     "Valencia",
     "Equipo que Marcará en Ambas Mitades",
     "Antes",
@@ -1844,15 +2068,15 @@
     "Mathew Ryan - (2 o +) Paradas Totales",
     "Cuota Mejorada",
     "Antes",
-    "4.333",
-    "4.60",
+    "4.50",
+    "4.75",
     "Valencia - Ganador (1X2)",
     "Umar Sadiq - (1 o +) Tiros a Puerta Totales",
     "+de 7.5 - Corners - Más/Menos",
     "Cuota Mejorada",
     "Antes",
-    "3.85",
-    "4.10",
+    "3.90",
+    "4.20",
     "Si - Ambos Marcan",
     "+de 7.5 - Corners - Más/Menos",
     "Mathew Ryan - (2 o +) Paradas Totales",
@@ -1913,18 +2137,18 @@
     "0 - 3",
     "Marcador Exacto",
     "Antes",
-    "8.00",
-    "8.75",
+    "8.50",
+    "9.25",
     "Roberto Fernandez",
     "Goleador Cualquier Momento",
     "Antes",
     "3.00",
-    "3.30",
+    "3.25",
     "Raphinha",
     "Marcará 2 o Más Goles",
     "Antes",
-    "2.875",
-    "3.15",
+    "3.00",
+    "3.30",
     "Fermin Lopez",
     "Tiros a Puerta (Tiros a Puerta 2)",
     "Antes",
@@ -1935,8 +2159,8 @@
     "Fermin Lopez - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "3.50",
-    "3.75",
+    "3.60",
+    "3.85",
     "1 o X - Doble Oportunidad",
     "Roberto Fernandez - (1 o +) Tiros a Puerta Totales",
     "A. Fortuño - (3 o +) Paradas Totales",
@@ -1988,8 +2212,27 @@
     "R. Madrid y Si",
     "Ganador y Ambos Marcan",
     "Antes",
-    "2.65",
-    "2.88",
+    "2.70",
+    "2.95",
+    "Málaga",
+    "v",
+    "Elche",
+    "Mañana, 18:30",
+    "Málaga y +de 2.5",
+    "Ganador y Goles Totales",
+    "Antes",
+    "3.60",
+    "3.90",
+    "Abiel Osorio",
+    "Jugador Marca y su Equipo Gana",
+    "Antes",
+    "5.50",
+    "6.00",
+    "Chupe",
+    "Jugador Decisivo : Goles + Asistencias = 1 o más",
+    "Antes",
+    "2.60",
+    "2.70",
     "Racing S.",
     "v",
     "Athletic",
@@ -1999,6 +2242,35 @@
     "Antes",
     "3.50",
     "3.85",
+    "Nico Williams",
+    "Tiros a Puerta (Tiros a Puerta 2)",
+    "Antes",
+    "2.75",
+    "2.85",
+    "Sergio Canales",
+    "Jugador Decisivo : Goles + Asistencias = 1 o más",
+    "Antes",
+    "3.00",
+    "3.15",
+    "Celta",
+    "v",
+    "Deportivo",
+    "Mañana, 21:00",
+    "Ferran Jutgla",
+    "Goleador Cualquier Momento",
+    "Antes",
+    "2.70",
+    "2.80",
+    "Si",
+    "Celta - Dejará su portería a cero",
+    "Antes",
+    "2.45",
+    "2.55",
+    "X / 2",
+    "Mitad/Final del partido",
+    "Antes",
+    "9.25",
+    "10.00",
     "Volver al inicio",
     "Boleto (0)",
     "Mis Apuestas (0)",
