@@ -1,5 +1,5 @@
 {
- "ts": 1798881879.9619231,
+ "ts": 1798883074.8285499,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -32,9 +32,9 @@
     },
     {
      "linea": 106,
-     "antes": 2.85,
-     "nueva": 3.0,
-     "subida": 0.0526
+     "antes": 2.875,
+     "nueva": 3.1,
+     "subida": 0.0783
     },
     {
      "linea": 111,
@@ -326,7 +326,7 @@
     }
    ],
    "texto": [
-    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
+    "La probabilidad de ser un jugador que pierde dinero es del 75%",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "APUESTAS",
     "CASINO",
@@ -415,8 +415,8 @@
     "Más de 3.5 - Total Goles Más/Menos",
     "Cuota Top",
     "Era",
-    "2.80",
-    "3.00",
+    "2.875",
+    "3.10",
     "Fiorentina",
     "v",
     "Lazio",
@@ -433,8 +433,8 @@
     "Arsenal / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.85",
-    "3.00",
+    "2.875",
+    "3.10",
     "Kai Havertz",
     "Tiros a puerta (Tiros a puerta 3)",
     "Antes",
@@ -858,21 +858,21 @@
    "cuotas": [
     {
      "linea": 69,
-     "antes": 2.35,
-     "nueva": 2.55,
-     "subida": 0.0851
+     "antes": 2.4,
+     "nueva": 2.625,
+     "subida": 0.0938
     },
     {
      "linea": 74,
-     "antes": 3.35,
-     "nueva": 3.65,
-     "subida": 0.0896
+     "antes": 3.25,
+     "nueva": 3.55,
+     "subida": 0.0923
     },
     {
      "linea": 79,
-     "antes": 3.2,
-     "nueva": 3.45,
-     "subida": 0.0781
+     "antes": 3.25,
+     "nueva": 3.5,
+     "subida": 0.0769
     },
     {
      "linea": 86,
@@ -1114,18 +1114,18 @@
     "Brighton y Más de 2.5",
     "Resultado Final y Goles Totales Más/Menos",
     "Antes",
-    "2.35",
-    "2.55",
+    "2.40",
+    "2.625",
     "Bruno Fernandes",
     "Goleador en cualquier momento",
     "Antes",
-    "3.35",
-    "3.65",
+    "3.25",
+    "3.55",
     "Sí",
     "1ª Mitad - Ambos Equipos Marcan",
     "Antes",
-    "3.20",
-    "3.45",
+    "3.25",
+    "3.50",
     "Brighton - Resultado Final",
     "Más de 3.5 - Goles Totales - Más/Menos",
     "Charalampos Kostoulas - Goleador en cualquier momento",
@@ -1365,9 +1365,9 @@
     },
     {
      "linea": 79,
-     "antes": 2.9,
-     "nueva": 3.2,
-     "subida": 0.1034
+     "antes": 2.95,
+     "nueva": 3.25,
+     "subida": 0.1017
     },
     {
      "linea": 86,
@@ -1401,9 +1401,9 @@
     },
     {
      "linea": 119,
-     "antes": 2.8,
-     "nueva": 3.0,
-     "subida": 0.0714
+     "antes": 3.0,
+     "nueva": 3.25,
+     "subida": 0.0833
     },
     {
      "linea": 126,
@@ -1527,9 +1527,9 @@
     },
     {
      "linea": 259,
-     "antes": 3.5,
-     "nueva": 3.75,
-     "subida": 0.0714
+     "antes": 3.55,
+     "nueva": 3.8,
+     "subida": 0.0704
     },
     {
      "linea": 266,
@@ -1625,8 +1625,8 @@
     "Brighton y Si",
     "Ganador y Ambos Marcan",
     "Antes",
-    "2.90",
-    "3.20",
+    "2.95",
+    "3.25",
     "Brighton - Ganador (1X2)",
     "+de 3.5 - Goles Totales - Más/Menos",
     "Charalampos Kostoulas - Goleador Cualquier Momento",
@@ -1665,8 +1665,8 @@
     "Si",
     "At. Madrid - Ganará dejando su Portería a Cero",
     "Antes",
-    "2.80",
     "3.00",
+    "3.25",
     "1 o X - Doble Oportunidad",
     "Julian Alvarez - (1 o +) Tiros a Puerta Totales",
     "Sergio Camello - (1 o +) Tiros a Puerta Totales",
@@ -1805,8 +1805,8 @@
     "Fermin Lopez - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "3.50",
-    "3.75",
+    "3.55",
+    "3.80",
     "1 o X - Doble Oportunidad",
     "Roberto Fernandez - (1 o +) Tiros a Puerta Totales",
     "A. Fortuño - (3 o +) Paradas Totales",
