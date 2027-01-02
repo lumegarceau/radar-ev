@@ -1,5 +1,5 @@
 {
- "ts": 1798879475.0436866,
+ "ts": 1798881879.9619231,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -8,15 +8,15 @@
    "cuotas": [
     {
      "linea": 72,
-     "antes": 2.45,
-     "nueva": 2.65,
-     "subida": 0.0816
+     "antes": 2.4,
+     "nueva": 2.625,
+     "subida": 0.0938
     },
     {
      "linea": 77,
-     "antes": 3.35,
-     "nueva": 3.6,
-     "subida": 0.0746
+     "antes": 3.25,
+     "nueva": 3.5,
+     "subida": 0.0769
     },
     {
      "linea": 82,
@@ -50,9 +50,9 @@
     },
     {
      "linea": 125,
-     "antes": 2.25,
-     "nueva": 2.4,
-     "subida": 0.0667
+     "antes": 2.2,
+     "nueva": 2.375,
+     "subida": 0.0795
     },
     {
      "linea": 130,
@@ -68,9 +68,9 @@
     },
     {
      "linea": 151,
-     "antes": 5.0,
-     "nueva": 6.25,
-     "subida": 0.25
+     "antes": 5.25,
+     "nueva": 6.5,
+     "subida": 0.2381
     },
     {
      "linea": 156,
@@ -110,9 +110,9 @@
     },
     {
      "linea": 202,
-     "antes": 2.2,
-     "nueva": 2.45,
-     "subida": 0.1136
+     "antes": 2.15,
+     "nueva": 2.4,
+     "subida": 0.1163
     },
     {
      "linea": 207,
@@ -399,13 +399,13 @@
     "Atlético Madrid Y Más de 2.5",
     "Resultado Final con Más/Menos Goles",
     "Antes",
-    "2.45",
-    "2.65",
+    "2.40",
+    "2.625",
     "Sergio Camello",
     "Marca en cualquier momento",
     "Antes",
-    "3.35",
-    "3.60",
+    "3.25",
+    "3.50",
     "Julian Alvarez",
     "Tiros a puerta (Tiros a puerta 2)",
     "Antes",
@@ -415,8 +415,8 @@
     "Más de 3.5 - Total Goles Más/Menos",
     "Cuota Top",
     "Era",
+    "2.80",
     "3.00",
-    "3.35",
     "Fiorentina",
     "v",
     "Lazio",
@@ -452,8 +452,8 @@
     "Liverpool / No",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.25",
-    "2.40",
+    "2.20",
+    "2.375",
     "Victor Munoz",
     "Marca en cualquier momento",
     "Antes",
@@ -469,7 +469,7 @@
     "Más de 3.5 - Total Goles Más/Menos",
     "Cuota Top",
     "Era",
-    "2.375",
+    "2.35",
     "2.65",
     "Levante",
     "v",
@@ -478,8 +478,8 @@
     "Levante / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "5.00",
-    "6.25",
+    "5.25",
+    "6.50",
     "Umar Sadiq",
     "Marca en cualquier momento",
     "Antes",
@@ -529,8 +529,8 @@
     "Barcelona / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.20",
-    "2.45",
+    "2.15",
+    "2.40",
     "Lamine Yamal",
     "Marca en cualquier momento",
     "Antes",
@@ -551,8 +551,8 @@
     "Sí - Ambos Equipos Marcan",
     "Cuota Top",
     "Era",
-    "2.70",
-    "3.10",
+    "2.65",
+    "3.00",
     "Inter",
     "v",
     "Sassuolo",
@@ -841,7 +841,7 @@
     "Contacto",
     "RTP Máquinas de Azar",
     "Accesibilidad",
-    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
+    "La ludopatía es un riesgo del juego",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "© 2027 VERSUS — Todos los derechos reservados",
     "Utilizamos cookies propias y de terceros para garantizar el funcionamiento básico del sitio, medir la audiencia, mejorar la experiencia de usuario y mostrar publicidad personalizada, en función de tu consentimiento. Puedes aceptar todas las cookies, rechazarlas todas excepto las necesarias para el funcionamiento básico del sitio, o configurar y guardar tu selección por categorías en cualquier momento. Las cookies funcionales son siempre necesarias y no pueden desactivarse. Para más información consulta nuestra política de cookies.",
@@ -894,9 +894,9 @@
     },
     {
      "linea": 109,
-     "antes": 2.45,
-     "nueva": 2.7,
-     "subida": 0.102
+     "antes": 2.4,
+     "nueva": 2.65,
+     "subida": 0.1042
     },
     {
      "linea": 114,
@@ -912,15 +912,15 @@
     },
     {
      "linea": 126,
-     "antes": 4.33,
-     "nueva": 4.75,
-     "subida": 0.097
+     "antes": 4.5,
+     "nueva": 5.25,
+     "subida": 0.1667
     },
     {
      "linea": 133,
-     "antes": 2.4,
-     "nueva": 2.65,
-     "subida": 0.1042
+     "antes": 2.3,
+     "nueva": 2.55,
+     "subida": 0.1087
     },
     {
      "linea": 140,
@@ -930,9 +930,9 @@
     },
     {
      "linea": 149,
-     "antes": 5.0,
-     "nueva": 5.5,
-     "subida": 0.1
+     "antes": 5.25,
+     "nueva": 5.75,
+     "subida": 0.0952
     },
     {
      "linea": 154,
@@ -996,15 +996,15 @@
     },
     {
      "linea": 223,
-     "antes": 5.25,
-     "nueva": 5.75,
-     "subida": 0.0952
+     "antes": 4.75,
+     "nueva": 5.25,
+     "subida": 0.1053
     },
     {
      "linea": 228,
-     "antes": 7.0,
-     "nueva": 8.0,
-     "subida": 0.1429
+     "antes": 7.5,
+     "nueva": 8.5,
+     "subida": 0.1333
     },
     {
      "linea": 233,
@@ -1032,15 +1032,15 @@
     },
     {
      "linea": 257,
-     "antes": 6.25,
-     "nueva": 7.0,
-     "subida": 0.12
-    },
-    {
-     "linea": 265,
      "antes": 5.75,
      "nueva": 6.25,
      "subida": 0.087
+    },
+    {
+     "linea": 265,
+     "antes": 5.5,
+     "nueva": 6.0,
+     "subida": 0.0909
     }
    ],
    "texto": [
@@ -1154,8 +1154,8 @@
     "At. Madrid y Más de 2.5",
     "Resultado Final y Goles Totales Más/Menos",
     "Antes",
-    "2.45",
-    "2.70",
+    "2.40",
+    "2.65",
     "Jonathan David",
     "Próximo Jugador en Marcar (Gol 1)",
     "Antes",
@@ -1171,15 +1171,15 @@
     "Sergio Camello - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "4.33",
-    "4.75",
+    "4.50",
+    "5.25",
     "At. Madrid - Resultado Final",
     "Julian Alvarez - (1 o +) Tiros a Puerta Totales",
     "Jan Oblak - (2 o +) Paradas Totales",
     "Cuota Mejorada",
     "Antes",
-    "2.40",
-    "2.65",
+    "2.30",
+    "2.55",
     "Sí - Ambos equipos marcan",
     "Más de 8 - Corners Totales - 3 Opciones",
     "Más de 4.5 - Total Tarjetas",
@@ -1194,8 +1194,8 @@
     "Levante / Sí",
     "Resultado/Ambos Equipos Marcan",
     "Antes",
-    "5.00",
-    "5.50",
+    "5.25",
+    "5.75",
     "Umar Sadiq",
     "Tiros a Puerta (Tiros a Puerta 2)",
     "Antes",
@@ -1268,13 +1268,13 @@
     "Espanyol / Empate y Más de 1.5",
     "Doble Oportunidad y Goles Totales Más/Menos",
     "Antes",
+    "4.75",
     "5.25",
-    "5.75",
     "0 - 3",
     "Marcador Exacto",
     "Antes",
-    "7.00",
-    "8.00",
+    "7.50",
+    "8.50",
     "Roberto Fernandez",
     "Goleador en cualquier momento",
     "Antes",
@@ -1302,16 +1302,16 @@
     "Más de 8 - Corners Totales - 3 Opciones",
     "Cuota Mejorada",
     "Antes",
+    "5.75",
     "6.25",
-    "7.00",
     "Roberto Fernandez - (1 o +) Tiros a Puerta Totales",
     "Raphinha - (1 o +) Tiros a Puerta Totales",
     "Javi Hernandez - (1 o +) Tiros a Puerta Totales",
     "Fermin Lopez - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "5.75",
-    "6.25",
+    "5.50",
+    "6.00",
     "Volver al inicio",
     "Boleto (0)",
     "Mis Apuestas (0)",
@@ -1371,9 +1371,9 @@
     },
     {
      "linea": 86,
-     "antes": 4.5,
-     "nueva": 4.75,
-     "subida": 0.0556
+     "antes": 4.75,
+     "nueva": 5.25,
+     "subida": 0.1053
     },
     {
      "linea": 93,
@@ -1432,8 +1432,8 @@
     {
      "linea": 156,
      "antes": 4.0,
-     "nueva": 4.6,
-     "subida": 0.15
+     "nueva": 4.5,
+     "subida": 0.125
     },
     {
      "linea": 161,
@@ -1449,9 +1449,9 @@
     },
     {
      "linea": 175,
-     "antes": 3.9,
-     "nueva": 4.2,
-     "subida": 0.0769
+     "antes": 3.85,
+     "nueva": 4.1,
+     "subida": 0.0649
     },
     {
      "linea": 183,
@@ -1497,9 +1497,9 @@
     },
     {
      "linea": 232,
-     "antes": 5.0,
-     "nueva": 5.5,
-     "subida": 0.1
+     "antes": 4.75,
+     "nueva": 5.25,
+     "subida": 0.1053
     },
     {
      "linea": 237,
@@ -1510,8 +1510,8 @@
     {
      "linea": 242,
      "antes": 3.0,
-     "nueva": 3.3,
-     "subida": 0.1
+     "nueva": 3.25,
+     "subida": 0.0833
     },
     {
      "linea": 247,
@@ -1539,9 +1539,9 @@
     },
     {
      "linea": 274,
-     "antes": 4.75,
-     "nueva": 5.25,
-     "subida": 0.1053
+     "antes": 4.5,
+     "nueva": 4.75,
+     "subida": 0.0556
     }
    ],
    "texto": [
@@ -1632,8 +1632,8 @@
     "Charalampos Kostoulas - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "4.50",
     "4.75",
+    "5.25",
     "Man. United - Ganador (1X2)",
     "+de 3.5 - Goles Totales - Más/Menos",
     "Bruno Fernandes - Goleador Cualquier Momento",
@@ -1703,7 +1703,7 @@
     "Equipo que Marcará en Ambas Mitades",
     "Antes",
     "4.00",
-    "4.60",
+    "4.50",
     "Jon Olasagasti",
     "Tiros a Puerta desde fuera del Area (Tiros a Puerta 1)",
     "Antes",
@@ -1721,8 +1721,8 @@
     "+de 7.5 - Corners - Más/Menos",
     "Cuota Mejorada",
     "Antes",
-    "3.90",
-    "4.20",
+    "3.85",
+    "4.10",
     "Si - Ambos Marcan",
     "+de 7.5 - Corners - Más/Menos",
     "Mathew Ryan - (2 o +) Paradas Totales",
@@ -1778,8 +1778,8 @@
     "Espanyol / Empate y Más de 1.5",
     "Doble Oportunidad y Goles Totales",
     "Antes",
-    "5.00",
-    "5.50",
+    "4.75",
+    "5.25",
     "0 - 3",
     "Marcador Exacto",
     "Antes",
@@ -1789,7 +1789,7 @@
     "Goleador Cualquier Momento",
     "Antes",
     "3.00",
-    "3.30",
+    "3.25",
     "Raphinha",
     "Marcará 2 o Más Goles",
     "Antes",
@@ -1820,8 +1820,8 @@
     "Bryan Zaragoza - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
+    "4.50",
     "4.75",
-    "5.25",
     "Volver al inicio",
     "Boleto (0)",
     "Mis Apuestas (0)",
