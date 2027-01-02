@@ -1,5 +1,5 @@
 {
- "ts": 1798899877.9726198,
+ "ts": 1798901093.882144,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -8,9 +8,9 @@
    "cuotas": [
     {
      "linea": 72,
-     "antes": 2.75,
-     "nueva": 2.9,
-     "subida": 0.0545
+     "antes": 2.8,
+     "nueva": 2.95,
+     "subida": 0.0536
     },
     {
      "linea": 77,
@@ -26,9 +26,9 @@
     },
     {
      "linea": 91,
-     "antes": 2.35,
-     "nueva": 2.5,
-     "subida": 0.0638
+     "antes": 2.3,
+     "nueva": 2.45,
+     "subida": 0.0652
     },
     {
      "linea": 96,
@@ -50,9 +50,9 @@
     },
     {
      "linea": 122,
-     "antes": 2.6,
-     "nueva": 2.8,
-     "subida": 0.0769
+     "antes": 2.8,
+     "nueva": 3.0,
+     "subida": 0.0714
     },
     {
      "linea": 131,
@@ -122,9 +122,9 @@
     },
     {
      "linea": 213,
-     "antes": 3.25,
-     "nueva": 3.5,
-     "subida": 0.0769
+     "antes": 3.2,
+     "nueva": 3.45,
+     "subida": 0.0781
     },
     {
      "linea": 218,
@@ -230,9 +230,9 @@
     },
     {
      "linea": 346,
-     "antes": 2.35,
-     "nueva": 2.55,
-     "subida": 0.0851
+     "antes": 2.42,
+     "nueva": 2.625,
+     "subida": 0.0847
     },
     {
      "linea": 351,
@@ -242,103 +242,97 @@
     },
     {
      "linea": 360,
-     "antes": 1.909,
-     "nueva": 2.05,
-     "subida": 0.0739
-    },
-    {
-     "linea": 365,
      "antes": 4.0,
      "nueva": 4.75,
      "subida": 0.1875
     },
     {
-     "linea": 375,
+     "linea": 370,
      "antes": 2.2,
      "nueva": 2.4,
      "subida": 0.0909
     },
     {
-     "linea": 384,
+     "linea": 379,
      "antes": 2.4,
      "nueva": 2.625,
      "subida": 0.0938
     },
     {
-     "linea": 393,
+     "linea": 388,
      "antes": 2.05,
      "nueva": 2.3,
      "subida": 0.122
     },
     {
-     "linea": 402,
+     "linea": 397,
      "antes": 2.8,
      "nueva": 3.0,
      "subida": 0.0714
     },
     {
-     "linea": 411,
+     "linea": 406,
      "antes": 2.1,
      "nueva": 2.35,
      "subida": 0.119
     },
     {
-     "linea": 420,
+     "linea": 415,
      "antes": 2.45,
      "nueva": 2.65,
      "subida": 0.0816
     },
     {
-     "linea": 429,
+     "linea": 424,
      "antes": 2.15,
      "nueva": 2.375,
      "subida": 0.1047
     },
     {
-     "linea": 438,
+     "linea": 433,
      "antes": 2.3,
      "nueva": 2.5,
      "subida": 0.087
     },
     {
-     "linea": 447,
+     "linea": 442,
      "antes": 2.5,
      "nueva": 2.7,
      "subida": 0.08
     },
     {
-     "linea": 456,
+     "linea": 451,
      "antes": 2.35,
      "nueva": 2.55,
      "subida": 0.0851
     },
     {
-     "linea": 465,
+     "linea": 460,
      "antes": 4.5,
      "nueva": 5.75,
      "subida": 0.2778
     },
     {
-     "linea": 474,
+     "linea": 469,
      "antes": 2.95,
      "nueva": 3.3,
      "subida": 0.1186
     },
     {
-     "linea": 483,
+     "linea": 478,
      "antes": 2.25,
      "nueva": 2.45,
      "subida": 0.0889
     },
     {
-     "linea": 492,
+     "linea": 487,
      "antes": 2.05,
      "nueva": 2.3,
      "subida": 0.122
     }
    ],
    "texto": [
-    "La probabilidad de ser un jugador que pierde dinero es del 75%",
+    "La ludopatía es un riesgo del juego",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "APUESTAS",
     "CASINO",
@@ -411,8 +405,8 @@
     "Arsenal / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.75",
-    "2.90",
+    "2.80",
+    "2.95",
     "Kai Havertz",
     "Tiros a puerta (Tiros a puerta 3)",
     "Antes",
@@ -430,8 +424,8 @@
     "Liverpool / No",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.35",
-    "2.50",
+    "2.30",
+    "2.45",
     "Victor Munoz",
     "Marca en cualquier momento",
     "Antes",
@@ -447,8 +441,8 @@
     "Más de 3.5 - Total Goles Más/Menos",
     "Cuota Top",
     "Era",
-    "2.30",
-    "2.60",
+    "2.25",
+    "2.55",
     "Levante",
     "v",
     "Valencia",
@@ -461,8 +455,8 @@
     "Umar Sadiq",
     "Marca en cualquier momento",
     "Antes",
-    "2.60",
     "2.80",
+    "3.00",
     "Roma",
     "v",
     "Frosinone",
@@ -552,8 +546,8 @@
     "Villarreal / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "3.25",
-    "3.50",
+    "3.20",
+    "3.45",
     "Georges Mikautadze",
     "Marca en cualquier momento",
     "Antes",
@@ -685,8 +679,8 @@
     "Sí",
     "Luka Doncic Double-Double",
     "Antes",
-    "2.35",
-    "2.55",
+    "2.42",
+    "2.625",
     "Chicago Bulls",
     "1ª Mitad - Ganador",
     "Antes",
@@ -696,11 +690,6 @@
     "@",
     "Oklahoma City Thunder",
     "Mañana, 2:00",
-    "Más de 37.5",
-    "Shai Gilgeous-Alexander Total Puntos y Rebotes 37.5",
-    "Antes",
-    "1.909",
-    "2.05",
     "Utah Jazz",
     "1ª Mitad - Ganador",
     "Antes",
@@ -909,9 +898,9 @@
     },
     {
      "linea": 79,
-     "antes": 3.2,
-     "nueva": 3.45,
-     "subida": 0.0781
+     "antes": 3.0,
+     "nueva": 3.35,
+     "subida": 0.1167
     },
     {
      "linea": 86,
@@ -933,9 +922,9 @@
     },
     {
      "linea": 107,
-     "antes": 3.8,
-     "nueva": 4.333,
-     "subida": 0.1403
+     "antes": 3.75,
+     "nueva": 4.2,
+     "subida": 0.12
     },
     {
      "linea": 112,
@@ -1011,9 +1000,9 @@
     },
     {
      "linea": 194,
-     "antes": 4.2,
-     "nueva": 4.75,
-     "subida": 0.131
+     "antes": 4.0,
+     "nueva": 4.5,
+     "subida": 0.125
     },
     {
      "linea": 199,
@@ -1030,8 +1019,8 @@
     {
      "linea": 211,
      "antes": 6.0,
-     "nueva": 7.0,
-     "subida": 0.1667
+     "nueva": 6.5,
+     "subida": 0.0833
     },
     {
      "linea": 218,
@@ -1118,73 +1107,91 @@
      "subida": 0.08
     },
     {
-     "linea": 312,
+     "linea": 310,
+     "antes": 4.33,
+     "nueva": 4.75,
+     "subida": 0.097
+    },
+    {
+     "linea": 317,
+     "antes": 3.5,
+     "nueva": 3.65,
+     "subida": 0.0429
+    },
+    {
+     "linea": 324,
+     "antes": 4.2,
+     "nueva": 4.5,
+     "subida": 0.0714
+    },
+    {
+     "linea": 333,
      "antes": 3.65,
      "nueva": 3.95,
      "subida": 0.0822
     },
     {
-     "linea": 317,
+     "linea": 338,
      "antes": 2.625,
      "nueva": 2.7,
      "subida": 0.0286
     },
     {
-     "linea": 322,
+     "linea": 343,
      "antes": 5.5,
      "nueva": 6.0,
      "subida": 0.0909
     },
     {
-     "linea": 331,
+     "linea": 352,
      "antes": 3.5,
      "nueva": 3.85,
      "subida": 0.1
     },
     {
-     "linea": 336,
+     "linea": 357,
      "antes": 3.0,
      "nueva": 3.2,
      "subida": 0.0667
     },
     {
-     "linea": 341,
+     "linea": 362,
      "antes": 2.75,
      "nueva": 2.85,
      "subida": 0.0364
     },
     {
-     "linea": 350,
+     "linea": 371,
      "antes": 8.5,
      "nueva": 9.5,
      "subida": 0.1176
     },
     {
-     "linea": 355,
+     "linea": 376,
      "antes": 2.6,
      "nueva": 2.7,
      "subida": 0.0385
     },
     {
-     "linea": 360,
+     "linea": 381,
      "antes": 2.45,
      "nueva": 2.55,
      "subida": 0.0408
     },
     {
-     "linea": 367,
+     "linea": 388,
      "antes": 3.9,
      "nueva": 4.2,
      "subida": 0.0769
     },
     {
-     "linea": 374,
+     "linea": 395,
      "antes": 3.75,
      "nueva": 3.95,
      "subida": 0.0533
     },
     {
-     "linea": 381,
+     "linea": 402,
      "antes": 5.75,
      "nueva": 6.5,
      "subida": 0.1304
@@ -1271,8 +1278,8 @@
     "Valencia",
     "Sin Goles Encajados",
     "Antes",
-    "3.20",
-    "3.45",
+    "3.00",
+    "3.35",
     "Levante - Resultado Final",
     "Ivan Romero - (1 o +) Tiros a Puerta Totales",
     "M. Ryan - (2 o +) Paradas Totales",
@@ -1299,8 +1306,8 @@
     "Sí",
     "1ª Mitad - Ambos Equipos Marcan",
     "Antes",
-    "3.80",
-    "4.333",
+    "3.75",
+    "4.20",
     "1 - 0",
     "1ª Mitad - Resultado Exacto",
     "Antes",
@@ -1386,8 +1393,8 @@
     "Villarreal y Más de 3.5",
     "Resultado Final y Goles Totales Más/Menos",
     "Antes",
-    "4.20",
-    "4.75",
+    "4.00",
+    "4.50",
     "1 - 2",
     "Marcador Exacto",
     "Antes",
@@ -1404,7 +1411,7 @@
     "Cuota Mejorada",
     "Antes",
     "6.00",
-    "7.00",
+    "6.50",
     "Georges Mikautadze - (2 o +) Tiros a Puerta Totales",
     "Robbie Ure - (2 o +) Tiros a Puerta Totales",
     "Ayoze Perez - (2 o +) Tiros Totales",
@@ -1497,6 +1504,27 @@
     "Antes",
     "2.50",
     "2.70",
+    "Man. City - Resultado Final",
+    "Sí - Ambos equipos marcan",
+    "Más de 9 - Corners Totales - 3 Opciones",
+    "Cuota Mejorada",
+    "Antes",
+    "4.33",
+    "4.75",
+    "Haaland - Goleador en cualquier momento",
+    "Mathis Rayan Cherki - (1 o +) Tiros a Puerta Totales",
+    "Jeremy Doku - (2 o +) Tiros Totales",
+    "Cuota Mejorada",
+    "Antes",
+    "3.50",
+    "3.65",
+    "Geronimo Rulli - (3 o +) Paradas Totales",
+    "Antonin Kinsky - (3 o +) Paradas Totales",
+    "Sí - Ambos equipos marcan",
+    "Cuota Mejorada",
+    "Antes",
+    "4.20",
+    "4.50",
     "Málaga",
     "v",
     "Elche",
@@ -1616,15 +1644,15 @@
    "cuotas": [
     {
      "linea": 69,
-     "antes": 4.2,
-     "nueva": 4.75,
-     "subida": 0.131
+     "antes": 4.5,
+     "nueva": 5.0,
+     "subida": 0.1111
     },
     {
      "linea": 74,
-     "antes": 3.9,
-     "nueva": 4.2,
-     "subida": 0.0769
+     "antes": 4.0,
+     "nueva": 4.5,
+     "subida": 0.125
     },
     {
      "linea": 79,
@@ -1640,15 +1668,15 @@
     },
     {
      "linea": 93,
-     "antes": 3.8,
-     "nueva": 4.0,
-     "subida": 0.0526
+     "antes": 3.9,
+     "nueva": 4.2,
+     "subida": 0.0769
     },
     {
      "linea": 101,
-     "antes": 3.8,
-     "nueva": 4.2,
-     "subida": 0.1053
+     "antes": 3.9,
+     "nueva": 4.5,
+     "subida": 0.1538
     },
     {
      "linea": 110,
@@ -1992,13 +2020,13 @@
     "Levante y +de 2.5",
     "Ganador y Goles Totales",
     "Antes",
-    "4.20",
-    "4.75",
+    "4.50",
+    "5.00",
     "Valencia",
     "Equipo que Marcará en Ambas Mitades",
     "Antes",
-    "3.90",
-    "4.20",
+    "4.00",
+    "4.50",
     "Jon Olasagasti",
     "Tiros a Puerta desde fuera del Area (Tiros a Puerta 1)",
     "Antes",
@@ -2016,16 +2044,16 @@
     "+de 7.5 - Corners - Más/Menos",
     "Cuota Mejorada",
     "Antes",
-    "3.80",
-    "4.00",
+    "3.90",
+    "4.20",
     "Si - Ambos Marcan",
     "+de 7.5 - Corners - Más/Menos",
     "Mathew Ryan - (2 o +) Paradas Totales",
     "Stole Dimitrievski - (2 o +) Paradas Totales",
     "Cuota Mejorada",
     "Antes",
-    "3.80",
-    "4.20",
+    "3.90",
+    "4.50",
     "R. Sociedad",
     "v",
     "Osasuna",
