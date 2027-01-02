@@ -1,5 +1,5 @@
 {
- "ts": 1798904668.9817877,
+ "ts": 1798907079.3171165,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -8,15 +8,15 @@
    "cuotas": [
     {
      "linea": 72,
-     "antes": 1.95,
-     "nueva": 2.15,
-     "subida": 0.1026
+     "antes": 2.0,
+     "nueva": 2.2,
+     "subida": 0.1
     },
     {
      "linea": 92,
-     "antes": 3.0,
-     "nueva": 3.35,
-     "subida": 0.1167
+     "antes": 3.1,
+     "nueva": 3.4,
+     "subida": 0.0968
     },
     {
      "linea": 97,
@@ -74,9 +74,9 @@
     },
     {
      "linea": 165,
-     "antes": 3.2,
-     "nueva": 3.45,
-     "subida": 0.0781
+     "antes": 3.25,
+     "nueva": 3.5,
+     "subida": 0.0769
     },
     {
      "linea": 170,
@@ -128,9 +128,9 @@
     },
     {
      "linea": 247,
-     "antes": 3.75,
-     "nueva": 4.0,
-     "subida": 0.0667
+     "antes": 3.8,
+     "nueva": 4.2,
+     "subida": 0.1053
     },
     {
      "linea": 252,
@@ -152,9 +152,9 @@
     },
     {
      "linea": 271,
-     "antes": 2.2,
-     "nueva": 2.4,
-     "subida": 0.0909
+     "antes": 2.15,
+     "nueva": 2.375,
+     "subida": 0.1047
     },
     {
      "linea": 276,
@@ -170,21 +170,21 @@
     },
     {
      "linea": 291,
-     "antes": 2.05,
-     "nueva": 2.25,
-     "subida": 0.0976
+     "antes": 2.1,
+     "nueva": 2.3,
+     "subida": 0.0952
     },
     {
      "linea": 296,
-     "antes": 3.35,
-     "nueva": 3.55,
-     "subida": 0.0597
+     "antes": 3.25,
+     "nueva": 3.45,
+     "subida": 0.0615
     },
     {
      "linea": 305,
-     "antes": 2.34,
+     "antes": 2.3,
      "nueva": 2.5,
-     "subida": 0.0684
+     "subida": 0.087
     },
     {
      "linea": 310,
@@ -193,85 +193,91 @@
      "subida": 0.0606
     },
     {
-     "linea": 320,
+     "linea": 319,
+     "antes": 1.909,
+     "nueva": 2.05,
+     "subida": 0.0739
+    },
+    {
+     "linea": 329,
      "antes": 2.2,
      "nueva": 2.4,
      "subida": 0.0909
     },
     {
-     "linea": 329,
+     "linea": 338,
      "antes": 2.4,
      "nueva": 2.625,
      "subida": 0.0938
     },
     {
-     "linea": 338,
+     "linea": 347,
      "antes": 2.05,
      "nueva": 2.3,
      "subida": 0.122
     },
     {
-     "linea": 347,
+     "linea": 356,
      "antes": 2.8,
      "nueva": 3.0,
      "subida": 0.0714
     },
     {
-     "linea": 356,
+     "linea": 365,
      "antes": 2.1,
      "nueva": 2.35,
      "subida": 0.119
     },
     {
-     "linea": 365,
+     "linea": 374,
      "antes": 2.45,
      "nueva": 2.65,
      "subida": 0.0816
     },
     {
-     "linea": 374,
+     "linea": 383,
      "antes": 2.15,
      "nueva": 2.375,
      "subida": 0.1047
     },
     {
-     "linea": 383,
+     "linea": 392,
      "antes": 2.3,
      "nueva": 2.5,
      "subida": 0.087
     },
     {
-     "linea": 392,
+     "linea": 401,
      "antes": 2.5,
      "nueva": 2.7,
      "subida": 0.08
     },
     {
-     "linea": 401,
+     "linea": 410,
      "antes": 2.35,
      "nueva": 2.55,
      "subida": 0.0851
     },
     {
-     "linea": 410,
+     "linea": 419,
      "antes": 4.5,
      "nueva": 5.75,
      "subida": 0.2778
     },
     {
-     "linea": 419,
+     "linea": 428,
      "antes": 2.95,
      "nueva": 3.3,
      "subida": 0.1186
     },
     {
-     "linea": 428,
+     "linea": 437,
      "antes": 2.25,
      "nueva": 2.45,
      "subida": 0.0889
     },
     {
-     "linea": 437,
+     "linea": 446,
      "antes": 2.05,
      "nueva": 2.3,
      "subida": 0.122
@@ -351,8 +357,8 @@
     "Roma / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "1.95",
-    "2.15",
+    "2.00",
+    "2.20",
     "Bournemouth",
     "v",
     "Aston Villa",
@@ -371,8 +377,8 @@
     "Real Sociedad / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "3.00",
-    "3.35",
+    "3.10",
+    "3.40",
     "Gonçalo Guedes",
     "Marca en cualquier momento",
     "Antes",
@@ -444,8 +450,8 @@
     "Villarreal / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "3.20",
-    "3.45",
+    "3.25",
+    "3.50",
     "Georges Mikautadze",
     "Marca en cualquier momento",
     "Antes",
@@ -510,8 +516,8 @@
     "Más de 4.5 - Total Goles Más/Menos",
     "Cuota Top",
     "Era",
-    "5.00",
-    "6.00",
+    "4.75",
+    "5.75",
     "Kylian Mbappé - Marca en cualquier momento",
     "Sí - Ambos Equipos Marcan",
     "Kylian Mbappé - (+2.5) Tiros a puerta",
@@ -526,8 +532,8 @@
     "Manchester City Y Más de 3.5",
     "Resultado Final con Más/Menos Goles",
     "Antes",
-    "3.75",
-    "4.00",
+    "3.80",
+    "4.20",
     "Manchester City / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
@@ -550,8 +556,8 @@
     "Athletic Bilbao Y Más de 2.5",
     "Resultado Final con Más/Menos Goles",
     "Antes",
-    "2.20",
-    "2.40",
+    "2.15",
+    "2.375",
     "Yassir Zabiri",
     "Marca en cualquier momento",
     "Antes",
@@ -570,13 +576,13 @@
     "Más de 1.5",
     "Nikola Jokic Triples anotados 1.5",
     "Antes",
-    "2.05",
-    "2.25",
+    "2.10",
+    "2.30",
     "New York Knicks/New York Knicks",
     "Descanso/Final",
     "Antes",
-    "3.35",
-    "3.55",
+    "3.25",
+    "3.45",
     "Los Angeles Lakers",
     "@",
     "Chicago Bulls",
@@ -584,13 +590,22 @@
     "Sí",
     "Luka Doncic Double-Double",
     "Antes",
-    "2.34",
+    "2.30",
     "2.50",
     "Chicago Bulls",
     "1ª Mitad - Ganador",
     "Antes",
     "2.64",
     "2.80",
+    "Utah Jazz",
+    "@",
+    "Oklahoma City Thunder",
+    "Mañana, 2:00",
+    "Más de 37.5",
+    "Shai Gilgeous-Alexander Total Puntos y Rebotes 37.5",
+    "Antes",
+    "1.909",
+    "2.05",
     "FÚTBOL AMERICANO",
     "Kansas City Chiefs",
     "@",
@@ -765,7 +780,7 @@
     "Contacto",
     "RTP Máquinas de Azar",
     "Accesibilidad",
-    "La ludopatía es un riesgo del juego",
+    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "© 2027 VERSUS — Todos los derechos reservados",
     "Utilizamos cookies propias y de terceros para garantizar el funcionamiento básico del sitio, medir la audiencia, mejorar la experiencia de usuario y mostrar publicidad personalizada, en función de tu consentimiento. Puedes aceptar todas las cookies, rechazarlas todas excepto las necesarias para el funcionamiento básico del sitio, o configurar y guardar tu selección por categorías en cualquier momento. Las cookies funcionales son siempre necesarias y no pueden desactivarse. Para más información consulta nuestra política de cookies.",
@@ -788,15 +803,15 @@
     },
     {
      "linea": 74,
-     "antes": 3.75,
-     "nueva": 4.2,
-     "subida": 0.12
+     "antes": 3.7,
+     "nueva": 4.0,
+     "subida": 0.0811
     },
     {
      "linea": 79,
-     "antes": 3.6,
-     "nueva": 3.9,
-     "subida": 0.0833
+     "antes": 3.65,
+     "nueva": 3.95,
+     "subida": 0.0822
     },
     {
      "linea": 87,
@@ -806,9 +821,9 @@
     },
     {
      "linea": 94,
-     "antes": 3.65,
-     "nueva": 3.8,
-     "subida": 0.0411
+     "antes": 3.7,
+     "nueva": 3.85,
+     "subida": 0.0405
     },
     {
      "linea": 101,
@@ -866,9 +881,9 @@
     },
     {
      "linea": 161,
-     "antes": 4.0,
-     "nueva": 4.5,
-     "subida": 0.125
+     "antes": 4.2,
+     "nueva": 4.75,
+     "subida": 0.131
     },
     {
      "linea": 166,
@@ -885,8 +900,8 @@
     {
      "linea": 178,
      "antes": 6.0,
-     "nueva": 6.5,
-     "subida": 0.0833
+     "nueva": 7.0,
+     "subida": 0.1667
     },
     {
      "linea": 185,
@@ -896,9 +911,9 @@
     },
     {
      "linea": 192,
-     "antes": 4.75,
-     "nueva": 5.0,
-     "subida": 0.0526
+     "antes": 5.0,
+     "nueva": 5.25,
+     "subida": 0.05
     },
     {
      "linea": 201,
@@ -963,14 +978,14 @@
     {
      "linea": 265,
      "antes": 3.55,
-     "nueva": 3.5,
-     "subida": -0.0141
+     "nueva": 3.55,
+     "subida": 0.0
     },
     {
      "linea": 272,
      "antes": 2.0,
-     "nueva": 2.2,
-     "subida": 0.1
+     "nueva": 2.25,
+     "subida": 0.125
     },
     {
      "linea": 281,
@@ -1028,9 +1043,9 @@
     },
     {
      "linea": 340,
-     "antes": 3.5,
-     "nueva": 3.85,
-     "subida": 0.1
+     "antes": 3.6,
+     "nueva": 3.95,
+     "subida": 0.0972
     },
     {
      "linea": 345,
@@ -1157,13 +1172,13 @@
     "Sí",
     "1ª Mitad - Ambos Equipos Marcan",
     "Antes",
-    "3.75",
-    "4.20",
+    "3.70",
+    "4.00",
     "1 - 0",
     "1ª Mitad - Resultado Exacto",
     "Antes",
-    "3.60",
-    "3.90",
+    "3.65",
+    "3.95",
     "R. Sociedad - Resultado Final",
     "Oyarzabal - (1 o +) Tiros a Puerta Totales",
     "Takefusa Kubo - (1 o +) Tiros a Puerta Totales",
@@ -1177,8 +1192,8 @@
     "Raul Garcia - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "3.65",
-    "3.80",
+    "3.70",
+    "3.85",
     "R. Sociedad - Resultado Final",
     "Alejandro Remiro Gargallo - (3 o +) Paradas Totales",
     "Más de 8 - Corners Totales - 3 Opciones",
@@ -1244,8 +1259,8 @@
     "Villarreal y Más de 3.5",
     "Resultado Final y Goles Totales Más/Menos",
     "Antes",
-    "4.00",
-    "4.50",
+    "4.20",
+    "4.75",
     "1 - 2",
     "Marcador Exacto",
     "Antes",
@@ -1262,7 +1277,7 @@
     "Cuota Mejorada",
     "Antes",
     "6.00",
-    "6.50",
+    "7.00",
     "Georges Mikautadze - (2 o +) Tiros a Puerta Totales",
     "Robbie Ure - (2 o +) Tiros a Puerta Totales",
     "Ayoze Perez - (2 o +) Tiros Totales",
@@ -1275,8 +1290,8 @@
     "Más de 5.5 - Total Tarjetas",
     "Cuota Mejorada",
     "Antes",
-    "4.75",
     "5.00",
+    "5.25",
     "Chelsea",
     "v",
     "Newcastle",
@@ -1349,14 +1364,14 @@
     "Cuota Mejorada",
     "Antes",
     "3.55",
-    "3.50",
+    "3.55",
     "R. Madrid - Resultado Final",
     "Más de 3.5 - Goles Totales - Más/Menos",
     "Kylian Mbappe - Goleador en cualquier momento",
     "Cuota Mejorada",
     "Antes",
     "2.00",
-    "2.20",
+    "2.25",
     "Man. City",
     "v",
     "Tottenham",
@@ -1423,8 +1438,8 @@
     "Racing S. / Empate y Más de 2.5",
     "Doble Oportunidad y Goles Totales Más/Menos",
     "Antes",
-    "3.50",
-    "3.85",
+    "3.60",
+    "3.95",
     "Sergio Canales",
     "Jugador Decisivo: (Goles + Asistencias = 1)",
     "Antes",
@@ -1534,9 +1549,9 @@
     },
     {
      "linea": 86,
-     "antes": 4.0,
-     "nueva": 4.33,
-     "subida": 0.0825
+     "antes": 4.2,
+     "nueva": 4.6,
+     "subida": 0.0952
     },
     {
      "linea": 93,
@@ -1552,9 +1567,9 @@
     },
     {
      "linea": 109,
-     "antes": 5.0,
-     "nueva": 5.5,
-     "subida": 0.1
+     "antes": 5.25,
+     "nueva": 5.75,
+     "subida": 0.0952
     },
     {
      "linea": 114,
@@ -1570,9 +1585,9 @@
     },
     {
      "linea": 124,
-     "antes": 2.875,
-     "nueva": 3.15,
-     "subida": 0.0957
+     "antes": 3.0,
+     "nueva": 3.3,
+     "subida": 0.1
     },
     {
      "linea": 129,
@@ -1582,9 +1597,9 @@
     },
     {
      "linea": 136,
-     "antes": 3.55,
-     "nueva": 3.8,
-     "subida": 0.0704
+     "antes": 3.6,
+     "nueva": 3.85,
+     "subida": 0.0694
     },
     {
      "linea": 143,
@@ -1618,9 +1633,9 @@
     },
     {
      "linea": 177,
-     "antes": 5.25,
-     "nueva": 5.75,
-     "subida": 0.0952
+     "antes": 6.5,
+     "nueva": 7.0,
+     "subida": 0.0769
     },
     {
      "linea": 184,
@@ -1648,9 +1663,9 @@
     },
     {
      "linea": 210,
-     "antes": 5.75,
-     "nueva": 6.5,
-     "subida": 0.1304
+     "antes": 6.0,
+     "nueva": 6.75,
+     "subida": 0.125
     },
     {
      "linea": 217,
@@ -1690,9 +1705,9 @@
     },
     {
      "linea": 257,
-     "antes": 2.8,
-     "nueva": 2.9,
-     "subida": 0.0357
+     "antes": 2.7,
+     "nueva": 2.85,
+     "subida": 0.0556
     },
     {
      "linea": 265,
@@ -1720,9 +1735,9 @@
     },
     {
      "linea": 291,
-     "antes": 3.1,
-     "nueva": 3.35,
-     "subida": 0.0806
+     "antes": 3.0,
+     "nueva": 3.3,
+     "subida": 0.1
     },
     {
      "linea": 298,
@@ -1891,8 +1906,8 @@
     "Luka Sucic - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "4.00",
-    "4.33",
+    "4.20",
+    "4.60",
     "2 o X - Doble Oportunidad",
     "Ante Budimir - (1 o +) Tiros a Puerta Totales",
     "Raul Garcia - (1 o +) Tiros a Puerta Totales",
@@ -1914,8 +1929,8 @@
     "Espanyol / Empate y Más de 1.5",
     "Doble Oportunidad y Goles Totales",
     "Antes",
-    "5.00",
-    "5.50",
+    "5.25",
+    "5.75",
     "0 - 3",
     "Marcador Exacto",
     "Antes",
@@ -1929,8 +1944,8 @@
     "Raphinha",
     "Marcará 2 o Más Goles",
     "Antes",
-    "2.875",
-    "3.15",
+    "3.00",
+    "3.30",
     "Fermin Lopez",
     "Tiros a Puerta (Tiros a Puerta 2)",
     "Antes",
@@ -1941,8 +1956,8 @@
     "Fermin Lopez - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "3.55",
-    "3.80",
+    "3.60",
+    "3.85",
     "1 o X - Doble Oportunidad",
     "Roberto Fernandez - (1 o +) Tiros a Puerta Totales",
     "A. Fortuño - (3 o +) Paradas Totales",
@@ -1982,8 +1997,8 @@
     "+de 5.5 - Tarjetas Totales (Más/Menos)",
     "Cuota Mejorada",
     "Antes",
-    "5.25",
-    "5.75",
+    "6.50",
+    "7.00",
     "G. Mikautadze - (2 o +) Tiros a Puerta Totales",
     "Robbie Ure - (2 o +) Tiros a Puerta Totales",
     "Ayoze Perez - (2 o +) Tiros Totales",
@@ -2015,8 +2030,8 @@
     "2 / 2",
     "Mitad/Final del partido",
     "Antes",
-    "5.75",
-    "6.50",
+    "6.00",
+    "6.75",
     "William Osula - (1 o +) Tiros a Puerta Totales",
     "Harvey Barnes - (1 o +) Tiros a Puerta Totales",
     "Nicolas Gonzalez - (1 o +) Tiros a Puerta Totales",
@@ -2062,8 +2077,8 @@
     "+de 4.5 - Tarjetas Totales (Más/Menos)",
     "Cuota Mejorada",
     "Antes",
-    "2.80",
-    "2.90",
+    "2.70",
+    "2.85",
     "Andriy Lunin - (2 o +) Paradas Totales",
     "Marc Cucurella - (1 o +) Tackles (Entradas) Totales",
     "Arda Guler - (1 o +) Asistencias Totales",
@@ -2096,8 +2111,8 @@
     "Man. City y Si",
     "Ganador y Ambos Marcan",
     "Antes",
-    "3.10",
-    "3.35",
+    "3.00",
+    "3.30",
     "Geronimo Rulli - (3 o +) Paradas Totales",
     "Antonin Kinsky - (3 o +) Paradas Totales",
     "Si - Ambos Marcan",
