@@ -1,5 +1,5 @@
 {
- "ts": 1798885474.0555441,
+ "ts": 1798886674.8602636,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -50,9 +50,9 @@
     },
     {
      "linea": 125,
-     "antes": 2.25,
-     "nueva": 2.4,
-     "subida": 0.0667
+     "antes": 2.2,
+     "nueva": 2.375,
+     "subida": 0.0795
     },
     {
      "linea": 130,
@@ -110,9 +110,9 @@
     },
     {
      "linea": 202,
-     "antes": 2.15,
-     "nueva": 2.4,
-     "subida": 0.1163
+     "antes": 2.2,
+     "nueva": 2.45,
+     "subida": 0.1136
     },
     {
      "linea": 207,
@@ -464,8 +464,8 @@
     "Liverpool / No",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.25",
-    "2.40",
+    "2.20",
+    "2.375",
     "Victor Munoz",
     "Marca en cualquier momento",
     "Antes",
@@ -541,8 +541,8 @@
     "Barcelona / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.15",
-    "2.40",
+    "2.20",
+    "2.45",
     "Lamine Yamal",
     "Marca en cualquier momento",
     "Antes",
@@ -563,8 +563,8 @@
     "Sí - Ambos Equipos Marcan",
     "Cuota Top",
     "Era",
-    "2.65",
-    "3.00",
+    "2.70",
+    "3.10",
     "Inter",
     "v",
     "Sassuolo",
@@ -868,7 +868,7 @@
     "Contacto",
     "RTP Máquinas de Azar",
     "Accesibilidad",
-    "La ludopatía es un riesgo del juego",
+    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "© 2027 VERSUS — Todos los derechos reservados",
     "Utilizamos cookies propias y de terceros para garantizar el funcionamiento básico del sitio, medir la audiencia, mejorar la experiencia de usuario y mostrar publicidad personalizada, en función de tu consentimiento. Puedes aceptar todas las cookies, rechazarlas todas excepto las necesarias para el funcionamiento básico del sitio, o configurar y guardar tu selección por categorías en cualquier momento. Las cookies funcionales son siempre necesarias y no pueden desactivarse. Para más información consulta nuestra política de cookies.",
@@ -1023,15 +1023,15 @@
     },
     {
      "linea": 223,
-     "antes": 4.75,
-     "nueva": 5.25,
-     "subida": 0.1053
+     "antes": 5.0,
+     "nueva": 5.5,
+     "subida": 0.1
     },
     {
      "linea": 228,
-     "antes": 7.5,
-     "nueva": 8.5,
-     "subida": 0.1333
+     "antes": 7.0,
+     "nueva": 8.0,
+     "subida": 0.1429
     },
     {
      "linea": 233,
@@ -1058,34 +1058,46 @@
      "subida": 0.0704
     },
     {
-     "linea": 257,
-     "antes": 5.75,
-     "nueva": 6.25,
-     "subida": 0.087
-    },
-    {
-     "linea": 265,
+     "linea": 258,
      "antes": 5.5,
      "nueva": 6.0,
      "subida": 0.0909
     },
     {
-     "linea": 274,
+     "linea": 267,
      "antes": 4.2,
      "nueva": 4.75,
      "subida": 0.131
     },
     {
-     "linea": 279,
+     "linea": 272,
      "antes": 10.0,
      "nueva": 11.0,
      "subida": 0.1
     },
     {
-     "linea": 284,
+     "linea": 277,
      "antes": 5.0,
      "nueva": 5.25,
      "subida": 0.05
+    },
+    {
+     "linea": 286,
+     "antes": 2.5,
+     "nueva": 2.75,
+     "subida": 0.1
+    },
+    {
+     "linea": 291,
+     "antes": 2.6,
+     "nueva": 2.8,
+     "subida": 0.0769
+    },
+    {
+     "linea": 296,
+     "antes": 6.0,
+     "nueva": 6.5,
+     "subida": 0.0833
     }
    ],
    "texto": [
@@ -1313,13 +1325,13 @@
     "Espanyol / Empate y Más de 1.5",
     "Doble Oportunidad y Goles Totales Más/Menos",
     "Antes",
-    "4.75",
-    "5.25",
+    "5.00",
+    "5.50",
     "0 - 3",
     "Marcador Exacto",
     "Antes",
-    "7.50",
-    "8.50",
+    "7.00",
+    "8.00",
     "Roberto Fernandez",
     "Goleador en cualquier momento",
     "Antes",
@@ -1342,13 +1354,6 @@
     "Antes",
     "3.55",
     "3.80",
-    "Espanyol/Empate - Doble Oportunidad",
-    "A. Fortuño - (3 o +) Paradas Totales",
-    "Más de 8 - Corners Totales - 3 Opciones",
-    "Cuota Mejorada",
-    "Antes",
-    "5.75",
-    "6.25",
     "Roberto Fernandez - (1 o +) Tiros a Puerta Totales",
     "Raphinha - (1 o +) Tiros a Puerta Totales",
     "Javi Hernandez - (1 o +) Tiros a Puerta Totales",
@@ -1376,6 +1381,25 @@
     "Antes",
     "5.00",
     "5.25",
+    "R. Madrid",
+    "v",
+    "Getafe",
+    "Mañana, 16:15",
+    "R. Madrid / Sí",
+    "Resultado/Ambos Equipos Marcan",
+    "Antes",
+    "2.50",
+    "2.75",
+    "Kylian Mbappe",
+    "Próximo Jugador en Marcar (Gol 1)",
+    "Antes",
+    "2.60",
+    "2.80",
+    "Getafe",
+    "Gana Cualquier Mitad",
+    "Antes",
+    "6.00",
+    "6.50",
     "Volver al inicio",
     "Boleto (0)",
     "Mis Apuestas (0)",
@@ -1543,9 +1567,9 @@
     },
     {
      "linea": 209,
-     "antes": 3.9,
-     "nueva": 4.1,
-     "subida": 0.0513
+     "antes": 4.0,
+     "nueva": 4.33,
+     "subida": 0.0825
     },
     {
      "linea": 216,
@@ -1561,21 +1585,21 @@
     },
     {
      "linea": 232,
-     "antes": 4.75,
-     "nueva": 5.25,
-     "subida": 0.1053
+     "antes": 5.0,
+     "nueva": 5.5,
+     "subida": 0.1
     },
     {
      "linea": 237,
-     "antes": 8.5,
-     "nueva": 9.25,
-     "subida": 0.0882
+     "antes": 8.0,
+     "nueva": 8.75,
+     "subida": 0.0938
     },
     {
      "linea": 242,
      "antes": 3.0,
-     "nueva": 3.25,
-     "subida": 0.0833
+     "nueva": 3.3,
+     "subida": 0.1
     },
     {
      "linea": 247,
@@ -1591,9 +1615,9 @@
     },
     {
      "linea": 259,
-     "antes": 3.55,
-     "nueva": 3.8,
-     "subida": 0.0704
+     "antes": 3.5,
+     "nueva": 3.75,
+     "subida": 0.0714
     },
     {
      "linea": 266,
@@ -1624,6 +1648,30 @@
      "antes": 3.5,
      "nueva": 3.7,
      "subida": 0.0571
+    },
+    {
+     "linea": 302,
+     "antes": 2.75,
+     "nueva": 2.95,
+     "subida": 0.0727
+    },
+    {
+     "linea": 307,
+     "antes": 7.0,
+     "nueva": 7.5,
+     "subida": 0.0714
+    },
+    {
+     "linea": 312,
+     "antes": 2.65,
+     "nueva": 2.88,
+     "subida": 0.0868
+    },
+    {
+     "linea": 321,
+     "antes": 3.5,
+     "nueva": 3.85,
+     "subida": 0.1
     }
    ],
    "texto": [
@@ -1837,8 +1885,8 @@
     "Luka Sucic - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "3.90",
-    "4.10",
+    "4.00",
+    "4.33",
     "2 o X - Doble Oportunidad",
     "Ante Budimir - (1 o +) Tiros a Puerta Totales",
     "Raul Garcia - (1 o +) Tiros a Puerta Totales",
@@ -1860,18 +1908,18 @@
     "Espanyol / Empate y Más de 1.5",
     "Doble Oportunidad y Goles Totales",
     "Antes",
-    "4.75",
-    "5.25",
+    "5.00",
+    "5.50",
     "0 - 3",
     "Marcador Exacto",
     "Antes",
-    "8.50",
-    "9.25",
+    "8.00",
+    "8.75",
     "Roberto Fernandez",
     "Goleador Cualquier Momento",
     "Antes",
     "3.00",
-    "3.25",
+    "3.30",
     "Raphinha",
     "Marcará 2 o Más Goles",
     "Antes",
@@ -1887,8 +1935,8 @@
     "Fermin Lopez - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "3.55",
-    "3.80",
+    "3.50",
+    "3.75",
     "1 o X - Doble Oportunidad",
     "Roberto Fernandez - (1 o +) Tiros a Puerta Totales",
     "A. Fortuño - (3 o +) Paradas Totales",
@@ -1923,6 +1971,34 @@
     "Antes",
     "3.50",
     "3.70",
+    "R. Madrid",
+    "v",
+    "Getafe",
+    "Mañana, 16:15",
+    "Kylian Mbappe",
+    "1º Goleador",
+    "Antes",
+    "2.75",
+    "2.95",
+    "Si",
+    "Getafe - Ganará alguna de las mitades",
+    "Antes",
+    "7.00",
+    "7.50",
+    "R. Madrid y Si",
+    "Ganador y Ambos Marcan",
+    "Antes",
+    "2.65",
+    "2.88",
+    "Racing S.",
+    "v",
+    "Athletic",
+    "Mañana, 18:30",
+    "Racing S. / Empate y Más de 2.5",
+    "Doble Oportunidad y Goles Totales",
+    "Antes",
+    "3.50",
+    "3.85",
     "Volver al inicio",
     "Boleto (0)",
     "Mis Apuestas (0)",
