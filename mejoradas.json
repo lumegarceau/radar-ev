@@ -1,5 +1,5 @@
 {
- "ts": 1798896279.495992,
+ "ts": 1798897481.5940628,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -14,9 +14,9 @@
     },
     {
      "linea": 81,
-     "antes": 2.8,
-     "nueva": 2.95,
-     "subida": 0.0536
+     "antes": 2.75,
+     "nueva": 2.9,
+     "subida": 0.0545
     },
     {
      "linea": 86,
@@ -32,9 +32,9 @@
     },
     {
      "linea": 100,
-     "antes": 2.4,
-     "nueva": 2.6,
-     "subida": 0.0833
+     "antes": 2.35,
+     "nueva": 2.5,
+     "subida": 0.0638
     },
     {
      "linea": 105,
@@ -230,21 +230,21 @@
     },
     {
      "linea": 346,
-     "antes": 3.4,
-     "nueva": 3.6,
-     "subida": 0.0588
+     "antes": 3.3,
+     "nueva": 3.5,
+     "subida": 0.0606
     },
     {
      "linea": 355,
-     "antes": 2.36,
+     "antes": 2.35,
      "nueva": 2.55,
-     "subida": 0.0805
+     "subida": 0.0851
     },
     {
      "linea": 360,
-     "antes": 2.68,
-     "nueva": 2.85,
-     "subida": 0.0634
+     "antes": 2.62,
+     "nueva": 2.75,
+     "subida": 0.0496
     },
     {
      "linea": 369,
@@ -254,9 +254,9 @@
     },
     {
      "linea": 374,
-     "antes": 3.6,
-     "nueva": 3.8,
-     "subida": 0.0556
+     "antes": 3.9,
+     "nueva": 4.333,
+     "subida": 0.111
     },
     {
      "linea": 384,
@@ -344,7 +344,7 @@
     }
    ],
    "texto": [
-    "La ludopatía es un riesgo del juego",
+    "La probabilidad de ser un jugador que pierde dinero es del 75%",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "APUESTAS",
     "CASINO",
@@ -426,8 +426,8 @@
     "Arsenal / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.80",
-    "2.95",
+    "2.75",
+    "2.90",
     "Kai Havertz",
     "Tiros a puerta (Tiros a puerta 3)",
     "Antes",
@@ -445,8 +445,8 @@
     "Liverpool / No",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.40",
-    "2.60",
+    "2.35",
+    "2.50",
     "Victor Munoz",
     "Marca en cualquier momento",
     "Antes",
@@ -462,8 +462,8 @@
     "Más de 3.5 - Total Goles Más/Menos",
     "Cuota Top",
     "Era",
-    "2.40",
-    "2.70",
+    "2.35",
+    "2.65",
     "Levante",
     "v",
     "Valencia",
@@ -691,8 +691,8 @@
     "New York Knicks/New York Knicks",
     "Descanso/Final",
     "Antes",
-    "3.40",
-    "3.60",
+    "3.30",
+    "3.50",
     "Los Angeles Lakers",
     "@",
     "Chicago Bulls",
@@ -700,13 +700,13 @@
     "Sí",
     "Luka Doncic Double-Double",
     "Antes",
-    "2.36",
+    "2.35",
     "2.55",
     "Chicago Bulls",
     "1ª Mitad - Ganador",
     "Antes",
-    "2.68",
-    "2.85",
+    "2.62",
+    "2.75",
     "Utah Jazz",
     "@",
     "Oklahoma City Thunder",
@@ -719,8 +719,8 @@
     "Utah Jazz",
     "1ª Mitad - Ganador",
     "Antes",
-    "3.60",
-    "3.80",
+    "3.90",
+    "4.333",
     "FÚTBOL AMERICANO",
     "Kansas City Chiefs",
     "@",
@@ -1062,108 +1062,144 @@
     },
     {
      "linea": 234,
+     "antes": 3.8,
+     "nueva": 4.0,
+     "subida": 0.0526
+    },
+    {
+     "linea": 239,
+     "antes": 7.0,
+     "nueva": 7.5,
+     "subida": 0.0714
+    },
+    {
+     "linea": 244,
+     "antes": 3.95,
+     "nueva": 4.333,
+     "subida": 0.097
+    },
+    {
+     "linea": 253,
      "antes": 2.45,
      "nueva": 2.7,
      "subida": 0.102
     },
     {
-     "linea": 239,
+     "linea": 258,
      "antes": 2.6,
      "nueva": 2.8,
      "subida": 0.0769
     },
     {
-     "linea": 244,
+     "linea": 263,
      "antes": 6.0,
      "nueva": 6.5,
      "subida": 0.0833
     },
     {
-     "linea": 251,
+     "linea": 270,
      "antes": 6.5,
      "nueva": 7.0,
      "subida": 0.0769
     },
     {
-     "linea": 258,
+     "linea": 277,
      "antes": 3.55,
      "nueva": 3.5,
      "subida": -0.0141
     },
     {
-     "linea": 265,
+     "linea": 284,
      "antes": 2.0,
      "nueva": 2.2,
      "subida": 0.1
     },
     {
-     "linea": 274,
+     "linea": 293,
+     "antes": 3.0,
+     "nueva": 3.3,
+     "subida": 0.1
+    },
+    {
+     "linea": 298,
+     "antes": 3.2,
+     "nueva": 3.35,
+     "subida": 0.0469
+    },
+    {
+     "linea": 303,
+     "antes": 2.5,
+     "nueva": 2.7,
+     "subida": 0.08
+    },
+    {
+     "linea": 312,
      "antes": 3.65,
      "nueva": 3.95,
      "subida": 0.0822
     },
     {
-     "linea": 279,
+     "linea": 317,
      "antes": 2.625,
      "nueva": 2.7,
      "subida": 0.0286
     },
     {
-     "linea": 284,
+     "linea": 322,
      "antes": 5.5,
      "nueva": 6.0,
      "subida": 0.0909
     },
     {
-     "linea": 293,
+     "linea": 331,
      "antes": 3.5,
      "nueva": 3.85,
      "subida": 0.1
     },
     {
-     "linea": 298,
+     "linea": 336,
      "antes": 3.0,
      "nueva": 3.2,
      "subida": 0.0667
     },
     {
-     "linea": 303,
+     "linea": 341,
      "antes": 2.75,
      "nueva": 2.85,
      "subida": 0.0364
     },
     {
-     "linea": 312,
+     "linea": 350,
      "antes": 8.5,
      "nueva": 9.5,
      "subida": 0.1176
     },
     {
-     "linea": 317,
+     "linea": 355,
      "antes": 2.6,
      "nueva": 2.7,
      "subida": 0.0385
     },
     {
-     "linea": 322,
+     "linea": 360,
      "antes": 2.45,
      "nueva": 2.55,
      "subida": 0.0408
     },
     {
-     "linea": 329,
+     "linea": 367,
      "antes": 3.9,
      "nueva": 4.2,
      "subida": 0.0769
     },
     {
-     "linea": 336,
+     "linea": 374,
      "antes": 3.75,
      "nueva": 3.95,
      "subida": 0.0533
     },
     {
-     "linea": 343,
+     "linea": 381,
      "antes": 5.75,
      "nueva": 6.5,
      "subida": 0.1304
@@ -1398,6 +1434,25 @@
     "Antes",
     "4.75",
     "5.00",
+    "Chelsea",
+    "v",
+    "Newcastle",
+    "Mañana, 15:00",
+    "Chelsea y Más de 3.5",
+    "Resultado Final y Goles Totales Más/Menos",
+    "Antes",
+    "3.80",
+    "4.00",
+    "2/2",
+    "Descanso/Final del partido",
+    "Antes",
+    "7.00",
+    "7.50",
+    "Joao Pedro Junqueira de Jesus",
+    "Próximo Jugador en Marcar (Gol 1)",
+    "Antes",
+    "3.95",
+    "4.333",
     "R. Madrid",
     "v",
     "Getafe",
@@ -1438,6 +1493,25 @@
     "Antes",
     "2.00",
     "2.20",
+    "Man. City",
+    "v",
+    "Tottenham",
+    "Mañana, 17:30",
+    "Man. City / Sí",
+    "Resultado/Ambos Equipos Marcan",
+    "Antes",
+    "3.00",
+    "3.30",
+    "Haaland",
+    "Jugador Decisivo: (Goles + Asistencias = 2)",
+    "Antes",
+    "3.20",
+    "3.35",
+    "Tottenham",
+    "Gana Cualquier Mitad",
+    "Antes",
+    "2.50",
+    "2.70",
     "Málaga",
     "v",
     "Elche",
@@ -1563,9 +1637,9 @@
     },
     {
      "linea": 74,
-     "antes": 4.0,
-     "nueva": 4.5,
-     "subida": 0.125
+     "antes": 3.9,
+     "nueva": 4.2,
+     "subida": 0.0769
     },
     {
      "linea": 79,
@@ -1575,15 +1649,15 @@
     },
     {
      "linea": 86,
-     "antes": 4.5,
-     "nueva": 4.75,
-     "subida": 0.0556
+     "antes": 4.333,
+     "nueva": 4.6,
+     "subida": 0.0616
     },
     {
      "linea": 93,
      "antes": 3.9,
-     "nueva": 4.33,
-     "subida": 0.1103
+     "nueva": 4.2,
+     "subida": 0.0769
     },
     {
      "linea": 101,
@@ -1713,96 +1787,132 @@
     },
     {
      "linea": 241,
+     "antes": 3.8,
+     "nueva": 4.1,
+     "subida": 0.0789
+    },
+    {
+     "linea": 246,
+     "antes": 4.6,
+     "nueva": 5.0,
+     "subida": 0.087
+    },
+    {
+     "linea": 251,
+     "antes": 6.0,
+     "nueva": 6.75,
+     "subida": 0.125
+    },
+    {
+     "linea": 260,
      "antes": 2.75,
      "nueva": 2.95,
      "subida": 0.0727
     },
     {
-     "linea": 246,
+     "linea": 265,
      "antes": 7.0,
      "nueva": 7.5,
      "subida": 0.0714
     },
     {
-     "linea": 251,
+     "linea": 270,
      "antes": 2.7,
      "nueva": 2.95,
      "subida": 0.0926
     },
     {
-     "linea": 258,
+     "linea": 277,
      "antes": 3.2,
      "nueva": 3.35,
      "subida": 0.0469
     },
     {
-     "linea": 266,
+     "linea": 285,
      "antes": 4.5,
      "nueva": 4.75,
      "subida": 0.0556
     },
     {
-     "linea": 273,
+     "linea": 292,
      "antes": 5.0,
      "nueva": 5.25,
      "subida": 0.05
     },
     {
-     "linea": 282,
+     "linea": 301,
+     "antes": 3.2,
+     "nueva": 3.4,
+     "subida": 0.0625
+    },
+    {
+     "linea": 306,
+     "antes": 2.6,
+     "nueva": 2.68,
+     "subida": 0.0308
+    },
+    {
+     "linea": 311,
+     "antes": 3.1,
+     "nueva": 3.35,
+     "subida": 0.0806
+    },
+    {
+     "linea": 320,
      "antes": 3.6,
      "nueva": 3.9,
      "subida": 0.0833
     },
     {
-     "linea": 287,
+     "linea": 325,
      "antes": 5.5,
      "nueva": 6.0,
      "subida": 0.0909
     },
     {
-     "linea": 292,
+     "linea": 330,
      "antes": 2.6,
      "nueva": 2.7,
      "subida": 0.0385
     },
     {
-     "linea": 301,
+     "linea": 339,
      "antes": 3.5,
      "nueva": 3.85,
      "subida": 0.1
     },
     {
-     "linea": 306,
+     "linea": 344,
      "antes": 2.75,
      "nueva": 2.85,
      "subida": 0.0364
     },
     {
-     "linea": 311,
+     "linea": 349,
      "antes": 3.0,
      "nueva": 3.15,
      "subida": 0.05
     },
     {
-     "linea": 320,
+     "linea": 358,
      "antes": 2.7,
      "nueva": 2.8,
      "subida": 0.037
     },
     {
-     "linea": 325,
+     "linea": 363,
      "antes": 2.45,
      "nueva": 2.55,
      "subida": 0.0408
     },
     {
-     "linea": 330,
+     "linea": 368,
      "antes": 9.25,
      "nueva": 10.0,
      "subida": 0.0811
     },
     {
-     "linea": 337,
+     "linea": 375,
      "antes": 3.95,
      "nueva": 4.2,
      "subida": 0.0633
@@ -1884,8 +1994,8 @@
     "Valencia",
     "Equipo que Marcará en Ambas Mitades",
     "Antes",
-    "4.00",
-    "4.50",
+    "3.90",
+    "4.20",
     "Jon Olasagasti",
     "Tiros a Puerta desde fuera del Area (Tiros a Puerta 1)",
     "Antes",
@@ -1896,15 +2006,15 @@
     "Mathew Ryan - (2 o +) Paradas Totales",
     "Cuota Mejorada",
     "Antes",
-    "4.50",
-    "4.75",
+    "4.333",
+    "4.60",
     "Valencia - Ganador (1X2)",
     "Umar Sadiq - (1 o +) Tiros a Puerta Totales",
     "+de 7.5 - Corners - Más/Menos",
     "Cuota Mejorada",
     "Antes",
     "3.90",
-    "4.33",
+    "4.20",
     "Si - Ambos Marcan",
     "+de 7.5 - Corners - Más/Menos",
     "Mathew Ryan - (2 o +) Paradas Totales",
@@ -2044,6 +2154,25 @@
     "Antes",
     "5.75",
     "6.25",
+    "Chelsea",
+    "v",
+    "Newcastle",
+    "Mañana, 15:00",
+    "Chelsea y +de 3.5",
+    "Ganador y Goles Totales",
+    "Antes",
+    "3.80",
+    "4.10",
+    "Joao Pedro",
+    "1º Goleador",
+    "Antes",
+    "4.60",
+    "5.00",
+    "2 / 2",
+    "Mitad/Final del partido",
+    "Antes",
+    "6.00",
+    "6.75",
     "R. Madrid",
     "v",
     "Getafe",
@@ -2085,6 +2214,25 @@
     "Antes",
     "5.00",
     "5.25",
+    "Man. City",
+    "v",
+    "Tottenham",
+    "Mañana, 17:30",
+    "Erling Haaland",
+    "Jugador Decisivo : Goles + Asistencias = 2 o más",
+    "Antes",
+    "3.20",
+    "3.40",
+    "Si",
+    "Tottenham Ganará alguna de las mitades",
+    "Antes",
+    "2.60",
+    "2.68",
+    "Man. City y Si",
+    "Ganador y Ambos Marcan",
+    "Antes",
+    "3.10",
+    "3.35",
     "Málaga",
     "v",
     "Elche",
