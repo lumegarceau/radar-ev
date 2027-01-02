@@ -1,25 +1,25 @@
 {
- "actualizado": "2027-01-02T02:38+00:00",
- "consultas": 89,
- "quedan_mes": 87805,
+ "actualizado": "2027-01-02T11:45+00:00",
+ "consultas": 163,
+ "quedan_mes": 87596,
  "limite_mes": 100000,
  "parada": "",
- "partidos_nuestros": 10928,
+ "partidos_nuestros": 10972,
  "estados": {
   "st": 1883,
   "nf": 1740,
   "nd": 374,
-  "ok": 6422,
-  "nc": 511
+  "ok": 6467,
+  "nc": 512
  },
  "jugadores_esta_vez": {
-  "jug": 31,
-  "exactos": 31,
-  "corregidos": 6,
-  "sin_pareja": 0
+  "jug": 1401,
+  "exactos": 1401,
+  "corregidos": 305,
+  "sin_pareja": 1
  },
  "picks": {
-  "perdida": 109,
+  "perdida": 110,
   "ganada": 187,
   "ganada_sin_comprobar": 10,
   "perdida_sin_comprobar": 3
@@ -37,9 +37,9 @@
    "nf": 5
   },
   "Premier League (England)": {
-   "nc": 7,
-   "ok": 390,
-   "st": 5
+   "ok": 415,
+   "st": 5,
+   "nc": 7
   },
   "Segunda División (Spain)": {
    "ok": 314,
@@ -48,7 +48,7 @@
    "nf": 1
   },
   "Serie A (Italy)": {
-   "ok": 354,
+   "ok": 372,
    "st": 11,
    "nc": 3
   },
@@ -74,8 +74,8 @@
   },
   "A-League (Australia)": {
    "ok": 223,
-   "nc": 13,
-   "st": 69
+   "nc": 14,
+   "st": 68
   },
   "Jupiler Pro League (Belgium)": {
    "ok": 265,
@@ -211,7 +211,7 @@
   },
   "League Cup (England)": {
    "st": 8,
-   "ok": 71,
+   "ok": 73,
    "nc": 6
   },
   "Allsvenskan (Sweden)": {
@@ -337,20 +337,6 @@
   }
  },
  "no_cuadran": [
-  [
-   "1563313",
-   "mt_200175788",
-   [
-    [
-     7,
-     7
-    ],
-    [
-     16,
-     15
-    ]
-   ]
-  ],
   [
    "1563315",
    "mt_155869687",
@@ -1010,6 +996,20 @@
    ]
   ],
   [
+   "1557552",
+   "mt_511976935",
+   [
+    [
+     14,
+     14
+    ],
+    [
+     10,
+     9
+    ]
+   ]
+  ],
+  [
    "1563378",
    "mt_022531033",
    [
@@ -1024,16 +1024,16 @@
    ]
   ],
   [
-   "1557552",
-   "mt_511976935",
+   "1593735",
+   "mt_206999136",
    [
     [
-     14,
-     14
+     24,
+     25
     ],
     [
-     10,
-     9
+     13,
+     13
     ]
    ]
   ],
