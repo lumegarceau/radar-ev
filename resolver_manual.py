@@ -14,7 +14,7 @@ def _p(fid, equipos=None):
 
 
 LISTA = [
-    {"fixture": 1557538, "equipos": {}, "total": {}, "jugadores": {"yegor yarmolyuk": {"shots": 0}}},  # Coventry - Brentford
+    {"fixture": 1593734, "equipos": {}, "total": {}, "jugadores": {"b. borello": {"shots": 1}}},  # Western Sydney Wanderers - Macarthur
 ]
 MANUAL = LISTA[0]
 
