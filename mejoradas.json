@@ -1,5 +1,5 @@
 {
- "ts": 1798878272.4457126,
+ "ts": 1798879475.0436866,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -26,15 +26,15 @@
     },
     {
      "linea": 97,
-     "antes": 2.625,
-     "nueva": 2.8,
-     "subida": 0.0667
+     "antes": 2.65,
+     "nueva": 2.85,
+     "subida": 0.0755
     },
     {
      "linea": 106,
-     "antes": 2.75,
-     "nueva": 2.9,
-     "subida": 0.0545
+     "antes": 2.85,
+     "nueva": 3.0,
+     "subida": 0.0526
     },
     {
      "linea": 111,
@@ -110,9 +110,9 @@
     },
     {
      "linea": 202,
-     "antes": 2.15,
-     "nueva": 2.4,
-     "subida": 0.1163
+     "antes": 2.2,
+     "nueva": 2.45,
+     "subida": 0.1136
     },
     {
      "linea": 207,
@@ -424,8 +424,8 @@
     "Lazio Y Más de 2.5",
     "Resultado Final con Más/Menos Goles",
     "Antes",
-    "2.625",
-    "2.80",
+    "2.65",
+    "2.85",
     "Arsenal",
     "v",
     "Ipswich Town",
@@ -433,8 +433,8 @@
     "Arsenal / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.75",
-    "2.90",
+    "2.85",
+    "3.00",
     "Kai Havertz",
     "Tiros a puerta (Tiros a puerta 3)",
     "Antes",
@@ -529,8 +529,8 @@
     "Barcelona / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.15",
-    "2.40",
+    "2.20",
+    "2.45",
     "Lamine Yamal",
     "Marca en cualquier momento",
     "Antes",
@@ -551,8 +551,8 @@
     "Sí - Ambos Equipos Marcan",
     "Cuota Top",
     "Era",
-    "2.65",
-    "2.95",
+    "2.70",
+    "3.10",
     "Inter",
     "v",
     "Sassuolo",
@@ -996,15 +996,15 @@
     },
     {
      "linea": 223,
-     "antes": 4.75,
-     "nueva": 5.25,
-     "subida": 0.1053
+     "antes": 5.25,
+     "nueva": 5.75,
+     "subida": 0.0952
     },
     {
      "linea": 228,
-     "antes": 7.5,
-     "nueva": 8.5,
-     "subida": 0.1333
+     "antes": 7.0,
+     "nueva": 8.0,
+     "subida": 0.1429
     },
     {
      "linea": 233,
@@ -1026,15 +1026,15 @@
     },
     {
      "linea": 250,
-     "antes": 3.6,
-     "nueva": 3.85,
-     "subida": 0.0694
+     "antes": 3.55,
+     "nueva": 3.8,
+     "subida": 0.0704
     },
     {
      "linea": 257,
-     "antes": 5.5,
-     "nueva": 6.0,
-     "subida": 0.0909
+     "antes": 6.25,
+     "nueva": 7.0,
+     "subida": 0.12
     },
     {
      "linea": 265,
@@ -1268,13 +1268,13 @@
     "Espanyol / Empate y Más de 1.5",
     "Doble Oportunidad y Goles Totales Más/Menos",
     "Antes",
-    "4.75",
     "5.25",
+    "5.75",
     "0 - 3",
     "Marcador Exacto",
     "Antes",
-    "7.50",
-    "8.50",
+    "7.00",
+    "8.00",
     "Roberto Fernandez",
     "Goleador en cualquier momento",
     "Antes",
@@ -1295,15 +1295,15 @@
     "Fermin Lopez - Goleador en cualquier momento",
     "Cuota Mejorada",
     "Antes",
-    "3.60",
-    "3.85",
+    "3.55",
+    "3.80",
     "Espanyol/Empate - Doble Oportunidad",
     "A. Fortuño - (3 o +) Paradas Totales",
     "Más de 8 - Corners Totales - 3 Opciones",
     "Cuota Mejorada",
     "Antes",
-    "5.50",
-    "6.00",
+    "6.25",
+    "7.00",
     "Roberto Fernandez - (1 o +) Tiros a Puerta Totales",
     "Raphinha - (1 o +) Tiros a Puerta Totales",
     "Javi Hernandez - (1 o +) Tiros a Puerta Totales",
@@ -1497,9 +1497,9 @@
     },
     {
      "linea": 232,
-     "antes": 4.75,
-     "nueva": 5.25,
-     "subida": 0.1053
+     "antes": 5.0,
+     "nueva": 5.5,
+     "subida": 0.1
     },
     {
      "linea": 237,
@@ -1778,8 +1778,8 @@
     "Espanyol / Empate y Más de 1.5",
     "Doble Oportunidad y Goles Totales",
     "Antes",
-    "4.75",
-    "5.25",
+    "5.00",
+    "5.50",
     "0 - 3",
     "Marcador Exacto",
     "Antes",
