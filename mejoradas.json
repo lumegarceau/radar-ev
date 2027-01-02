@@ -1,5 +1,5 @@
 {
- "ts": 1798890276.571457,
+ "ts": 1798892702.153458,
  "casas": {
   "Versus": {
    "url": "https://www.versus.es/apuestas/price-boost",
@@ -7,370 +7,369 @@
    "http": 200,
    "cuotas": [
     {
-     "linea": 72,
+     "linea": 71,
      "antes": 2.45,
      "nueva": 2.65,
      "subida": 0.0816
     },
     {
-     "linea": 77,
-     "antes": 3.25,
-     "nueva": 3.5,
-     "subida": 0.0769
-    },
-    {
-     "linea": 82,
-     "antes": 2.0,
-     "nueva": 2.3,
-     "subida": 0.15
-    },
-    {
-     "linea": 97,
-     "antes": 2.65,
-     "nueva": 2.85,
-     "subida": 0.0755
-    },
-    {
-     "linea": 106,
-     "antes": 3.0,
-     "nueva": 3.3,
-     "subida": 0.1
-    },
-    {
-     "linea": 111,
-     "antes": 3.8,
-     "nueva": 4.2,
-     "subida": 0.1053
-    },
-    {
-     "linea": 116,
-     "antes": 2.15,
-     "nueva": 2.4,
-     "subida": 0.1163
-    },
-    {
-     "linea": 125,
-     "antes": 2.3,
-     "nueva": 2.45,
-     "subida": 0.0652
-    },
-    {
-     "linea": 130,
-     "antes": 2.3,
-     "nueva": 2.5,
-     "subida": 0.087
-    },
-    {
-     "linea": 135,
-     "antes": 2.875,
-     "nueva": 3.2,
-     "subida": 0.113
-    },
-    {
-     "linea": 151,
-     "antes": 5.0,
-     "nueva": 6.25,
-     "subida": 0.25
-    },
-    {
-     "linea": 156,
-     "antes": 2.85,
-     "nueva": 3.1,
-     "subida": 0.0877
-    },
-    {
-     "linea": 165,
-     "antes": 2.0,
-     "nueva": 2.2,
-     "subida": 0.1
-    },
-    {
-     "linea": 174,
-     "antes": 3.0,
-     "nueva": 3.35,
-     "subida": 0.1167
-    },
-    {
-     "linea": 179,
-     "antes": 3.25,
-     "nueva": 3.5,
-     "subida": 0.0769
-    },
-    {
-     "linea": 184,
-     "antes": 2.1,
-     "nueva": 2.35,
-     "subida": 0.119
-    },
-    {
-     "linea": 193,
-     "antes": 2.75,
-     "nueva": 2.9,
-     "subida": 0.0545
-    },
-    {
-     "linea": 202,
-     "antes": 2.15,
-     "nueva": 2.4,
-     "subida": 0.1163
-    },
-    {
-     "linea": 207,
-     "antes": 1.8,
-     "nueva": 2.3,
-     "subida": 0.2778
-    },
-    {
-     "linea": 212,
-     "antes": 2.95,
-     "nueva": 3.25,
-     "subida": 0.1017
-    },
-    {
-     "linea": 217,
-     "antes": 2.6,
-     "nueva": 2.8,
-     "subida": 0.0769
-    },
-    {
-     "linea": 233,
-     "antes": 2.25,
-     "nueva": 2.45,
-     "subida": 0.0889
-    },
-    {
-     "linea": 238,
-     "antes": 4.5,
-     "nueva": 5.75,
-     "subida": 0.2778
-    },
-    {
-     "linea": 247,
-     "antes": 3.25,
-     "nueva": 3.5,
-     "subida": 0.0769
-    },
-    {
-     "linea": 252,
-     "antes": 2.0,
-     "nueva": 2.25,
-     "subida": 0.125
-    },
-    {
-     "linea": 257,
-     "antes": 3.4,
-     "nueva": 3.65,
-     "subida": 0.0735
-    },
-    {
-     "linea": 266,
-     "antes": 3.0,
-     "nueva": 3.35,
-     "subida": 0.1167
-    },
-    {
-     "linea": 271,
-     "antes": 2.85,
-     "nueva": 3.1,
-     "subida": 0.0877
-    },
-    {
-     "linea": 276,
-     "antes": 2.05,
-     "nueva": 2.3,
-     "subida": 0.122
-    },
-    {
-     "linea": 285,
-     "antes": 2.5,
-     "nueva": 2.7,
-     "subida": 0.08
-    },
-    {
-     "linea": 290,
-     "antes": 5.5,
-     "nueva": 7.0,
-     "subida": 0.2727
-    },
-    {
-     "linea": 295,
-     "antes": 2.05,
-     "nueva": 2.3,
-     "subida": 0.122
-    },
-    {
-     "linea": 311,
-     "antes": 3.75,
-     "nueva": 4.0,
-     "subida": 0.0667
-    },
-    {
-     "linea": 316,
-     "antes": 3.0,
-     "nueva": 3.35,
-     "subida": 0.1167
-    },
-    {
-     "linea": 321,
-     "antes": 4.333,
-     "nueva": 5.5,
-     "subida": 0.2693
-    },
-    {
-     "linea": 326,
+     "linea": 76,
      "antes": 3.2,
      "nueva": 3.45,
      "subida": 0.0781
     },
     {
-     "linea": 335,
-     "antes": 2.2,
-     "nueva": 2.4,
-     "subida": 0.0909
-    },
-    {
-     "linea": 340,
+     "linea": 81,
      "antes": 2.0,
-     "nueva": 2.25,
-     "subida": 0.125
+     "nueva": 2.3,
+     "subida": 0.15
     },
     {
-     "linea": 345,
-     "antes": 2.75,
-     "nueva": 2.95,
-     "subida": 0.0727
-    },
-    {
-     "linea": 355,
-     "antes": 2.05,
-     "nueva": 2.25,
-     "subida": 0.0976
-    },
-    {
-     "linea": 360,
-     "antes": 3.55,
-     "nueva": 3.75,
-     "subida": 0.0563
-    },
-    {
-     "linea": 369,
-     "antes": 2.35,
-     "nueva": 2.55,
-     "subida": 0.0851
-    },
-    {
-     "linea": 374,
-     "antes": 2.68,
+     "linea": 96,
+     "antes": 2.65,
      "nueva": 2.85,
-     "subida": 0.0634
+     "subida": 0.0755
     },
     {
-     "linea": 383,
-     "antes": 1.909,
-     "nueva": 2.05,
-     "subida": 0.0739
+     "linea": 105,
+     "antes": 2.9,
+     "nueva": 3.2,
+     "subida": 0.1034
     },
     {
-     "linea": 388,
-     "antes": 3.55,
-     "nueva": 3.75,
-     "subida": 0.0563
+     "linea": 110,
+     "antes": 3.8,
+     "nueva": 4.2,
+     "subida": 0.1053
     },
     {
-     "linea": 398,
-     "antes": 2.2,
+     "linea": 115,
+     "antes": 2.15,
      "nueva": 2.4,
-     "subida": 0.0909
+     "subida": 0.1163
     },
     {
-     "linea": 407,
-     "antes": 2.2,
-     "nueva": 2.4,
-     "subida": 0.0909
+     "linea": 124,
+     "antes": 2.4,
+     "nueva": 2.6,
+     "subida": 0.0833
     },
     {
-     "linea": 416,
+     "linea": 129,
+     "antes": 2.3,
+     "nueva": 2.5,
+     "subida": 0.087
+    },
+    {
+     "linea": 134,
+     "antes": 2.875,
+     "nueva": 3.2,
+     "subida": 0.113
+    },
+    {
+     "linea": 150,
+     "antes": 5.0,
+     "nueva": 6.25,
+     "subida": 0.25
+    },
+    {
+     "linea": 155,
+     "antes": 2.85,
+     "nueva": 3.1,
+     "subida": 0.0877
+    },
+    {
+     "linea": 164,
+     "antes": 1.95,
+     "nueva": 2.15,
+     "subida": 0.1026
+    },
+    {
+     "linea": 173,
+     "antes": 3.0,
+     "nueva": 3.35,
+     "subida": 0.1167
+    },
+    {
+     "linea": 178,
+     "antes": 3.25,
+     "nueva": 3.5,
+     "subida": 0.0769
+    },
+    {
+     "linea": 183,
      "antes": 2.1,
      "nueva": 2.35,
      "subida": 0.119
     },
     {
-     "linea": 425,
-     "antes": 2.8,
-     "nueva": 3.0,
-     "subida": 0.0714
+     "linea": 192,
+     "antes": 2.75,
+     "nueva": 2.9,
+     "subida": 0.0545
     },
     {
-     "linea": 434,
+     "linea": 201,
      "antes": 2.15,
-     "nueva": 2.375,
-     "subida": 0.1047
+     "nueva": 2.4,
+     "subida": 0.1163
     },
     {
-     "linea": 443,
-     "antes": 2.45,
-     "nueva": 2.65,
-     "subida": 0.0816
+     "linea": 206,
+     "antes": 1.8,
+     "nueva": 2.3,
+     "subida": 0.2778
     },
     {
-     "linea": 452,
-     "antes": 2.15,
-     "nueva": 2.375,
-     "subida": 0.1047
+     "linea": 211,
+     "antes": 2.95,
+     "nueva": 3.25,
+     "subida": 0.1017
     },
     {
-     "linea": 461,
+     "linea": 216,
+     "antes": 2.6,
+     "nueva": 2.8,
+     "subida": 0.0769
+    },
+    {
+     "linea": 232,
      "antes": 2.25,
      "nueva": 2.45,
      "subida": 0.0889
     },
     {
-     "linea": 470,
+     "linea": 237,
+     "antes": 4.5,
+     "nueva": 5.75,
+     "subida": 0.2778
+    },
+    {
+     "linea": 246,
+     "antes": 3.25,
+     "nueva": 3.5,
+     "subida": 0.0769
+    },
+    {
+     "linea": 251,
+     "antes": 2.0,
+     "nueva": 2.25,
+     "subida": 0.125
+    },
+    {
+     "linea": 256,
+     "antes": 3.4,
+     "nueva": 3.65,
+     "subida": 0.0735
+    },
+    {
+     "linea": 265,
+     "antes": 3.0,
+     "nueva": 3.35,
+     "subida": 0.1167
+    },
+    {
+     "linea": 270,
+     "antes": 2.85,
+     "nueva": 3.1,
+     "subida": 0.0877
+    },
+    {
+     "linea": 275,
+     "antes": 2.05,
+     "nueva": 2.3,
+     "subida": 0.122
+    },
+    {
+     "linea": 284,
      "antes": 2.5,
      "nueva": 2.7,
      "subida": 0.08
     },
     {
-     "linea": 479,
+     "linea": 289,
+     "antes": 5.5,
+     "nueva": 7.0,
+     "subida": 0.2727
+    },
+    {
+     "linea": 294,
+     "antes": 2.05,
+     "nueva": 2.3,
+     "subida": 0.122
+    },
+    {
+     "linea": 310,
+     "antes": 3.75,
+     "nueva": 4.0,
+     "subida": 0.0667
+    },
+    {
+     "linea": 315,
+     "antes": 3.0,
+     "nueva": 3.35,
+     "subida": 0.1167
+    },
+    {
+     "linea": 320,
+     "antes": 4.333,
+     "nueva": 5.5,
+     "subida": 0.2693
+    },
+    {
+     "linea": 325,
+     "antes": 3.2,
+     "nueva": 3.45,
+     "subida": 0.0781
+    },
+    {
+     "linea": 334,
+     "antes": 2.2,
+     "nueva": 2.4,
+     "subida": 0.0909
+    },
+    {
+     "linea": 339,
+     "antes": 2.0,
+     "nueva": 2.25,
+     "subida": 0.125
+    },
+    {
+     "linea": 344,
+     "antes": 2.75,
+     "nueva": 2.95,
+     "subida": 0.0727
+    },
+    {
+     "linea": 354,
+     "antes": 2.05,
+     "nueva": 2.25,
+     "subida": 0.0976
+    },
+    {
+     "linea": 359,
+     "antes": 3.6,
+     "nueva": 3.8,
+     "subida": 0.0556
+    },
+    {
+     "linea": 368,
      "antes": 2.35,
      "nueva": 2.55,
      "subida": 0.0851
     },
     {
-     "linea": 488,
+     "linea": 373,
+     "antes": 2.68,
+     "nueva": 2.85,
+     "subida": 0.0634
+    },
+    {
+     "linea": 382,
+     "antes": 1.909,
+     "nueva": 2.05,
+     "subida": 0.0739
+    },
+    {
+     "linea": 387,
+     "antes": 3.55,
+     "nueva": 3.75,
+     "subida": 0.0563
+    },
+    {
+     "linea": 397,
+     "antes": 2.2,
+     "nueva": 2.4,
+     "subida": 0.0909
+    },
+    {
+     "linea": 406,
+     "antes": 2.4,
+     "nueva": 2.625,
+     "subida": 0.0938
+    },
+    {
+     "linea": 415,
+     "antes": 2.05,
+     "nueva": 2.3,
+     "subida": 0.122
+    },
+    {
+     "linea": 424,
+     "antes": 2.8,
+     "nueva": 3.0,
+     "subida": 0.0714
+    },
+    {
+     "linea": 433,
+     "antes": 2.1,
+     "nueva": 2.35,
+     "subida": 0.119
+    },
+    {
+     "linea": 442,
+     "antes": 2.45,
+     "nueva": 2.65,
+     "subida": 0.0816
+    },
+    {
+     "linea": 451,
+     "antes": 2.15,
+     "nueva": 2.375,
+     "subida": 0.1047
+    },
+    {
+     "linea": 460,
+     "antes": 2.3,
+     "nueva": 2.5,
+     "subida": 0.087
+    },
+    {
+     "linea": 469,
+     "antes": 2.5,
+     "nueva": 2.7,
+     "subida": 0.08
+    },
+    {
+     "linea": 478,
+     "antes": 2.35,
+     "nueva": 2.55,
+     "subida": 0.0851
+    },
+    {
+     "linea": 487,
      "antes": 4.75,
      "nueva": 6.0,
      "subida": 0.2632
     },
     {
-     "linea": 497,
+     "linea": 496,
      "antes": 2.95,
      "nueva": 3.3,
      "subida": 0.1186
     },
     {
-     "linea": 506,
+     "linea": 505,
      "antes": 2.25,
      "nueva": 2.45,
      "subida": 0.0889
     },
     {
-     "linea": 515,
+     "linea": 514,
      "antes": 2.05,
      "nueva": 2.3,
      "subida": 0.122
     }
    ],
    "texto": [
-    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
+    "La ludopatía es un riesgo del juego",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "APUESTAS",
     "CASINO",
     "PROMOS",
     "VERSUS CLUB",
     "LOCALES",
-    "ENTRAR",
-    "REGÍSTRATE",
+    "Entrar Regístrate",
     "Apuestas deportivas",
     "En Vivo",
     "Fútbol",
@@ -440,8 +439,8 @@
     "Sergio Camello",
     "Marca en cualquier momento",
     "Antes",
-    "3.25",
-    "3.50",
+    "3.20",
+    "3.45",
     "Julian Alvarez",
     "Tiros a puerta (Tiros a puerta 2)",
     "Antes",
@@ -452,7 +451,7 @@
     "Cuota Top",
     "Era",
     "2.95",
-    "3.30",
+    "3.25",
     "Fiorentina",
     "v",
     "Lazio",
@@ -469,8 +468,8 @@
     "Arsenal / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "3.00",
-    "3.30",
+    "2.90",
+    "3.20",
     "Kai Havertz",
     "Tiros a puerta (Tiros a puerta 3)",
     "Antes",
@@ -488,8 +487,8 @@
     "Liverpool / No",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.30",
-    "2.45",
+    "2.40",
+    "2.60",
     "Victor Munoz",
     "Marca en cualquier momento",
     "Antes",
@@ -505,7 +504,7 @@
     "Más de 3.5 - Total Goles Más/Menos",
     "Cuota Top",
     "Era",
-    "2.375",
+    "2.40",
     "2.70",
     "Levante",
     "v",
@@ -528,8 +527,8 @@
     "Roma / Sí",
     "Resultado del partido / Ambos equipos anotan",
     "Antes",
-    "2.00",
-    "2.20",
+    "1.95",
+    "2.15",
     "Real Sociedad",
     "v",
     "Osasuna",
@@ -587,8 +586,8 @@
     "Sí - Ambos Equipos Marcan",
     "Cuota Top",
     "Era",
-    "2.70",
-    "3.00",
+    "2.625",
+    "2.95",
     "Inter",
     "v",
     "Sassuolo",
@@ -723,8 +722,8 @@
     "New York Knicks/New York Knicks",
     "Descanso/Final",
     "Antes",
-    "3.55",
-    "3.75",
+    "3.60",
+    "3.80",
     "Los Angeles Lakers",
     "@",
     "Chicago Bulls",
@@ -770,8 +769,8 @@
     "Khalil Shakir",
     "Anota Touchdown",
     "Antes",
-    "2.20",
     "2.40",
+    "2.625",
     "Indianapolis Colts",
     "@",
     "Cleveland Browns",
@@ -779,8 +778,8 @@
     "Quinshon Judkins",
     "Anota Touchdown",
     "Antes",
-    "2.10",
-    "2.35",
+    "2.05",
+    "2.30",
     "Los Angeles Rams",
     "@",
     "Tampa Bay Buccaneers",
@@ -797,8 +796,8 @@
     "Justin Jefferson",
     "Anota Touchdown",
     "Antes",
-    "2.15",
-    "2.375",
+    "2.10",
+    "2.35",
     "New Orleans Saints",
     "@",
     "Atlanta Falcons",
@@ -824,8 +823,8 @@
     "Jaylen Warren",
     "Anota Touchdown",
     "Antes",
-    "2.25",
-    "2.45",
+    "2.30",
+    "2.50",
     "Seattle Seahawks",
     "@",
     "Carolina Panthers",
@@ -880,60 +879,36 @@
     "Antes",
     "2.05",
     "2.30",
+    "Volver al inicio",
     "Boleto de Apuesta (0)",
     "Mis apuestas (0)",
     "Su boleto de apuesta está vacío",
-    "ENCUENTRA TU LOCAL",
-    "MÁS CERCANO",
-    "Deposita y retira",
+    "Encuentra tu local",
+    "más cercano Deposita y retira",
     "en efectivo con",
     "Más de 1.500 puntos",
     "de venta en toda",
     "España",
-    "VER LOCALES",
-    "MÉTODOS DE PAGO",
-    "DESCARGA LA APP",
-    "MÁRCATE UN FOLLOW",
+    "Ver locales",
+    "Métodos de pago",
+    "Descarga la app",
+    "Márcate un follow",
     "VERSUS opera en España bajo Versus Online, S.A., sociedad homologada por la Dirección General de la Ordenación del Juego y con licencia singular para apuestas deportivas de contrapartida, apuestas hípicas de contrapartida, otras apuestas de contrapartida, máquinas de azar, ruleta y blackjack; y con domicilio en Marqués de Montemar, 17 Edificio \"Jazmín\" 52006 Melilla, España. Juego autorizado por la regulación española.",
-    "SOBRE VERSUS",
-    "Apuestas Deportivas",
-    "Apuestas en Live",
-    "Casino",
-    "Ruleta en vivo",
-    "Blackjack",
-    "Slots",
-    "Jackpots",
-    "REGLAS DE APUESTAS",
-    "Reglas de Apuestas Deportivas",
-    "Reglas de Apuestas Locales Físicos",
-    "Reglas de Máquinas de Azar",
-    "Reglas de Ruletas",
-    "Reglas de BlackJack",
-    "Apuestas de fútbol",
-    "Streaming fútbol",
-    "LEGAL",
-    "Terminos y Condiciones Generales",
-    "T&C Bonificaciones",
-    "Aviso legal",
-    "Privacidad y Confidencialidad",
-    "Política y Configuración de Cookies",
-    "Juego más seguro",
-    "Juego autorizado",
-    "AYUDA",
-    "Centro de ayuda",
-    "Métodos de depósito",
-    "Métodos de retirada",
-    "Afiliados",
-    "Contacto",
-    "RTP Máquinas de Azar",
-    "Accesibilidad",
-    "Las pérdidas del total de jugadores superan en 4 veces sus ganancias",
+    "Sobre VERSUS",
+    "Apuestas Deportivas Apuestas en Live Casino Ruleta en vivo Blackjack Slots Jackpots",
+    "Reglas de apuestas",
+    "Reglas de Apuestas Deportivas Reglas de Apuestas Locales Físicos Reglas de Máquinas de Azar Reglas de Ruletas Reglas de BlackJack Apuestas de fútbol Streaming fútbol",
+    "Legal",
+    "Terminos y Condiciones Generales T&C Bonificaciones Aviso legal Privacidad y Confidencialidad Política y Configuración de Cookies Juego más seguro Juego autorizado",
+    "Ayuda",
+    "Centro de ayuda Métodos de depósito Métodos de retirada Afiliados Contacto RTP Máquinas de Azar Accesibilidad",
+    "La probabilidad de ser un jugador que pierde dinero es del 75 %",
     "Solo para mayores de 18 años | www.juegoseguro.es",
     "© 2027 VERSUS — Todos los derechos reservados",
     "Utilizamos cookies propias y de terceros para garantizar el funcionamiento básico del sitio, medir la audiencia, mejorar la experiencia de usuario y mostrar publicidad personalizada, en función de tu consentimiento. Puedes aceptar todas las cookies, rechazarlas todas excepto las necesarias para el funcionamiento básico del sitio, o configurar y guardar tu selección por categorías en cualquier momento. Las cookies funcionales son siempre necesarias y no pueden desactivarse. Para más información consulta nuestra política de cookies.",
-    "ACEPTAR TODO",
-    "RECHAZAR TODO",
-    "CONFIGURAR",
+    "Aceptar todo",
+    "Rechazar todo",
+    "Configurar",
     "+"
    ]
   },
@@ -950,15 +925,15 @@
     },
     {
      "linea": 74,
-     "antes": 3.45,
-     "nueva": 3.75,
-     "subida": 0.087
+     "antes": 3.35,
+     "nueva": 3.65,
+     "subida": 0.0896
     },
     {
      "linea": 79,
-     "antes": 3.4,
-     "nueva": 3.65,
-     "subida": 0.0735
+     "antes": 3.35,
+     "nueva": 3.6,
+     "subida": 0.0746
     },
     {
      "linea": 86,
@@ -974,9 +949,9 @@
     },
     {
      "linea": 100,
-     "antes": 7.0,
-     "nueva": 8.0,
-     "subida": 0.1429
+     "antes": 7.5,
+     "nueva": 8.5,
+     "subida": 0.1333
     },
     {
      "linea": 109,
@@ -986,33 +961,33 @@
     },
     {
      "linea": 114,
-     "antes": 5.0,
-     "nueva": 5.5,
-     "subida": 0.1
+     "antes": 4.5,
+     "nueva": 5.0,
+     "subida": 0.1111
     },
     {
      "linea": 119,
-     "antes": 2.55,
-     "nueva": 2.8,
-     "subida": 0.098
+     "antes": 2.5,
+     "nueva": 2.75,
+     "subida": 0.1
     },
     {
      "linea": 126,
-     "antes": 4.5,
-     "nueva": 5.25,
-     "subida": 0.1667
+     "antes": 4.33,
+     "nueva": 4.75,
+     "subida": 0.097
     },
     {
      "linea": 133,
-     "antes": 2.3,
-     "nueva": 2.55,
-     "subida": 0.1087
+     "antes": 2.4,
+     "nueva": 2.65,
+     "subida": 0.1042
     },
     {
      "linea": 140,
-     "antes": 5.0,
+     "antes": 4.75,
      "nueva": 5.25,
-     "subida": 0.05
+     "subida": 0.1053
     },
     {
      "linea": 149,
@@ -1082,9 +1057,9 @@
     },
     {
      "linea": 223,
-     "antes": 5.0,
-     "nueva": 5.5,
-     "subida": 0.1
+     "antes": 4.75,
+     "nueva": 5.25,
+     "subida": 0.1053
     },
     {
      "linea": 228,
@@ -1112,15 +1087,15 @@
     },
     {
      "linea": 250,
-     "antes": 3.55,
-     "nueva": 3.8,
-     "subida": 0.0704
+     "antes": 3.5,
+     "nueva": 3.75,
+     "subida": 0.0714
     },
     {
      "linea": 257,
-     "antes": 6.0,
-     "nueva": 6.5,
-     "subida": 0.0833
+     "antes": 5.75,
+     "nueva": 6.25,
+     "subida": 0.087
     },
     {
      "linea": 265,
@@ -1147,91 +1122,109 @@
      "subida": 0.05
     },
     {
-     "linea": 293,
-     "antes": 2.5,
-     "nueva": 2.75,
-     "subida": 0.1
+     "linea": 291,
+     "antes": 6.0,
+     "nueva": 7.0,
+     "subida": 0.1667
     },
     {
      "linea": 298,
-     "antes": 2.6,
-     "nueva": 2.8,
-     "subida": 0.0769
-    },
-    {
-     "linea": 303,
-     "antes": 6.0,
-     "nueva": 6.5,
-     "subida": 0.0833
-    },
-    {
-     "linea": 310,
      "antes": 6.5,
      "nueva": 7.0,
      "subida": 0.0769
     },
     {
-     "linea": 317,
+     "linea": 305,
+     "antes": 4.75,
+     "nueva": 5.0,
+     "subida": 0.0526
+    },
+    {
+     "linea": 314,
+     "antes": 2.5,
+     "nueva": 2.75,
+     "subida": 0.1
+    },
+    {
+     "linea": 319,
+     "antes": 2.6,
+     "nueva": 2.8,
+     "subida": 0.0769
+    },
+    {
+     "linea": 324,
+     "antes": 6.0,
+     "nueva": 6.5,
+     "subida": 0.0833
+    },
+    {
+     "linea": 331,
+     "antes": 6.5,
+     "nueva": 7.0,
+     "subida": 0.0769
+    },
+    {
+     "linea": 338,
      "antes": 3.65,
      "nueva": 3.55,
      "subida": -0.0274
     },
     {
-     "linea": 324,
+     "linea": 345,
      "antes": 2.0,
      "nueva": 2.2,
      "subida": 0.1
     },
     {
-     "linea": 333,
+     "linea": 354,
      "antes": 3.65,
      "nueva": 3.95,
      "subida": 0.0822
     },
     {
-     "linea": 338,
+     "linea": 359,
      "antes": 2.625,
      "nueva": 2.7,
      "subida": 0.0286
     },
     {
-     "linea": 343,
+     "linea": 364,
      "antes": 5.5,
      "nueva": 6.0,
      "subida": 0.0909
     },
     {
-     "linea": 352,
+     "linea": 373,
      "antes": 3.5,
      "nueva": 3.85,
      "subida": 0.1
     },
     {
-     "linea": 357,
+     "linea": 378,
      "antes": 3.0,
      "nueva": 3.2,
      "subida": 0.0667
     },
     {
-     "linea": 362,
+     "linea": 383,
      "antes": 2.75,
      "nueva": 2.85,
      "subida": 0.0364
     },
     {
-     "linea": 371,
+     "linea": 392,
      "antes": 8.5,
      "nueva": 9.5,
      "subida": 0.1176
     },
     {
-     "linea": 376,
+     "linea": 397,
      "antes": 2.6,
      "nueva": 2.7,
      "subida": 0.0385
     },
     {
-     "linea": 381,
+     "linea": 402,
      "antes": 2.45,
      "nueva": 2.55,
      "subida": 0.0408
@@ -1313,13 +1306,13 @@
     "Bruno Fernandes",
     "Goleador en cualquier momento",
     "Antes",
-    "3.45",
-    "3.75",
+    "3.35",
+    "3.65",
     "Sí",
     "1ª Mitad - Ambos Equipos Marcan",
     "Antes",
-    "3.40",
-    "3.65",
+    "3.35",
+    "3.60",
     "Brighton - Resultado Final",
     "Más de 3.5 - Goles Totales - Más/Menos",
     "Charalampos Kostoulas - Goleador en cualquier momento",
@@ -1339,8 +1332,8 @@
     "Más de 4.5 - Total Tarjetas",
     "Cuota Mejorada",
     "Antes",
-    "7.00",
-    "8.00",
+    "7.50",
+    "8.50",
     "Rayo V.",
     "v",
     "At. Madrid",
@@ -1353,33 +1346,33 @@
     "Jonathan David",
     "Próximo Jugador en Marcar (Gol 1)",
     "Antes",
+    "4.50",
     "5.00",
-    "5.50",
     "Rayo V.",
     "Gana Cualquier Mitad",
     "Antes",
-    "2.55",
-    "2.80",
+    "2.50",
+    "2.75",
     "Rayo V./Empate - Doble Oportunidad",
     "Alvaro Garcia Canto - (1 o +) Tiros a Puerta Totales",
     "Sergio Camello - (1 o +) Tiros a Puerta Totales",
     "Cuota Mejorada",
     "Antes",
-    "4.50",
-    "5.25",
+    "4.33",
+    "4.75",
     "At. Madrid - Resultado Final",
     "Julian Alvarez - (1 o +) Tiros a Puerta Totales",
     "Jan Oblak - (2 o +) Paradas Totales",
     "Cuota Mejorada",
     "Antes",
-    "2.30",
-    "2.55",
+    "2.40",
+    "2.65",
     "Sí - Ambos equipos marcan",
     "Más de 8 - Corners Totales - 3 Opciones",
     "Más de 4.5 - Total Tarjetas",
     "Cuota Mejorada",
     "Antes",
-    "5.00",
+    "4.75",
     "5.25",
     "Levante",
     "v",
@@ -1462,8 +1455,8 @@
     "Espanyol / Empate y Más de 1.5",
     "Doble Oportunidad y Goles Totales Más/Menos",
     "Antes",
-    "5.00",
-    "5.50",
+    "4.75",
+    "5.25",
     "0 - 3",
     "Marcador Exacto",
     "Antes",
@@ -1489,15 +1482,15 @@
     "Fermin Lopez - Goleador en cualquier momento",
     "Cuota Mejorada",
     "Antes",
-    "3.55",
-    "3.80",
+    "3.50",
+    "3.75",
     "Espanyol/Empate - Doble Oportunidad",
     "A. Fortuño - (3 o +) Paradas Totales",
     "Más de 8 - Corners Totales - 3 Opciones",
     "Cuota Mejorada",
     "Antes",
-    "6.00",
-    "6.50",
+    "5.75",
+    "6.25",
     "Roberto Fernandez - (1 o +) Tiros a Puerta Totales",
     "Raphinha - (1 o +) Tiros a Puerta Totales",
     "Javi Hernandez - (1 o +) Tiros a Puerta Totales",
@@ -1525,6 +1518,27 @@
     "Antes",
     "5.00",
     "5.25",
+    "Villarreal - Resultado Final",
+    "Sí - Ambos equipos marcan",
+    "Más de 4.5 - Goles Totales - Más/Menos",
+    "Cuota Mejorada",
+    "Antes",
+    "6.00",
+    "7.00",
+    "Georges Mikautadze - (2 o +) Tiros a Puerta Totales",
+    "Robbie Ure - (2 o +) Tiros a Puerta Totales",
+    "Ayoze Perez - (2 o +) Tiros Totales",
+    "Cuota Mejorada",
+    "Antes",
+    "6.50",
+    "7.00",
+    "Luiz Lucio Reis Junior - (3 o +) Paradas Totales",
+    "O. Vlachodimos - (3 o +) Paradas Totales",
+    "Más de 5.5 - Total Tarjetas",
+    "Cuota Mejorada",
+    "Antes",
+    "4.75",
+    "5.00",
     "R. Madrid",
     "v",
     "Getafe",
@@ -1663,15 +1677,15 @@
    "cuotas": [
     {
      "linea": 69,
-     "antes": 6.75,
-     "nueva": 7.5,
-     "subida": 0.1111
+     "antes": 6.5,
+     "nueva": 7.25,
+     "subida": 0.1154
     },
     {
      "linea": 74,
      "antes": 2.6,
-     "nueva": 2.85,
-     "subida": 0.0962
+     "nueva": 2.88,
+     "subida": 0.1077
     },
     {
      "linea": 79,
@@ -1688,8 +1702,8 @@
     {
      "linea": 93,
      "antes": 11.0,
-     "nueva": 14.0,
-     "subida": 0.2727
+     "nueva": 13.0,
+     "subida": 0.1818
     },
     {
      "linea": 100,
@@ -1723,9 +1737,9 @@
     },
     {
      "linea": 134,
-     "antes": 3.45,
-     "nueva": 3.75,
-     "subida": 0.087
+     "antes": 3.5,
+     "nueva": 3.8,
+     "subida": 0.0857
     },
     {
      "linea": 142,
@@ -1735,15 +1749,15 @@
     },
     {
      "linea": 151,
-     "antes": 4.5,
-     "nueva": 5.0,
-     "subida": 0.1111
+     "antes": 4.2,
+     "nueva": 4.75,
+     "subida": 0.131
     },
     {
      "linea": 156,
      "antes": 4.0,
-     "nueva": 4.5,
-     "subida": 0.125
+     "nueva": 4.6,
+     "subida": 0.15
     },
     {
      "linea": 161,
@@ -1837,9 +1851,9 @@
     },
     {
      "linea": 259,
-     "antes": 3.5,
-     "nueva": 3.75,
-     "subida": 0.0714
+     "antes": 3.55,
+     "nueva": 3.8,
+     "subida": 0.0704
     },
     {
      "linea": 266,
@@ -1872,91 +1886,109 @@
      "subida": 0.0571
     },
     {
-     "linea": 302,
+     "linea": 300,
+     "antes": 5.0,
+     "nueva": 5.5,
+     "subida": 0.1
+    },
+    {
+     "linea": 307,
+     "antes": 6.5,
+     "nueva": 7.0,
+     "subida": 0.0769
+    },
+    {
+     "linea": 314,
+     "antes": 5.75,
+     "nueva": 6.25,
+     "subida": 0.087
+    },
+    {
+     "linea": 323,
      "antes": 2.75,
      "nueva": 2.95,
      "subida": 0.0727
     },
     {
-     "linea": 307,
+     "linea": 328,
      "antes": 7.0,
      "nueva": 7.5,
      "subida": 0.0714
     },
     {
-     "linea": 312,
+     "linea": 333,
      "antes": 2.7,
      "nueva": 2.95,
      "subida": 0.0926
     },
     {
-     "linea": 319,
+     "linea": 340,
      "antes": 3.25,
      "nueva": 3.4,
      "subida": 0.0462
     },
     {
-     "linea": 327,
+     "linea": 348,
      "antes": 4.5,
      "nueva": 4.75,
      "subida": 0.0556
     },
     {
-     "linea": 334,
+     "linea": 355,
      "antes": 5.0,
      "nueva": 5.25,
      "subida": 0.05
     },
     {
-     "linea": 343,
+     "linea": 364,
      "antes": 3.6,
      "nueva": 3.9,
      "subida": 0.0833
     },
     {
-     "linea": 348,
+     "linea": 369,
      "antes": 5.5,
      "nueva": 6.0,
      "subida": 0.0909
     },
     {
-     "linea": 353,
+     "linea": 374,
      "antes": 2.6,
      "nueva": 2.7,
      "subida": 0.0385
     },
     {
-     "linea": 362,
+     "linea": 383,
      "antes": 3.5,
      "nueva": 3.85,
      "subida": 0.1
     },
     {
-     "linea": 367,
+     "linea": 388,
      "antes": 2.75,
      "nueva": 2.85,
      "subida": 0.0364
     },
     {
-     "linea": 372,
+     "linea": 393,
      "antes": 3.0,
      "nueva": 3.15,
      "subida": 0.05
     },
     {
-     "linea": 381,
+     "linea": 402,
      "antes": 2.7,
      "nueva": 2.8,
      "subida": 0.037
     },
     {
-     "linea": 386,
+     "linea": 407,
      "antes": 2.45,
      "nueva": 2.55,
      "subida": 0.0408
     },
     {
-     "linea": 391,
+     "linea": 412,
      "antes": 9.25,
      "nueva": 10.0,
      "subida": 0.0811
@@ -2033,13 +2065,13 @@
     "X / X",
     "Mitad/Final del partido",
     "Antes",
-    "6.75",
-    "7.50",
+    "6.50",
+    "7.25",
     "Bryan Mbeumo",
     "Jugador Decisivo : Goles + Asistencias = 1 o más",
     "Antes",
     "2.60",
-    "2.85",
+    "2.88",
     "Brighton y Si",
     "Ganador y Ambos Marcan",
     "Antes",
@@ -2058,7 +2090,7 @@
     "Cuota Mejorada",
     "Antes",
     "11.00",
-    "14.00",
+    "13.00",
     "+de 1.5 - Brighton - Goles Totales (Más/Menos)",
     "+de 5.5 - Brighton Corners - Más/Menos",
     "+de 4.5 - Tarjetas Totales (Más/Menos)",
@@ -2098,8 +2130,8 @@
     "+de 8.5 - Corners - Más/Menos",
     "Cuota Mejorada",
     "Antes",
-    "3.45",
-    "3.75",
+    "3.50",
+    "3.80",
     "Si - Ambos Marcan",
     "+de 8.5 - Corners - Más/Menos",
     "Unai Lopez - (1 o +) Tiros a Puerta Totales",
@@ -2115,13 +2147,13 @@
     "Levante y +de 2.5",
     "Ganador y Goles Totales",
     "Antes",
-    "4.50",
-    "5.00",
+    "4.20",
+    "4.75",
     "Valencia",
     "Equipo que Marcará en Ambas Mitades",
     "Antes",
     "4.00",
-    "4.50",
+    "4.60",
     "Jon Olasagasti",
     "Tiros a Puerta desde fuera del Area (Tiros a Puerta 1)",
     "Antes",
@@ -2223,8 +2255,8 @@
     "Fermin Lopez - Goleador Cualquier Momento",
     "Cuota Mejorada",
     "Antes",
-    "3.50",
-    "3.75",
+    "3.55",
+    "3.80",
     "1 o X - Doble Oportunidad",
     "Roberto Fernandez - (1 o +) Tiros a Puerta Totales",
     "A. Fortuño - (3 o +) Paradas Totales",
@@ -2259,6 +2291,27 @@
     "Antes",
     "3.50",
     "3.70",
+    "Luiz Junior - (3 o +) Paradas Totales",
+    "Odysseas Vlachodimos - (3 o +) Paradas Totales",
+    "+de 5.5 - Tarjetas Totales (Más/Menos)",
+    "Cuota Mejorada",
+    "Antes",
+    "5.00",
+    "5.50",
+    "G. Mikautadze - (2 o +) Tiros a Puerta Totales",
+    "Robbie Ure - (2 o +) Tiros a Puerta Totales",
+    "Ayoze Perez - (2 o +) Tiros Totales",
+    "Cuota Mejorada",
+    "Antes",
+    "6.50",
+    "7.00",
+    "Villarreal - Ganador (1X2)",
+    "Si - Ambos Marcan",
+    "+de 4.5 - Goles Totales - Más/Menos",
+    "Cuota Mejorada",
+    "Antes",
+    "5.75",
+    "6.25",
     "R. Madrid",
     "v",
     "Getafe",
